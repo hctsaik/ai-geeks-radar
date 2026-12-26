@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAM3-I 論文：不用外掛大模型，一句指令直接圈出你要的那個人｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">論文 · ACL 2026（Long Papers）· arXiv:2512.04585v4</div>
+<h1>SAM3-I 論文：不用外掛大模型，<br>一句指令直接圈出你要的那個人</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做「用一句話圈出圖裡某個東西」的功能，這篇值得看。作者把原本只能聽短名詞的圈選模型，改成能直接聽完整指令，而且在作者自己建的考題上，成績明顯贏過「外掛一個大模型先翻譯指令」的做法。但要先講清楚證據的邊界：最漂亮的數字來自作者自己建的資料集，換到別人的公開考題上，它有贏也有輸，所以不要把主場成績直接當成你場景裡的成績。</p>
+<p class="small">本頁由 AI 整理自論文 arXiv v4（2026-04-16 修訂，ACL 2026 版）；標籤「論文數據」是原文數字，「我的判斷」是整理者的落地判斷。早期 v1 的數字和這版不同，不要混用。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一張足球照片：短名詞圈出所有球員，完整指令只圈最右邊滑鏟的那位"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一張足球照片，兩種說法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="172" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本的 SAM3：只聽短名詞</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">你說「足球員」，它把所有球員都圈出來</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">但你想要的只有最右邊滑鏟的那一位</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">舊做法要外掛大模型把指令翻成短名詞</text><text x="195" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 翻譯時，「最右邊、滑鏟」這些條件容易丟掉</text><rect x="10" y="268" width="370" height="196" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② SAM3-I：直接聽完整指令</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">你說「最右邊穿藍色球衣、正在滑鏟的那位」</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">模型自己對照位置、顏色和動作三個條件</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">一次推論就圈出那一位，不用外掛大模型</text><text x="195" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 條件不用先壓縮成一個名詞</text><text x="195" y="440" text-anchor="middle" font-size="14" fill="#5b6b7a">（足球例子改寫自論文引言的說明句）</text><rect x="10" y="484" width="370" height="92" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="514" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 但主場考題是作者自己建的</text><text x="195" y="542" text-anchor="middle" font-size="15" fill="#24313d">換到公開考題，它有贏也有輸（見 03）</text><rect x="10" y="596" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「指令可以直接進圈選模型」，</text><text x="195" y="654" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「它在任何照片上都圈得最準」。</text></svg><figcaption>核心圖是教學示意，用同一張足球照片對照兩種說法：原本的 SAM3 只能聽「足球員」這種短名詞，SAM3-I 直接聽帶條件的完整指令。足球例子改寫自論文引言，圖不是論文原圖。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要把使用者的指令先壓縮成一個名詞再圈選；讓圈選模型自己學會聽懂條件。</p>
+<p>先把名詞講清楚。SAM 是 Segment Anything 這一系列圈選模型的名字，它做的事是把圖裡某個物體的輪廓精確圈出來。第三代 SAM3 已經能聽文字了，但只聽「足球員」這種短名詞，聽到就把所有足球員都圈出來。SAM3-I 是這篇論文在 SAM3 上加的改版，名字裡的 I 是 Instructions，也就是指令；它要聽的是「最右邊穿藍色球衣、正在滑鏟的那位」這種帶條件的完整句子。</p>
+<p>作者把指令分成三個難度。最簡單的是短名詞，例如「足球員」。中間一級句子裡有講明目標，再加上位置或顏色等條件，例如「最右邊穿藍色球衣的那位足球員」。最難的一級故意不講目標的名字，只講功能或動作，要模型自己推斷你指的是誰，例如「正在阻止對方帶球的那個人」。這三個難度後面會一直出現，因為作者的訓練順序和考題都是照這個分法設計的。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信兩件事。第一件是：SAM3 原本圈選的本事不要動，只要在它身上加兩個小型的學習模組，教它聽懂指令就好。論文裡這兩個模組一個負責中間難度的指令，一個負責最難的指令，而且是分三個階段依序訓練的：先學簡單的，再學難的，最後一起調整，讓兩個模組對同一句指令的理解不要互相矛盾。SAM3 本體在訓練時被凍結，也就是不更新它的參數，所以它原本聽短名詞的本事不會被訓練洗掉。</p>
+<p>第二件是：以前沒有合適的教材，所以作者自己建了一套。他們的新資料集叫 HMPL-Instruct，包含四萬多張照片和約八十五萬句指令，涵蓋上面三個難度，也涵蓋一句指令對一個目標、對多個目標、對全部目標三種情況。指令大多先由大模型自動產生，再用另一個大模型檢查、最後由人修正；一對多那種最難標的情況，則完全由人來標。</p>
+<p>如果作者相信的是對的，你會看到的好處是：不用外掛一個大模型先把指令翻譯成短名詞，系統變簡單，條件也不會在翻譯時丟掉。回到足球照片，「最右邊、藍色球衣、滑鏟」三個條件直接進模型，不用先被壓成「足球員」再靠後續篩選猜是哪一位。</p>
+<p>如果作者相信錯了，問題會出在兩個地方。第一，教材是作者自己建的，模型在這套教材的考題上考得好，不代表換到你的照片和你的說法也一樣好。第二，最難的那種指令本來就帶有模糊性，「正在阻止對方帶球的那個人」到底指誰，有時連人都有不同看法；這類指令圈錯了，你很難分辨是模型沒聽懂，還是標答案的人跟你想的不一樣。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+31.3 <small>分（簡單指令，主場考題）</small></p><p>先講分數怎麼看：論文用兩個分數，gIoU 是圈出來的範圍和正確答案平均重疊多少，P@50 是有多少比例的題目圈得夠準，兩個都是越高越好，滿分一百。在作者自建的 HMPL-Instruct 考題上，簡單指令 SAM3-I 拿到 59.7 分，外掛大模型的做法只有 28.4 分；最難的指令是 49.0 分對 26.4 分。不過這是作者自己建的考題，而且論文沒有報告重跑一次分數會差多少，所以差距的方向可信，精確數字不要當定論。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>模型本身不大，論文寫的參數量是 11 億，外掛大模型的做法是 88 億，而且 SAM3-I 一次推論就完成，不用來回好幾輪。但論文沒有公布實際推論速度，也沒有公布在什麼硬體上量測，所以「比較輕」只能從參數量和流程推斷，不能換算成你機器上的秒數。另外，程式碼和資料集已經公開，但授權條款這頁沒有查核，商用前要自己確認。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的功能是讓使用者用一句話圈出圖裡的東西，而且指令常帶位置、顏色、動作等條件。</li><li>你不想維護「大模型翻譯指令、再篩選結果」這種多步驟流程。</li><li>你願意拿自己的照片和說法實測，而不是直接相信主場分數。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只需要聽短名詞圈出所有同類物體，因為原本的 SAM3 就做得到，不用多這一層。</li><li>你的場景要求圈選幾乎不能錯，因為最難的指令在作者自建考題上也只有 49.0 分，約為滿分的一半。</li><li>你需要現成的速度保證或授權保證，因為這兩件事論文都沒有給。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>指令帶條件、又不想外掛大模型翻譯，這篇值得實測；只需要短名詞圈選，或要求幾乎不能錯，先不要用。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是足球那張照片。假設指令從「最右邊穿藍色球衣的那位足球員」改成「把所有正在滑鏟的人都圈出來」，而且照片裡有兩個人在滑鏟。你猜哪一種情況，SAM3-I 的分數掉得最多？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">一句指令要圈多個人，而且不講目標名字</button><button type="button" class="choice" aria-pressed="false" data-i="1">一句指令只圈一個人，而且有講名字</button><button type="button" class="choice" aria-pressed="false" data-i="2">只給短名詞「足球員」</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案來自論文 Table 3 的分組數字；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 論文數字顯示，最難的是這一格')+'</h3><p>論文 Table 3 把考題依難度和目標數量分組。最弱的一格正是「不講目標名字、又要圈多個人」：gIoU 只有 39.9 分。相較之下，有講名字、只圈一個人的簡單指令是 60.8 分。也就是說，難點疊加時分數掉得最明顯；你的場景如果常出現這種指令，要先有心理準備。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這組數字要驗證的是作者相信的兩件事：指令可以直接進圈選模型，而且不用犧牲原本聽短名詞的本事。先看主場考題，再看別人的考題，兩邊一起看才不會高估。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">59.7 對 28.4</td><td>簡單指令的 gIoU，SAM3-I 對外掛大模型的做法</td><td>論文 Table 2，作者自建的 HMPL-Instruct 考題；外掛的大模型是 Qwen3-VL-8B</td></tr>
+<tr><td class="num">49.0 對 26.4</td><td>最難指令的 gIoU，同上對照</td><td>論文 Table 2；最難指令不講目標名字，要靠功能或動作推斷</td></tr>
+<tr><td class="num">29.5</td><td>短名詞圈選的 gIoU，和原本 SAM3 相同</td><td>論文 Table 2 有星號註記：這是直接沿用 SAM3 的分數，因為本體被凍結，不是重新量測的結果</td></tr>
+<tr><td class="num">76.3 對 78.1</td><td>公開考題 RefCOCO 的 gIoU，SAM3-I 輸給對手 UniPixel</td><td>論文 Table 4；RefCOCO 是別人建的公開測試資料集</td></tr>
+<tr><td class="num">73.6 對 67.0</td><td>公開考題 Ref-ZOM 的 gIoU，SAM3-I 贏過 UniPixel</td><td>論文 Table 4；Ref-ZOM 專門測一句指令對多個目標</td></tr></table>
+<p>所以數字合起來講的是：方法方向成立，指令直接進模型確實比外掛翻譯好，而且在一對多的公開考題上也贏；但在最常見的公開考題 RefCOCO 上它輸給對手，表示主場的大幅領先有一部分來自考題是自己建的。論文也沒有報告重跑一次分數會差多少，小差距不要過度解讀。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>訓練三個階段和拿掉零件的結果</summary><p>第一階段只訓練負責簡單指令的模組，簡單指令拿到 57.6 分，但最難的指令只有 32.9 分，這是預期中的，因為它還沒學過難指令。第二階段加上負責難指令的模組後，難指令升到 45.9 分，簡單指令維持不變。第三階段兩個模組一起調整、加上讓兩邊理解一致的訓練目標後，簡單指令 59.7 分、難指令 49.0 分，是完整版的成績。論文 Table 5 也顯示，如果跳過分階段、全部一起訓練，分數會明顯下降，支持作者「先學簡單、再學難」的安排。</p></details>
+<details><summary>資料集怎麼建、論文自己承認的限制</summary><p>HMPL-Instruct 有 44,109 張照片、347,120 個圈選答案和 849,792 句指令，平均一句指令十五個英文單字。指令先由大模型產生，再由另一個大模型檢查，檢查全對才接受，反覆不過的交給三位標註人員修正；一對多的部分由十位標註人員全人工標註，再由四位檢查人員把關。作者在限制一節承認三件事：資料規模還可以再放大、一對多的例子相對少可能造成偏誤、目前只做圈選，還沒有接上對話式的理解。</p></details>
+<details><summary>這頁沒查核的事</summary><p>這頁讀的是 arXiv v4 全文，場域依任務提供的資訊為 ACL 2026，ACL Anthology 頁面顯示為第 64 屆 ACL 長論文。論文沒有公布推論延遲、硬體需求和重跑波動，這頁也沒有下載程式碼實際執行，也沒有查核授權條款。早期 v1 的分數和 v4 不同，引用時請以 v4 為準。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2512.04585">SAM3-I: Segment Anything with Instructions</a>（arXiv:2512.04585v4，ACL 2026），2026-12-26 查閱。本頁由 AI 整理；主場考題為作者自建，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

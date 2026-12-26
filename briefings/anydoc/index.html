@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anydoc：各種辦公文件，用同一個工具轉成乾淨的 Markdown｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">GITHUB · 2026 · firecrawl/anydoc（MIT 授權，2026-12-26 查閱）</div>
+<h1>anydoc：各種辦公文件，<br>用同一個工具轉成乾淨的 Markdown</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的程式要處理別人丟來的各種文件，Word、簡報、試算表、PDF 混在一起，還要餵給 AI 讀，這個工具值得先試。它用 Rust 寫成，宣稱涵蓋 14 種格式、轉換時間的中位數不到 5 毫秒，而且不管什麼格式進來，輸出規則都一致。先講證據的邊界：品質和速度的比較是作者自己辦的測試，測試文件沒有公開，所以分數只能當參考；掃描的 PDF 它自己讀不了，要另外把整份文件送到作者的雲端服務做文字辨識。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">精神</a><a href="#why">為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 660" role="img" aria-label="同一份季度報告以不同格式進來，轉成同一種 Markdown；掃描 PDF 是例外"><rect width="390" height="660" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一份季度報告，三種格式進來</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是實測畫面</text><rect x="10" y="74" width="370" height="108" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="104" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">報告裡有一張合併儲存格的表格和註腳</text><text x="195" y="132" text-anchor="middle" font-size="15" fill="#24313d">同事寄 Word 版，主管寄簡報版</text><text x="195" y="158" text-anchor="middle" font-size="15" fill="#24313d">系統裡還躺著一份舊的 Excel 版</text><rect x="10" y="198" width="370" height="140" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="228" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① anydoc：先讀懂，再用同一套規則輸出</text><text x="195" y="258" text-anchor="middle" font-size="15" fill="#24313d">每種格式先解析成同一種文件結構</text><text x="195" y="284" text-anchor="middle" font-size="15" fill="#24313d">再由同一個輸出器寫成 Markdown</text><text x="195" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 表格和註腳的寫法，三種格式都一致</text><rect x="10" y="354" width="370" height="140" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="384" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 每種格式各用一個工具</text><text x="195" y="414" text-anchor="middle" font-size="15" fill="#24313d">每個工具的輸出習慣都不一樣</text><text x="195" y="440" text-anchor="middle" font-size="15" fill="#24313d">後續要為每種格式寫不同的清理邏輯</text><text x="195" y="470" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 格式越多，要維護的規則越多</text><rect x="10" y="510" width="370" height="56" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="544" text-anchor="middle" font-size="15" fill="#24313d">例外：掃描成圖片的 PDF，它自己讀不了</text><rect x="10" y="582" width="370" height="68" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="609" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「一種輸出吃所有格式」，</text><text x="195" y="635" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「每份文件都轉得完美」。</text></svg><figcaption>核心圖是教學示意，用同一份季度報告對照兩種做法：anydoc 把每種格式先解析成同一種文件結構，再用同一套規則輸出 Markdown；每種格式各用一個工具，則要為每種輸出習慣維護清理邏輯。季度報告是這頁編的示意例子。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">格式的差異在讀進來的那一步就處理掉，之後只剩一種文件結構和一種輸出規則。</p>
+<p>先把名詞講清楚。Markdown 是一種用純文字標記標題、表格和清單的寫法，AI 模型讀起來很順，所以很多系統會先把文件轉成 Markdown 再餵給模型。anydoc 是 Firecrawl 這家公司做的開源工具，用 Rust 語言寫成，提供命令列、Node.js、Python、瀏覽器和 Rust 幾種用法，授權是 MIT，也就是可以自由使用和商用。</p>
+<p>回到季度報告的例子。Word 版、簡報版和 Excel 版的內部寫法完全不同，但報告的結構是同一回事：標題、段落、一張合併儲存格的表格、註腳。anydoc 對每種格式各有一個解析器，先把文件讀成同一種內部結構，再由同一個輸出器寫成 Markdown。好處是表格裡的特殊字元怎麼處理、註腳怎麼標，三種格式的規則都一樣，修好一個地方等於全部修好。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信兩件事。第一，文件轉換的難處在格式太多、輸出太不一致，所以應該把力氣花在「一種結構、一種輸出」，而不是為每種格式各做一套。第二，轉換不需要 AI 模型，用寫好的解析規則就夠快、夠準，本地就能跑完，不必把文件送出去。季度報告的例子裡，這代表你後續處理的程式只面對一種 Markdown，不用管它原本是 Word 還是簡報。</p>
+<p>如果作者相信的是對的，你會看到它涵蓋的格式比別人多、速度比別人快，而且逐格式比較品質也不輸。後面的作者自辦測試正是這樣量的。另一個實際的好處是它判斷格式靠的是檔案內容本身，不是副檔名，所以報告被改錯副檔名也還能轉。</p>
+<p>如果作者相信錯了，問題會出在規則寫不到的地方。文件裡的版面意義有時只存在於視覺排版，例如靠位置對齊的欄位，解析規則猜錯了，輸出就會悄悄變形。最明確的邊界是掃描文件：anydoc 不做文字辨識，也就是不把圖片裡的字讀出來，掃描的 PDF 會直接報錯，要你選擇把整份文件送到作者的雲端服務處理。文件不能離開你的機器時，這條路就走不通。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">README 宣稱</span></h3><p class="big">81 分／4.4 毫秒<small> 作者自辦測試</small></p><p>作者拿 100 份真實文件、涵蓋 14 種格式，跟另外六個轉換工具比，請一個 AI 模型當評審，在不知道輸出出自哪個工具的情況下評分，滿分 100 分。anydoc 平均 81 分、每份文件轉換時間的中位數 4.4 毫秒，兩項都是第一。但這是作者自己辦的測試，測試文件沒有公開、無法重跑查核，而且每個工具平均的格式範圍不同，所以分數只能當參考，不能當定論。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>工具本身免費、MIT 授權，本地轉換不送資料出去。代價在掃描文件：要做文字辨識就得把整份文件送到作者的雲端服務，沒有逐頁選擇，不用註冊就能用，想要更高額度才需要申請金鑰。另外它輸出的是 Markdown，圖片只留下替代文字，原始圖片要另外從文件結構裡拿；你需要保留版面原貌時，它不是那種工具。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的系統會收到混雜格式的辦公文件，要統一轉成 Markdown 餵給 AI。</li><li>你希望轉換在本地快速完成，不想為每種格式維護一套清理邏輯。</li><li>你用 Node.js、Python 或瀏覽器，想直接串接現成的套件。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的文件多半是掃描的 PDF，又不能把文件送到雲端做文字辨識。</li><li>你需要保留原始版面和圖片位置，而不是一份乾淨的文字結構。</li><li>你只處理單一格式，現有工具已經夠用，換工具的收益不大。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>格式混雜、要餵給 AI、希望本地快速轉完，先拿你的真實文件試 anydoc；掃描文件為主或文件不能離開你的機器，先確認文字辨識這條路走不走得通。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那份季度報告。假設這次寄來的是一份掃描成圖片的 PDF，每一頁都是照片，裡面沒有可複製的文字。你用 anydoc 在本地轉它，會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">照樣轉出 Markdown，只是慢一點</button><button type="button" class="choice" aria-pressed="false" data-i="1">直接報錯，說這份文件需要文字辨識</button><button type="button" class="choice" aria-pressed="false" data-i="2">轉出空白文件，不報錯</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案講的是 README 寫明的行為，不是這頁的實測結果；不點互動也能讀完整頁結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這組數字要驗證的是作者相信的事：一個工具處理所有格式，又快又不輸品質。先講清楚測法，數字才有意義。作者用 100 份真實文件、14 種格式做測試，品質由 AI 模型 Claude Sonnet 5 當評審，把每個工具的輸出跟文件前六頁的畫面比較，評審不知道輸出出自哪個工具，每一對比較還交換順序評兩次，總共 482 次判定。速度是在一台高階桌機上量每份文件的轉換時間，取中位數。這是作者自己辦的測試，測試文件因為授權關係沒有公開，所以別人無法用同一批文件重跑。</p>
+<table><tr><th>工具</th><th class="num">涵蓋格式</th><th class="num">中位數毫秒</th><th class="num">品質分數</th></tr>
+<tr class="hl"><td>anydoc</td><td class="num">14／14</td><td class="num">4.4</td><td class="num">81</td></tr>
+<tr><td>markitdown</td><td class="num">6／14</td><td class="num">134.8</td><td class="num">65</td></tr>
+<tr><td>unstructured</td><td class="num">8／14</td><td class="num">572.9</td><td class="num">63</td></tr>
+<tr><td>libreoffice</td><td class="num">12／14</td><td class="num">1129.5</td><td class="num">40</td></tr></table>
+<p>讀這張表要注意一件事：每個工具的分數是它支援的那些格式的平均，範圍各不相同，所以總分不能直接當成同場比賽的排名。作者也承認這一點，並提供了逐格式的對照表；在那張表裡，anydoc 在每個有評到的格式都是最高分，這是比較公平的讀法。速度的差距則很明確，量速度時，anydoc 和 Python 工具不計啟動程式的時間，命令列工具則有計入，對後者比較不利；但 4.4 毫秒對上百毫秒，差距的量級不是量法造成的。</p>
+<p>關注度也可以參考：這個 repo 在 2026 年 8 月建立，到這頁查閱時有約 2.4 萬個 stars。stars 只代表很多人按了收藏，不代表品質，但至少說明它不是沒人用的小專案。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>支援哪些格式，判斷格式靠什麼</summary><p>支援的格式包括 Word、PowerPoint、Excel 的新舊版本，OpenDocument 的三種格式，RTF、EPUB、CSV 和文字型 PDF，合計 14 種。它判斷格式靠檔案內容裡的標記，不是副檔名，所以檔案被改錯名字也還能轉；只有 CSV 沒有這種標記，需要靠副檔名或你明確指定。公式會轉成 LaTeX 寫法，表格的合併儲存格、註腳、講者備註和清單編號，README 宣稱都會保留。</p></details>
+<details><summary>錯誤怎麼處理，和這頁沒查核的事</summary><p>轉換失敗時它會回報明確的錯誤種類，例如文件加密、格式不支援、掃描頁需要文字辨識、檔案損壞，讓你的程式可以記錄下來跳過，而不是拿到一份殘缺的輸出。瀏覽器版用 WebAssembly 在本地執行，檔案不會離開你的機器。這頁只查核了 README 和 repo 頁面，沒有實際安裝或轉換任何文件，品質分數和速度都是作者自辦測試的宣稱，未經這頁驗證。</p></details></section>
+<footer>來源：GitHub <a href="https://github.com/firecrawl/anydoc">firecrawl/anydoc</a> 的 README 與 repo 頁面（2026-12-26 查閱，stars 24,095、MIT 授權）。本頁由 AI 整理；測試數字是作者自辦測試的結果，導入前請拿自己的文件實測。</footer>
+
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想一次，這題的重點在條件')+'</h3><p>'+'README 寫明 anydoc 不做文字辨識，掃描或純圖片的 PDF 頁面會讓轉換失敗並回報需要文字辨識的錯誤，不會默默給你一份空白或殘缺的輸出。你可以選擇開啟雲端選項，把整份文件送到作者的服務做辨識，拿回同樣的 Markdown；但文件會離開你的機器，而且不能只挑其中幾頁送。文件能不能離開你的機器，是用這個工具前要先想清楚的事。'+'</p>';});
+})();
+</script>
+</div></body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Self-Play：技能包當出題老師，格式對不齊的模型救得回來｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style><style>@media(max-width:760px){nav.toc{gap:3px}nav.toc a{font-size:12px;padding:5px 7px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV 論文 · 2026 · arXiv:2607.22529v1（2026-07-24 提交，未見同儕審查紀錄）</div>
+<h1>技能包當出題老師：<br>格式對不齊的模型救得回來，已會的只小漲</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在訓練模型自己出題、自己練習，這篇值得看，因為它把「技能包」放進訓練迴圈裡當出題老師，題目先有規則和檢查器，練習才不會越練越歪。但先把最大的數字看清楚：工具呼叫成績從 20.7 漲到 63.6 的，是原本連輸出格式都對不齊的模型；本來就會的模型只漲 2.8 到 6.5 分。你的任務如果沒有辦法自動判對錯，這套方法也幫不上忙。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 660" role="img" aria-label="訂餐廳案例與工具呼叫成績對照：無引導自我對弈幾乎沒進步，技能引導大幅進步"><rect width="390" height="660" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個訂餐廳任務，兩種練法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">案例取自論文附錄；長條是論文數字，圖為教學示意重畫</text><rect x="10" y="74" width="370" height="118" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="102" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">任務：先找餐廳，再訂位</text><text x="195" y="130" text-anchor="middle" font-size="15" fill="#24313d">使用者要找便宜的義大利餐廳，系統找到了幾家</text><text x="195" y="157" text-anchor="middle" font-size="15" fill="#24313d">使用者說「訂評分最高的那家，四人週六七點」</text><text x="195" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#173A5E">模型要把餐廳編號從前一步抄對，格式也不能錯</text><rect x="10" y="208" width="370" height="238" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="236" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">工具呼叫總分（Ministral-3-8B，滿分 100）</text><text x="28" y="272" font-size="14.5" fill="#24313d">訓練前</text><rect x="28" y="282" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="282" width="89" height="20" rx="5" fill="#9db8d2"/><text x="336" y="298" font-size="15" font-weight="700" fill="#173A5E">20.7</text><text x="28" y="330" font-size="14.5" fill="#24313d">自己出題自己練，沒有技能包引導</text><rect x="28" y="340" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="340" width="89" height="20" rx="5" fill="#c2412f"/><text x="336" y="356" font-size="15" font-weight="700" fill="#c2412f">20.8</text><text x="28" y="388" font-size="14.5" fill="#24313d">技能包引導出題（Skill Self-Play）</text><rect x="28" y="398" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="398" width="273" height="20" rx="5" fill="#0e7c6b"/><text x="336" y="414" font-size="15" font-weight="700" fill="#0e7c6b">63.6</text><rect x="10" y="462" width="370" height="84" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="492" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 漲這麼多，是因為起點特別低</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">本來就會的模型，只漲 2.8 到 6.5 分</text><rect x="10" y="562" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="594" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「有規則引導的自練救得回格式」，</text><text x="195" y="620" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「模型整體變聰明了四十幾分」。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖。訂餐廳案例取自論文附錄的技能包範例；長條數字來自論文 Table 1，是 Ministral-3-8B 這個模型的工具呼叫總分，長條從 0 畫起、沒有截斷。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">讓模型自己出題自己練之前，先給它一本會自己更新的技能手冊：手冊規定題目怎麼出、答案怎麼檢查，練習才不會越練越歪。</p>
+<p>先把名詞講清楚。這裡說的「技能包」，是一小包可以重複使用的做事規則，裡面寫了什麼情況該用哪個工具、參數要怎麼填，還附一個能自動檢查答案的程式。訂餐廳的技能包就寫得很具體：使用者要訂評分最高的那家時，餐廳編號必須從前一步的搜尋結果抄過來，日期和時間要寫成固定格式，人數要是正整數。檢查程式會逐項核對，抄錯編號或格式不對，這一題就不算過。</p>
+<p>為什麼需要這本手冊？因為讓模型自己出題自己練，有個老問題：題目出得太自由，答案就沒辦法可靠地判對錯，錯誤的獎勵會把訓練帶歪；題目綁死在固定環境裡，判分是可靠了，可是能練的範圍又太窄。作者的想法是把技能包放在中間：每一包管一個場景，規則和檢查都明確；手冊裡有很多包輪流出題，題目的種類就不會太窄。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：出題這件事本身需要引導，不能只靠事後篩選。以前常見的自練做法是讓模型自由出題，再把格式明顯錯誤的題目篩掉。論文說這種篩選太被動。</p><p>訂餐廳這種需要「先找、再抄編號、再訂位」的題目，模型自己很難穩定地出出來，篩掉壞題之後剩下的也多半是簡單重複的題目。這篇的做法是三個角色一起練：出題的模型照技能包出題，解題的模型練習作答，另一個管理者看練習結果，把技能包改好、淘汰沒用的、再從自由探索裡整理出新的技能包。</p>
+<p>還有一個關鍵設計：題目難度要卡在解題模型「一半會、一半不會」的附近。太簡單的題目學不到東西，太難的題目也學不到東西，所以出題模型的獎勵是看它能不能出出這種剛好卡在邊界上的題目，前提是題目本身先通過檢查。訂餐廳的例子裡，抄編號這一步如果模型十次對五次，這類題目就會被留下來重點練習；等它練會了，管理者再把技能包更新，出更難的變化題。</p>
+<p>如果作者相信錯了，問題會出在兩個地方。第一，技能包的規則和檢查器如果寫錯或太窄，模型會把錯誤的規則練得很熟，而且因為檢查器說它對了，訓練過程還會一直獎勵它。第二，模型本身太弱的時候，連合格的題目都出不出來，整個迴圈就啟動不了；論文自己也承認，太複雜的領域可能要先給一些人類示範。換句話說，這套方法救得了「會做但格式對不齊」的模型，救不了「連門都摸不到」的模型。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+42.9 分<small>，但起點是 20.7</small></p><p>先講清楚這是誰的數字：Ministral-3-8B 這個模型原本工具呼叫總分只有 20.7 分，論文說它連輸出格式都對不齊。用這篇的方法練完之後漲到 63.6 分；沒有技能包引導的自練只漲到 20.8 分，等於沒進步。本來就會的模型漲幅小得多：Qwen3-4B 從 60.2 漲到 66.7，Qwen3-8B 從 69.4 漲到 72.2。這些是作者自己跑的實驗，每題取八次作答的平均，論文沒有公布整套訓練重跑一次結果會差多少，所以別把小漲幅當成定論。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>代價主要在訓練算力和前置工程。論文的完整訓練跑五輪，每輪用八千道通過檢查的工具呼叫題當教材，用八張 A800 顯示卡跑了略多於一天；這是作者的設定，你的模型和題目不同，時間不會一樣。技能手冊一開始也不是空的：工具呼叫先準備了十五個通用技能包，邏輯推理先準備了八個。你的任務如果沒有現成的檢查方式，你得先自己寫出能自動判對錯的檢查器，這一步論文沒有替你省掉。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的任務能自動判對錯，例如工具呼叫的格式和參數、程式測試、規則明確的推理題。</li><li>你的模型能力不差，但輸出格式或步驟順序老是對不齊，像訂餐廳時抄錯編號。</li><li>你有訓練算力，願意維護一本技能手冊和檢查器。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務好壞要靠人判斷，例如寫得好不好、回答貼不貼心，因為這套方法需要自動檢查器。</li><li>你的模型弱到連合格題目都出不出來，迴圈啟動不了。</li><li>你期待已調好的模型再漲四十幾分，因為論文裡那種漲幅只出現在起點特別低的模型身上。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>任務能自動判對錯、模型卡在格式和步驟，這篇值得試；任務要靠人評好壞，或模型連題目都出不出來，先不要用它。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是訂餐廳那類工具呼叫題。假設技能手冊凍結在最開始的十五個通用技能包，不再更新、不再新增，其他條件不變。你猜練完的總分會接近哪一個？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">幾乎不變，還是 66.7 左右</button><button type="button" class="choice" aria-pressed="false" data-i="1">掉到 64.4，只比沒引導的自練好一點</button><button type="button" class="choice" aria-pressed="false" data-i="2">掉回訓練前的 60.2</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，數字來自論文的對照實驗；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 答案是掉到 64.4')+'</h3><p>論文用 Qwen3-4B 做了這個對照：完整方法練完是 66.7 分，把技能手冊凍結在初始版本，只剩 64.4 分，幾乎跟沒有技能包引導的自練（64.1 分）一樣。也就是說，功勞主要不在一開始那十五個技能包，而在手冊會跟著練習結果一直更新。訂餐廳那個「抄編號」的技能包，就是練到第二輪才被整理出來的新包，凍結手冊就永遠學不到它。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是兩件事：一是技能包引導真的比自由出題有用，二是漲幅大小取決於模型起點。工具呼叫總分是兩個公開測試（API-Bank 和 BFCL）共七組題目的平均，邏輯推理用的是 ZebraLogic 這種邏輯格子題，整格全對才算一題對。</p>
+<table><tr><th>模型</th><th>工具呼叫</th><th>邏輯推理</th></tr>
+<tr class="hl"><td>Ministral-3-8B（起點最低）</td><td class="num">20.7 → 63.6</td><td class="num">5.0 → 11.2</td></tr>
+<tr><td>Ministral-3-14B</td><td class="num">22.2 → 64.5</td><td class="num">5.4 → 17.4</td></tr>
+<tr><td>Qwen3-4B</td><td class="num">60.2 → 66.7</td><td class="num">72.1 → 73.5</td></tr>
+<tr><td>Qwen3-8B</td><td class="num">69.4 → 72.2</td><td class="num">23.6 → 32.4</td></tr>
+<tr><td>Granite-4.1-3B</td><td class="num">57.2 → 62.5</td><td class="num">11.6 → 12.6</td></tr></table>
+<p>五個模型、兩種任務，練完都比訓練前好，這一點和作者相信的事合得起來。但也要看沒證明到的部分：邏輯推理裡最難的兩級題目，弱模型的成績還是接近零，代表這套方法把簡單題練好了，難題還是跨不過去。另外，沒有技能包引導的對照組在邏輯推理上連合格題目都出不出來，所以那一欄根本沒有對照數字；這支持了「出題需要引導」，但也表示邏輯推理的漲幅沒有對照組可以比。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>訓練迴圈實際怎麼跑</summary><p>每一輪先由管理者從技能手冊裡抽技能包，出題模型照著出題，同時也有一半的題目是完全自由探索、不受技能包限制，免得題目種類越練越窄。每道候選題先過三關檢查：格式合不合規定、技能包的檢查器過不過、解題模型試答十次的答案穩不穩定。通過的題目再依難度挑選，優先留解題模型成功率在四分之一到四分之三之間的題目，湊滿八千道當這一輪的教材。出題和解題兩個模型都用強化學習更新，也就是照獎勵高低調整做法，管理者再看失敗紀錄修技能包，並從自由探索的好題裡整理出新技能包。五輪下來，實際被用到的技能包長到八十六個。解題模型在訓練和考試時都看不到技能包內容，它學到的是本事，不是背手冊。</p></details>
+<details><summary>每個數字是從哪裡來的</summary><p>工具呼叫分數來自論文 Table 1，邏輯推理分數來自 Table 2，都是每題八次作答的平均。凍結手冊的對照來自 Table 3，用的是 Qwen3-4B。訓練設定（五輪、每輪八千題、八張 A800、跑略多於一天、初始技能包十五個和八個）來自論文第 4.1 節和附錄 C、D、F。訂餐廳案例來自附錄 I 的技能包範例。這是作者自己跑的實驗，論文沒有公布重跑的變異，也沒有第三方重現的紀錄；這頁沒有下載程式碼實際執行。</p></details></section>
+<footer>來源：Skill Self-Play 論文（arXiv:2607.22529v1，2026-07-24 提交）<a href="https://arxiv.org/abs/2607.22529">arxiv.org/abs/2607.22529</a>，作者群以 Siyuan Huang 為首，主要來自阿里巴巴 Qwen 團隊。本頁由 AI 整理自論文全文；導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

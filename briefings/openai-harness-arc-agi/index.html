@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI：兩個設定讓 ARC-AGI-3 分數變三倍，考的其實是記憶｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style><style>@media(max-width:760px){nav.toc{gap:3px}nav.toc a{font-size:12px;padding:5px 7px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">OPENAI 官方文章 · 2026-07-29 · 不是論文，是廠商自己跑的對照</div>
+<h1>兩個設定讓分數變三倍：<br>考的其實是模型記不記得自己想過什麼</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在用 API 做需要多步驟推理的產品，這篇值得看，因為它示範了同一顆模型、只改外圍程式的兩個設定，公開題組分數就從 13.3 漲到 38.3，輸出文字量還變少。但先講清楚證據的邊界：這是 OpenAI 自己跑、自己公布的對照，只用了公開題組，兩個設定各自貢獻多少沒有拆開公布。所以它證明的是「設定很重要」，不是「這顆模型在正式排行榜上變三倍」。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 660" role="img" aria-label="同一個六關遊戲與公開題組分數對照：官方外圍程式十三點三，保留推理加壓縮三十八點三，人類平均約四十八"><rect width="390" height="660" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個六關遊戲，兩種記法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">遊戲取自原文影片說明；長條是原文數字，圖為教學示意重畫</text><rect x="10" y="74" width="370" height="118" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="102" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">任務：沒人教規則，自己摸索六關</text><text x="195" y="130" text-anchor="middle" font-size="15" fill="#24313d">模型每走一步，只看到畫面的文字版和現在第幾關</text><text x="195" y="157" text-anchor="middle" font-size="15" fill="#24313d">規則要靠試錯慢慢猜，猜到的心得要記下來</text><text x="195" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#173A5E">官方外圍程式下，沒有前沿模型能過第一關之後</text><rect x="10" y="208" width="370" height="238" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="236" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">公開題組分數（GPT-5.6 Sol，滿分 100）</text><text x="28" y="272" font-size="14.5" fill="#24313d">官方外圍程式：每步丟掉推理、舊紀錄直接刪</text><rect x="28" y="282" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="282" width="80" height="20" rx="5" fill="#9db8d2"/><text x="336" y="298" font-size="15" font-weight="700" fill="#173A5E">13.3</text><text x="28" y="330" font-size="14.5" fill="#24313d">保留推理＋壓縮舊紀錄（OpenAI 的設定）</text><rect x="28" y="340" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="340" width="230" height="20" rx="5" fill="#0e7c6b"/><text x="336" y="356" font-size="15" font-weight="700" fill="#0e7c6b">38.3</text><text x="28" y="388" font-size="14.5" fill="#24313d">人類測試者平均（OpenAI 依官方紀錄估計）</text><rect x="28" y="398" width="300" height="20" rx="5" fill="#e8eef5"/><rect x="28" y="398" width="288" height="20" rx="5" fill="#2f6fb2"/><text x="336" y="414" font-size="15" font-weight="700" fill="#2f6fb2">約48</text><rect x="10" y="462" width="370" height="84" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="492" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 這是廠商自己跑的公開題組</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">不是正式排行榜成績，兩個設定也沒拆開算</text><rect x="10" y="562" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="594" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「外圍設定會左右分數」，</text><text x="195" y="620" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「模型本身突然變聰明三倍」。</text></svg><figcaption>核心圖是教學示意重畫，不是原文截圖。六關遊戲的說法來自原文開頭的影片說明；長條數字來自原文公開題組對照，分數是跟人類步數效率比出來的相對分數，不是解出幾成的題目，長條從 0 畫起、沒有截斷。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">模型每走一步就忘記自己剛剛想過什麼，考出來的就不是它的推理能力，而是它的失憶程度。</p>
+<p>先把名詞講清楚。這裡說的「外圍程式」，是包在模型外面、負責把題目餵給模型、把模型動作送回去的那層程式，英文常叫 harness。ARC-AGI-3 是一套測驗，裡面是沒人教規則的二維小遊戲，模型要自己試錯、猜規則、過關。原文開頭那個六關遊戲就是例子：在官方外圍程式下，排行榜上沒有任何前沿模型能過第一關之後；換上 OpenAI 的設定，GPT-5.6 Sol 六關全過。</p>
+<p>差別在記憶。官方外圍程式每走一步，就把模型剛才的內部推理丟掉，只留下走過的步和簡短筆記；紀錄太長的時候，還會把最舊的步直接刪掉。等於模型每一步都要重新猜一次規則，早期試出來的線索還會不見。OpenAI 的兩個設定正好相反：一是保留推理，讓模型記得自己想過什麼；二是壓縮，把太長的舊紀錄摘要成重點，而不是整段刪掉。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>OpenAI 相信的是：他們的模型本來就是被訓練成「邊想邊做、想法留著往下用」的，ChatGPT 和 Codex 裡也是這樣跑的，所以測驗的外圍程式如果把推理丟掉，測到的就不是模型平常的實力。六關遊戲裡，模型第一關試出例如「碰到某個顏色會開門」這類心得，下一步如果還記得，就能直接用；如果每步都忘記，它就得反覆重新試，步數越花越多，分數自然低。</p>
+<p>壓縮處理的是另一個問題：遊戲玩久了，紀錄會超過長度上限。官方做法是把最舊的紀錄刪掉，模型會忘記早期看過的畫面和走過的步；壓縮則是先把舊紀錄整理成摘要再繼續，心得還在，只是變短了。原文說，保留推理之後模型每一步想的時間變短，因為不用從頭理解遊戲；加上壓縮之後，玩得越久越能保住學到的規則。</p>
+<p>如果 OpenAI 相信錯了，或者只對了一半，問題會出在兩個地方。第一，這套設定是照著自家模型的訓練方式調的，換成別家的模型，保留推理和壓縮不一定有一樣的效果，原文也沒有拿別家模型來比。第二，公開題組是大家都看得到的題目，正式排行榜用的是沒公開的題目；在公開題上變三倍，不代表在沒看過的題上也變三倍。這兩點原文都沒有給數字，所以這篇的結論只能用在「設定很重要」這一層。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">原文數據</span></h3><p class="big">13.3 → 38.3<small>，約三倍</small></p><p>先講清楚這是誰的數字：同一顆 GPT-5.6 Sol、同一個公開題組，官方外圍程式跑出 13.3 分，換上保留推理加壓縮跑出 38.3 分，輸出文字量還變成大約六分之一。分數是跟人類步數效率比出來的相對分數，人類測試者平均約 48 分，所以 38.3 不是「解出三成八的題目」。這是 OpenAI 自己跑的對照，原文沒有公布重跑一次會差多少，兩個設定各自貢獻多少也沒有拆開公布。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>代價主要在你得換一套接法。OpenAI 的建議是用他們新的 Responses API、開啟保留推理和壓縮，不要用舊的 Chat Completions API。原文只公布輸出文字量變少，沒有公布輸入量、總費用和等待時間變成多少，所以「總成本也變六分之一」這句話原文沒有說，不能自己推。保留推理和壓縮是自家 API 的功能，你如果用的是別家模型或自己架的模型，這兩個開關不一定存在，得自己實作等效的做法。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在用 OpenAI 的 API 做多步驟任務，例如寫程式、操作工具、玩需要記住前文的遊戲。</li><li>你正在比較模型分數，想知道排行榜的數字是在什麼設定下跑出來的。</li><li>你的任務玩得越久、紀錄越長，越需要處理舊紀錄的去留。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想引用「三倍」當正式排行榜成績，因為原文跑的是公開題組，不是排行榜題目。</li><li>你用的是別家模型，想直接套用結論，因為原文只測了自家模型。</li><li>你的任務是一問一答、不用記住前文，保留推理幫不上忙。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>用 OpenAI API 做多步驟任務，先檢查推理有沒有被保留、舊紀錄是壓縮還是刪除；要引用分數，先問清楚是哪一組題、什麼設定跑的。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個六關遊戲。假設只開啟保留推理，不開啟壓縮，舊紀錄太長時還是直接刪除。你猜分數會變成多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">大部分漲幅還在，因為保留推理是主因</button><button type="button" class="choice" aria-pressed="false" data-i="1">漲幅幾乎不見，因為壓縮才是主因</button><button type="button" class="choice" aria-pressed="false" data-i="2">原文沒有公布，拆不出來</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案講的是原文證據的邊界；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===2;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 答案是原文沒有公布')+'</h3><p>原文只公布了兩個設定一起開啟的結果，沒有公布只開一個會怎樣，所以誰是主因、誰是配角，從這篇文章拆不出來。原文的文字順序先講保留推理、再講壓縮，但那是敘事順序，不是貢獻大小的證據。你如果要在自己的產品裡決定先做哪一個，得自己跑對照，不能拿這篇的順序當答案。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是「外圍設定會左右分數」這件事，驗證不了「模型在正式測驗裡有多強」。還要注意一個容易混淆的地方：原文開頭提到 GPT-5.6 Sol 只有 7.8 分、GPT-5.5 只有 0.4 分，但後面對照用的官方外圍程式分數是 13.3 分。原文沒有說明 7.8 分是哪一組題、什麼條件跑的，所以三倍這個說法只能用 13.3 到 38.3 這組同條件對照，不能拿 7.8 來算。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">13.3 → 38.3</td><td>公開題組分數，約三倍</td><td>原文對照；同一顆模型，差別在外圍設定，廠商自跑</td></tr>
+<tr><td class="num">約 1/6</td><td>輸出文字量變成大約六分之一</td><td>原文宣稱；輸入量和總費用原文未公布</td></tr>
+<tr><td class="num">約 48</td><td>人類測試者平均分數</td><td>OpenAI 依官方遊戲紀錄估計，不是同一場對照</td></tr>
+<tr><td class="num">六關全過</td><td>原文影片裡那個遊戲的結果</td><td>原文說明；官方外圍程式下沒有前沿模型過第一關之後</td></tr>
+<tr><td class="num">7.8／0.4</td><td>原文開頭提到的低分</td><td>原文未說明題組和條件，不要跟 13.3 混算</td></tr></table>
+<p>所以這組數字真正告訴你的是：看模型分數之前，先看外圍程式怎麼處理記憶。同一個模型，記得住自己想過什麼、舊紀錄用壓縮不用刪除，分數和輸出量可以同時大幅改善。至於換到沒公開的題目、換到別家模型還剩多少效果，這篇文章沒有給答案，要等獨立重現。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>兩個設定實際怎麼運作</summary><p>保留推理的做法是把上一則回覆的編號傳回去，API 就會自動把之前的內部推理接著用，不用每一步重新想。壓縮處理的是長度上限：官方外圍程式在紀錄超過十七萬五千個字元時，把最舊的訊息刪掉；OpenAI 的做法改成把舊紀錄摘要成重點再繼續，他們用的上限是十七萬五千個 token（模型計算文字長度的單位），原文說因為遊戲畫面大多是一個字算一個 token，兩者實際上差不多。模型在遊戲裡看不到自己的分數，每一步只拿到畫面的文字版和目前關卡，這一點兩種設定都一樣。</p></details>
+<details><summary>每個數字是從哪裡來的</summary><p>13.3、38.3、輸出量約六分之一、六關全過、十七萬五千的上限，都來自 OpenAI 原文。約 48 的人類平均是 OpenAI 依官方遊戲紀錄估計的。7.8 和 0.4 也是原文開頭的數字，但原文沒有交代題組和條件。這是廠商自己跑的對照，原文沒有公布重跑變異、沒有拆開兩個設定的貢獻、沒有測別家模型，也沒有公布輸入量和總費用；這頁沒有實際呼叫 API 重現。</p></details></section>
+<footer>來源：OpenAI 官方文章〈How enabling two settings tripled our scores on the ARC-AGI-3 benchmark〉（2026-07-29）<a href="https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/">openai.com</a>。本頁由 AI 整理自原文；導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

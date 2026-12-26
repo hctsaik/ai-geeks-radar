@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Glimmer：把能自己動手做事的模型放進你自己的電腦｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">官方模型頁 · Meta · Muse Glimmer 1.5（最新版）與 1.0</div>
+<h1>Muse Glimmer：把能自己動手做事的模型，<br>放進你自己的電腦</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想在自己的電腦上跑一個能自己呼叫工具、修程式、看畫面的 agent，又不想把資料送到雲端，這個模型值得實測，因為它的權重公開、授權寬鬆，而且官方宣稱一張消費級顯示卡就跑得動。但先講清楚證據的邊界：所有分數都是 Meta 自己公布的測試表，條件還開到最高推理強度，沒有第三方重跑，也沒有公布速度，所以分數要打折看，速度要自己量。</p>
+<p class="small">本頁由 AI 整理自 Meta 官方模型文件與模型頁（2026-12-26 查閱）；標籤「官方數據」是 Meta 公布的數字，「我的判斷」是整理者的落地判斷。注意版本：最新版是 1.5，舊版 1.0 的分數和規格不要混用。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一個修程式的任務：雲端模型要把程式送出去，本機模型在自己電腦裡完成"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個任務：修好這個 bug</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是官方原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="172" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 雲端模型：程式要送出去</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">agent 讀你的程式、跑測試、看錯誤訊息</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">這些內容都要傳到別人的伺服器</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">沒網路或資料不能外流時，這條路就斷了</text><text x="195" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 方便，但資料和可用性不在你手上</text><rect x="10" y="268" width="370" height="196" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Muse Glimmer：在你電腦裡跑</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">同一個 agent 在你的機器上讀程式、跑測試</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">它也能看畫面截圖，確認修好的結果</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">權重公開下載，授權是 Apache 2.0</text><text x="195" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 資料不用離開你的電腦</text><text x="195" y="440" text-anchor="middle" font-size="14" fill="#5b6b7a">（修 bug 例子是示意，不是官方示範）</text><rect x="10" y="484" width="370" height="92" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="514" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 但分數是 Meta 自己測的</text><text x="195" y="542" text-anchor="middle" font-size="15" fill="#24313d">而且速度沒有公布，要自己量</text><rect x="10" y="596" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「本機 agent 這條路有人認真做」，</text><text x="195" y="654" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「它已經贏過所有雲端模型」。</text></svg><figcaption>核心圖是教學示意，用同一個修 bug 任務對照兩種跑法：雲端模型要把程式送出去，Muse Glimmer 在你自己的電腦裡完成。修 bug 例子是這頁編的示意。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">agent 不一定要住在雲端；把模型做小到能在個人電腦上跑，資料和控制權就回到你手上。</p>
+<p>先把名詞講清楚。Muse Glimmer 是 Meta 推出的開放權重模型系列，所謂開放權重，就是模型檔案公開讓你下載到自己的機器上跑，不必透過 Meta 的伺服器。它有兩個版本：1.0 是第一版，1.5 是最新版，官方文件建議新專案用 1.5。兩個版本都是三百億參數，能讀文字和圖片，回答前會先推理；1.5 還多了讀影片的能力。回到修 bug 的例子，這代表同一個 agent 能讀你的程式、看測試失敗的截圖、再自己動手改，全程在你的電腦裡完成。</p>
+<p>官方對它的定位很明確：給「長時間自己做事的 agent」用。官方頁面強調它呼叫工具可靠、重啟後還記得做到哪、能自己管理記憶，適合連續跑好幾個小時的任務。換句話說，它賣的不是單次問答的聰明，而是能不能把一件事做完。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>Meta 相信的是：大模型的本事可以濃縮進一個能在個人電腦上跑的尺寸。做法上，1.5 是從一個更大的模型 Muse Wonder 蒸餾出來的，所謂蒸餾，就是讓小模型模仿大模型的行為來學習；1.0 則是從 Muse Spark 蒸餾的。架構上它用了五十二層，其中只有十三層保留完整的上下文記憶，其餘層只看附近的內容，這讓它宣稱能記住一百萬個 token 的長上下文時，記憶體不至於爆掉。token 是模型處理文字的最小單位，大約幾個字算一個。</p>
+<p>另一個關鍵是壓縮版本。官方同時提供把每個參數壓到四位元的版本，而且 1.5 的壓縮版是在訓練時就讓模型適應低精度，不是事後硬壓，所以官方宣稱品質損失比較小。壓縮後模型檔案約十六到十八 GB，這是它能塞進一張消費級顯示卡或一台 Mac 的原因。</p>
+<p>如果 Meta 相信的是對的，你得到的是：一個不用連網、資料不外流、授權寬鬆的本機 agent，而且工具呼叫和長時間任務是它特別訓練過的強項。如果相信錯了，問題會出在兩個地方。第一，分數表是 Meta 自己測的，而且 1.5 用的是最高推理強度，實際跑起來要花多少時間，官方沒有公布；分數高但慢到不能用，是這類模型最常見的落差。第二，三百億參數的本機模型，能力上限本來就和雲端大模型不同，遇到真正難的推理或冷門知識，它可能會輸，這一點從官方自己的分數表也看得出來。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方數據</span></h3><p class="big">74.1 <small>分（DeepSWE 程式任務，1.5 版）</small></p><p>先講這張表怎麼看：這是 Meta 自己公布的測試表，1.5 用最高推理強度，對手也用最高強度。在 DeepSWE 這個修程式的測試上，1.5 拿到 74.1 分，高於對手 Qwen4-35B-A3B 的 63.0 分；但上一版 1.0 在同一張表只有 4.4 分，跳幅大得不尋常，而且兩版用的推理強度不同，所以這個數字要等第三方重跑才能確認。官方也沒有公布重跑一次分數會差多少。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>硬體要你自己出。完整精度版檔案約 59.6 GB，一般個人電腦跑不動；實際能跑的是四位元壓縮版，檔案約十六到十八 GB，還要加上看圖用的組件和上下文記憶。如果真的把上下文開到一百萬個 token，光是記憶部分官方就說約要十四 GB。所以「一張消費級顯示卡跑得動」成立的前提，是用壓縮版、而且上下文不要開滿。速度方面官方沒有公布每秒產生多少字，這頁也無法替你估。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的資料不能送到雲端，但你又想用能自己動手做事的 agent。</li><li>你有一張消費級顯示卡或記憶體足夠的 Mac，願意自己架設和維護。</li><li>你的任務是長時間、多步驟的工具呼叫，例如修程式、整理文件、操作畫面。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要最強的推理能力，因為本機三百億參數的上限和雲端大模型不同。</li><li>你沒有合適的硬體，或不想自己處理架設、更新和故障。</li><li>你需要保證的回應速度，因為官方沒有公布速度數字。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>資料要留在自己電腦、任務是長時間動手做事，值得實測 1.5；要最強推理或保證速度，先用雲端模型。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是修 bug 那個 agent。假設你把它的上下文從三萬個 token 開到官方宣稱上限的一百萬個 token，讓它一次讀完整個專案。你猜記憶體用量會怎麼變？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">幾乎不變，因為模型大小沒變</button><button type="button" class="choice" aria-pressed="false" data-i="1">光是記住上下文，就要再多約十四 GB</button><button type="button" class="choice" aria-pressed="false" data-i="2">反而變少，因為不用反覆讀檔</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案來自 Meta 官方文件對上下文記憶的說明；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 上下文不是免費的')+'</h3><p>官方文件寫得很清楚：把上下文開滿一百萬個 token，光是記住上下文的部分，完整精度下約要十四 GB，這還不含模型本身。它的架構已經做了節省，只有十三層保留完整記憶，但長上下文仍然要付記憶體的代價。實務上多數人會把上下文開在幾萬個 token，先確認你的顯示卡記憶體夠不夠，再決定開多大。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這組數字要驗證的是 Meta 相信的事：三百億參數的本機模型，能不能把 agent 和程式任務做到可用。看的時候記住三件事：表是 Meta 自己測的、1.5 用最高推理強度、速度沒有公布。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">74.1 對 63.0</td><td>DeepSWE 修程式測試，1.5 對 Qwen4-35B-A3B</td><td>Meta 官方模型頁測試表，雙方都用最高推理強度；1.0 在同表只有 4.4 分</td></tr>
+<tr><td class="num">34.9 對 21.2</td><td>Terminal-Bench 終端機任務，1.5 對 Qwen4-35B-A3B</td><td>同上官方表；這類任務測的是在命令列裡把事情做完</td></tr>
+<tr><td class="num">72.6 對 76.5</td><td>ScreenSpot Pro 看畫面找位置，1.5 輸給 Inkling 2 Mini</td><td>同上官方表，未加 Python 輔助的欄位；看畫面操作不是它的最強項</td></tr>
+<tr><td class="num">約 16–18 GB</td><td>四位元壓縮版的模型檔案大小</td><td>Meta 官方下載文件；完整精度版約 59.6 GB，上下文記憶另外計算</td></tr>
+<tr><td class="num">未公布</td><td>產生速度（每秒多少字）</td><td>官方文件和模型頁都沒有給，這頁查不到，不要用分數推測速度</td></tr></table>
+<p>所以數字合起來講的是：在 Meta 自己的表上，1.5 的程式和 agent 任務明顯進步，也贏過同尺寸對手；但看畫面找位置它輸給對手，上一版分數低得異常，加上速度缺席，這張表只能當「值得實測」的理由，不能當「已經證明最強」的證據。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>兩個版本差在哪、該下載哪個</summary><p>1.5 是最新版，官方建議新專案用它：它多了讀影片、上下文上限一百萬個 token、訓練時就適應四位元壓縮的版本，還有新的對話格式，支援標明推理強度等級和同時呼叫多個工具。1.0 是第一版，只能讀文字和圖片，上下文預設十二萬八千個 token。兩版都是三百億參數、授權都是 Apache 2.0，檔案在 Meta 官網和 Hugging Face 都能下載。注意兩版的對話格式和檔案不通用，下載前先確認你用的工具支援哪一版。</p></details>
+<details><summary>架構和壓縮的細節</summary><p>它是一個內建看圖組件的模型，五十二層裡只有十三層保留完整上下文記憶，其餘層只看附近內容，所以長上下文的記憶成本比一般設計低。1.5 沿用 1.0 的文字部分架構，但權重、看圖組件和對話格式都是新的。四位元壓縮有兩種檔案：一種適合新一代 NVIDIA 顯示卡，另一種適合 Mac、較舊的顯示卡和處理器；每個壓縮版還附一個小型輔助模型，用來加速產生文字，但輔助模型也要佔記憶體。</p></details>
+<details><summary>這頁沒查核的事</summary><p>任務提供的官方連結在查閱時回傳拒絕存取，這頁改讀 Meta 官方文件站 dev.meta.ai 的同名頁面，內容為 1.5 與 1.0 的規格和測試表。這頁沒有實際下載模型執行，沒有量測速度，也沒有查核第三方重跑結果；官方另外有一份使用政策，商用前請一併確認。場域是官方模型頁，不是論文，沒有同儕審查。</p></details></section>
+<footer>來源：Meta 官方文件 <a href="https://dev.meta.ai/docs/muse-glimmer">Muse Glimmer</a> 與模型頁 <a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a>，2026-12-26 查閱。本頁由 AI 整理；分數為 Meta 自測，導入前請以官方文件和自己的實測為準。</footer>
+</div></body></html>

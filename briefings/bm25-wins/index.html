@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料庫變大之後，關鍵字搜尋反超聰明 agent｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2607.26497v3 · 2026-07-31 修訂 · cs.CL 預印本，未經同儕審查</div>
+<h1>資料庫變大之後，<br>關鍵字搜尋反超聰明 agent</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做企業知識庫的問答系統，而且文件量已經長到千萬 token 等級（大約上萬份文件），預設先上 BM25 這種老派關鍵字搜尋，把 agent 放在它後面做推理，不要讓 agent 自己在檔案堆裡翻找。理由是這篇固定其他條件、只改資料庫規模的實驗顯示，規模變大時排名會翻盤：小庫時 agent 略領先，文件長到約一千萬 token 時 BM25 追上並反超，到五十一萬份文件時領先接近 20 分。但先講清楚邊界，這是單一合成企業庫、單一閱讀模型和單一評分方式的結果，交叉點的位置不要直接搬到你的系統上。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 720" role="img" aria-label="同一個問題在三種資料庫規模下，agent 與 BM25 的分數對照"><rect width="390" height="720" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個問題，資料庫越長越大</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，分數依論文 Table 1，不是論文原圖</text><rect x="10" y="76" width="370" height="150" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 小庫：1,144 份文件</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">翻檔案的 agent：77.4 分</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">關鍵字搜尋 BM25：74.7 分</text><text x="195" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 兩者的誤差範圍重疊，看成打平</text><rect x="10" y="246" width="370" height="132" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="276" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 長到約一千萬 token</text><text x="195" y="306" text-anchor="middle" font-size="15" fill="#24313d">兩條成績曲線在這裡交叉</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">之後每一級規模，BM25 都領先</text><text x="195" y="360" text-anchor="middle" font-size="14" fill="#5b6b7a">（交叉點是約略位置，不是精確門檻）</text><rect x="10" y="398" width="370" height="178" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="428" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 全庫：511,959 份文件</text><text x="195" y="458" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">BM25：50.5 分</text><text x="195" y="485" text-anchor="middle" font-size="15" fill="#24313d">翻檔案的 agent：30.7 分</text><text x="195" y="512" text-anchor="middle" font-size="15" fill="#24313d">語意搜尋：29.9 分</text><text x="195" y="544" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ BM25 領先 agent 接近 20 分</text><rect x="10" y="596" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="630" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「規模會改變排名」，</text><text x="195" y="656" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「BM25 永遠贏」。</text><text x="195" y="682" text-anchor="middle" font-size="13.5" fill="#5b6b7a">分數是官方綜合分數，滿分 100，條件見 03</text></svg><figcaption>核心圖是教學示意，分數依論文 Table 1 重畫：同一批問題、同一批正確文件，只把背景文件一級一級加進去。小庫時翻檔案的 agent 和 BM25 的誤差範圍重疊，長到全庫時 BM25 領先接近 20 分。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">資料庫變大之後，最難的不是推理，而是先把候選文件從全庫撈出來；撈不到，再聰明的 agent 也答不出來。</p>
+<p>先把名詞講清楚。這篇比的是四種讓 AI 查資料再回答的做法。BM25 是用了幾十年的關鍵字搜尋，依詞出現的頻率和稀有程度排名；語意搜尋（論文叫 DenseRAG）把文件轉成向量，找意思相近的；圖譜式做法先用模型把每份文件讀一遍，抽出人物、專案和關係建成圖，查詢時沿著圖找；翻檔案的 agent（論文叫 File-System Agent）不建任何索引，讓模型像人一樣一層一層翻資料夾、開檔案找答案，這正是現在 coding agent 查程式碼的方式。</p>
+<p>用一個貫穿全頁的例子來看。假設你問知識庫：「Project Atlas 那次出貨延誤，最後是怎麼處理的？」在小庫裡，agent 翻幾層資料夾就能找到那份會議紀錄，還能順便讀到前後脈絡。等庫長到五十一萬份文件，名字相近的專案、舊版的處理方式、別人的出貨紀錄全混在一起，agent 每一步只能往一個方向翻，翻錯分支就再也回不來；而 BM25 是先對全庫算一次「哪些文件最像在講 Atlas 出貨延誤」，把候選一次排好交出來。這篇的精神就是這個差別：全庫排名和逐步探索，規模越大，勝負越明顯。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，過去大家比錯了：各種做法都在不同大小的資料庫上、只測一個規模就宣稱自己贏，所以他們把問題和正確文件固定住，只讓背景文件從 1,144 份一級一級長到 511,959 份（約 450 倍），同一個閱讀模型、同一個評分方式，量分數也量成本，看排名怎麼隨規模變。結果是翻檔案的 agent 在最小的幾級略領先，但約一千萬 token 之後被 BM25 反超，之後每一級都輸，差距拉大到接近 20 分；語意搜尋全程低於兩者；圖譜式做法則連建置都建不完，後面會講。</p>
+<p>為什麼會這樣，作者的解釋有兩層。第一層是找候選的方式不同：BM25 有事先建好的索引，查詢時能對全庫文件算相關程度、一次把最相關的幾份排出來；agent 是逐步探索，每翻一步都要花模型呼叫，庫越大，要翻的分支越多，正確文件越難被走到。論文有個對照實驗把這件事拆得很乾淨：在全庫規模下，同一個 agent 只把「自己翻檔案」換成「先用 BM25 撈候選」，分數就從 36.9 跳到 69.4，每題花的 token 從約 89.5 萬降到約 10.1 萬。也就是說，agent 的推理沒問題，卡住的是它根本沒走到正確文件面前。</p>
+<p>第二層是這個資料庫的性質，作者自己有承認：企業問題通常帶著精確的名字和編號（像 Project Atlas），而庫裡的陷阱文件是「意思很像、事實是錯的」舊版紀錄，關鍵字精確比對剛好占便宜，語意相近反而容易被陷阱騙。如果作者相信錯了，也就是你的問題沒有精確關鍵字（大家都用口語和同義詞在問），或者你的閱讀模型比他們用的強很多、探索預算比他們給的每題 80 次呼叫寬裕很多，那麼交叉點的位置、甚至誰贏，都可能跟這篇不一樣。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+19.8<small> 分（全庫，BM25 對翻檔案 agent）</small></p><p>全庫 511,959 份文件時，BM25 是 50.5 分，翻檔案的 agent 是 30.7 分，語意搜尋是 29.9 分，這是官方綜合分數，正確性不夠時完整度不算分。但小庫時是反過來的：1,144 份文件時 agent 77.4 分、BM25 74.7 分，而且兩者的 95% 誤差範圍重疊，正確的讀法是打平，不是 agent 贏。交叉大約發生在一千萬 token。這些是作者自己辦的實驗，同一批題目只跑一次，誤差範圍是用重抽題目估的，不是重跑整套系統，所以別把 19.8 當成你系統上會重現的數字。</p></div>
+<div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>BM25 幾乎不用建置成本，查詢每題約 5,800 token，而且庫變大也不太增加。翻檔案的 agent 不用建索引，但查詢貴得多：小庫時每題約 22.6 萬 token，是 BM25 的 39 倍，庫越大花越多。圖譜式做法貴在建置：作者外推估計，把全庫建成圖，HippoRAG 2 約需 29 億 token、單機約 3 天，MS-GraphRAG 約 79 億 token、約 50 天，LightRAG 甚至約 1,020 億 token、約 4 年；這些是依趨勢外推的估計，不是真的建完量到的，而且它們在能建完的規模上分數也低於 BM25。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的知識庫已經上萬份文件還在長，問題多半帶著專案名、編號這類精確詞彙。</li><li>你現在讓 agent 直接翻檔案或全庫搜尋，成本和答對率都開始失控。</li><li>你想先有一個便宜可靠的預設，再決定 agent 的推理要加在哪一層。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的資料庫還很小，或問題需要跨很多文件彙整歸納，agent 的逐步探索在小規模仍有價值。</li><li>你的使用者都用口語和同義詞提問，沒有精確關鍵字可比對，BM25 的優勢可能不存在。</li><li>你想直接把一千萬 token 當成自己系統的切換門檻，這個數字只在他們的合成庫和模型下成立。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>庫大、問題有精確詞彙，先用 BM25 撈候選再讓 agent 推理；庫小或問題靠語意理解，別急著把 agent 拿掉。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 Atlas 出貨延誤那個問題。假設使用者改用口語問：「上次出貨出包那件事後來怎麼辦？」完全不提專案名。你猜在全庫規模下，哪一種做法受傷最重？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">翻檔案的 agent，因為它要翻更多分支</button><button type="button" class="choice" aria-pressed="false" data-i="1">BM25，因為它靠精確詞彙比對</button><button type="button" class="choice" aria-pressed="false" data-i="2">語意搜尋，因為它找意思相近的文件</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>BM25 靠的是詞彙精確比對，問題裡沒有專案名這類錨點，它的排名就失去最強的依據；作者在討論裡也承認，企業問題帶精確詞彙錨點、陷阱文件又是意思像但事實錯，這個組合對關鍵字比對特別有利。反過來說，口語和同義詞提問正是語意搜尋的主場，這篇的結論在那種場景下不能直接套用。要提醒你，這是依論文機制推演的教學示意，論文沒有公布口語問法的對照分數。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：只改變資料庫規模，排名就會翻盤。實驗用的是 EnterpriseRAG-Bench，一個合成的企業知識庫，模擬一家賣 AI 推論服務的虛構公司，有 wiki、聊天紀錄、工單、信件、會議逐字稿等九種來源，500 道問題，正確文件和陷阱文件從最小一級就固定在庫裡，之後只加背景文件。所有做法用同一個閱讀模型 Qwen3.6-27B 回答，同一個評分方式打分。</p>
+<table><tr><th>規模</th><th class="num">BM25</th><th class="num">翻檔案 agent</th><th class="num">語意搜尋</th></tr>
+<tr><td>1,144 份（小庫）</td><td class="num">74.7</td><td class="num">77.4</td><td class="num">58.1</td></tr>
+<tr><td>21,614 份</td><td class="num">64.9</td><td class="num">62.6</td><td class="num">44.2</td></tr>
+<tr class="hl"><td>511,959 份（全庫）</td><td class="num">50.5</td><td class="num">30.7</td><td class="num">29.9</td></tr></table>
+<p>讀這張表要注意兩件事。第一，所有做法的分數都隨規模下降，BM25 贏的是「掉得最慢」，不是變強了；全庫 50.5 分本身就說明這個任務很難。第二，圖譜式做法不在表裡，是因為它們建不到全庫：HippoRAG 2 停在 131,876 份，MS-GraphRAG 停在 8,750 份，LightRAG 停在 2,254 份，缺席本身就是結果的一部分。評分可信度方面，作者換了一個獨立評分模型重打，結論一致的比例是 96.2%，換成簡單的對錯評分，九個共同規模的排名也全部不變，所以翻盤不太像是評分方式造成的假象。</p>
+<p>還有一個數字值得記住：在 42,587 份文件的規模下，需要跨文件彙整和處理互相矛盾資訊的問題，翻檔案的 agent 仍然領先 BM25，完整度類問題甚至是 56 分對 27 分。這說明 agent 不是沒用，而是位置放錯了：讓它先撈候選是浪費，讓它在 BM25 撈好的候選上推理，才是這篇真正推薦的組合。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>實驗是怎麼控制變因的</summary><p>最小一級有 1,144 份文件，由 500 道問題的 722 份正確文件、326 份陷阱文件（跟正確文件講同一件事但事實是錯的）、99 份誘餌文件（給無解問題用的似是而非文件）和 2 份公司總覽頁組成，扣掉重複後就是 1,144 份。之後 28 級、每級約放大 1.25 倍，只加背景文件，問題和正確文件不動。每種做法取最相關的 5 個段落給閱讀模型，翻檔案的 agent 每題最多呼叫模型 80 次，全庫時有 31% 的題目把預算用完；但作者指出，就算只看沒用完預算的題目，分數照樣掉，所以崩落不只是預算不夠。對照實驗裡 agent 加 BM25 的 69.4 分，是用固定抽出的 150 道題目重打的，跟主表的 500 題分數不能直接混比。</p></details>
+<details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2607.26497v3，2026-07-29 首投、2026-07-31 修訂到第三版，作者群來自中國科學技術大學等單位，這是預印本，還沒有經過同儕審查。場域是合成的企業知識庫，不是真實公司的資料；閱讀模型只有 Qwen3.6-27B 一個，語意搜尋用的向量模型也只有一個，所以結論的適用範圍就是「這種企業型資料、這個量級的模型」。論文沒有公布的包括：換更強的 agent 模型或更大的探索預算，交叉點會移到哪裡；口語提問下的對照分數。這頁由 AI 整理自論文全文，數字出自 Table 1、Table 2、Table 4 與第 4、5 節，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Wang 等人 <a href="https://arxiv.org/abs/2607.26497">BM25 Wins at Scale</a>（arXiv:2607.26497v3，2026-07-31 修訂，2026-12-26 查閱）。本頁由 AI 整理自論文；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+
+</div></body></html>

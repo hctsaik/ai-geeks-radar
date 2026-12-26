@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG 在 2026 年變成什麼：Jerry Liu 說，重點從固定管線移到會自己找資料的 agent｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">X 貼文引發 · 2026 · LlamaIndex 共同創辦人 Jerry Liu 的 RAG 論述</div>
+<h1>RAG 在 2026 年變成什麼：<br>重點從固定管線移到會自己找資料的 agent</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你還在用三年前那套「把文件切小塊、搜最像的幾塊、丟給模型回答」的固定管線，Jerry Liu 的主張值得聽進去，因為他認為搜尋的判斷應該搬進 agent 的腦袋裡，讓它自己決定查什麼、查不到再換個說法重查。但先講清楚證據的邊界：這是一場演講的主張，不是對照實驗，它沒有給你「這樣做準確率提高多少」的數字。想像一個具體場景：客服要從一份保險理賠 PDF 的表格裡，查出某張保單的自付額是多少。這頁就用這個任務，帶你看舊管線卡在哪、新做法又憑什麼。</p>
+<div class="callout coral"><p style="margin:0">⚠ <b>資料缺口，先說清楚</b>：這頁的起點是 Jerry Liu 在 X 上的一則貼文，但這頁製作時抓不到貼文全文，也查不到它附了什麼連結或圖片，所以無法確認貼文講的是哪一場演講。貼文日期只能由貼文編號推算，約為 2026 年 5 月 25 日（台北時間 5 月 26 日凌晨）。因此這頁整理的是他 2026 年公開可查的演講論述，不冒充貼文內容；兩者是否同一場，這頁無法確認。</p></div>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一任務對照：查理賠自付額，固定管線對上 agent 加文件層"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一任務：查保單的自付額</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是演講原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="176" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 2023 年的固定管線</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">理賠 PDF 被切成小塊，存進向量資料庫</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">搜最像的幾塊，丟給模型回答</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">但自付額在表格裡，表格被切碎了</text><text x="195" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 查錯一次，管線不會自己重查</text><rect x="10" y="272" width="370" height="196" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="302" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 2026 年：agent＋文件層</text><text x="195" y="332" text-anchor="middle" font-size="15" fill="#24313d">agent 自己想關鍵字，查了看結果</text><text x="195" y="359" text-anchor="middle" font-size="15" fill="#24313d">不對就換個說法，再查一次</text><text x="195" y="386" text-anchor="middle" font-size="15" fill="#24313d">文件層先快速讀過整份 PDF</text><text x="195" y="413" text-anchor="middle" font-size="15" fill="#24313d">需要時，再深看有表格的那一頁</text><text x="195" y="443" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 搜尋的聰明，搬進 agent 的腦袋</text><rect x="10" y="488" width="370" height="88" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="518" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 但演講沒有給對照實驗數字</text><text x="195" y="546" text-anchor="middle" font-size="15" fill="#24313d">準多少、貴多少，要自己量</text><rect x="10" y="596" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 這是架構主張的轉向，</text><text x="195" y="654" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是已被數字證明的效果。</text></svg><figcaption>核心圖是教學示意，用同一個查自付額任務對照兩種做法：固定管線每題走同樣的步驟、表格容易被切碎；新做法讓 agent 自己決定怎麼查，文件層負責把 PDF 讀成它看得懂的樣子。理賠例子是這頁編的示意，演講沒有用這個例子。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">RAG 不再是一條固定管線，而是「會自己找資料的 agent」加上「把文件整理到能被找的文件層」。</p>
+<p>先把名詞講清楚。RAG 的全名是檢索增強生成，簡單說就是先從你的文件裡找出相關內容，再讓模型根據這些內容回答，而不是憑記憶亂編。Jerry Liu 是 LlamaIndex 的共同創辦人兼執行長，這家公司從 2023 年起就是做 RAG 工具起家的。他的主張是：到了 2026 年，RAG 應該拆成兩半，一半是 agent 的運行框架，負責思考和反覆行動；另一半是文件層，負責把 PDF、簡報、試算表這些檔案，整理成 agent 讀得懂、搜得到的樣子。</p>
+<p>回到理賠的例子。舊管線的問題不在模型笨，而在表格被切碎之後，自付額那個數字和它對應的欄位標題分了家，模型拿到碎片也拼不回去。新做法把責任分開：文件層先把整份 PDF 快速讀過，保留表格的結構；agent 發現答案在表格裡，再叫工具深看那一頁。誰負責找、誰負責讀，界線變清楚了。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：模型用工具和反覆嘗試的能力已經夠強，所以搜尋的判斷應該交給 agent，而不是寫死在管線裡。舊管線每題走同樣的步驟，搜尋詞是固定的，搜到什麼就用什麼。新做法裡，agent 會自己想「用哪個關鍵字比較找得到」，看完結果覺得不對，就換個說法再查。作者認為，就算搜尋工具本身很基本，只要 agent 會下對的搜尋詞，效果就會比固定管線好。</p>
+<p>他還相信，文件本身是最大的瓶頸。他估計全球有超過 10 兆頁的知識鎖在 PDF、簡報和試算表裡，這個數字是他的估計，演講沒有給出處或算法。PDF 本來是設計來印出來看的，裡面的表格其實只是一堆線條和定位文字，程式要把「哪個數字屬於哪一欄」重新拼出來，這件事做了二十年還是很難。所以文件層要做三件事：把檔案解析成讀得懂的文字、把文件存成 agent 能操作的樣子、把重複的文件工作做成固定流程。</p>
+<p>如果作者相信錯了，問題會出在成本和失控。agent 反覆查尋要花時間和錢，查幾次才停、查錯方向怎麼辦，演講沒有給數字。另外，文件版本怎麼管、權限怎麼分、agent 改了文件誰負責，這些作者自己也承認還沒解決。換句話說，新架構解決了搜尋的問題，卻把治理的難題留了下來。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 主張有多強／證據 <span class="tag paper">演講主張</span></h3><p class="big">無對照數字<small> 演講未給準確率提升數字</small></p><p>先講證據的邊界：這場演講給的是架構主張和產品方向，沒有附「新做法比舊管線準多少」的對照實驗。能查證的數字只有規模類的，例如他們的文件解析評測用了 2,000 頁人工核對過的文件、評了約 50 個模型。所以這頁的判讀是：方向值得參考，效果要你自己在自己的文件上量。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價主要在三個地方。第一，agent 反覆查尋會拉長回應時間，也會增加模型呼叫的費用，演講沒有給成本數字。第二，文件解析要在準確、便宜、快速之間取捨：保險理賠這類工作錯一個數字就出事，需要接近百分之百的準確，解析就貴；大量文件建索引則可以先求便宜。第三，文件版本、權限和多人協作，作者承認還沒解決，導入前要自己補。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的文件以 PDF、簡報、試算表為主，表格和版面很重要。</li><li>你的問題常常需要查好幾次、換關鍵字才找得到答案。</li><li>你願意自己量測效果，而不是等別人給現成數字。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的文件是乾淨的純文字，舊管線已經答得夠好。</li><li>你需要極低的回應延遲，容不下 agent 反覆查尋。</li><li>你需要現成的效果保證，因為演講沒有給對照數字。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>文件又雜又多、問題需要反覆查，值得照這個架構改造；文件乾淨、問題單純，先別急著推翻舊管線。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是查自付額的任務。假設今天不是查一份理賠 PDF，而是同時丟進 1,000 份 PDF，要在一分鐘內全部讀完並能回答問題。你猜作者的建議做法是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">每一頁都用最強的視覺模型仔細讀</button><button type="button" class="choice" aria-pressed="false" data-i="1">先用快速工具掃過全部，需要時再深看特定頁</button><button type="button" class="choice" aria-pressed="false" data-i="2">把 1,000 份 PDF 全部塞進模型的上下文</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案講的是演講提出的做法，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 作者的答案是分兩段讀')+'</h3><p>作者提出的做法是先快後慢：先用一個免費開源的快速解析工具掃過全部文件，讓 agent 對整批資料有概略認識；等問題真的需要某頁的表格數字時，再叫視覺模型深看那一頁。他也老實說，一分鐘讀完 1,000 份 PDF 這種低延遲情境，包括他自家服務在內都很難做到，所以這是他提出的操作方式，不是現場示範過的成績。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這場演講的數字不多，而且大多在講規模和需求，不是在講效果。把每個數字的身分分清楚，才不會把「需求很高」誤讀成「已經做到」。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">無對照</td><td>演講沒有給新架構比舊管線準多少的實驗</td><td>這是主張型演講，不是論文；效果未公布，要自己量</td></tr>
+<tr><td class="num">10 兆頁以上</td><td>作者估計鎖在 PDF、簡報、試算表裡的知識量</td><td>作者的估計，演講沒有給出處或算法</td></tr>
+<tr><td class="num">2,000 頁／約 50 個</td><td>他們的文件解析評測：人工核對的文件頁數與受評模型數</td><td>演講宣稱；評的是表格、圖表和內容忠實度，這頁沒有查核評測結果</td></tr>
+<tr><td class="num">99% 到近 100%</td><td>金融與保險工作對文件擷取準確度的要求</td><td>這是需求，不是已達到的成績，演講有明說</td></tr>
+<tr><td class="num">1,000 份</td><td>低延遲情境的例子：上傳一千份文件想一分鐘讀完</td><td>作者說包括自家服務在內都很難，是情境描述，不是示範成績</td></tr></table>
+<p>所以這組數字真正告訴你的是：作者認為文件解析是還沒解決的問題，而且不同工作對準確、成本、速度的要求差很多，同一套做法不可能適用所有工作。回到理賠的例子，查自付額錯一個數字，客服就會給錯答案，這種工作值得花錢深看表格頁；但如果是幫十萬份文件建索引，先快速掃過、錯了再回頭查原文，反而是合理的取捨。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>文件層的三件事，細節長什麼樣</summary><p>第一件是解析：把 PDF、簡報和 Word 文件轉成準確又省空間的文字，保留表格結構和重要資訊，拿掉原始格式裡沒用的標記。第二件是儲存：文件要存成 agent 能搜尋、能操作的樣子，作者把它形容成給人和 agent 共用的文件管理，版本和權限還在發展中。第三件是固定流程：像發票處理、客戶身分核對、理賠審核這種重複工作，做成可以反覆執行、能針對成本和準確度調校的流程。他們的解析產品把快速的檔案解析和視覺模型結合，便宜的先處理，難的才交給強的模型；作者宣稱這樣落在成本與準確度的最佳取捨線上，這是他的評估，演講沒有給跨文件類型的普遍證明。</p></details>
+<details><summary>出處、缺口與這頁的邊界</summary><p>這頁的起點是 X 貼文 https://x.com/jerryjliu0/status/2058953208782074127 ，但製作時抓不到貼文全文，搜尋貼文編號也沒有結果，所以貼文的確切內容、附帶連結和它指的是哪場演講，這頁都無法確認，日期是由編號推算的。這頁的內容來自 AI Engineer 網站上 Jerry Liu 演講「Building the Document Context Layer for AI Agents」的公開頁面（2026 年 9 月 23 日發布），以及該演講的公開摘要。要注意時間對不起來：貼文約在 2026 年 5 月，演講頁在 9 月發布，兩者是否同一場，這頁無法確認。演講裡的產品宣稱，例如快速解析工具是「最快的開源解析器」，是作者自己的說法，演講沒有給量化比較；這頁沒有實際使用他們的產品，也沒有查核評測的原始結果。</p></details></section>
+<footer>來源：AI Engineer 演講頁 <a href="https://ai.engineer/talks/RQi7x-navxU">Building the Document Context Layer for AI Agents — Jerry Liu, LlamaIndex</a>（2026-12-26 查閱）；X 貼文全文未能取得，缺口見頁首。本頁由 AI 整理自公開演講頁面，導入前請以原文和自己的量測為準。</footer>
+</div></body></html>
