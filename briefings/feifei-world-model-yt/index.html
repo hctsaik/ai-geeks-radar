@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>李飛飛的世界模型公司賣了約 82 億美元：AI 要先學會想像房間的另一邊｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">YOUTUBE · WELCH LABS · 2026-11-20 · 影片解說（非論文）</div>
+<h1>李飛飛的世界模型公司賣了約 82 億美元：<br>AI 要先學會想像房間的另一邊</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：Welch Labs 這支 42 分鐘的影片，用李飛飛從 ImageNet 到 World Labs 的路線，解釋為什麼「世界模型」會變成機器人的下一關。如果你做機器人、3D 生成或模擬訓練，這支影片值得看，因為它把技術演進串成一條完整的故事；但它畢竟是解說影片，不是論文，你不能拿影片裡的說法當成已經被驗證的實驗結果。</p>
+<div class="callout amber"><p style="margin:0"><b>先講清楚我查到了什麼、沒查到什麼：</b>我這次查得到的是影片標題、章節表、參考文獻和公開報導，沒有取得逐字稿。所以本頁講的是這支影片在談什麼、為什麼值得看，不會假裝引用了影片的原話；影片裡如果有我沒查到的實驗數字，本頁也不會替它編出來。</p></div>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一間廚房：只看一張照片，要猜桌子另一邊長什麼樣">
+<rect width="390" height="718" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一間廚房：猜桌子另一邊長什麼樣</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是影片截圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 以前：AI 只認得出照片裡的東西</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">ImageNet 教會 AI 說出「這是桌子、這是椅子」</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">但鏡頭沒拍到的那一面，它完全不知道</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 機器人要走過去，偏偏需要那一面</text><text x="195" y="217" text-anchor="middle" font-size="15" fill="#24313d">真實機器人資料又少又貴，收集不完</text>
+<text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 世界模型：先在腦中把房間補完</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">給它一張廚房照片，它要生成繞過去的畫面</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">桌腳、牆面、光線，前後視角要對得起來</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">影片章節一路講到 Marble 與 Atlas 兩個模型</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 補得夠像，機器人就能先在想像裡練習</text>
+<text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 難題：想像很容易前後矛盾</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">鏡頭一移動，桌子可能變形、椅子可能消失</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">影片花很多篇幅講怎麼控制鏡頭和生成順序</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 章節最後問：這會是機器人的 ImageNet 嗎</text><text x="195" y="601" text-anchor="middle" font-size="15" fill="#24313d">也就是能不能靠規模把這件事做成</text>
+<rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 這支影片證明的是「路線講得通」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「機器人已經學會了」。</text>
+</svg><figcaption>核心圖是教學示意，用同一間廚房貫穿全頁：AI 看到的只有一張照片，它要補出鏡頭沒拍到的那一面，而且補出來的畫面還要前後一致。章節名稱來自影片公開的章節表。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這支影片的精神，一句話</h2>
+<p class="spirit">語言模型已經讀了大量網路文字，下一步是讓 AI 讀懂三維世界——先能在腦中把房間想像完整，機器人才有地方練習。</p>
+<p>影片的章節表把這條路線排得很清楚。它先從 ImageNet 講起，也就是李飛飛早年推動的大型標註影像資料集，那批資料讓 AI 第一次學會認出照片裡的東西。接著它講機器人的資料問題：機器人要在真實世界裡動手，可是真實的操作資料又少又貴，不可能像文字那樣從網路上大量收集。</p>
+<p>所以中段的章節轉向另一條路：既然真實資料不夠，就讓模型自己生成世界。章節依序出現 NeRF 和 Gaussian Splats 這兩種把照片變成三維場景的技術，再講到 World Labs 的 Marble 和 Atlas 兩個世界模型。用同一間廚房來說，目標就是只看一張照片，也能生成你繞到桌子另一邊會看到的畫面，而且前後視角要對得起來。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>這支影片相信的事情，可以用一句話講完：機器人缺的不是更聰明的語言，而是對三維空間的理解。如果 AI 能生成一個前後一致、可以移動鏡頭探索的廚房，機器人就能先在這個想像出來的廚房裡反覆練習，不必每一次都用真機器人在真廚房裡試錯。</p>
+<p>影片後半段的章節顯示，這件事最難的不是生成一張漂亮的畫面，而是讓畫面在鏡頭移動時不要自相矛盾。章節名稱裡出現了鏡頭控制、雙向擴散、教師強制和擴散強制這些訓練方法，光看章節安排就知道，影片花了很大的篇幅在講「怎麼讓模型一步一步生成、又不要越生成越走樣」。這些名詞的細節要看影片本身，本頁沒有逐字稿，所以我不會假裝替它講完。</p>
+<p>最後兩個章節把問題拉回規模：「這會是機器人的 ImageNet 嗎」和「李飛飛的夢想」。換句話說，這支影片真正想問的是，當年 ImageNet 靠大量資料改變了影像辨識，這一次世界模型能不能靠規模和算力，把三維理解也做成。如果這個相信是對的，AMD 用約 82 億美元買下 World Labs 就是買一張通往機器人時代的門票；如果相信錯了，生成出來的廚房再漂亮，也只是影片，不是機器人能用的世界。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 它給你什麼／證據 <span class="tag paper">公開資訊</span></h3><p class="big">42 分鐘<small>　完整路線圖</small></p><p>這支影片在 2026 年 11 月 20 日發布，長度約 42 分 52 秒。第三方統計顯示，到 2026 年 12 月 25 日為止它累積了約 40 萬次觀看。觀看數只能證明很多人覺得這個題目重要，不能證明影片裡的技術主張是對的。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>你要付出的是 42 分鐘的英文觀看時間，影片中段還有一段贊助內容。而且這是解說影片，不是論文：影片裡引用了哪些數字、講到什麼程度，沒有逐字稿就很難逐句查證，想拿來做技術決策的人要自己再查原始來源。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做機器人或模擬訓練，想一次補齊世界模型的來龍去脈。</li><li>你聽過 Marble 和 Atlas，但一直沒搞懂它們和影片生成差在哪裡。</li><li>你想理解 AMD 為什麼願意花約 82 億美元買一家世界模型公司。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是可以重現的模型參數和實驗數字：這支影片給不了你這些。</li><li>你只有五分鐘：這支影片的價值在完整脈絡，跳著看會斷掉。</li><li>你想確認 Atlas 到底多準：那要看評測和原始文件，不是看解說影片。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你想搞懂世界模型為什麼重要、路線怎麼走到今天，這支影片值得花 42 分鐘；你要的是能寫進技術文件的證據，請直接去查原始來源。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>同一間廚房，現在只給模型一張照片，就要它生成繞到桌子另一邊的畫面。你猜哪個部分最容易出錯？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">照片裡看得到的桌子正面，會變得認不出來</button><button type="button" class="choice" aria-pressed="false" data-i="1">照片沒拍到的那一面，只能靠想像補出來</button><button type="button" class="choice" aria-pressed="false" data-i="2">完全不會出錯，一張照片就足夠了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>照片拍到的部分有證據，模型比較不容易亂改；真正靠想像的是鏡頭沒拍到的那一面。給的照片越多、角度越完整，模型需要想像的部分就越少，這也是為什麼世界模型一直在追求前後一致——想像出來的廚房如果每個角度都長得不一樣，機器人就沒辦法在裡面練習。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這支影片能查證的數字不多，而且要分清楚哪些是影片本身的資訊、哪些是 AMD 收購 World Labs 的交易數字。下面每個數字都標了出處；查不到的，我也明說查不到。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">約 40 萬次</td><td>影片觀看數（403,642 次）</td><td>第三方 YouTube 統計站 Trari，統計到 2026-12-25；不是 YouTube 官方頁面直接讀到的數字</td></tr>
+<tr><td class="num">42 分 52 秒</td><td>影片長度，2026-11-20 發布</td><td>同上第三方統計；章節表最後一段在 39:40</td></tr>
+<tr><td class="num">約 82 億美元</td><td>AMD 收購 World Labs 的全股票交易金額</td><td>公開報導與 The Batch；這是標題裡「$8B」的由來，交易在 2026 年 11 月完成</td></tr>
+<tr><td class="num">未查到</td><td>影片內引用的實驗數字與原話</td><td>沒有取得逐字稿，所以本頁不列、不猜</td></tr></table>
+<p>換句話說，這些數字驗證的是「這個題目正在被大量關注，而且有一家大公司願意花大錢買單」，還沒有驗證「世界模型已經準到可以訓練機器人」。後面那件事，要看模型本身的評測，而不是看觀看數。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>影片章節表，展開看</summary><p>公開章節依序是：開場、ImageNet 的苦工、機器人資料問題、NeRF、競爭者出現、用 Gaussian Splats 做的 Marble、新視角預測、鏡頭控制與一個大問題、贊助段落、雙向擴散、教師強制、擴散強制、模態強制與 Atlas、從頭訓練、機器人的 ImageNet、李飛飛的夢想。光看章節就能看出影片的敘事順序：先講資料，再講生成方法，最後講規模。</p></details>
+<details><summary>這支影片沒回答的問題</summary><p>以我查得到的公開資訊來說，這支影片沒有辦法回答：Atlas 的準確度到底多少、生成出來的世界能不能真的拿來訓練機器人、AMD 買下 World Labs 之後產品會怎麼走。這些問題要看模型文件和後續報導，不能靠一支解說影片下結論。</p></details></section>
+<footer>來源：<a href="https://www.youtube.com/watch?v=hORDMRY_bZ0">Welch Labs《Fei-Fei Li's $8B World Model》（YouTube，2026-11-20）</a>；觀看數與長度來自第三方統計站 Trari（統計到 2026-12-25）。本頁由 AI 依影片標題、章節表與公開報導整理，沒有逐字稿，內容不代表影片原話；做決策前請以原片與原始文件為準。</footer>
+</div></body></html>

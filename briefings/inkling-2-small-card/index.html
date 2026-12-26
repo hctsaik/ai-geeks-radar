@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名叫 Small，門檻卻不小：Inkling 2 Small 自己跑要 500GB 顯示記憶體｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">THINKING MACHINES LAB · 2026-11-05 · 模型卡（官方規格，不是論文）</div>
+<h1>名叫 Small，門檻卻不小：<br>自己跑要 500GB 顯示記憶體</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：Inkling 2 Small 是 Thinking Machines Lab 在 2026 年 11 月 5 日釋出的開源權重模型，授權是 Apache 2.0，接受文字和圖片輸入、輸出文字。假設你想在自己機房裡跑一個能看截圖、自己改程式的 agent，這張模型卡最先要看的不是分數，而是硬體門檻：官方推薦的版本至少需要合計 500GB 的顯示記憶體。如果你沒有這種規模的 GPU 叢集，這個模型對你來說就是要用 API，而不是下載下來自己跑。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 652" role="img" aria-label="同一個 agent 案例：規格、門檻與成績對照">
+<rect width="390" height="652" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個 agent：看截圖、自己改程式</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="74" width="370" height="150" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="104" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 規格：總量大，每次只用一小部分</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">總參數 594B，每次啟用 17B</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">每個 token 只送去 384 個專家中的 8 個</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">上下文上限 1M tokens，可吃文字與圖片</text><text x="195" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 「Small」指的是啟用量，不是總量</text>
+<rect x="10" y="240" width="370" height="150" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="270" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 門檻：自己跑一點都不小</text><text x="195" y="300" text-anchor="middle" font-size="15" fill="#24313d">推薦版 NVFP4：至少 500GB 顯示記憶體</text><text x="195" y="327" text-anchor="middle" font-size="15" fill="#24313d">約等於 2 張 B300，或 4 張 H200</text><text x="195" y="354" text-anchor="middle" font-size="15" fill="#24313d">另一版 MXFP8 要 800GB，只多 1–2 個百分點</text><text x="195" y="381" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 單張消費級顯卡跑不了官方版本</text>
+<rect x="10" y="406" width="370" height="150" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="436" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 成績：中段班，有強項也有弱項</text><text x="195" y="466" text-anchor="middle" font-size="15" fill="#24313d">綜合指數 AA Index 30.6，同表最高是 36.5</text><text x="195" y="493" text-anchor="middle" font-size="15" fill="#24313d">上網找答案的 BrowseComp 拿 90.2%，全場最高</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">終端機任務 Terminal-Bench v4.0 只有 13.1%</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 不能只看挑出來的最高分</text>
+<rect x="10" y="572" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="602" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 這張卡證明的是規格和門檻寫得很清楚，</text><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是這個模型全面最強。</text>
+</svg><figcaption>核心圖是教學示意，用同一個「看截圖、自己改程式的 agent」案例，把模型卡裡的規格、硬體門檻和成績放在一起對照。圖中所有數字都來自模型卡原文。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">「Small」說的是每次運算只啟用一小部分參數，不是說這個模型小到可以隨便部署。</p>
+<p>這個模型總共有 594B 個參數，但它用了混合專家架構，也就是把模型拆成很多個專家，每個 token 只送去其中 8 個專家處理，所以每次真正參與運算的參數只有 17B。對你那個看截圖改程式的 agent 來說，這代表模型容量很大、每一步運算卻相對便宜。可是全部 594B 參數的權重還是得先放進顯示記憶體裡，這正是為什麼官方推薦的 NVFP4 版本也要至少合計 500GB 顯示記憶體。</p>
+<p>所以讀這張卡的正確順序是先確認你有沒有這種規模的硬體，或是打算用 API，再去看它分數夠不夠好。順序反過來，你很容易先被某個最高分吸引，最後才發現自己根本跑不起來。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：與其把每次運算做大，不如把總容量做大、每次只挑一小部分專家來用，再用很低的數值精度把權重塞進有限的顯示記憶體。這個模型從預訓練開始就用 NVFP4 這種 4 位元格式訓練，所以低精度不是事後硬壓出來的妥協，而是它本來的樣子。官方也因此明說推薦 NVFP4 版本，並指出另一種 MXFP8 版本雖然要用到 800GB 顯示記憶體，評測也只多 1 到 2 個百分點，他們認為這個差距在實務上沒有意義。</p>
+<p>如果這個相信是對的，你用 500GB 顯示記憶體就能跑一個容量接近大型模型、每步運算卻只要 17B 參數的 agent。如果相信錯了，問題通常會出在兩個地方：你的硬體或推論框架不支援這種低精度格式，或是你的任務剛好落在它的弱項上。模型卡的數字就顯示了這種落差，它在上網找答案的任務上拿全場最高，在某些終端機任務上卻明顯落後。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">模型卡數據</span></h3><p class="big">30.6 <small>AA Index v5.0</small></p><p>這是第三方綜合指數，模型卡把同級模型排在一起比：Inkling 2 Small 是 30.6，DeepSeek-V4.1-Flash 是 32.6，閉源的 Claude Haiku 5.5 是 36.5，GLM-5.3-Flash 是 27.8。也就是說它在同級的開源 Flash 模型裡排第二，還不是第一名。模型卡沒有報告重跑一次分數會差多少，所以不要把零點幾分的差距當成定論。</p></div>
+<div class="card"><h3>② 代價 <span class="tag limit">限制</span></h3><p>自己部署的代價寫得很直接：NVFP4 版本至少要合計 500GB 顯示記憶體，約等於 2 張 B300 或 4 張 H200；MXFP8 版本要 800GB，約等於 4 張 B300 或 8 張 H200。模型卡沒有寫推論速度，也沒有寫 API 價格，這兩件事要另外去查，不能用參數大小自己推算。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你有 GPU 叢集，想把能看圖片、能用工具的 agent 跑在自己機房裡。</li><li>你想用 Apache 2.0 授權的權重做微調或整合進自己的產品。</li><li>你的任務需要很長的上下文，或需要模型上網找答案再彙整。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只有單張顯卡，又不想用 API：官方版本你跑不起來。</li><li>你需要音訊輸入：這張卡寫的輸入只有文字和圖片。</li><li>你要用在醫療、法律等高風險決策：官方明說要先做領域驗證並保留人工監督。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你有叢集或接受用 API，而且任務是看圖、寫程式、用工具，這個模型值得認真評估；你想在單張顯卡上自己跑，它從一開始就不適合你。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你那個看截圖改程式的 agent 只能用一台配了 256GB 顯示記憶體的機器。你下載官方推薦的 NVFP4 版本來跑，會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">跑不起來，因為官方版本至少需要 500GB</button><button type="button" class="choice" aria-pressed="false" data-i="1">跑得起來，只是速度慢一半</button><button type="button" class="choice" aria-pressed="false" data-i="2">跑得起來，因為每次只啟用 17B 參數</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>每次只啟用 17B 參數，省的是運算量，不是存放權重的空間。全部 594B 參數的權重還是要放進顯示記憶體，所以官方推薦的 NVFP4 版本至少需要合計 500GB 顯示記憶體，256GB 的機器裝不下。想在這種機器上用它，只能改用 API，或等社群做出更小的量化版本，但那已經不是模型卡保證的東西了。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>模型卡的評測表非常長，正確的讀法不是逐列看完，而是檢查它是不是只有挑自己贏的項目來比。下面這幾列是刻意挑的，有它最強的，也有它明顯落後的，這樣你才能判斷它適不適合你那個 agent。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">90.2%</td><td>BrowseComp，上網搜尋找答案的任務，全場最高</td><td>模型卡評測表；用了上下文壓縮技巧</td></tr>
+<tr><td class="num">72.1%</td><td>DeepSWE，寫程式修問題的任務</td><td>同表最高是 DeepSeek 的 77.0%，它排在後面</td></tr>
+<tr><td class="num">13.1%</td><td>Terminal-Bench v4.0，在終端機裡完成任務</td><td>同表最高是 GLM 5.3 的 41.9%，落差很大</td></tr>
+<tr><td class="num">73.3%</td><td>不胡說的比例，AA-Omniscience 的 non-hallucination rate</td><td>同表最高；但綜合事實分數 16.1 不是最高</td></tr>
+<tr><td class="num">44.5%</td><td>ComplexConstraints，遵守複雜指令限制的任務</td><td>同表最高是 50.4%，指令遵循不是它的強項</td></tr></table>
+<p>這些數字合起來驗證的是：這個模型在搜尋、看圖和一般知識工作上很強，但在某些終端機任務和複雜指令遵循上明顯有弱點。模型卡沒有報告每個分數重跑的波動，也沒有單獨報告繁體中文的表現，所以如果你要用它處理繁中內容，需要自己先測過再決定。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>架構和規格細節，展開看</summary><p>這個模型是 48 層的 decoder-only transformer，注意力機制混合了局部和全域兩種層。圖片由 vision transformer 編碼，圖片和文字被投影到同一個隱藏空間一起處理，官方建議每張圖片的邊長介於 40 到 4096 像素之間。權重可以從 Hugging Face 下載，也能透過官方的 Tinker 平台微調，或用第三方推論服務的 API。自己跑的話需要 SGLang、vLLM、TokenSpeed、Unsloth 或 Hugging Face 其中一種推論框架。它的知識截止日期是 2026 年 9 月 15 日，訓練資料包含文字、圖片和影片，來源包括公開資料、第三方取得的資料和合成資料。</p></details>
+<details><summary>安全結論和官方提醒，展開看</summary><p>官方在釋出前做了安全評估，結論是這個模型沒有帶來超出既有開源生態的實質風險提升。官方同時提醒，它和一般大型模型一樣會產生看似合理但錯誤的內容，長對話表現會下降，訓練資料的偏見也可能反映在輸出上。官方建議部署者自己針對使用情境做評估，在應用層加上內容過濾和監控，不要在沒有驗證和人工監督的情況下用於醫療、法律或安全關鍵的決策。</p></details>
+<details><summary>這張卡沒寫的事，展開看</summary><p>模型卡沒有寫推論速度、API 價格和繁體中文的單獨表現，也沒有報告評測分數重跑一次會差多少。這些缺口不代表它表現不好，只代表你在做部署決定之前，要自己去查或自己測，不能把模型卡的分數直接當成你的使用體驗。</p></details></section>
+<footer>來源：<a href="https://thinkingmachines.ai/model-card/inkling-2-small/">Thinking Machines Lab，Inkling 2 Small Model Card（2026-11-05 釋出）</a>。本頁由 AI 整理自該模型卡；數字為官方公布，未經獨立驗證，部署前請以原文與實測為準。</footer>
+</div></body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMD 的世界模型來了：Atlas 能把一張客廳照片變成可以匯出的 3D 場景｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">THE BATCH · DEEPLEARNING.AI · 2026-11-20 · 產業報導（非論文）</div>
+<h1>AMD 的世界模型來了：Atlas 能把一張客廳照片<br>變成可以匯出的 3D 場景</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：The Batch 這篇在講 World Labs 的新世界模型 Atlas 正式開放給所有人使用，開發者可以用 API 把文字或照片變成 3D 場景，再匯出到遊戲引擎裡。如果你做遊戲、3D 工具或機器人模擬，這篇值得看，因為它有價格表、有效能數字、也老實講了證據的缺口；但你要記得，Atlas 沒有發表論文，準確度的主張大多來自它自己做的測試。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一間客廳：從一張照片到可以匯出的 3D 場景">
+<rect width="390" height="718" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一間客廳：照片變成 3D 場景</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 輸入：一張客廳照片</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">也可以用文字描述，或最多 64 張重疊照片</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">照片越多，模型需要自己想像的部分越少</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 只給一張，畫面外的地方全靠想像</text><text x="195" y="217" text-anchor="middle" font-size="15" fill="#24313d">想像出來的部分，不保證跟真實客廳一樣</text>
+<text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Atlas：把每個畫面綁上鏡頭位置</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">它同時處理文字、圖片、影片和 3D 資料</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">每個畫面都對應一個確切的鏡頭位置和深度</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">所以繞著客廳走一圈，沙發不會前後矛盾</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 鏡頭位置可以指定，不必只靠文字描述</text>
+<text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 輸出：可以帶走的 3D 檔案</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">場景可以轉成 3D 點雲，再轉成多邊形網格</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">網格能進遊戲引擎和 Blender，也能當碰撞體</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 這是它跟只播影片的世界模型最大的差別</text><text x="195" y="601" text-anchor="middle" font-size="15" fill="#24313d">免費方案的產出不能用在商業用途</text>
+<rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「做得出來、帶得走」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「準確度已經被獨立驗證」。</text>
+</svg><figcaption>核心圖是教學示意，用同一間客廳貫穿全頁：輸入是一張照片，Atlas 把每個畫面綁上鏡頭位置和深度，輸出是可以匯出到遊戲引擎的 3D 檔案。價格和限制來自 The Batch 原文。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">世界模型不該只是一支好看的影片，它應該交出一個你能帶走、能繼續加工的 3D 場景。</p>
+<p>Atlas 是 World Labs 的最新世界模型，2026 年 9 月先公布，11 月 12 日正式開放給所有人。開發者可以用 Atlas 的網頁工具，從照片或文字建立場景，也可以用按量付費的 API 把這件事串進自己的流程。官方還附了一段可以直接複製的提示詞，讓 AI 程式助理帶著你完成設定，擺明了就是要讓開發者馬上動手試。</p>
+<p>用同一間客廳來說，你給 Atlas 一張客廳照片，它可以生成鏡頭移動之後的畫面，包括原本照片沒拍到的地方；你給它最多 64 張互相重疊的照片，它就能更忠實地重建這間客廳。官方自己的說法很老實：給的照片越多，它看到的就越多，需要自己想像的就越少。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>World Labs 相信的是：開發者要的不是一支只能看的影片，而是一個能放進自己產品裡的場景。The Batch 也點出這一點：其他世界模型大多串流像素、只產出影片，Atlas 交出的 3D 點雲和網格卻能進遊戲引擎和 Blender，網格還能附上貼圖，或簡化成模擬器用的碰撞體。能匯出，就代表開發者能真的拿它來做東西。</p>
+<p>它的做法是把每個畫面和深度圖綁在一個確切的鏡頭位置上，這樣從不同角度看同一間客廳，沙發的位置和形狀才會一致。對開發者來說，指定確切的鏡頭位置，也比用文字描述「鏡頭往左移」精確得多。The Batch 的評語是，今秋其他厲害的世界模型示範大多只有少數人能碰到，Atlas 的優勢很簡單：它有價格表，而且有匯出按鈕。</p>
+<p>如果這個相信是錯的，問題會出在哪裡，也要講清楚。Atlas 沒有發表模型卡或論文，也沒有外部團隊重現它的重建結果，所以準確度的主張目前大多是它自己說的。另外還有一個值得注意的轉向：9 月公布時它主打建立模擬環境來訓練機器人，11 月上線時卻主打網頁工具和 3D 流程，開發者文件裡甚至沒有提到機器人。AMD 在 2026 年 9 月同意用約 82 億美元的全股票交易收購 World Labs，交易已在 11 月完成，李飛飛成為 AMD 的首席科學家兼執行副總裁；但 AMD 的聲明完全沒有提到 Atlas，也沒說 World Labs 的產品接下來會怎麼走。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少／證據 <span class="tag paper">報導數據</span></h3><p class="big">76.7%<small>　人工評選勝率</small></p><p>在 Rapidata 的公開排行榜上，Atlas 在遵循鏡頭移動指令這件事上領先其他 19 個影片與世界模型，人工評選者在兩兩對決中有 76.7% 的次數選它。World Labs 自己的測試則顯示，它在七個資料集上的 3D 重建誤差平均比次佳模型 Pi3X 少約 12%，但它不是每個資料集都贏。這項測試是 World Labs 自己辦的，報導也明說目前沒有多少獨立證據，所以別把這個數字當成定論。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>API 按量付費：720p 畫面第一格 0.04 美元，之後每一格 0.008 美元，把生成畫面轉成精修版 3D 點雲，價格是 5 美元。新用戶有 10 美元的 API 額度和另外 10 美元的網頁工具額度可以試用，但免費方案的產出不能用在商業用途，這一點要先看清楚再導入。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做遊戲或 3D 工具，需要快速生成可以匯出加工的場景。</li><li>你想評估世界模型，但不想等邀請名單：這個現在就能付費使用。</li><li>你的流程需要精確控制鏡頭位置，而不是靠文字描述運鏡。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要把免費產出用在商業產品上：授權不允許。</li><li>你需要已被獨立驗證的準確度：目前沒有論文，也沒有外部重現。</li><li>你衝著機器人訓練而來：新版開發者文件已經不提機器人了。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你需要能匯出、能加工的 3D 場景，而且願意自己驗證準確度，Atlas 現在就能試；你要的是已被證明可靠、或免費商用的方案，這篇明說還沒到那一步。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>同一間客廳，第一次只給 Atlas 一張照片，第二次給它 64 張互相重疊的照片。你猜哪一次的結果比較接近真實的客廳？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">只給一張照片的那次，因為模型想像空間比較大</button><button type="button" class="choice" aria-pressed="false" data-i="1">給 64 張照片的那次，因為它看到的證據比較多</button><button type="button" class="choice" aria-pressed="false" data-i="2">兩次都一樣，照片數量不影響結果</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>官方自己的說法是：給的照片越多，它看到的就越多，需要自己想像的就越少。只給一張照片時，畫面外的地方全靠想像，生成出來的客廳可能很漂亮，但不保證跟真實的那間一樣；給滿重疊照片，模型是在重建，而不是在編故事。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這篇報導的數字不少，但證據等級差很多：有公開排行榜的，也有公司自己測的。下面每個數字都標了出處和但書，方便你判斷能信到什麼程度。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">76.7%</td><td>人工評選兩兩對決中選 Atlas 的比例</td><td>Rapidata 公開排行榜，領先 19 個模型；這個排行榜評的是模型有沒有照鏡頭指令移動，不是重建準不準</td></tr>
+<tr><td class="num">少約 12%</td><td>七個資料集的 3D 重建誤差，相比次佳模型 Pi3X</td><td>World Labs 自己的測試；不是每個資料集都贏，無外部重現</td></tr>
+<tr><td class="num">0.04＋0.008 美元</td><td>720p 畫面第一格與之後每一格的 API 價格</td><td>The Batch 引述定價；720p 是 API 提供的最高解析度</td></tr>
+<tr><td class="num">5 美元</td><td>把畫面轉成精修 3D 點雲的價格</td><td>同上；免費額度各 10 美元，免費產出不可商用</td></tr>
+<tr><td class="num">約 82 億美元</td><td>AMD 收購 World Labs 的全股票交易金額</td><td>2026 年 9 月同意、11 月完成；AMD 聲明未提 Atlas 的去向</td></tr></table>
+<p>換句話說，這些數字驗證的是「Atlas 現在買得到、用得起，而且在鏡頭控制上有人願意投它一票」，還沒有驗證「它的重建準確度經得起外部檢驗」。The Batch 自己也提醒，準確度的主張目前大多建立在 World Labs 自己的測試上。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>工具和模型細節，展開看</summary><p>網頁工具包括 Viewfinder（從照片建立場景）、Chisel（從參考圖或文字建立場景），以及 Relight（重新打光）和 Splats to Mesh（把 3D 點雲轉成網格）兩個小工具。模型本身是一個多模態的自迴歸擴散 Transformer。這個模型是從頭訓練的，目的是同時處理文字、圖片、影片和 3D 資料。開發者可以串接多次 API 呼叫：先估計鏡頭位置和深度，再生成新視角或完整影片，最後轉成點雲和網格。Atlas 產出的 3D 格式和前一代 Marble 相同。</p></details>
+<details><summary>這篇沒回答的問題</summary><p>報導沒有交代：Atlas 的重建準確度能不能被外部團隊重現、AMD 接手後 Atlas 和 Marble 會不會繼續經營、機器人訓練這條路線是不是已經被放下。這些問題沒答案之前，把 Atlas 當成「現在就能試的工具」比當成「已經站穩的平台」更準確。</p></details></section>
+<footer>來源：<a href="https://www.deeplearning.ai/the-batch/amds-world-model-arrives">The Batch《AMD's World Model Arrives》（DeepLearning.AI，2026-11-20）</a>。本頁由 AI 整理自該報導；效能數字為報導引述，部分來自 World Labs 自行測試，未經獨立驗證，導入前請以原文與實測為準。</footer>
+</div></body></html>

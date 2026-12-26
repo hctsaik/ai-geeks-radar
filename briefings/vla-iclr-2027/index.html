@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器人模型一年變成約七倍：配方收斂了，考題卻還沒換｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">NVIDIA SEATTLE ROBOTICS LAB · 2026-12 · 領域綜述（非單篇論文）</div>
+<h1>機器人模型一年變成約七倍：<br>配方收斂了，考題卻還沒換</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這是 NVIDIA 西雅圖機器人實驗室的 Moritz Reuss 寫的年度綜述，他把 ICLR 2027 的機器人投稿篩選盤點了一遍。如果你做機器人學習或具身 AI，這篇值得看，因為它一次講清今年哪條路線變主流、哪個分數已經不能信；但它是一位研究者的個人盤點，不是同行評審的結論，數字要當地圖看，不要當定論。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 748" role="img" aria-label="同一個桌面抓放任務：分數為什麼差這麼多"><rect width="390" height="748" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個桌面抓放任務：分數為什麼差這麼多</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 熟悉的考題，幾乎滿分</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">LIBERO 是用了多年的桌面操作考題</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">今年頂尖模型平均約 99%，已經飽和</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 1,162 篇投稿裡 48% 還在報這個分數</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">分數高，不再代表真的更會做事</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 換成沒練過的考題，立刻現形</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">RoboLab-120、RoboDojo-Sim 是 2026 年新考題</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">最好的純政策模型成功率約三到五成</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 新考題才看得出誰真的會泛化</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">也就是換場景、換指令還做不做得出來</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 兩條新路線同時冒出來</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">WAM：先學預測未來畫面，再學動作</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">LLM 代理：讓大模型慢慢想、指揮機器人</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 代理在 RoboLab 衝到 86.0%</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">但要想好幾分鐘，不是即時反應</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「配方收斂、考題要換」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「機器人已經學會做家事」。</text></svg><figcaption>核心圖是教學示意，用同一個桌面抓放任務，呈現「熟悉考題接近滿分、換新考題成功率掉到三到五成」的對照。圖中數字來自原文的 TL;DR 與 Part 1、Part 2。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2><p class="spirit">大家已經找到一套大致能用的訓練配方，但還沒真正搞懂它為什麼有用，考題也還沒跟上。</p><p>先把名詞講白話。VLA 是「看畫面、讀指令、直接輸出動作」的模型，底層通常是一個視覺語言模型。今年新冒出來的 WAM 則是「先學預測接下來會看到什麼畫面，再學動作」，底層是影片生成模型。作者把這兩類加上其他通用機器人政策，統稱為機器人基礎模型。</p><p>作者的核心觀察是：這兩條路線的訓練配方在一年內快速收斂——訓練時多給模型一個輔助目標來學，例如預測未來畫面或寫出推理過程，真正上場操作時再把這個輔助目標拿掉，只輸出動作。配方收斂得比理解快，意思是大家都在用，卻還說不清哪個零件真正起作用。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：機器人模型今年真正的進步，不在某一個新架構，而在「借用已經很強的預訓練模型，再用輔助目標把動作學好」。VLA 借的是視覺語言模型的理解力，WAM 借的是影片模型對物理世界的預測力。WAM 從去年只有 5 篇 arXiv 論文，今年變成 260 篇，也是 ICLR 投稿裡最大的主題，有 249 篇，占了約 21%。</p><p>但就在配方收斂的同時，另一條路出現了：直接讓最前沿的大語言模型當機器人的大腦，慢慢思考、呼叫工具、指揮動作。Apple 的 AMP1 這類代理在 RoboLab-120 排行榜衝到 86.0% 成功率，遠高於純政策模型；代價是它要想好幾分鐘，沒辦法即時反應。如果作者相信的是對的，未來幾年會是四條路線同時競爭：VLA、WAM、大模型代理、還有從零訓練的機器人專用模型。如果相信錯了，也就是輔助目標其實只是湊巧好用，那換任務、換機器人時，現在的高分就會大打折扣。</p><p>還有一個被忽略的角落：資料品質。作者引述 Skild 的說法，他們在資料品質上花的錢是收集資料的三倍；但 1,162 篇投稿裡，只有 6 篇在標題或關鍵字提到資料品質或資料篩選。大家都在比模型，卻很少人公開談資料怎麼挑。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 它做到什麼／證據 <span class="tag paper">原文數據</span></h3><p class="big">1,162 篇<small> ICLR 2027 投稿</small></p><p>機器人 VLA／WAM 投稿一年從 164 篇變成 1,162 篇，約是去年的六到七倍，占 ICLR 全部投稿的 2.7%。過去十二個月 arXiv 上也出現了 2,026 篇 VLA 論文。這些是作者自己篩選統計的結果，篩選方法寫在原文附錄，口徑和去年不完全相同，所以倍數只能看個大概。</p></div><div class="card "><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>想跟上這波，要付的代價是算力和資料。作者估計，2025 年 10 月以來公開釋出的資料加起來約 20.2 萬小時，其中約七成是人類第一人稱影片。更麻煩的是評估：最常用的 LIBERO 考題已經飽和到約 99%，換成新考題又需要大得多的訓練規模，小實驗室很難負擔，這也是大家還在用舊考題的原因之一。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做機器人學習，想一次看懂今年的主流路線和它們的取捨。</li><li>你正在選評估方法，想知道哪個分數還能信、哪個已經飽和。</li><li>你在評估開源權重模型，想知道有哪些選擇、主要來自哪裡。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想要一個可以直接部署的模型：這篇是綜述，沒有附可用的成品。</li><li>你只想看單一方法的細節：這篇看的是整個領域，每篇只點到為止。</li><li>你需要的是已驗證的結論：作者也明說這是他的個人觀點，不能當成定論。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你想判斷機器人學習今年往哪走、哪些分數不能信，這篇值得認真讀；你想要能直接上線的模型或已定案的結論，這篇給不了。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你的桌面抓放模型在 LIBERO 拿到 99%。把同一個模型換到沒練過的 RoboLab-120 新考題，你預測成功率大概落在哪裡？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">掉到大約三到五成，因為舊考題已經飽和</button><button type="button" class="choice" aria-pressed="false" data-i="1">維持在九成以上，因為 99% 代表真的學會了</button><button type="button" class="choice" aria-pressed="false" data-i="2">變成零，因為新考題完全做不了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>原文的數字正是這樣：LIBERO 頂尖模型約 99%，但在 RoboLab-120 和 RoboDojo-Sim 這類 2026 年的新考題上，最好的純政策模型成功率大約只有三到五成。舊考題的高分證明的是「練熟了這張考卷」，不是「換場景還做得出來」。至於讓大模型慢慢想的代理，成功率可以衝到 86.0%，但要花好幾分鐘思考，條件完全不同。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這篇的數字要分清楚：哪些在驗證「領域變大了」，哪些在驗證「模型真的變強了」。下面每個數字都標了出處；作者沒寫的，我也明說沒寫。</p><table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr><tr class="hl"><td class="num">164 → 1,162 篇</td><td>ICLR 機器人 VLA／WAM 投稿數</td><td>作者篩選統計；兩年口徑不同，倍數只能看個大概</td></tr><tr><td class="num">5 → 260 篇</td><td>arXiv 上 WAM 相關論文</td><td>原文 Part 1；顯示 WAM 是今年最大新主題</td></tr><tr><td class="num">562／1,162（48%）</td><td>還在報 LIBERO 分數的投稿</td><td>原文 TL;DR；只有 51 篇（4.4%）報三個新考題</td></tr><tr><td class="num">86.0%</td><td>Apple AMP1 代理在 RoboLab-120 的成功率</td><td>排行榜數字；要想好幾分鐘，不是即時控制</td></tr><tr><td class="num">32 個</td><td>2026 年開源權重的 VLA／WAM 模型家族</td><td>作者 10 月 22 日的盤點；其中 21 個來自中國、6 個來自美國</td></tr><tr><td class="num">未公布</td><td>這些模型在真實家庭場景的可靠度</td><td>原文沒有寫，所以不能把排行榜分數當成上線保證</td></tr></table><p>換句話說，這些數字驗證的是「這個領域一年內變大了好幾倍，而且主流配方和考題都在換」，還沒有驗證「機器人已經能在真實世界可靠做事」。作者對明年的預測是四條路線繼續競爭，這是他的個人判斷，不是已經發生的事。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>名詞和背景，展開看</summary><p>VLA 是視覺—語言—動作模型，WAM 是世界—動作模型，兩者的差別在底層借用的是視覺語言模型還是影片模型。LIBERO 是 2023 年的桌面操作模擬考題，RoboLab-120 和 RoboDojo-Sim 是 2026 年的新考題，任務沒在訓練裡出現過，所以更能測出泛化能力。「開源權重」意思是權重可以下載自己跑，不代表授權完全開放，也不代表訓練資料公開。作者任職於 NVIDIA，原文談到 NVIDIA 的 GR00T 2 時有自己標明利益關係，讀那一段時要記得這一點。</p></details><details><summary>這篇沒回答的問題</summary><p>原文沒有交代：輔助目標為什麼有效、哪個零件最關鍵、這些模型在真機上的失敗率是多少、小實驗室要怎麼用有限算力跟上。這些問題沒答案之前，把這篇當成「今年的地圖」比當成「已經證明的結論」更準確。</p></details></section>
+<footer>來源：<a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">NVIDIA Seattle Robotics Lab，Moritz Reuss（2026-12）</a>。本頁由 AI 整理自該綜述；數字為作者篩選統計與引述，未經獨立驗證，引用前請以原文為準。</footer>
+</div></body></html>

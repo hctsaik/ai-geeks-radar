@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不用訓練、只改 0.016% 權重：小模型數學從 7.9% 跳到 48.1%｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">HUGGING FACE 模型 · 2026-11-02 上架 · model card（非論文）</div>
+<h1>不用訓練、只改 0.016% 權重：<br>小模型數學從 7.9% 跳到 48.1%</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這個 Hugging Face 模型是 Qwen3.5-0.8B 的一個改版，特別之處在於它完全沒有經過訓練，而是一個前沿大模型直接動手改它的權重，只改了全模型的 0.016%，就讓數學答對率從 7.9% 跳到 48.1%。如果你在做模型編輯、機制可解釋性，或小模型部署，這篇值得認真看，因為改動可以逐個位元核對、還有人獨立重跑過；但它修好的主要是「打轉不停」這個毛病，改版仍有三分之一的回答寫到上限還沒答完，不要把它當成訓練的替代品。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 640" role="img" aria-label="同一道數學題，原版打轉、改版解得出來">
+<rect width="390" height="640" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一道數學題：原版打轉，改版解得出來</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖；數字來自 model card</text>
+<rect x="10" y="76" width="370" height="128" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原版 Qwen3.5-0.8B：想個不停</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">幾乎每道數學題都打轉到寫滿上限</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 93% 的回答撞到 token 上限還沒答完</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">MATH-500 只答對 7.9%</text>
+<text x="195" y="226" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="232" width="370" height="128" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="262" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 一個大模型直接改它的權重</text><text x="195" y="292" text-anchor="middle" font-size="15" fill="#24313d">沒有訓練、沒有梯度下降</text><text x="195" y="319" text-anchor="middle" font-size="15" fill="#24313d">只改 131,072 個權重，佔全模型 0.016%</text><text x="195" y="346" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 拿掉第 15、19 層寫出的打轉方向</text>
+<text x="195" y="382" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="388" width="370" height="150" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="418" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 改完之後，答對率</text>
+<text x="10" y="446" font-size="14.5" font-weight="700" fill="#173A5E">MATH-500</text>
+<rect x="120" y="432" width="17" height="13" rx="4" fill="#9db8d2"/><text x="143" y="444" font-size="13.5" fill="#5b6b7a">原版 7.9%</text>
+<rect x="120" y="449" width="101" height="13" rx="4" fill="#0e7c6b"/><text x="227" y="461" font-size="13.5" font-weight="700" fill="#0e7c6b">改版 48.1%</text>
+<text x="10" y="492" font-size="14.5" font-weight="700" fill="#173A5E">GSM8K</text>
+<rect x="120" y="478" width="29" height="13" rx="4" fill="#9db8d2"/><text x="155" y="490" font-size="13.5" fill="#5b6b7a">原版 13.8%</text>
+<rect x="120" y="495" width="141" height="13" rx="4" fill="#0e7c6b"/><text x="267" y="507" font-size="13.5" font-weight="700" fill="#0e7c6b">改版 67.1%</text>
+<rect x="10" y="552" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="582" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「拿掉打轉方向，能力就回來」，</text><text x="195" y="608" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「改權重可以取代訓練」。</text>
+</svg><figcaption>核心圖是教學示意，長條數字來自 Hugging Face model card 引述的原部落格結果：思考模式開啟、最多 32,768 個 token、每題取樣數次。改版仍有 33.1% 的回答撞到上限，不是完全治好。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">這個小模型不是不會算數學，而是被一個打轉的方向卡住了；把那個方向拿掉，能力自己就回來了。</p><p>原版 Qwen3.5-0.8B 有個很誇張的毛病：它幾乎每道數學題都會想個不停、一直打轉，直到寫滿 32,768 個 token 的上限還沒給出答案，比例高達 93%。所以它在 MATH-500 上只答對 7.9%，看起來像是不會數學。</p><p>作者請一個代號叫 Astra 的前沿大模型來修它，條件是不准訓練、不准用梯度下降，只能直接改權重，而且只能在練習題上試 50 次前向運算。Astra 追蹤出打轉來自第 15 層和第 19 層的 MLP 寫出的一個方向，然後把這個方向從這兩層各 64 個輸出欄位裡減掉，一共動了 131,072 個權重，佔全模型 0.016%。改完之後，MATH-500 跳到 48.1%，GSM8K 從 13.8% 跳到 67.1%。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：權重空間本身可以被「寫程式」，也就是說，一個夠強的大模型能讀懂小模型權重裡的問題，直接動手修好，不需要收集資料重新訓練。這次的證據是，打轉這個行為能被追蹤到一個具體方向，而且拿掉它之後，不只數學變好，連 IFEval 這種照指示做事的測驗也從 21.0% 升到 62.3%，代表打轉本來就拖累了所有需要長篇思考的任務。</p><p>這個相信如果對了，意義很大：修模型可以像修程式一樣，先定位問題、再做小範圍修改、最後驗證改動。而這次的改動確實做到了可驗證，作者公布了逐個位元對得上的差異檔，這個 checkpoint 是用程式重建並用雜湊值核對過的，只有兩個張量和原版不同。</p><p>但相信錯了的樣子也要講清楚：這次修的是一個特別單純的毛病，打轉方向剛好集中在兩層。如果問題分散在整個模型裡，或是能力根本不存在、需要真的學新東西，這種直接改權重的方式就無從下手。而且改版仍有 33.1% 的回答撞到 token 上限，代表打轉只是減輕，沒有根治。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 它做到什麼／證據 <span class="tag paper">model card 數據</span></h3><p class="big">7.9% → 48.1%<small> MATH-500</small></p><p>這是原部落格的結果，條件是思考模式開啟、最多 32,768 個 token、每題取樣數次。更重要的是有人獨立重跑了這個 checkpoint：完整的 MATH-500 五百題、每題四個樣本，得到 51.0%，和原結果接近，代表數字不是挑出來的。</p></div><div class="card "><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價藏在過程裡：動手改權重的是前沿大模型 Astra，model card 沒有寫它花了多少時間和費用，別人能不能複製同樣的定位過程也還沒被證明。模型本身是 Apache 2.0 授權，可以直接下載；但改版仍有約三分之一的回答撞到上限，拿去上線前要先想清楚怎麼處理。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在研究模型編輯或機制可解釋性，想看一個改動可驗證的完整案例。</li><li>你的小模型有單一、明確的行為毛病，想試定位後小範圍修改。</li><li>你想親手比較原版打轉和改版解題，model card 連結了線上示範可以玩。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想用改權重取代訓練、教模型新能力：這次證明的是拿掉毛病，不是注入能力。</li><li>你需要穩定可靠的數學服務：三分之一回答仍會寫到上限，0.8B 的能力上限也在那裡。</li><li>你想照抄流程修自己的模型：定位過程依賴前沿大模型，成本和可複製性未公布。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你研究模型怎麼修，這篇是難得乾淨的案例；你想要一個能直接上線的數學模型，這個改版還差得遠。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設把這次的改動全部還原，也就是把那 0.016% 的權重改回原版，同一道數學題最可能發生什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">模型又開始打轉，幾乎每題都寫到上限還沒答完</button><button type="button" class="choice" aria-pressed="false" data-i="1">沒什麼差別，0.016% 的權重不可能影響行為</button><button type="button" class="choice" aria-pressed="false" data-i="2">模型會變得更強，因為原版權重才是訓練出來的</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>原版有 93% 的回答撞到 token 上限，改版降到 33.1%，差別就來自這 0.016% 的權重。這正是這篇最值得記住的一點：行為毛病可以集中在極小一塊權重裡，拿掉它，效果立竿見影。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字全部來自 model card，我把原部落格的結果和獨立重跑分開列，因為這兩者的可信度不一樣。</p><table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr><tr class="hl"><td class="num">7.9% → 48.1%</td><td>MATH-500 答對率，原版到改版</td><td>model card 引述原部落格；思考開啟、最多 32,768 token</td></tr><tr><td class="num">13.8% → 67.1%</td><td>GSM8K 答對率</td><td>同上；IFEval 則是 21.0% → 62.3%</td></tr><tr><td class="num">93.0% → 33.1%</td><td>撞到 token 上限的回答比例</td><td>同上；改版仍有三分之一沒答完</td></tr><tr><td class="num">51.0%</td><td>獨立重跑的 MATH-500 答對率</td><td>五百題乘四個樣本共兩千次生成；撞上限比例 31.6%</td></tr><tr><td class="num">131,072 個</td><td>被改動的權重數，佔全模型 0.016%</td><td>第 15、19 層各 64 個輸出欄位；雜湊值可驗證</td></tr></table><p>這些數字驗證的是作者相信的那件事：打轉來自一個可定位的方向，拿掉它能力就回來，而且獨立重跑的 51.0% 和原結果 48.1% 接近，代表這不是挑樣本挑出來的。沒有驗證的是，這套定位方法換到別的模型、別的毛病還成不成立；model card 也沒有報告同一題重跑多次的波動有多大。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>名詞和背景，展開看</summary><p>「Weight-Space Programming」是作者給這系列實驗取的名字，意思是把權重空間當成可以寫程式的地方。這是其中第 8 個實驗，完整紀錄在作者的部落格文章「Sparks of Weight-Space Programming」，改動的差異檔和重建程式放在 GitHub 上。這個 checkpoint 由 akhaliq 用 ML Intern 在 Hugging Face Jobs 上重建和重跑，日期是 2026 年 11 月 2 日；原部落格測的是純文字版，這個 checkpoint 是完整的多模態版，但語言模型的張量經雜湊核對完全相同。</p></details><details><summary>這篇沒回答的問題</summary><p>model card 沒有回答：Astra 定位打轉方向花了多少時間和費用、換一個前沿模型能不能做到同樣的事、這套方法對其他毛病和更大的模型是否有效、改版在數學以外的任務有沒有退步。下載數和按讚數會隨時間變，我查到的數字寫在回報裡，不寫進正文，免得過期誤導。</p></details></section>
+<footer>來源：<a href="https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming">Hugging Face model card（RikiyaT，2026-11-02 上架）</a>，原部落格為 <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a>。本頁由 AI 整理自 model card；數字為作者與重跑者公布，未經我獨立驗證。</footer>
+</div></body></html>

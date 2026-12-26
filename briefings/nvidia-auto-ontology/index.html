@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓 Agent 查資料前，先給它一張認證過的業務詞彙地圖｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">GITHUB · NVIDIA · 2026 · 開源專案（非論文）</div>
+<h1>讓 Agent 查資料前，<br>先給它一張認證過的<br>業務詞彙地圖</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的 agent 要回答公司資料庫的問題，而且「營收」「活躍客戶」這類詞在不同系統有不同定義，這個開源專案值得看。它先從你的資料表結構和查詢歷史自動起草一份詞彙地圖，讓專家檢查認證，再讓 agent 照地圖寫 SQL。但它是一整套要自己部署的服務，部署和專家認證都要投入人力。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一句問題：營收到底怎麼算"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一句問題：營收到底怎麼算</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① Agent 直接看資料表猜</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">問題：賓州那款壽司卷隨身碟，</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">2015 年 6 月的營收是多少？</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">資料表只有欄位名稱，沒有業務定義</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 猜錯欄位或算法，數字就錯了</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 先查詞彙地圖，再寫查詢</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">地圖裡寫好：營收是什麼、存在哪張表</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">表和表之間怎麼連，也事先記錄好</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">定義經過專家檢查認證，不是模型亂猜</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ Agent 照地圖寫 SQL，不用每次重猜</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 答案附上查詢和步驟</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">答案：588.80 美元，來自 3 筆發票明細</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">連同用的 SQL 和推理步驟一起回傳</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">你可以自己核對這個數字怎麼來的</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 答錯時，也查得出錯在哪一步</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「答案可查證、定義可治理」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「自動生成的定義不用人檢查」。</text></svg><figcaption>核心圖是教學示意，用 README 裡「壽司卷隨身碟在賓州的營收」這個範例，呈現有地圖和沒地圖的差別。金額和筆數來自 README 的範例輸出。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">Agent 答錯資料問題，通常不是不會寫 SQL，而是不知道公司裡的詞是什麼意思；先把詞彙地圖建好並認證，它才有依據回答。</p>
+<p>這裡說的詞彙地圖，原文叫 ontology（本體論）。不要被這個詞嚇到，它就是一份共享的地圖，記錄每個業務概念是什麼意思、資料存在哪張表的哪個欄位、表和表之間怎麼連、指標怎麼計算、定義的來源是什麼、以及這個定義能不能信任。六個問題，各有對應的記錄方式。</p>
+<p>Auto Ontology 的「自動」只負責第一稿。它讀你的資料表結構、欄位、表之間的連結關係和過去的查詢紀錄，自動起草這份地圖，連表之間的連結都會先拿資料驗證過才保留。接著專家用真實問題測試、修改、認證。認證過的地圖再透過 MCP（讓 agent 呼叫外部工具的標準介面）、命令列或 API 提供給任何 agent 使用，每次回答都附上用的 SQL 和步驟。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>NVIDIA 相信的是：agent 查資料的瓶頸是可靠性，不是速度。營收算得再快，數字錯了就一文不值。過去的做法是讓模型直接看資料表結構自己猜，欄位名稱看起來像什麼就用什麼，定義衝突時也沒有依據判斷。把定義事先整理成地圖、經過認證，agent 每次回答都查同一份依據，錯誤就比較容易被發現和修正。</p>
+<p>他們也相信自動化只能省掉苦工，省不掉判斷。README 明說，財務怎麼認列營收、哪些客戶算活躍，這類業務邏輯在資料表結構裡根本看不到，必須由專家補上和認證。自動起草的價值是讓專家把時間花在判斷上，而不是從零開始打字建地圖。</p>
+<p>如果這個相信是對的，你會看到同一個 agent 加上地圖之後，答對率上升、使用的工具呼叫次數和 token 變少，作者建議用這種對照方式評估。如果相信錯了，也就是你的資料本來就整理得很好、問題又固定，那這整套地圖就是多餘的成本，README 自己也承認這種情況直接寫 SQL 就夠了。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少／證據 <span class="tag paper">README 宣稱</span></h3><p class="big">#1 / #2<small> 兩個公開排行榜</small></p><p>README 宣稱它在 BEAVER 排行榜排第一、BIRD-Interact 排第二，兩個都是測試「把自然語言問題翻成 SQL」的公開評測，前者用大型雜亂的企業資料庫，後者測問題含糊、需要來回澄清的互動情境。但 README 沒有附分數，也沒有附「同一個模型有地圖和沒地圖」的對照數字，所以名次只能當方向參考，不能當成你導入後會進步多少的保證。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>這不是一個套件，是一整套服務：網頁介面、後端、資料匯入服務、MCP 伺服器，加上 Postgres 資料庫，用 Docker Compose 部署。你還需要一個可以呼叫的大型語言模型服務，預設用 NVIDIA 的 API，也可換成任何相容 OpenAI 介面的服務。最重要的是專家認證的人力成本，這部分 README 沒有給數字。授權是 Apache 2.0，可以商用。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的資料散在多個系統，同一個詞有好幾種定義，agent 常常答錯。</li><li>問題種類多又含糊，使用者用業務語言問，不會自己寫 SQL。</li><li>定義需要跨團隊、跨 agent 重複使用和治理，不想每個人各猜一份。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只有一個整理好的資料來源，問題又是固定的：README 明說直接寫 SQL 就夠。</li><li>你沒有懂業務的專家能認證定義：自動草稿沒人檢查，錯誤會被當成依據。</li><li>你的資料主要是文件等非結構化內容：目前第一個應用是結構化資料查詢，非結構化還在規劃。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的 agent 常因定義不清答錯資料問題、而且有人能認證定義，這篇值得試；資料單純又沒人認證，直接寫 SQL 就好。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>沿用同一個範例資料庫，裡面完全沒有廣告資料。現在有人問：「這款壽司卷隨身碟 2015 年 6 月的廣告投資報酬率是多少？」照這套方法，agent 最可能怎麼回應？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">先查地圖，發現沒有任何詞彙涵蓋廣告支出，於是說明無法計算並請你澄清</button><button type="button" class="choice" aria-pressed="false" data-i="1">隨便挑一個金額欄位，硬算出一個報酬率給你</button><button type="button" class="choice" aria-pressed="false" data-i="2">把營收的數字直接當成廣告報酬率回答</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>README 的範例正是這樣：agent 先查詞彙地圖，發現沒有詞彙涵蓋廣告支出，就回覆說它可以找到營收，但這份資料沒有廣告支出，所以算不出廣告投資報酬率，並問你要不要先看營收，或廣告資料是不是在另一個來源。這正是地圖的價值：查不到依據時明說查不到，而不是硬編一個看起來合理的數字。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這個專案的數字要分兩種看：一種是社群熱度，證明很多人關注；另一種是答題證據，而這部分 README 給的其實很少。下面分開列，沒寫的我明說沒寫。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">#1 / #2</td><td>BEAVER 第一名、BIRD-Interact 第二名</td><td>README 徽章與內文宣稱；README 未附分數與同模型對照，排行榜頁面為動態載入，我查核時未取得分數列</td></tr>
+<tr><td class="num">20,987</td><td>GitHub 星星數，另有 2,013 個 fork</td><td>2026-12-26 查核 GitHub 專案頁；熱度不等於答題正確率</td></tr>
+<tr><td class="num">13 種</td><td>支援的資料來源，含 Postgres、MySQL、Snowflake、BigQuery 等</td><td>README 連接器清單</td></tr>
+<tr><td class="num">未公布</td><td>同一個模型有地圖和沒地圖的答對率差距</td><td>README 建議你自己用評估工具量測，但沒有附現成對照表</td></tr></table>
+<p>換句話說，現有證據證明的是「這個方向在公開評測上排在前面，而且受到社群高度關注」，還沒有證明「你導入之後會進步多少」。專案附了評估工具，讓你用自己的問題和標準答案量測有地圖和沒地圖的差距，這個數字要自己跑才算數。專案在 2026 年 4 月建立，查核時已有 2,135 次提交和 3 個正式版本，從提交次數看，專案仍在積極維護。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>四個工具組和部署方式，展開看</summary><p>專案分成四部分：建立地圖、回答問題、評估效果、匯入匯出定義。定義可以匯出成 Apache Ossie 的 YAML 格式，方便搬到其他系統，不被單一工具綁死。回答問題時，agent 會先搜尋地圖、再執行 SQL、最後提交答案和解釋，查詢執行前會檢查表名和欄位名是否真的存在。部署時要注意，後端和匯入服務的連接埠應該放在私人網路裡，不要直接暴露在公開網路上，這是 README 明寫的安全提醒。</p></details>
+<details><summary>這篇沒回答的問題</summary><p>README 沒有交代：自動起草的地圖正確率有多高、專家認證一份地圖要花多少時間、排行榜名次用的模型和設定細節、以及非結構化資料的支援何時完成。這些問題沒答案之前，把它當成「值得用自己的資料試一輪的方向」，比當成「裝上就會答對的產品」更準確。</p></details></section>
+<footer>來源：<a href="https://github.com/NVIDIA/auto-ontology">NVIDIA/auto-ontology GitHub 專案</a>（Apache 2.0，2026-12-26 查核 README 與專案頁）。本頁由 AI 整理自 README；排行榜名次為 README 宣稱，未附分數，導入前請以原文與自己的評估為準。</footer>
+
+</div></body></html>

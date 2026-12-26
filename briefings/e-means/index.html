@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>k-means 不用跑 25 輪：e-means 用不到三輪就追上｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">ARXIV:2611.09501 · 2026 · 專案頁＋論文（未確認會議錄取）</div>
+<h1>k-means 不用跑 25 輪：<br>e-means 用不到三輪就追上</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你常把大量 embedding（把文字或圖片變成的一串數字）分群，例如做搜尋索引或壓縮用的碼本，這篇值得認真看。作者報告 e-means 在多數設定下，用大約十分之一的輪數就達到傳統 k-means 跑 25 輪的誤差，而且不用自己調參數。但它不是每個設定都贏，專案頁自己就寫了有兩個設定在 5 輪內沒有追上。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一批向量：分群為什麼快十倍"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一批向量：分群為什麼快十倍</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 傳統 k-means：看完才移動</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">你有一千萬個向量，要分成 65,536 群</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">每一輪把全部向量看完，中心才移動一次</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">通常要跑 20 到 50 輪才停下來</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 輪數多，就是時間花掉的地方</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② e-means：看一小批就移動</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">每看一小批向量，中心就先移動一點</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">舊的分配慢慢被忘記，新的分配權重較高</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">中心因此一直跟著最近幾批的分配走</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 1 到 2.6 輪就達到傳統 25 輪的誤差</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 沒人要的群，也不會被浪費</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">有些群會變成沒有向量被分進去的空群</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">e-means 把太擠的群拆開，救活空群</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">每批看多少、中心移動多少，公式自動算</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 不用自己試一堆參數組合</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「少跑很多輪，也能到同等誤差」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「每個設定都保證十倍」。</text></svg><figcaption>核心圖是教學示意，用專案頁「一千萬個向量、分 65,536 群」這個設定，呈現傳統做法和 e-means 的差別。圖中的輪數來自專案頁的彙整結果。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">分群的中心不用等全部資料看完才移動；每看一小批就先移動一點，舊的判斷慢慢忘記，總共反而走得更快、也更準。</p>
+<p>先講清楚問題本身。k-means 是把一堆向量分成 k 群的方法：每一群有一個中心，每個向量被分給離它最近的中心，目標是讓所有向量到自己中心的距離平方平均愈小愈好。這個平均距離就是這篇說的誤差，誤差愈小，分群品質愈好。傳統的 Lloyd 演算法每一輪都把全部向量看完，才重新計算每個中心，然後再看一輪，通常要跑 20 到 50 輪。</p>
+<p>e-means 改的是移動中心的方式。它每次只看一小批向量，就用「指數移動平均」更新中心：新的分配影響比較大，舊的分配影響慢慢變小。名字裡的 e，來自指數的英文 exponential。這種更新方式原本常用在資料分布一直變動的場景，作者發現它用在靜態資料集上也非常有效，前提是搭配作者的其他設計，參數也選得合適。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：k-means 慢，主要不是因為每一輪的計算太貴，而是因為它每一輪才移動一次中心，移動得太少次。過去的小批次 k-means 大多還在用 1967 年的 MacQueen 更新規則，那個規則把從一開始到現在的所有分配都平均進去，早期中心還很不準時做出的錯誤分配，也一直留在平均裡面拖後腿。</p>
+<p>e-means 的移動平均會慢慢忘記舊分配，所以中心主要跟著最近幾批、比較可信的分配走。作者還發現，小批次帶來的隨機性有一個額外好處：中心比較不容易卡在一個看起來不錯、其實很差的安排裡。在他們的小型示範實驗裡，傳統方法有 27% 到 62.5% 的機會卡在壞安排，e-means 則是 0% 到 5%，這是 200 次不同起始位置重跑的結果。</p>
+<p>如果作者相信的是對的，你換上 e-means 應該同時得到速度和品質，這正是他們報告的結果。如果相信錯了，也就是你的資料規模或群數不在他們驗證的範圍裡，公式自動算出的參數就可能不合用。專案頁也誠實寫了例外：在 15 個設定裡有 13 個在 1 到 2.6 輪追上傳統 25 輪的誤差，另外兩個 DINO 設定在 5 輪內沒有追上。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">專案頁數據</span></h3><p class="big">1–2.6 輪<small> 追上 25 輪</small></p><p>在 15 個設定中的 13 個，e-means 用 1 到 2.6 輪就達到比傳統方法 25 輪更低的測試誤差。換算成實際時間，作者估計在 GPU 上比目前最快的傳統實作 Flash-KMeans 快 17 到 32 倍，在 CPU 上比 Faiss 快 8 到 12 倍。請注意這是估計值，不是每個設定都實際量測出來的執行時間。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>程式碼放在 Faiss 的 contrib 目錄裡，用 PyTorch 張量或 NumPy 呼叫，預設跑 5 輪。好消息是每批看多少、中心移動多少都由公式自動決定，不用自己逐一試參數組合。代價是你得接受作者的整套配方，包括救活空群和最後收尾的步驟，單獨抽出更新規則自己實作，效果不保證一樣。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你要把大量 embedding 分群，群數很大，而且分群時間是你的瓶頸。</li><li>你做搜尋索引或碼本，需要反覆重跑分群，想省下每一輪的成本。</li><li>你不想為了分群自己調一堆參數，希望公式直接給出合理設定。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要每一群大小差不多一樣：那要用作者另外做的 e-means-balanced，不是原版。</li><li>你的資料分布一直在變，例如邊訓練邊分群：這篇驗證的是靜態資料集。</li><li>你的設定和那兩個沒追上的 DINO 設定很像：先在自己的資料上驗證再導入。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的分群是大規模 embedding、時間花在跑很多輪，這篇值得馬上試；你需要等大的群或資料一直在變，先看作者的平衡版，或繼續用原本的方法。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你把 e-means 的每批大小設成全部資料，而且每一步都完全採用新分配、完全忘記舊的。這時候它會變成什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">變回傳統的 Lloyd 演算法，每輪看完才移動中心</button><button type="button" class="choice" aria-pressed="false" data-i="1">變得更快，因為一批看得更多</button><button type="button" class="choice" aria-pressed="false" data-i="2">中心會停在原地不動</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>作者自己就指出，傳統的 Lloyd 演算法其實是 e-means 的一個極端特例：每批等於全部資料、而且完全忘記舊分配時，兩者一模一樣。他們的參數搜尋發現這個極端設定效果很差，最好的設定落在中間地帶，每批大小和移動幅度要互相配合。這也是為什麼他們要推導公式，自動幫你選那個中間地帶的設定。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：少跑很多輪，不但不犧牲品質，品質還更好。下面每個數字都標了出處和條件，專案頁沒寫的，我也明說沒寫。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">1–2.6 輪</td><td>達到傳統方法 25 輪測試誤差所需的輪數</td><td>專案頁彙整，15 個設定中 13 個成立，兩個 DINO 設定 5 輪內未追上</td></tr>
+<tr><td class="num">17–32 倍</td><td>GPU 實際時間的估計加速，對手是 Flash-KMeans</td><td>專案頁的估計值，由輪數節省換算，不是逐設定實測</td></tr>
+<tr><td class="num">1.0–1.4 輪</td><td>在 11 個 VIBE embedding 資料集上追上 25 輪誤差的輪數</td><td>專案頁圖說，群數 8,192 或 16,384，五次不同起始位置的中位數</td></tr>
+<tr><td class="num">19 個空群</td><td>一百萬個向量、分 16,384 群時剩下的空群數</td><td>專案頁表格；隨機重啟空群的做法剩 2,361 個，不處理剩 4,272 個</td></tr></table>
+<p>空群那一列值得多看一眼。分群時有些中心會變成沒有任何向量被分進去，等於你原本想要的群數，有一部分沒有發揮作用，群數愈大這個問題愈嚴重。e-means 的做法是把太擠的群拆開來救活空群，結果空群只剩 19 個，測試誤差也比另外兩種處理方式低。這說明它的快不只是更新規則的功勞，整套配方一起用才有這個結果。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>公式自動選參數，是怎麼一回事</summary><p>作者做了大量實驗，整理出兩條公式：給定向量總數、群數和打算跑的輪數，公式直接算出每批應該看多少個向量、中心每一步應該移動多少。在沒看過的資料集上，用公式選參數的誤差只比逐一試出來的最佳參數高 0.07% 左右，這是專案頁表格的中位數。移動幅度還會照餘弦曲線慢慢變小，像深度學習的學習率排程一樣，前期大步走、後期小步收尾。</p></details>
+<details><summary>版本提醒：專案頁和論文摘要的數字不完全一樣</summary><p>這頁的數字以專案頁為準。arXiv 上 2026 年 11 月 6 日的第一版摘要寫的是 1.4 到 2.6 輪、GPU 加速 10 到 45 倍，和專案頁的 1 到 2.6 輪、17 到 32 倍不完全相同，論文在 11 月 27 日更新了第二版。引用數字時請註明你看的是哪一版，不要把兩個版本的數字混在一起講。作者群來自 Meta FAIR 等單位，程式碼在 Faiss 的 contrib 目錄；這篇是否被會議錄取，我查不到可靠來源，所以不宣稱。</p></details></section>
+<footer>來源：<a href="https://e-means.github.io/">e-means 專案頁</a>；論文 <a href="https://arxiv.org/abs/2611.09501">arXiv:2611.09501</a>（Bessa 等人，2026）。本頁由 AI 整理自專案頁與論文摘要；加速倍率為作者估計，導入前請以原文與自己的資料實測為準。</footer>
+
+</div></body></html>
