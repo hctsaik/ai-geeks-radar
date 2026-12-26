@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RLVR 好讀版 v2｜它把原本就會的路走得更穩，很少教出新路</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}figure.core svg.mob{display:none}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:34px;font-weight:800;color:var(--coral);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+.result h3{margin:0 0 6px}
+.igrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.igrid svg{width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:8px 0}.stack div{height:100%}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}figure.core svg.desk{display:none}figure.core svg.mob{display:block;width:94%;margin:0 auto}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards,.igrid{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.igrid svg{width:72%;margin:0 auto}.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">NeurIPS 2025 ORAL · arXiv:2504.13837v5 · 評測既有訓練方法的論文</div>
+<h1>RLVR 沒教出多少新路：<br>它把原本就會的路，走得更穩</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你正在做模型訓練，這篇值得讀。RLVR 是用能自動檢查對錯的獎勵來做強化學習，例如數學答案對不對、程式能不能通過測試，系統都能直接檢查，答對給獎勵、答錯不給。這篇提醒你：<strong>試一次就答對的比例變高，不等於模型會解的題變多</strong>。如果你只想知道某個產品今天答得準不準，這篇幫不上忙，因為它沒有證明 RLVR 沒有用，也沒有測你手上的模型。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼可信</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+
+<figure class="core" aria-labelledby="cap">
+<!-- ===== DESKTOP CORE ===== -->
+<svg class="desk" viewBox="0 0 1280 820" role="img" aria-label="核心圖：同一道題訓練前有很多條淡淡的推理路徑，正確路很淡，試一次常答錯、試很多次能走到；經過答對給獎勵的 RLVR 訓練後，正確路變粗、試一次常答對，但其他淡路變得更淡，有些題試很多次也走不到；判讀要同時看試一次的成績和試很多次能涵蓋多少題。">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<g id="qcard">
+<rect x="0" y="0" width="170" height="64" rx="10" fill="#eef4fb" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="85" y="28" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">同一道數學題</text>
+<text x="85" y="50" text-anchor="middle" font-size="14" fill="#5b6b7a">答案能自動檢查對錯</text>
+</g>
+</defs>
+<rect width="1280" height="820" fill="#f7fafd"/>
+<text x="640" y="46" text-anchor="middle" font-size="34" font-weight="800" fill="#173A5E">同一道題：路變穩了，能到的地方沒變多</text>
+<text x="640" y="78" text-anchor="middle" font-size="18" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出；數字來自論文，見 03</text>
+
+<!-- ① 訓練前 -->
+<g><rect x="20" y="96" width="300" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="170" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">① 訓練前：基礎模型</text>
+<use href="#qcard" transform="translate(85,148)"/>
+<!-- many faint paths -->
+<g fill="none" stroke="#9db8d2" stroke-width="3" opacity=".65">
+<path d="M170 212 C110 260 70 300 62 360"/><path d="M170 212 C140 270 120 310 118 360"/>
+<path d="M170 212 C200 270 220 310 224 360"/><path d="M170 212 C230 260 268 300 278 360"/>
+<path d="M170 212 C170 270 170 310 170 360"/></g>
+<path d="M170 212 C200 270 220 310 224 360" fill="none" stroke="#0e7c6b" stroke-width="3" stroke-dasharray="7 6"/>
+<g font-size="22" font-weight="800" text-anchor="middle">
+<circle cx="62" cy="384" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="62" y="392" fill="#c2412f">✕</text>
+<circle cx="118" cy="384" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="118" y="392" fill="#c2412f">✕</text>
+<circle cx="170" cy="384" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="170" y="392" fill="#c2412f">✕</text>
+<circle cx="224" cy="384" r="21" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="3"/><text x="224" y="392" fill="#0e7c6b">✓</text>
+<circle cx="278" cy="384" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="278" y="392" fill="#c2412f">✕</text></g>
+<text x="170" y="436" text-anchor="middle" font-size="16" fill="#24313d">正確的路在，但很淡</text>
+<rect x="44" y="452" width="252" height="84" rx="10" fill="#fdf3d7" stroke="#e8c56a" stroke-width="2"/>
+<text x="170" y="486" text-anchor="middle" font-size="17" font-weight="800" fill="#9a6a00">⚠ 試 1 次：常答錯</text>
+<text x="170" y="514" text-anchor="middle" font-size="15.5" fill="#24313d">試很多次：總有一次走到</text>
+<text x="170" y="578" text-anchor="middle" font-size="15.5" fill="#5b6b7a">基礎模型＝還沒做這種</text>
+<text x="170" y="602" text-anchor="middle" font-size="15.5" fill="#5b6b7a">強化學習訓練前的模型</text>
+</g>
+<line x1="324" y1="388" x2="348" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ② RLVR -->
+<g><rect x="356" y="96" width="220" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="466" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">② RLVR 訓練</text>
+<rect x="384" y="160" width="164" height="96" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="466" y="200" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 答對</text>
+<text x="466" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#24313d">給獎勵</text>
+<rect x="384" y="272" width="164" height="96" rx="12" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="466" y="312" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 答錯</text>
+<text x="466" y="344" text-anchor="middle" font-size="17" font-weight="700" fill="#24313d">不給獎勵</text>
+<text x="466" y="412" text-anchor="middle" font-size="16" fill="#24313d">常走的正確路</text>
+<text x="466" y="438" text-anchor="middle" font-size="16" fill="#24313d">被鋪平、標清楚</text>
+<path d="M416 470 C450 510 482 510 516 470" fill="none" stroke="#0e7c6b" stroke-width="9" stroke-linecap="round"/>
+<text x="466" y="534" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">正確路變粗</text>
+<text x="466" y="556" text-anchor="middle" font-size="15.5" fill="#5b6b7a">問題是：它有沒有</text>
+<text x="466" y="580" text-anchor="middle" font-size="15.5" fill="#5b6b7a">走出原本沒有的路？</text>
+</g>
+<line x1="580" y1="388" x2="604" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ③ 訓練後 -->
+<g><rect x="612" y="96" width="300" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="762" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">③ 訓練後：同一道題</text>
+<use href="#qcard" transform="translate(677,148)"/>
+<g fill="none" stroke="#c9d9ea" stroke-width="2" opacity=".55">
+<path d="M762 212 C702 260 662 300 654 360"/><path d="M762 212 C732 270 712 310 710 360"/>
+<path d="M762 212 C822 260 860 300 870 360"/><path d="M762 212 C762 270 762 310 762 360"/></g>
+<path d="M762 212 C792 270 812 310 816 360" fill="none" stroke="#0e7c6b" stroke-width="10" stroke-linecap="round"/>
+<g font-size="22" font-weight="800" text-anchor="middle">
+<circle cx="654" cy="384" r="20" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="654" y="392" fill="#9db8d2">✕</text>
+<circle cx="710" cy="384" r="20" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="710" y="392" fill="#9db8d2">✕</text>
+<circle cx="762" cy="384" r="20" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="762" y="392" fill="#9db8d2">✕</text>
+<circle cx="816" cy="384" r="22" fill="#0e7c6b"/><text x="816" y="392" fill="#fff">✓</text>
+<circle cx="870" cy="384" r="20" fill="#fff" stroke="#c2412f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="870" y="392" fill="#c2412f">?</text></g>
+<text x="762" y="436" text-anchor="middle" font-size="16" fill="#24313d">正確路變粗，其他路更淡</text>
+<rect x="636" y="452" width="252" height="84" rx="10" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="762" y="486" text-anchor="middle" font-size="17" font-weight="800" fill="#0e7c6b">✓ 試 1 次：常答對</text>
+<text x="762" y="514" text-anchor="middle" font-size="15.5" fill="#24313d">但有些題，試很多次也走不到</text>
+<text x="762" y="578" text-anchor="middle" font-size="15.5" fill="#c2412f" font-weight="700">紅色虛線圈＝原本走得到、</text>
+<text x="762" y="602" text-anchor="middle" font-size="15.5" fill="#c2412f" font-weight="700">訓練後反而走不到的題</text>
+</g>
+<line x1="916" y1="388" x2="940" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ④ 判讀 -->
+<g><rect x="948" y="96" width="312" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="1104" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">④ 怎麼判讀</text>
+<text x="972" y="172" font-size="16" fill="#24313d">先看<tspan font-weight="800" fill="#0e7c6b">試 1 次</tspan>對多少，判斷穩不穩</text>
+<text x="972" y="200" font-size="16" fill="#24313d">再看<tspan font-weight="800" fill="#9a6a00">試很多次</tspan>能涵蓋多少題</text>
+<text x="972" y="228" font-size="16" fill="#24313d">能涵蓋的題沒變多，就不是新路</text>
+<!-- mini bars: training experiment -->
+<text x="972" y="272" font-size="15" font-weight="800" fill="#173A5E">作者自辦訓練實驗（訓練題）</text>
+<text x="972" y="302" font-size="14.5" fill="#24313d">試 1 次</text>
+<rect x="972" y="312" width="264" height="16" rx="4" fill="#e8eef5"/><rect x="972" y="312" width="26" height="16" rx="4" fill="#9db8d2"/>
+<text x="972" y="350" font-size="14" fill="#5b6b7a">訓練前 9.9%</text>
+<rect x="972" y="358" width="264" height="16" rx="4" fill="#e8eef5"/><rect x="972" y="358" width="112" height="16" rx="4" fill="#0e7c6b"/>
+<text x="972" y="396" font-size="14" font-weight="700" fill="#0e7c6b">訓練後 42.5% ↑ 更穩</text>
+<text x="972" y="432" font-size="14.5" fill="#24313d">試 256 次</text>
+<rect x="972" y="442" width="264" height="16" rx="4" fill="#e8eef5"/><rect x="972" y="442" width="177" height="16" rx="4" fill="#9db8d2"/>
+<text x="972" y="480" font-size="14" fill="#5b6b7a">訓練前 67.2%</text>
+<rect x="972" y="488" width="264" height="16" rx="4" fill="#e8eef5"/><rect x="972" y="488" width="170" height="16" rx="4" fill="#c2412f"/>
+<text x="972" y="526" font-size="14" font-weight="700" fill="#c2412f">訓練後 64.3% ↓ 沒變多</text>
+<rect x="972" y="546" width="264" height="52" rx="10" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="1104" y="579" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0e7c6b">✓ 結論可以寫：答得更穩</text>
+<rect x="972" y="610" width="264" height="52" rx="10" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="1104" y="643" text-anchor="middle" font-size="16.5" font-weight="800" fill="#c2412f">✕ 不能寫：學出新推理</text>
+</g>
+<rect x="20" y="696" width="1240" height="68" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="640" y="740" text-anchor="middle" font-size="27" font-weight="800" fill="#173A5E">💡 先問「試很多次能解的題有沒有變多」，再說它學到了新推理。</text>
+</svg>
+
+<!-- ===== MOBILE CORE ===== -->
+<svg class="mob" viewBox="0 0 390 1080" role="img" aria-label="核心圖手機版：同一道題訓練前正確路很淡、試一次常錯但試很多次能走到；RLVR 答對給獎勵後正確路變粗、試一次常對，但其他路更淡、有些題走不到；判讀要同時看試一次和試很多次的成績。">
+<rect width="390" height="1080" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">路變穩了，能到的地方沒變多</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，不是論文原圖／實測輸出</text>
+
+<g><rect x="10" y="68" width="344" height="252" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#173A5E">① 訓練前：同一道題</text>
+<use href="#qcard" transform="translate(97,106) scale(0.9)"/>
+<g fill="none" stroke="#9db8d2" stroke-width="3" opacity=".65">
+<path d="M182 164 C130 196 96 220 88 252"/><path d="M182 164 C156 200 140 224 138 252"/>
+<path d="M182 164 C208 200 224 224 228 252"/><path d="M182 164 C234 196 268 220 276 252"/></g>
+<path d="M182 164 C208 200 224 224 228 252" fill="none" stroke="#0e7c6b" stroke-width="3" stroke-dasharray="7 6"/>
+<g font-size="18" font-weight="800" text-anchor="middle">
+<circle cx="88" cy="270" r="16" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="88" y="277" fill="#c2412f">✕</text>
+<circle cx="138" cy="270" r="16" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="138" y="277" fill="#c2412f">✕</text>
+<circle cx="228" cy="270" r="17" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="3"/><text x="228" y="277" fill="#0e7c6b">✓</text>
+<circle cx="276" cy="270" r="16" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="276" y="277" fill="#c2412f">✕</text></g>
+<text x="182" y="308" text-anchor="middle" font-size="14.5" fill="#24313d">正確路很淡：<tspan font-weight="800" fill="#9a6a00">試 1 次常錯</tspan>，試很多次能走到</text>
+</g>
+<line x1="182" y1="324" x2="182" y2="344" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="350" width="344" height="96" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="378" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② RLVR：答對給獎勵，答錯不給</text>
+<rect x="34" y="390" width="140" height="40" rx="9" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="104" y="416" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7c6b">✓ 答對 → 獎勵</text>
+<rect x="190" y="390" width="140" height="40" rx="9" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="260" y="416" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">✕ 答錯 → 沒有</text>
+</g>
+<line x1="182" y1="450" x2="182" y2="470" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="476" width="344" height="252" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="504" text-anchor="middle" font-size="18" font-weight="800" fill="#173A5E">③ 訓練後：同一道題</text>
+<use href="#qcard" transform="translate(97,514) scale(0.9)"/>
+<g fill="none" stroke="#c9d9ea" stroke-width="2" opacity=".55">
+<path d="M182 572 C130 604 96 628 88 660"/><path d="M182 572 C156 608 140 632 138 660"/>
+<path d="M182 572 C234 604 268 628 276 660"/></g>
+<path d="M182 572 C208 608 224 632 228 660" fill="none" stroke="#0e7c6b" stroke-width="9" stroke-linecap="round"/>
+<g font-size="18" font-weight="800" text-anchor="middle">
+<circle cx="88" cy="678" r="16" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="88" y="685" fill="#9db8d2">✕</text>
+<circle cx="138" cy="678" r="16" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="138" y="685" fill="#9db8d2">✕</text>
+<circle cx="228" cy="678" r="18" fill="#0e7c6b"/><text x="228" y="685" fill="#fff">✓</text>
+<circle cx="276" cy="678" r="16" fill="#fff" stroke="#c2412f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="276" y="685" fill="#c2412f">?</text></g>
+<text x="182" y="716" text-anchor="middle" font-size="14.5" fill="#24313d">正確路變粗：<tspan font-weight="800" fill="#0e7c6b">試 1 次常對</tspan>；<tspan fill="#c2412f" font-weight="700">紅圈？是走不到的題</tspan></text>
+</g>
+<line x1="182" y1="732" x2="182" y2="752" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="758" width="344" height="238" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="786" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">④ 判讀：兩個成績一起看</text>
+<text x="24" y="814" font-size="14" font-weight="800" fill="#173A5E">作者自辦訓練實驗（訓練題，不是考題）</text>
+<text x="24" y="840" font-size="14" fill="#24313d">試 1 次：9.9% → <tspan font-weight="800" fill="#0e7c6b">42.5% ↑ 更穩</tspan></text>
+<rect x="24" y="848" width="316" height="14" rx="4" fill="#e8eef5"/><rect x="24" y="848" width="31" height="14" rx="4" fill="#9db8d2"/><rect x="24" y="866" width="316" height="14" rx="4" fill="#e8eef5"/><rect x="24" y="866" width="134" height="14" rx="4" fill="#0e7c6b"/>
+<text x="24" y="906" font-size="14" fill="#24313d">試 256 次：67.2% → <tspan font-weight="800" fill="#c2412f">64.3% ↓ 沒變多</tspan></text>
+<rect x="24" y="914" width="316" height="14" rx="4" fill="#e8eef5"/><rect x="24" y="914" width="212" height="14" rx="4" fill="#9db8d2"/><rect x="24" y="932" width="316" height="14" rx="4" fill="#e8eef5"/><rect x="24" y="932" width="203" height="14" rx="4" fill="#c2412f"/>
+</g>
+<rect x="10" y="1008" width="344" height="60" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="182" y="1032" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 先問試很多次能解的題</text>
+<text x="182" y="1056" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">有沒有變多，再說學到新推理。</text>
+</svg>
+<figcaption id="cap">圖中的路指的是模型生成答案時可能走的推理過程，模型裡沒有真的地圖。圖④的百分比來自作者自辦的訓練實驗，量的是訓練題上的成績，只能用來看趨勢。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">RLVR 多半不是教出新路，而是把原本就會的路走得更穩。要分辨這兩件事，研究者需要給模型很多次機會，看它能走到哪些題目。</p>
+<p>基礎模型指的是還沒做 RLVR 訓練之前的模型。作者相信，如果 RLVR 真的教出了新路，那麼給模型很多次嘗試機會時，它能解的題目應該比基礎模型更多。如果 RLVR 只是把舊路走得更穩，試一次就答對的次數會變多，可是能解的題目總數不會變多，甚至會變少。</p>
+<p>可以把基礎模型想成一張很大的地圖，上面有很多條淡淡的路，其中有些路通向正確答案，只是模型很少走。RLVR 像是把常走的正確路鋪平、標清楚，讓模型生成答案時更容易走對。可是鋪路的同時，其他淡路可能相對更難被走到，於是試一次就走對的次數變多了，能到達的地方卻沒有變多。如果一題的正確路原本就很淡，訓練後又變得更淡，模型試很多次也走不到。論文另外拿蒸餾來對照：先讓更強的老師模型寫出完整的推理過程，再拿這些教材教學生模型，學生就可能真的多學會一條路。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這個結論可信，跟以前的說法差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>以前研究者看 RLVR 有沒有用，多半看模型試一次能答對多少。這個分數沒有錯，只是它回答的是另一個問題：模型平常答得穩不穩。作者換了一個量法：同一題讓模型試很多次，只要有一次答對，就算它能解這題。試的次數寫成 k，這個分數叫 pass@k；k 等於 1 時，看的是試一次就答對的比例，k 很大時（例如試 128、256 或 1,024 次），看的是能涵蓋多少題。</p>
+<p>如果作者相信的是對的，兩個成績會交叉：試很少次時訓練後的模型贏，試很多次時基礎模型追上來，甚至反超。如果作者相信錯了，訓練後的模型應該一路領先。論文在數學、寫程式、看圖做數學題這三類任務裡，都看到這種兩個成績交叉的形狀。</p>
+<p>作者還做了兩個檢查。第一，把題目分成四類：兩個模型都會、只有基礎模型會、只有訓練後模型會、兩個都不會，看訓練後新增的題目多不多。第二，作者計算基礎模型生成訓練後模型那段推理文字的機率有多高；機率越高，代表基礎模型原本就越可能寫出這段推理。兩個檢查的結果一致：訓練後新增的題目很少，推理過程也確實多半是原本就有的。</p>
+<div class="callout amber"><b>⚠ 這個量法也有它的限制：</b>試很多次還答不對，不等於永遠答不對，只代表在這次的題目、提示方式和抽樣設定（每次生成答案時控制隨機程度的設定）下，模型沒有解出這題。AIME24 只有 30 題，一題就佔 3.3 個百分點，所以小差距不能當成確定結論；論文也沒有寫主要數字在重跑時會波動多少。</div>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：你的問題落在哪邊</h2>
+<div class="cards">
+<article class="card"><h3>① 證據有多強 <span class="tag paper">論文數據</span></h3>
+<p>AIME24 這組 30 題數學競賽題，每題試 1,024 次，比較的是 Qwen2.5-7B 基礎模型和它訓練後的版本。只有訓練後模型會的題目，比例是：</p>
+<p class="big">0.0% <small>的題目</small></p>
+<p>只有基礎模型會的佔 13.3%，也就是說，訓練後模型在這組題裡沒有新增任何一題。不過論文沒有寫重跑時數字會波動多少，所以不要把 0.0% 當成定律。</p></article>
+<article class="card"><h3>② 照這個結論做，要付出什麼 <span class="tag judge">我的判斷</span></h3>
+<ul>
+<li>你不能只看試一次的成績，還要留一筆運算預算，讓兩個模型各試很多次，才能量出各自能涵蓋多少題。</li>
+<li>如果目標是擴大能力邊界，也就是擴大能解的題目範圍，你可能要另外準備老師模型的教材來做蒸餾，或改變探索方式，讓模型在訓練時多去試一些平常很少走的路。只把同樣的 RLVR 訓練久一點，恐怕不夠。</li>
+</ul></article>
+<article class="card fit"><h3>③ 適合拿來判斷什麼 <span class="tag judge">我的判斷</span></h3>
+<ul>
+<li>這篇論文的量法適合用來評估 RLVR 訓練有沒有真的擴大能力，而不只是讓答案更穩。</li>
+<li>這個量法適合用在能自動檢查對錯的任務上，例如數學和程式測試，前提是你拿得到訓練前的基礎模型來對照。</li>
+</ul></article>
+<article class="card nofit"><h3>④ 不適合推成什麼 <span class="tag limit">論文有寫的限制</span></h3>
+<ul>
+<li><strong>不要推成 RLVR 沒有用。</strong>答一次就對的比例明顯變高，這對實際使用很重要。</li>
+<li>不要把結論推到所有模型上。很多最強的模型和訓練流程沒有公開，這是作者自己承認的限制。</li>
+<li>不要把結論推到未來的強化學習方法上。作者說的是目前常見的二元獎勵做法，也就是答對給獎勵、答錯不給的做法。改變探索方式或資料規模，或讓模型和環境來回互動很多輪，都還可能改變結果。</li>
+</ul></article>
+</div>
+<p class="decision-line"><b>看到這裡，你應該能判斷自己屬於哪一種（我的判斷）：</b>你關心的是能力邊界有沒有變大，就往下看互動和數字；你只關心今天試一次準不準，這篇不能替你下結論。</p>
+</section>
+
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<div class="igrid"><div>
+<fieldset><legend>第一步：你要改變哪一件事？</legend><div class="choices" id="cond-choices">
+<button type="button" class="choice" data-cond="once" aria-pressed="false">只看試 1 次的成績</button>
+<button type="button" class="choice" data-cond="distill" aria-pressed="false">換成老師教材來教（蒸餾）</button>
+<button type="button" class="choice" data-cond="longer" aria-pressed="false">同樣的 RLVR 訓練久一點</button></div></fieldset>
+<fieldset><legend>第二步：你預測結論是？</legend><div class="choices" id="pred-choices">
+<button type="button" class="choice" data-pred="use" aria-pressed="false">✓ 能解的題可能變多</button>
+<button type="button" class="choice" data-pred="care" aria-pressed="false">⚠ 只能說更穩，先別下結論</button>
+<button type="button" class="choice" data-pred="switch" aria-pressed="false">✕ 應該換別的方法</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="inter-result" role="status" aria-live="polite"></div></div>
+<svg viewBox="0 0 520 400" role="img" aria-label="互動示意圖：依所選條件顯示只看試一次、蒸餾教新路，或同樣訓練久一點" id="inter-svg">
+<rect width="520" height="400" fill="#fbfdff"/>
+<g id="scene-base">
+<use href="#qcard" transform="translate(175,26)"/>
+<g fill="none" stroke="#9db8d2" stroke-width="3" opacity=".65">
+<path d="M260 90 C200 140 150 190 140 250"/><path d="M260 90 C240 150 225 200 222 250"/>
+<path d="M260 90 C320 140 370 190 380 250"/></g>
+<path d="M260 90 C290 150 305 200 308 250" fill="none" stroke="#0e7c6b" stroke-width="4" stroke-dasharray="8 6"/>
+<g font-size="22" font-weight="800" text-anchor="middle">
+<circle cx="140" cy="274" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="140" y="282" fill="#c2412f">✕</text>
+<circle cx="222" cy="274" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="222" y="282" fill="#c2412f">✕</text>
+<circle cx="308" cy="274" r="21" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="3"/><text x="308" y="282" fill="#0e7c6b">✓</text>
+<circle cx="380" cy="274" r="20" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/><text x="380" y="282" fill="#c2412f">✕</text></g>
+<rect x="110" y="316" width="300" height="38" rx="9" fill="#eef4fb" stroke="#c9d9ea" stroke-width="2"/>
+<text x="260" y="341" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">先選條件，再預測</text></g>
+<g id="scene-once" style="display:none">
+<rect x="60" y="40" width="400" height="120" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="260" y="92" text-anchor="middle" font-size="24" font-weight="800" fill="#0e7c6b">試 1 次：9.9% → 42.5%</text>
+<text x="260" y="126" text-anchor="middle" font-size="16" fill="#24313d">看起來進步很多</text>
+<rect x="60" y="190" width="400" height="120" rx="12" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="260" y="242" text-anchor="middle" font-size="24" font-weight="800" fill="#9a6a00">試 256 次：67.2% → 64.3%</text>
+<text x="260" y="276" text-anchor="middle" font-size="16" fill="#24313d">沒看這個，就會誤判成新能力</text>
+<text x="260" y="348" text-anchor="middle" font-size="16" font-weight="800" fill="#9a6a00">⚠ 只能說更穩</text></g>
+<g id="scene-distill" style="display:none">
+<rect x="50" y="36" width="180" height="84" rx="12" fill="#eef4fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="140" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#173A5E">老師模型</text>
+<text x="140" y="98" text-anchor="middle" font-size="14" fill="#5b6b7a">寫出完整推理過程</text>
+<line x1="234" y1="78" x2="282" y2="78" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<rect x="290" y="36" width="180" height="84" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="380" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#0e7c6b">學生模型</text>
+<text x="380" y="98" text-anchor="middle" font-size="14" fill="#5b6b7a">照教材學新路</text>
+<path d="M140 150 C200 210 320 210 380 270" fill="none" stroke="#0e7c6b" stroke-width="9" stroke-linecap="round"/>
+<circle cx="380" cy="292" r="22" fill="#0e7c6b"/><text x="380" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">✓</text>
+<text x="260" y="348" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7c6b">✓ 新路可以被教進來</text></g>
+<g id="scene-longer" style="display:none">
+<use href="#qcard" transform="translate(175,26)"/>
+<g fill="none" stroke="#e3ebf4" stroke-width="2">
+<path d="M260 90 C200 140 150 190 140 250"/><path d="M260 90 C240 150 225 200 222 250"/>
+<path d="M260 90 C320 140 370 190 380 250"/></g>
+<path d="M260 90 C290 150 305 200 308 250" fill="none" stroke="#0e7c6b" stroke-width="13" stroke-linecap="round"/>
+<g font-size="22" font-weight="800" text-anchor="middle">
+<circle cx="140" cy="274" r="20" fill="#fff" stroke="#c2412f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="140" y="282" fill="#c2412f">?</text>
+<circle cx="308" cy="274" r="22" fill="#0e7c6b"/><text x="308" y="282" fill="#fff">✓</text>
+<circle cx="380" cy="274" r="20" fill="#fff" stroke="#c2412f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="380" y="282" fill="#c2412f">?</text></g>
+<text x="260" y="348" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">✕ 路更粗，能到的地方沒變多</text></g>
+<text x="260" y="388" text-anchor="middle" font-size="14" fill="#5b6b7a">教學示意，不是模型實測輸出</text></svg>
+</div></section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這一節的數字要驗證的只有一件事：訓練後模型是多了能解的新題目，還是只把原本會的題目答得更穩。</p>
+<table>
+<tr><th>誰能解哪些題？（Qwen2.5-7B）</th><th class="num">AIME24<br>每題試 1,024 次</th><th class="num">MATH500<br>每題試 128 次</th></tr>
+<tr><td>兩個模型都會</td><td class="num">63.3%</td><td class="num">92.4%</td></tr>
+<tr><td>只有基礎模型會</td><td class="num">13.3%</td><td class="num">3.6%</td></tr>
+<tr class="hl"><td>只有訓練後模型會</td><td class="num">0.0%</td><td class="num">1.0%</td></tr>
+<tr><td>兩個模型都不會</td><td class="num">23.3%</td><td class="num">3.0%</td></tr>
+</table>
+<p class="small">AIME24 是 30 題數學競賽題，MATH500 是 500 題數學題。MATH500 裡只有訓練後模型會的那 1.0% 約 5 題，基礎模型試到 1,024 次後也都解出來了。</p>
+<p style="font-weight:800;color:var(--navy);margin-top:14px">訓練前後對照：試 1 次答對變多，試 256 次能涵蓋的題卻變少</p>
+<p class="small">作者自己控制訓練條件做了一組實驗：他們用一種常見的 RLVR 演算法訓練 Qwen2.5-7B，再看它在訓練題目上的成績。訓練題不是沒看過的考題，所以這組數字只能用來看趨勢，不能拿來猜上線成績。</p>
+<div class="bar-row"><span>基礎模型，試 1 次</span><div class="bar-track"><div class="bar-fill base" style="width:9.9%"></div></div><span class="bar-val">9.9%</span></div>
+<div class="bar-row"><span>訓練後，試 1 次</span><div class="bar-track"><div class="bar-fill" style="width:42.5%"></div></div><span class="bar-val">42.5%</span></div>
+<div class="bar-row"><span>基礎模型，試 256 次</span><div class="bar-track"><div class="bar-fill base" style="width:67.2%"></div></div><span class="bar-val">67.2%</span></div>
+<div class="bar-row"><span>訓練後，試 256 次</span><div class="bar-track"><div class="bar-fill" style="width:64.3%"></div></div><span class="bar-val">64.3%</span></div>
+<p>同樣的對比不只出現在一個模型上。在 Minerva 這組數學題上，論文測試的一個 32B 模型每題試 128 次時，基礎模型能解的題比訓練後模型多約 9 個百分點。在 GSM8K 這組小學數學題裡，論文挑出最難、但還解得出來的 25 題，其中基礎模型有 24 題至少寫出一次正確的推理過程，訓練後模型是 23 題。這表示基礎模型多半真的走通了推理過程，不是只矇對最後答案。</p>
+<p>論文另外用蒸餾做對照：研究者用 DeepSeek-R1 當老師、Qwen2.5-Math-7B 當學生，學生模型試很多次時能解的題明顯多於基礎模型。這表示新路可以被教進來，只是目前的 RLVR 很少自己走出新路。論文這組結果只給曲線、沒有表格數字，所以本頁不報百分比。</p>
+<div class="callout coral"><b>⚠ 試 256 次或 1,024 次的成績，不是產品上線後的成績。</b>研究者讓模型同一題答幾百次，是為了量它的能力邊界到哪裡；產品真的上線時，模型通常只答一次，或答少數幾次再從中挑一個答案。你不能拿試很多次的成績來猜使用者會看到多準，也不能因為基礎模型試很多次贏了，就直接把基礎模型拿去上線。</div>
+</section>
+
+<details id="details"><summary>想自己重跑再看的細節（6 條）</summary>
+<ul>
+<li>評測時，基礎模型和訓練後模型用同一種零範例提示，也就是不先給範例題。抽樣設定是 temperature 0.6、top-p 0.95，這兩個數字控制模型回答時的隨機程度；每次回答最多 16,384 個 token，token 是模型生成文字時切分的小單位。（論文 v5 第 3 節）</li>
+<li>每題實際抽樣的次數依題組而定，常見的是 128、256 或 1,024 次。MATH500、Minerva、GSM8K 用 128 次，AIME24 和 AMC23 用 1,024 次。（論文 v5 附錄）</li>
+<li>作者在數學部分看了 Qwen2.5-7B、14B、32B 和 LLaMA-3.1-8B 等基礎模型，訓練方法包含 SimpleRLZoo、Oat-Zero 和 DAPO；題組包含 GSM8K、MATH500、Minerva、Olympiad、AIME24 和 AMC23。（論文 v5 表 1 與第 3.1 節）</li>
+<li>寫程式部分作者看了 CodeR1-Zero-Qwen2.5-7B 和 DeepCoder-14B，題組包含 LiveCodeBench、HumanEval+ 和 MBPP+；看圖做數學題部分用 Qwen2.5-VL-7B，題組是 MathVista 和 MathVision。（論文 v5 第 3.2、3.3 節）</li>
+<li>作者另外自己訓練了六種常見的 RLVR 演算法來比較：PPO、GRPO、Reinforce++、RLOO、ReMax 和 DAPO。作者的結論是六種演算法差別不大，而且離讓基礎模型能走到的路都穩定被走出來，仍有一段距離。（論文 v5 第 4.3 節）</li>
+<li>官方程式在 GitHub 的 LeapLabTHU/limit-of-RLVR。我沒有查到明確的授權條款說明；要拿去商用或改作前，請先自己確認。（官方 GitHub，查閱於 2026-12-22）</li>
+</ul></details>
+<details id="ledger"><summary>每個數字從哪來（6 條）</summary>
+<ul>
+<li>AIME24 每題試 1,024 次：兩個都會 63.3%、只有基礎模型會 13.3%、只有訓練後模型會 0.0%、兩個都不會 23.3%。MATH500 每題試 128 次，依同樣順序是 92.4%、3.6%、1.0%、3.0%。（論文 v5 表 2）</li>
+<li>MATH500 裡只有訓練後模型會的約 5 題，基礎模型試到 1,024 次後都能解出來。（論文 v5 附錄 C.7）</li>
+<li>Qwen2.5-7B 在訓練題上：基礎模型試 1 次 9.9%、試 256 次 67.2%；用 GRPO 訓練到第 450 步後，試 1 次 42.5%、試 256 次 64.3%。這是訓練題，不是沒看過的考題。（論文 v5 表 4）</li>
+<li>Minerva 題組、32B 模型、每題試 128 次時，基礎模型能解的題比訓練後模型多約 9 個百分點。（論文 v5 第 3.1 節）</li>
+<li>GSM8K 最難但還解得出來的 25 題裡，基礎模型 24 題、訓練後模型 23 題，至少有一次正確的推理過程。（論文 v5 第 3.1 節）</li>
+<li>蒸餾對照用 DeepSeek-R1 教 Qwen2.5-Math-7B，學生模型試很多次時能解的題明顯多於基礎模型。論文只給曲線，本頁不報百分比。（論文 v5 第 4.2 節、圖 7）</li>
+</ul></details>
+
+<footer>論文 <a href="https://arxiv.org/abs/2504.13837v5">arxiv.org/abs/2504.13837v5</a>（v5，2025-11-24；NeurIPS 2025 Oral，初版 2025-04）· 專案頁 <a href="https://limit-of-rlvr.github.io/">limit-of-rlvr.github.io</a> · 官方程式 <a href="https://github.com/LeapLabTHU/limit-of-RLVR">github.com/LeapLabTHU/limit-of-RLVR</a><br>
+這篇論文從 2025 年 4 月的 v1 改到 11 月的 v5，本頁以 v5 的說法「很少帶來根本新的推理方式」為準。標示為「我的判斷」的內容不是作者的說法，圖和互動也都是教學示意。如果你要因此改變訓練方法，請先再看原文，並用自己的題目實測。</footer>
+</div>
+<script>
+(function(){
+function wire(c,cb){c.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){c.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(b.dataset.cond||b.dataset.pred)})})}
+var cond=null,pred=null,reveal=document.getElementById('reveal'),result=document.getElementById('inter-result');
+function en(){reveal.disabled=!(cond&&pred)}
+wire(document.getElementById('cond-choices'),function(v){cond=v;result.className='result';result.innerHTML='';en()});
+wire(document.getElementById('pred-choices'),function(v){pred=v;result.className='result';result.innerHTML='';en()});
+var DATA={
+once:{scene:'scene-once',answer:'care',cls:'warn',title:'⚠ 只能說更穩：只看試 1 次會誤判',body:'如果只改量法，你得到的結論就會不一樣。試 1 次從 9.9% 升到 42.5%，看起來像學到了新能力；可是試 256 次時，訓練後模型是 64.3%，還低於基礎模型的 67.2%。這組是作者自辦的訓練實驗，量的是訓練題，所以只能用來看出兩個成績的方向不同，不能拿來猜上線成績。'},
+distill:{scene:'scene-distill',answer:'use',cls:'good',title:'✓ 能解的題可能變多：新路可以被教進來',body:'如果換成老師教材來教，結果就不一樣。論文用 DeepSeek-R1 當老師、Qwen2.5-Math-7B 當學生，學生模型試很多次時，能解的題明顯多於原本的基礎模型。論文只給曲線、沒有表格數字，所以這裡不報百分比；重點是新路來自老師的教材，不是這次 RLVR 訓練自己探索出來的。'},
+longer:{scene:'scene-longer',answer:'switch',cls:'bad',title:'✕ 換別的方法：訓練久一點不會多出新路',body:'如果只把同樣的訓練拉長，正確路只會變得更粗，其他淡路可能更難走到。論文裡訓練越久，試 1 次的成績越高，試很多次能涵蓋的題卻越少。如果目標是擴大能力邊界，應該考慮老師教材，或改探索方式，也就是讓模型在訓練時多去試一些平常很少走的路。'}};
+reveal.addEventListener('click',function(){var d=DATA[cond];
+['scene-base','scene-once','scene-distill','scene-longer'].forEach(function(id){document.getElementById(id).style.display='none'});
+document.getElementById(d.scene).style.display='';
+result.className='result show '+d.cls;
+result.innerHTML='<h3>'+d.title+'</h3><p>'+(pred===d.answer?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。')+'</p><p>'+d.body+'</p>'});
+})();
+</script></body></html>

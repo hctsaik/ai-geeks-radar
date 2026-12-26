@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFlash 好讀版｜小模型一次猜 16 個字，大模型一次驗完</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}figure.core svg.mob{display:none}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.opp{background:#9db8d2}.bar-fill.warn{background:#d98a76}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result h3{margin:0 0 6px;font-size:17px}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+.igrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.igrid svg{width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+details+details{margin-top:10px}
+@media(max-width:760px){body{font-size:16px;line-height:1.56}.wrap{padding:16px 12px 36px}section{margin:10px 0;padding:12px 14px}
+figure.core{padding:6px;margin:10px 0 4px}figure.core svg.desk{display:none}figure.core svg.mob{display:block;width:94%;margin:0 auto}
+.igrid{grid-template-columns:1fr}.igrid svg{width:74%;margin:0 auto}.bar-row{grid-template-columns:104px 1fr 64px;gap:8px}
+.cards{grid-template-columns:1fr;gap:9px}.card{padding:10px 13px 4px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+p{margin:0 0 7px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ICML 2026 · arXiv:2602.06036v2 · 推論加速</div>
+<h1>小模型一次猜 16 個字，大模型一次驗完：<br>平均快約 4.9 倍，聊天和高併發就沒這麼多</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在跑 Qwen3 這類開源模型，同時處理的請求不多，輸出又長，這篇值得先試，它在數學和程式題上的加速幅度最大。反過來，如果同時進來的請求多到顯示卡忙不過來，或主要在做開放式聊天，先把期待降下來：論文數字在這些情況下只剩大約 2 到 3 倍。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+
+<figure class="core" aria-labelledby="cap">
+
+<svg class="desk" viewBox="0 0 1280 672" role="img" aria-label="核心圖：同一段文字兩種寫法。上排大模型自己逐字寫，十六個字要跑十六輪，時間條最長。下排小模型看大模型的筆記，一次猜十六個字，大模型一次驗完，留下猜對的前六個，第七個猜錯，後面全部丟棄；平均一輪留下約六點五個字，平均速度約四點九倍，時間條依倍率比例縮短。">
+<rect width="1280" height="672" fill="#f7fafd"/>
+<text x="640" y="46" text-anchor="middle" font-size="34" font-weight="800" fill="#173A5E">同一段文字，兩種寫法差在哪</text>
+<text x="640" y="78" text-anchor="middle" font-size="18" fill="#5b6b7a">教學示意重畫，不是論文原圖；句中每個格子代表模型寫字的一個單位（token）</text>
+
+<g><rect x="20" y="94" width="1240" height="196" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="48" y="136" font-size="23" font-weight="800" fill="#173A5E">① 大模型自己逐字寫</text>
+<text x="1232" y="136" text-anchor="end" font-size="19" font-weight="700" fill="#5b6b7a">16 個字，跑 16 輪</text>
+<rect x="96" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="127.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">明</text><text x="127.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">1</text><rect x="166" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="197.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">天</text><text x="197.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">2</text><rect x="236" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="267.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">早</text><text x="267.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">3</text><rect x="306" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="337.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">上</text><text x="337.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">4</text><rect x="376" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="407.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">九</text><text x="407.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">5</text><rect x="446" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="477.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">點</text><text x="477.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">6</text><rect x="516" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="547.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">在</text><text x="547.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">7</text><rect x="586" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="617.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">會</text><text x="617.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">8</text><rect x="656" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="687.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">議</text><text x="687.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">9</text><rect x="726" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="757.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">室</text><text x="757.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">10</text><rect x="796" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="827.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">討</text><text x="827.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">11</text><rect x="866" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="897.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">論</text><text x="897.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">12</text><rect x="936" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="967.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">發</text><text x="967.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">13</text><rect x="1006" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="1037.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">布</text><text x="1037.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">14</text><rect x="1076" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="1107.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">計</text><text x="1107.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">15</text><rect x="1146" y="150" width="62" height="54" rx="9" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="1177.0" y="187" text-anchor="middle" font-size="27" font-weight="700" fill="#24313d">畫</text><text x="1177.0" y="228" text-anchor="middle" font-size="15" fill="#5b6b7a">16</text>
+<text x="48" y="262" font-size="16" fill="#5b6b7a">相對時間</text>
+<rect x="140" y="246" width="1000" height="22" rx="6" fill="#9db8d2"/>
+<text x="1152" y="264" font-size="18" font-weight="800" fill="#5b6b7a">基準 1×</text>
+</g>
+
+<g><rect x="20" y="306" width="1240" height="252" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="48" y="348" font-size="23" font-weight="800" fill="#0e7c6b">② DFlash：小模型一次猜 16 個，大模型一次驗完</text>
+<rect x="880" y="318" width="352" height="40" rx="9" fill="#e8f0f9" stroke="#2f6fb2" stroke-width="2"/>
+<text x="1056" y="345" text-anchor="middle" font-size="18" font-weight="700" fill="#173A5E">猜之前，小模型先看大模型的筆記</text>
+<rect x="96" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="127.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">明</text><rect x="166" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="197.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">天</text><rect x="236" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="267.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">早</text><rect x="306" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="337.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">上</text><rect x="376" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="407.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">九</text><rect x="446" y="368" width="62" height="54" rx="9" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="477.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">點</text><rect x="516" y="368" width="62" height="54" rx="9" fill="#ffffff" stroke="#c2412f" stroke-width="3"/><text x="547.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#c2412f">到</text><rect x="586" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="617.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">會</text><rect x="656" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="687.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">議</text><rect x="726" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="757.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">室</text><rect x="796" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="827.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">討</text><rect x="866" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="897.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">論</text><rect x="936" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="967.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">發</text><rect x="1006" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="1037.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">布</text><rect x="1076" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="1107.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">計</text><rect x="1146" y="368" width="62" height="54" rx="9" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="1177.0" y="405" text-anchor="middle" font-size="27" font-weight="700" fill="#8a9bab">畫</text>
+<text x="306" y="452" text-anchor="middle" font-size="18" font-weight="800" fill="#0e7c6b">✓ 猜對，留下這 6 個</text>
+<text x="547" y="452" text-anchor="middle" font-size="18" font-weight="800" fill="#c2412f">✕ 第 7 個猜錯</text>
+<text x="913" y="452" text-anchor="middle" font-size="18" font-weight="700" fill="#8a9bab">後面整段丟棄，下一輪重猜</text>
+<text x="48" y="512" font-size="16" fill="#5b6b7a">相對時間</text>
+<rect x="140" y="496" width="204" height="22" rx="6" fill="#0e7c6b"/>
+<text x="358" y="514" font-size="19" font-weight="800" fill="#0e7c6b">整體平均約 4.9 倍快</text>
+<text x="1232" y="514" text-anchor="end" font-size="16" fill="#5b6b7a">論文表 1：七種題目平均，條件見決策卡；時間條依倍率比例畫</text>
+<text x="48" y="542" font-size="16" fill="#5b6b7a">這一輪留下 6 個只是示意；論文平均一輪留下約 6.5 個字（同一條件）。</text>
+</g>
+
+<rect x="20" y="574" width="1240" height="68" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="640" y="618" text-anchor="middle" font-size="27" font-weight="800" fill="#173A5E">💡 快不快，看一輪能連續猜對幾個字：下一句越好猜，留下的越多。</text>
+</svg>
+
+<svg class="mob" viewBox="0 0 390 770" role="img" aria-label="核心圖手機版：同一段文字兩種寫法。大模型逐字寫，十六個字跑十六輪；DFlash 小模型看大模型筆記一次猜十六個，大模型一次驗完，留下前六個，第七個猜錯，後面丟棄。平均一輪留下約六點五個字，平均約四點九倍快。">
+<rect width="390" height="770" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="22" font-weight="800" fill="#173A5E">同一段文字，兩種寫法</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，不是論文原圖；一格＝一個 token</text>
+
+<g><rect x="10" y="68" width="370" height="216" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="24" y="98" font-size="18" font-weight="800" fill="#173A5E">① 大模型自己逐字寫</text>
+<text x="366" y="98" text-anchor="end" font-size="15" font-weight="700" fill="#5b6b7a">16 字・16 輪</text>
+<rect x="22" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="41.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">明</text><rect x="66" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="85.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">天</text><rect x="110" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="129.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">早</text><rect x="154" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="173.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">上</text><rect x="198" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="217.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">九</text><rect x="242" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="261.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">點</text><rect x="286" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="305.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">在</text><rect x="330" y="110" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="349.0" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">會</text><rect x="22" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="41.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">議</text><rect x="66" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="85.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">室</text><rect x="110" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="129.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">討</text><rect x="154" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="173.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">論</text><rect x="198" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="217.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">發</text><rect x="242" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="261.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">布</text><rect x="286" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="305.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">計</text><rect x="330" y="160" width="38" height="42" rx="7" fill="#ffffff" stroke="#9db8d2" stroke-width="2"/><text x="349.0" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#24313d">畫</text>
+<text x="24" y="232" font-size="14" fill="#5b6b7a">相對時間</text>
+<rect x="24" y="242" width="300" height="18" rx="5" fill="#9db8d2"/>
+<text x="332" y="257" font-size="15" font-weight="800" fill="#5b6b7a">1×</text>
+</g>
+
+<g><rect x="10" y="298" width="370" height="356" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="24" y="328" font-size="18" font-weight="800" fill="#0e7c6b">② DFlash：一次猜 16 個，一次驗完</text>
+<rect x="24" y="340" width="342" height="34" rx="8" fill="#e8f0f9" stroke="#2f6fb2" stroke-width="2"/>
+<text x="195" y="363" text-anchor="middle" font-size="15.5" font-weight="700" fill="#173A5E">猜之前，小模型先看大模型的筆記</text>
+<rect x="22" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="41.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">明</text><rect x="66" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="85.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">天</text><rect x="110" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="129.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">早</text><rect x="154" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="173.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">上</text><rect x="198" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="217.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">九</text><rect x="242" y="386" width="38" height="42" rx="7" fill="#0e7c6b" stroke="#0e7c6b" stroke-width="2"/><text x="261.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">點</text><rect x="286" y="386" width="38" height="42" rx="7" fill="#ffffff" stroke="#c2412f" stroke-width="3"/><text x="305.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#c2412f">到</text><rect x="330" y="386" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="349.0" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">會</text><rect x="22" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="41.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">議</text><rect x="66" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="85.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">室</text><rect x="110" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="129.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">討</text><rect x="154" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="173.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">論</text><rect x="198" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="217.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">發</text><rect x="242" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="261.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">布</text><rect x="286" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="305.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">計</text><rect x="330" y="436" width="38" height="42" rx="7" fill="#eef2f6" stroke="#c9d9ea" stroke-width="2"/><text x="349.0" y="465" text-anchor="middle" font-size="20" font-weight="700" fill="#8a9bab">畫</text>
+<text x="24" y="506" font-size="15" font-weight="800" fill="#0e7c6b">✓ 留下猜對的前 6 個</text>
+<text x="366" y="506" text-anchor="end" font-size="15" font-weight="800" fill="#c2412f">✕ 第 7 個猜錯</text>
+<text x="24" y="532" font-size="14.5" fill="#5b6b7a">猜錯後面的整段丟棄，下一輪重新猜。</text>
+<text x="24" y="566" font-size="14" fill="#5b6b7a">相對時間（依倍率比例畫）</text>
+<rect x="24" y="576" width="61" height="18" rx="5" fill="#0e7c6b"/>
+<text x="94" y="591" font-size="16" font-weight="800" fill="#0e7c6b">整體平均約 4.9 倍快</text>
+<text x="24" y="620" font-size="13.5" fill="#5b6b7a">論文表 1 七種題目平均，條件見決策卡；</text>
+<text x="24" y="642" font-size="13.5" fill="#5b6b7a">平均一輪留下約 6.5 個字，圖中 6 個是示意。</text>
+</g>
+
+<rect x="10" y="668" width="370" height="86" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="195" y="702" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">💡 快不快，看一輪能連續猜對幾個字。</text>
+<text x="195" y="730" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">下一句越好猜，留下的越多。</text>
+</svg>
+<figcaption id="cap">圖裡的句子只是示意；來自論文的數字是平均一輪留下約 6.5 個字、整體平均約 4.9 倍快，都出自表 1，條件見決策卡。大模型沒有真的在「想下一句」，只是它算到一半的中間結果帶著接下來幾個字的線索，這一頁把這些線索統稱為「筆記」。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">不要讓小模型從零猜：大模型算到一半的中間結果已帶著接下來幾個字的線索，把線索交給小模型一次猜完整段，再由大模型一次驗完。</p>
+<p>大模型寫字是一個字一個字來的，所以很慢。常見的加速法是先讓小模型猜接下來的幾個字，再讓大模型一次檢查整串，猜對的留下，猜錯的地方由大模型接手。最後決定留下哪些字的是大模型，所以小模型猜錯的字不會直接被送出去。這個做法叫推測解碼。</p>
+<p>這篇改的是小模型猜字的方式。以前的小模型也是一個字一個字猜，猜得越長，花的時間越多，所以不敢猜長。這篇一次把一整段全部猜出來，預設是 16 個 token，也就是模型寫字的基本單位，這頁下面簡稱「字」。</p>
+<p>大模型計算到一半的中間結果，其實帶著「接下來大概會寫什麼」的線索。作者把好幾層的線索收集起來，交給小模型的每一層，而不是只在小模型開始計算之前給一次。</p>
+<p>後面多數限制都回到同一件事：一輪能留下幾個字，取決於小模型能連續猜對幾個。下一句越好猜，留下的越多；聊天有很多種講法，很容易在前面就猜錯，後面的字即使猜對也不能留。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>論文比較的對手叫 EAGLE-3，是目前最強的推測解碼方法之一。它還是一個字一個字猜，小模型只能做一層，這類做法的加速大約卡在 2 到 3 倍。每一層都可以想成小模型把猜測再修一次的機會，層數越多修得越準，但也越花時間。另一條路是改用比較大的擴散模型來猜，也就是一次把整段填滿的那種模型；它猜得準，但猜一次很花時間，實際加速大概 3 到 4 倍。</p>
+<p>這篇同時改了兩件事。第一，小模型一次猜一整段，猜 16 個字花的時間跟猜 8 個差不多；省下來的時間可以拿來把小模型做到 5 層，結果猜 16 個字還比 EAGLE-3 猜 8 個快。第二，筆記交給每一層：如果只在最前面給一次，等小模型算到後面幾層，筆記的影響已經很弱；每一層都重新看一次筆記，層數做多才換得到更準的猜測。</p>
+<p>功勞要分清楚：小模型不看筆記、自己從零猜，數學題加速只剩約 2.8 到 3.7 倍。一次猜整段只解決猜得快，猜得準主要靠筆記；如果只給筆記、但還是一個字一個字猜，加速也明顯比兩個做法一起用時差。論文分別拿掉其中一個做法來測，結果都變差，所以兩個做法都要有。</p>
+<div class="callout amber"><b>作者相信三件事：</b>第一，大模型的中間結果裡，真的藏著接下來好幾個字的線索。第二，擴散模型只要猜得夠準、夠快就好，不用自己寫出可以直接用的文字，品質由大模型把關。第三，一次猜的字變多時，花的時間不會跟著明顯變長，所以值得猜長一點、層數做多一點。如果作者相信錯了，失敗的樣子就是一輪留不下幾個字，加速掉回 2 倍上下，還白白花了驗證的計算。</div>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：你的服務落在哪邊</h2>
+<div class="cards">
+<article class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3>
+<p>下面的倍率是在 Qwen3-4B 和 8B 上測的：思考模式關閉，用 Transformers 推論框架跑在 H200 顯示卡上，溫度設為 0，也就是每次都選最有把握的字；比較的基準是大模型自己逐字寫。七種題目平均下來：</p>
+<p class="big">約 4.9 <small>倍（4B 是 4.91 倍，8B 是 4.86 倍）</small></p>
+<p>對手 EAGLE-3 平均只有 1.81 倍和 1.76 倍。差別主要來自一輪能留下幾個字：DFlash 約 6.5 個，EAGLE-3 約 3.0 個。</p>
+<p><b>但聊天題只有 2.75 倍</b>（Qwen3-8B，一輪約 4.2 個字），細節在 03。</p></article>
+<article class="card"><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3>
+<ul>
+<li><b>每個大模型要配一個專屬的小模型</b>。官方有提供現成的小模型；至於你自己微調過的大模型能不能直接配，論文沒有寫。</li>
+<li><b>自己訓練並不便宜</b>。訓練需要約 80 萬筆資料，回答先用大模型生成一遍，再訓練 6 輪；花多少顯示卡時間，論文沒有寫。</li>
+<li><b>要把方法接進推論框架</b>。論文在 SGLang 和 vLLM 這兩個框架上跑過；如果你用的不是這兩個，就要自己把 DFlash 接進去。</li>
+</ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3>
+<ul>
+<li>適合同時處理的請求不多、但每個請求都要等很久的情況，例如本機跑模型、內部工具、少數人用的服務。</li>
+<li>適合輸出很長、內容又有規律的情況，例如數學推理、寫程式、照固定格式生成；這是論文測到加速最大的場景。</li>
+<li>如果你用的大模型有官方提供的小模型，或是溫度設得低，你的條件就比較接近論文測的情況。</li>
+</ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">論文有寫的限制</span></h3>
+<ul>
+<li><b>高併發時先降低期待</b>。同時處理 32 個請求時，加速會掉到約 2.2 到 2.9 倍（條件見 03），因為顯示卡忙不過來時，驗證猜錯的字同樣要占用計算。</li>
+<li><b>以開放式聊天為主的服務不適合</b>。聊天的下一句有很多種講法，一輪留不下幾個字，聊天題的加速只有約 2.8 倍。</li>
+<li><b>上下文很長時效果會變差</b>。小模型訓練時只看過約四千字以內的上下文，輸入長很多時會猜得越來越差，需要用長文資料補訓。</li>
+<li><b>瓶頸在讀題目時幫不上忙</b>。如果輸入很長、輸出很短，時間主要花在讀輸入，而 DFlash 加速的是寫字的那一段。</li>
+</ul></article>
+</div>
+<p class="decision-line"><b>請對照自己的服務（我的判斷）：</b>如果同時處理的請求不多，輸出又長又有規律，就值得往下看；如果要同時處理很多請求，或是以聊天為主，請先看 03 的高併發數字，再決定要不要試。</p>
+</section>
+
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>只改一個條件，加速會變成多少？先選你的預測，再揭曉結果。</p>
+<div class="igrid"><div>
+<fieldset><legend>第一步：改哪一個條件？</legend><div class="choices" id="cond-choices">
+<button type="button" class="choice" data-cond="math" aria-pressed="false">換成數學推導</button>
+<button type="button" class="choice" data-cond="chat" aria-pressed="false">換成開放式聊天</button>
+<button type="button" class="choice" data-cond="longin" aria-pressed="false">輸入很長、輸出很短</button></div></fieldset>
+<fieldset><legend>第二步：你預測加速幅度會變成多少？</legend><div class="choices" id="pred-choices">
+<button type="button" class="choice" data-pred="fast" aria-pressed="false">✓ 還是很快</button>
+<button type="button" class="choice" data-pred="slow" aria-pressed="false">⚠ 變慢，但仍有用</button>
+<button type="button" class="choice" data-pred="none" aria-pressed="false">✕ 幾乎幫不上忙</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="inter-result" role="status" aria-live="polite"></div></div>
+<svg viewBox="0 0 520 400" role="img" aria-label="互動示意圖：依所選條件顯示數學推導、開放式聊天或長輸入短輸出" id="inter-svg">
+<rect width="520" height="400" fill="#fbfdff"/>
+<g id="scene-base">
+<rect x="60" y="70" width="400" height="120" rx="14" fill="#e8f0f9" stroke="#2f6fb2" stroke-width="2"/>
+<text x="260" y="118" text-anchor="middle" font-size="24" font-weight="800" fill="#173A5E">明天早上九點在會議室</text>
+<text x="260" y="154" text-anchor="middle" font-size="24" font-weight="800" fill="#173A5E">討論發布計畫。</text>
+<text x="260" y="238" text-anchor="middle" font-size="17" fill="#5b6b7a">先選一個條件，再選你的預測，</text>
+<text x="260" y="264" text-anchor="middle" font-size="17" fill="#5b6b7a">最後按「揭曉結果」。</text></g>
+<g id="scene-math" style="display:none">
+<rect x="60" y="56" width="400" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="260" y="108" text-anchor="middle" font-size="26" font-weight="800" fill="#173A5E">x² − 5x + 6 = 0</text>
+<text x="260" y="148" text-anchor="middle" font-size="22" fill="#24313d">→ (x − 2)(x − 3) = 0</text>
+<text x="260" y="184" text-anchor="middle" font-size="22" fill="#24313d">→ x = 2 或 x = 3</text>
+<rect x="110" y="232" width="300" height="44" rx="10" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="260" y="261" text-anchor="middle" font-size="19" font-weight="800" fill="#0e7c6b">✓ 一輪留下約 7.9 個字</text>
+<text x="260" y="312" text-anchor="middle" font-size="16" fill="#5b6b7a">數學題 MATH-500，Qwen3-8B，論文表 1</text></g>
+<g id="scene-chat" style="display:none">
+<rect x="60" y="50" width="300" height="64" rx="16" fill="#e8f0f9" stroke="#2f6fb2" stroke-width="2"/>
+<text x="84" y="90" font-size="20" fill="#24313d">週末有什麼好玩的嗎？</text>
+<rect x="160" y="134" width="300" height="64" rx="16" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="184" y="174" font-size="20" fill="#24313d">可以去爬山，也可以……</text>
+<text x="260" y="232" text-anchor="middle" font-size="17" fill="#5b6b7a">下一句有很多種講法，很難連續猜對</text>
+<rect x="110" y="252" width="300" height="44" rx="10" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="260" y="281" text-anchor="middle" font-size="19" font-weight="800" fill="#9a6a00">⚠ 一輪只留下約 4.2 個字</text>
+<text x="260" y="332" text-anchor="middle" font-size="16" fill="#5b6b7a">聊天題 MT-Bench，Qwen3-8B，論文表 1</text></g>
+<g id="scene-longin" style="display:none">
+<rect x="70" y="46" width="240" height="220" rx="10" fill="#eef2f6" stroke="#9db8d2" stroke-width="2"/>
+<g stroke="#9db8d2" stroke-width="6" stroke-linecap="round">
+<line x1="96" y1="84" x2="284" y2="84"/><line x1="96" y1="114" x2="284" y2="114"/><line x1="96" y1="144" x2="284" y2="144"/>
+<line x1="96" y1="174" x2="284" y2="174"/><line x1="96" y1="204" x2="284" y2="204"/><line x1="96" y1="234" x2="220" y2="234"/></g>
+<text x="190" y="296" text-anchor="middle" font-size="17" font-weight="700" fill="#5b6b7a">很長的輸入文件</text>
+<line x1="326" y1="156" x2="368" y2="156" stroke="#2f6fb2" stroke-width="7"/>
+<polygon points="368,142 392,156 368,170" fill="#2f6fb2"/>
+<rect x="398" y="128" width="72" height="56" rx="10" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="434" y="164" text-anchor="middle" font-size="20" font-weight="800" fill="#c2412f">好。</text>
+<text x="434" y="296" text-anchor="middle" font-size="17" font-weight="700" fill="#c2412f">短輸出</text>
+<rect x="110" y="318" width="300" height="44" rx="10" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="260" y="347" text-anchor="middle" font-size="19" font-weight="800" fill="#c2412f">✕ 慢的是讀題目，不是寫字</text></g>
+<text x="260" y="390" text-anchor="middle" font-size="14" fill="#5b6b7a">教學示意，不是模型實測輸出</text></svg>
+</div></section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這一節的數字，是用來檢查作者相信的事情到底站不站得住腳：大模型的筆記，真的能讓小模型連續猜對很多字嗎？</p>
+<p>下圖是 Qwen3-8B 在決策卡①同樣條件下的結果。橫條從 0 開始，越長代表加速倍率越高；EAGLE-3 是在同樣條件下跑的對手方法。</p>
+<div class="bar-row"><span>數學題</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">6.08 倍</span></div>
+<div class="bar-row"><span>七種題目平均</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">4.86 倍</span></div>
+<div class="bar-row"><span>聊天題</span><div class="bar-track"><div class="bar-fill warn" style="width:45%"></div></div><span class="bar-val">2.75 倍</span></div>
+<div class="bar-row"><span>EAGLE-3 平均</span><div class="bar-track"><div class="bar-fill opp" style="width:29%"></div></div><span class="bar-val">1.76 倍</span></div>
+<p>數學題一輪留下約 7.9 個字，聊天題只剩約 4.2 個；你的場景比較像哪一種，就用那一條數字來估計。</p>
+<p>換到實際上線在用的框架之後，同時處理的請求越多，加速越低。在 SGLang、B200、Qwen3-8B 上，同時處理 1 個請求時數學題加速 5.1 倍，32 個時只剩 2.8 倍；程式題從 4.2 倍掉到 2.4 倍。這組數字跟上圖不能直接比，因為顯示卡和框架都不同。</p>
+<p>這裡有一件不公平的地方要提醒：EAGLE-3 用現成的小模型，DFlash 用了約 80 萬筆資料訓練，差距有多少來自資料比較多，論文沒有分開算。在訓練資料相同的對照裡（LLaMA-3.1-8B），DFlash 還是贏，但加速只有約 1.4 到 2.8 倍。這些數字都來自作者自己的測試，論文沒有報告把同一個測試重跑幾次，數字會差多少。</p>
+<p>換到你的資料之後一輪還能不能留下這麼多字，論文沒有證明，只能自己測。測的時候看一輪平均留下幾個字，比看倍率更能預測換場景後剩多少加速。</p>
+<div class="callout coral"><b>⚠ 請把這組數字分開看：6 倍是單一題型的最高值，不是你可以預期的數字。</b>摘要裡的「超過 6 倍」來自數學題 MATH-500（4B 是 6.09 倍、8B 是 6.08 倍），條件和決策卡①相同，論文沒有寫同時處理幾個請求。平均約 4.9 倍，聊天題約 2.8 倍，高併發時還會再往下掉；拿 6 倍來估成本就會估錯。</div>
+</section>
+
+<details id="details"><summary>想自己跑再看的細節（6 條）</summary>
+<ul>
+<li>小模型預設 5 層，Qwen3-Coder 用 8 層；一次猜 16 個字，LLaMA-3.1 用 10 個。論文試過 3 層和 8 層：8 層猜得更準，但猜一次花的時間變長，整體加速反而輸給 5 層。</li>
+<li>大模型的筆記取自 5 層，從第 2 層到倒數第 3 層平均挑。如果只取 3 層，一輪留下的字數和加速倍率都會下降。如果訓練時先把筆記存下來，取的層數越多，要存的資料量就越大。</li>
+<li>小模型跟大模型共用同一套字彙表和最後的輸出層，也就是模型認字和選字的部分；這兩部分在訓練時不會被更動，只訓練中間那 5 層。換句話說，它比較像大模型的外掛，不是一個獨立的模型。</li>
+<li>訓練時特別要求開頭幾個字要猜對，因為開頭一旦猜錯，後面的字即使猜對也不能留。訓練資料約 80 萬筆，回答先用大模型生成，訓練 6 輪，最長序列 3072 個字，Qwen3-Coder 是 4096 個字。</li>
+<li>實際使用時可以把猜的長度縮短。用一次猜 16 個字來訓練的小模型，實際只猜 8 個，效果接近專門用 8 個字訓練的小模型；反過來則不行。這對高併發的情況有用，因為忙的時候猜短一點，驗證要花的計算比較少。不過論文說，自動調整猜測長度還沒有做，是未來的工作。</li>
+<li>長上下文需要另外適應。小模型是用大約四千個字的長度來訓練的，輸入超過這個長度之後，一輪留下的字數會往下掉。論文用約 1600 筆長文資料補訓 3 輪，在 Qwen3.5-27B 上把一萬六千個字長度的表現拉回來；不過這只測了這一個模型。</li>
+</ul></details>
+<details id="ledger"><summary>每個數字從哪來（7 條）</summary>
+<ul>
+<li>Qwen3-4B 和 8B、溫度 0、思考模式關閉、最多生成 2048 個字、H200、Transformers 框架：DFlash 七種題目平均加速 4.91 倍和 4.86 倍，一輪留下約 6.54 個和 6.49 個字；EAGLE-3 平均 1.81 倍和 1.76 倍，一輪約 3.05 個和 2.96 個字。同時跑幾個請求，論文沒有寫。（論文 v2 表 1）</li>
+<li>同樣條件下，數學題 MATH-500 是 6.09 倍和 6.08 倍，聊天題 MT-Bench 是 2.85 倍和 2.75 倍。溫度提高到 1 時，平均加速剩下 4.24 倍和 4.03 倍。（論文 v2 表 1）</li>
+<li>開啟思考模式時，Qwen3-4B 和 8B 在三種推理題上加速約 3.6 到 4.6 倍，看溫度和題目而定。（論文 v2 表 2）</li>
+<li>SGLang 框架、B200 顯示卡、Qwen3-8B：同時 1 個請求時數學題 5.1 倍、程式題 4.2 倍；同時 32 個請求時剩 2.8 倍和 2.4 倍。（論文 v2 表 3）</li>
+<li>小模型不看大模型筆記時，數學題加速約 2.8 到 3.7 倍，溫度為 0。如果筆記只在小模型開始計算之前給一次、不在每一層都給，一輪留下的字數在三種題目上都比較少。（論文 v2 附錄表 10、表 9）</li>
+<li>LLaMA-3.1-8B、用跟 EAGLE-3 相同的訓練資料、SGLang、B200：DFlash 加速約 1.4 到 2.8 倍，看題目和併發而定，還是贏過 EAGLE-3，但框架設定跟其他組不同。（論文 v2 表 5）</li>
+<li>論文沒有寫的：小模型本身的參數量和記憶體、訓練花了多少顯示卡時間、表 1 同時跑幾個請求、重跑幾次數字會差多少、短輸出和長輸入時的加速。</li>
+</ul></details>
+
+<footer>論文：<a href="https://arxiv.org/abs/2602.06036">arxiv.org/abs/2602.06036</a>（Chen、Liang、Liu；v2，2026-05-28，ICML 2026 camera-ready，初版 2026-02-05）· 官方程式：<a href="https://github.com/z-lab/dflash">github.com/z-lab/dflash</a>（MIT，查閱日 2026-12-22）。官方程式裡已經有 DFlash 2 和更多模型，但那些不是這篇論文測過的版本，不要把兩者的數字混在一起看。<br>
+「我的判斷」不是作者的說法，圖和互動都是教學示意；上線前請看原文，並用自己的題目和併發量實測。</footer>
+</div>
+<script>
+(function(){
+function wire(c,cb){c.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){c.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(b.dataset.cond||b.dataset.pred)})})}
+var cond=null,pred=null,reveal=document.getElementById('reveal'),result=document.getElementById('inter-result');
+function en(){reveal.disabled=!(cond&&pred)}
+wire(document.getElementById('cond-choices'),function(v){cond=v;result.className='result';result.innerHTML='';en()});
+wire(document.getElementById('pred-choices'),function(v){pred=v;result.className='result';result.innerHTML='';en()});
+var DATA={
+math:{scene:'scene-math',answer:'fast',cls:'good',title:'✓ 還是很快：數學推導是它最擅長的場景',
+body:'只把題型換成數學推導，加速幅度就變得更大。數學推導的下一步通常被前面的步驟決定了，小模型很容易連續猜對，一輪平均留下約 7.9 個字，在 Qwen3-8B 上加速 6.08 倍（論文表 1，溫度 0、思考模式關閉）。這也是摘要「超過 6 倍」的來源，但它只代表數學題，不代表你的全部流量。'},
+chat:{scene:'scene-chat',answer:'slow',cls:'warn',title:'⚠ 變慢，但仍有用：聊天題只剩約 2.75 倍',
+body:'只把題型換成開放式聊天，優勢就明顯變小。聊天的下一句有很多種講法，小模型很容易在前面就猜錯，後面的字即使猜對也不能留，一輪平均只留下約 4.2 個字，在 Qwen3-8B 上加速 2.75 倍（論文表 1，同樣條件）。它還是比沒有加速快，但不要用數學題的數字去估計聊天服務的成本。'},
+longin:{scene:'scene-longin',answer:'none',cls:'bad',title:'✕ 幾乎幫不上忙：慢的是讀題目，不是寫字',
+body:'只把輸入拉長、輸出縮短，結論就完全不同了。DFlash 加速的是寫字的那一段；如果你的時間主要花在讀很長的輸入，輸出又只有短短幾個字，能省下的時間本來就很少，論文也沒有測短輸出的情況。這種場景要先處理讀題目的成本，換成推測解碼的幫助有限。'}};
+reveal.addEventListener('click',function(){var d=DATA[cond];
+['scene-base','scene-math','scene-chat','scene-longin'].forEach(function(id){document.getElementById(id).style.display='none'});
+document.getElementById(d.scene).style.display='';
+result.className='result show '+d.cls;
+result.innerHTML='<h3>'+d.title+'</h3><p>'+(pred===d.answer?'你預測對了。':'你的預測和結果不同，差別就出在剛才改的那一個條件上。')+'</p><p>'+d.body+'</p>'});
+})();
+</script></body></html>

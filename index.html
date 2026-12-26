@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Geeks 雷達總覽</title>
+<style>
+body{font-family:-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#f6f8fb;color:#173a5e}
+header{padding:20px 16px 8px;max-width:880px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}.sub{color:#5a6b7d;font-size:14px}
+.controls{position:sticky;top:0;background:#f6f8fb;padding:10px 16px;max-width:880px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+input,select{padding:8px;border:1px solid #c9d4e2;border-radius:8px;font-size:15px;background:#fff}
+input{flex:1;min-width:160px}
+main{max-width:880px;margin:auto;padding:4px 16px 40px}
+.card{background:#fff;border:1px solid #dde5ef;border-radius:12px;padding:12px 14px;margin:10px 0}
+.title{font-weight:700;font-size:16px;line-height:1.45}
+.title a{color:#173a5e}
+.meta{color:#5a6b7d;font-size:13px;margin:6px 0}
+.tag{display:inline-block;border:1px solid #9db8d6;color:#173a5e;border-radius:999px;padding:1px 8px;font-size:12px;margin-right:6px}
+.tag.solid{background:#173a5e;color:#fff}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.links a,.links span{font-size:14px;padding:5px 12px;border-radius:8px;text-decoration:none}
+.links a{background:#e8f0fa;color:#173a5e;font-weight:600}
+.links span{color:#93a3b5;background:#f0f3f7}
+</style></head><body>
+<header><h1>AI Geeks 雷達總覽</h1>
+<div class="sub" id="progress">載入中…</div>
+<div class="sub">506 列依分享日期由新到舊，預設隱藏無原文連結的討論洞見 48 列。標題可點開原文；完整好讀版與投影片逐篇補完中。</div>
+<div class="sub">重要度 0–100：引用 40＋發表場域 30＋社群熱度 20＋上升速度 10。無可查指標的列以同主分類中位數估算，標「估」。</div></header>
+<div class="controls">
+<input id="q" type="search" placeholder="搜尋標題或來源…">
+<select id="cat"><option value="">全部主分類</option></select>
+<select id="src"><option value="">全部來源</option></select>
+<label style="font-size:14px"><input type="checkbox" id="showNoLink"> 顯示無連結（48）</label>
+<select id="sort"><option value="date">日期新→舊</option><option value="imp">重要度高→低</option></select>
+<select id="st"><option value="">全部狀態</option><option value="done">已完成好讀版</option><option value="todo">待補</option></select>
+</div>
+<div class="sub" id="count" style="max-width:880px;margin:auto;padding:0 16px"></div>
+<main id="list"></main>
+<script>
+let items=[];
+function sourceLabel(it){
+  if(!it.url) return "討論洞見";
+  const u=it.url.toLowerCase();
+  if(u.includes("youtube.com")||u.includes("youtu.be")) return "YouTube";
+  if(u.includes("arxiv.org")) return "arXiv";
+  if(u.includes("github.io")) return "專案頁";
+  if(u.includes("github.com")) return "GitHub";
+  if(u.includes("huggingface.co")) return "Hugging Face";
+  if(u.includes("x.com")||u.includes("twitter.com")) return "X";
+  if(u.includes("linkedin.com")) return "LinkedIn";
+  if(u.includes("medium.com")) return "Medium";
+  if(u.includes("openreview.net")) return "OpenReview";
+  if(u.includes("anthropic.com")) return "Anthropic";
+  if(u.includes("openai.com")) return "OpenAI";
+  if(u.includes("nvidia.com")) return "NVIDIA";
+  if(u.includes("research.google")) return "Google Research";
+  try{return new URL(it.url).hostname.replace(/^www\./,"")}catch(e){return "連結"}
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const q=document.getElementById("q").value.toLowerCase();
+  const cat=document.getElementById("cat").value, src=document.getElementById("src").value, st=document.getElementById("st").value;
+  const showNoLink=document.getElementById("showNoLink").checked||src==="討論洞見";
+  let rows=items.filter(it=>{
+    const s=sourceLabel(it);
+    if(!it.url&&!showNoLink)return false;
+    if(cat&&it.category!==cat)return false;
+    if(src&&s!==src)return false;
+    if(st==="done"&&!it.briefing)return false;
+    if(st==="todo"&&it.briefing)return false;
+    if(q&&!(it.title.toLowerCase().includes(q)||s.toLowerCase().includes(q)))return false;
+    return true;
+  });
+  if(document.getElementById("sort").value==="imp")rows=[...rows].sort((a,b)=>(b.importance??-1)-(a.importance??-1));
+  document.getElementById("count").textContent=`符合 ${rows.length} 列`+(showNoLink?"":"（無連結的討論洞見預設隱藏）");
+  document.getElementById("list").innerHTML=rows.map(it=>{
+    const s=it.venue_label||sourceLabel(it);
+    const imp=it.importance!=null?`<span class="tag solid">重要度 ${it.importance}${it.importance_estimated?" 估":""}</span>`:"";
+    const title=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)} ↗</a>`:esc(it.title);
+    const orig=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>`:`<span>無原文連結</span>`;
+    const brief=it.briefing?`<a href="${esc(it.briefing)}">完整好讀版</a>`:`<span>好讀版・待補</span>`;
+    const slides=it.slides?`<a href="${esc(it.slides)}" target="_blank" rel="noopener">投影片 ↗</a>`:`<span>投影片・待補</span>`;
+    return `<div class="card"><div class="title">${title}</div>
+    <div class="meta"><span class="tag${s==="討論洞見"?"":" solid"}">${esc(s)}</span>${esc(it.category)}・${esc(it.date)} ${imp}</div>
+    <div class="links">${orig}${brief}${slides}</div></div>`;
+  }).join("")||"<p>沒有符合的列。</p>";
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  items=d;
+  const done=items.filter(i=>i.briefing).length, sl=items.filter(i=>i.slides).length;
+  document.getElementById("progress").textContent=`共 ${items.length} 列・好讀版完成 ${done}・投影片完成 ${sl}・待補 ${items.length-done}`;
+  const cats=[...new Set(items.map(i=>i.category))];
+  document.getElementById("cat").innerHTML='<option value="">全部主分類</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  const srcs=[...new Set(items.map(sourceLabel))].sort();
+  document.getElementById("src").innerHTML='<option value="">全部來源</option>'+srcs.map(c=>`<option>${esc(c)}</option>`).join("");
+  render();
+});
+["q","cat","src","st","sort","showNoLink"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+</script></body></html>

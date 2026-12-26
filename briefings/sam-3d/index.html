@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAM 3D 教學最終版｜一張照片加圈選，就能補出整張椅子；但背面是想像的，不是量到的</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.goal{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}figure.core svg.mob{display:none}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+.igrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.igrid svg{width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}
+figure.core{padding:6px}figure.core svg.desk{display:none}figure.core svg.mob{display:block}
+.grid2,.igrid{grid-template-columns:1fr}.bar-row{grid-template-columns:104px 1fr 64px;gap:8px}
+table{font-size:14.5px}th,td{padding:7px 6px}}
+
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.gate .pass{background:#e6f4f0;border:1px solid #bfe0d7;border-radius:12px;padding:12px 16px}
+.gate .stop{background:#fdeeea;border:1px solid #f3c4ba;border-radius:12px;padding:12px 16px}
+.gate h3{margin:0 0 6px;font-size:16px}.gate .pass h3{color:var(--teal)}.gate .stop h3{color:var(--coral)}
+ol.steps{margin:6px 0;padding-left:1.4em}ol.steps li{margin:7px 0}
+details+details{margin-top:10px}
+.cards3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:10px 0}
+.card.judge1{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.judge2{background:#fdf3d7;border-top:3px solid #d9a92c}
+.card.judge3{background:#e8f0f9;border-top:3px solid var(--blue)}
+.oneline{background:#eef4fb;border:1px solid var(--line);border-radius:10px;padding:11px 15px;margin:12px 0}
+table.fail td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+@media(max-width:760px){.cards,.gate,.cards3{grid-template-columns:1fr}table.fail td:first-child{white-space:normal}nav.toc{margin:10px -12px 0;padding:8px 12px}section{margin:12px 0;padding:14px 14px}figure.core{margin:10px 0 4px}.card{padding:12px 14px 6px}fieldset{padding:10px 12px;margin:8px 0}.goal{margin:10px 0;padding:10px 14px}}
+@media(max-width:760px){body{line-height:1.58}section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}.card{padding:11px 13px 5px}.cards{gap:10px}.cards3{gap:8px;margin:8px 0}.cards3 .card p{margin:0 0 6px}table.fail{font-size:13.5px}table.fail th,table.fail td{padding:6px 5px}.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}.igrid svg{width:88%;margin:0 auto}.callout{padding:10px 13px;margin:8px 0}.oneline{padding:9px 12px;margin:9px 0}.gate{gap:9px;margin-top:9px}.gate .pass,.gate .stop{padding:10px 13px}details{padding:10px 13px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">SAM 3D OBJECTS · 教學最終版 · CVPR 2026 · arXiv:2511.16624v2</div>
+<h1>一張照片加圈選，就能補出整張椅子；<br>但背面是想像的，不是量到的</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的用途只是<strong>預覽、展示或做原型，而且看起來合理就足夠</strong>，就值得先試官方示範；當物體被其他東西擋住、背景又雜亂時尤其如此。反過來，如果你需要<strong>準確尺寸，或不能接受背面被猜錯</strong>，就先不要只靠它產生結果，因為照片沒拍到的地方，它只能想像。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+
+<figure class="core" aria-labelledby="cap">
+<!-- ===== DESKTOP CORE ===== -->
+<svg class="desk" viewBox="0 0 1280 820" role="img" aria-label="核心圖：左邊客廳照片中木椅被桌子擋住一半並被圈選，紅框標沒拍到的椅腳；接著方法段，物體特寫加整張照片先定粗形狀與位置；中間同一椅子正面與背面並排共用量尺，正面青綠標照片確認面，背面是同一椅子的背面形狀、琥珀斜紋與虛線標想像補出，虛線椅腳放大框以紅虛線連回原圖紅框；右邊判讀依據：對照原圖、多做幾次看背面差異，再分可用與別用。">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdf3d7"/><rect width="4" height="9" fill="#e8c56a"/></pattern>
+<!-- 正面椅 0..200 x 0..300 -->
+<g id="front">
+<rect x="30" y="8" width="15" height="180" rx="6" fill="#8a5a33"/><rect x="155" y="8" width="15" height="180" rx="6" fill="#8a5a33"/>
+<path d="M30 22 Q100 2 170 22 L170 44 Q100 26 30 44Z" fill="#a9713f"/>
+<rect x="30" y="68" width="140" height="19" rx="8" fill="#a9713f"/><rect x="30" y="108" width="140" height="19" rx="8" fill="#a9713f"/>
+<polygon points="16,188 184,188 198,220 2,220" fill="#c08a4e"/><polygon points="2,220 198,220 198,234 2,234" fill="#a9713f"/>
+<rect x="24" y="234" width="14" height="64" fill="#8a5a33"/><rect x="162" y="234" width="14" height="64" fill="#8a5a33"/>
+<rect x="24" y="268" width="152" height="9" fill="#7c4f2a"/>
+<rect x="8" y="0" width="184" height="300" fill="none" stroke="#0e7c6b" stroke-width="3" rx="10"/>
+</g>
+<!-- 背面椅：實際背面形狀，斜紋+虛線 -->
+<g id="back">
+<rect x="30" y="8" width="15" height="180" rx="6" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="155" y="8" width="15" height="180" rx="6" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M30 22 Q100 2 170 22 L170 44 Q100 26 30 44Z" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="30" y="68" width="140" height="19" rx="8" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="30" y="108" width="140" height="19" rx="8" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<!-- 椅面背面：只見薄邊與底面 -->
+<polygon points="16,188 184,188 192,206 8,206" fill="url(#hatch)" stroke="#d9a92c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="34" y="206" width="132" height="14" fill="#e8c56a" opacity=".55"/>
+<!-- 後腳（被擋，虛線補齊）與前腳透視虛線 -->
+<rect x="24" y="220" width="14" height="78" fill="none" stroke="#9a6a00" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="162" y="220" width="14" height="78" fill="none" stroke="#9a6a00" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="31" y1="272" x2="169" y2="272" stroke="#9a6a00" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="100" y="160" text-anchor="middle" font-size="34" font-weight="800" fill="#9a6a00">?</text>
+</g>
+<!-- 照片裡的椅子 3/4 -->
+<g id="photochair">
+<rect x="52" y="18" width="13" height="118" rx="5" fill="#8a5a33"/><rect x="138" y="18" width="13" height="118" rx="5" fill="#8a5a33"/>
+<path d="M52 30 Q101 14 151 30 L151 47 Q101 33 52 47Z" fill="#a9713f"/><rect x="52" y="62" width="99" height="16" rx="7" fill="#a9713f"/><rect x="52" y="94" width="99" height="16" rx="7" fill="#a9713f"/>
+<polygon points="40,136 163,136 184,168 62,168" fill="#c08a4e"/><polygon points="62,168 184,168 184,180 62,180" fill="#a9713f"/>
+<rect x="66" y="180" width="12" height="62" fill="#8a5a33"/><rect x="164" y="180" width="12" height="62" fill="#8a5a33"/>
+</g>
+<clipPath id="zoomclip"><circle cx="0" cy="0" r="52"/></clipPath>
+</defs>
+<rect width="1280" height="820" fill="#f7fafd"/>
+<text x="640" y="46" text-anchor="middle" font-size="34" font-weight="800" fill="#173A5E">同一張椅子：正面能確認，背面只能想像</text>
+<text x="640" y="78" text-anchor="middle" font-size="18" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+
+<!-- ① 照片＋圈選 -->
+<g><rect x="20" y="96" width="252" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="146" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">① 日常照片＋圈選</text>
+<rect x="38" y="148" width="216" height="322" fill="#e9eef4"/><rect x="38" y="392" width="216" height="78" fill="#d8c3a5"/>
+<rect x="52" y="164" width="56" height="76" fill="#cfe3f5" stroke="#9db8d2" stroke-width="3"/>
+<circle cx="228" cy="184" r="18" fill="#b7d3c0"/><rect x="220" y="200" width="16" height="28" fill="#a9713f"/>
+<use href="#photochair" transform="translate(62,176) scale(0.94)"/>
+<polygon points="164,352 254,352 254,386 176,386" fill="#6b4a2f"/>
+<rect x="180" y="386" width="12" height="76" fill="#54381f"/><rect x="236" y="386" width="12" height="76" fill="#54381f"/>
+<rect x="104" y="190" width="152" height="252" fill="none" stroke="#0e7c6b" stroke-width="4" stroke-dasharray="10 7" rx="10"/>
+<rect x="128" y="310" width="150" height="32" rx="8" fill="#fdf3d7" stroke="#e8c56a" stroke-width="2"/>
+<text x="203" y="332" text-anchor="middle" font-size="16" font-weight="700" fill="#9a6a00">⚠ 被桌子擋住一半</text>
+<rect x="196" y="376" width="62" height="62" fill="none" stroke="#c2412f" stroke-width="3.5"/>
+<text x="146" y="504" text-anchor="middle" font-size="17.5" fill="#24313d">你圈出要做哪個物體（mask）</text>
+<text x="146" y="534" text-anchor="middle" font-size="15.5" fill="#c2412f" font-weight="700">紅框＝沒拍到的椅腳</text>
+<text x="146" y="576" text-anchor="middle" font-size="15.5" fill="#5b6b7a">背面與被擋處，</text>
+<text x="146" y="600" text-anchor="middle" font-size="15.5" fill="#5b6b7a">照片裡沒有證據</text>
+</g>
+<line x1="276" y1="388" x2="300" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ② 方法段（B）：特寫＋全圖 → 粗形狀與位置 -->
+<g><rect x="308" y="96" width="196" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="406" y="128" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">② 先定粗形狀</text>
+<text x="406" y="154" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">與位置</text>
+<rect x="330" y="170" width="152" height="128" rx="10" fill="#e9eef4" stroke="#0e7c6b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<use href="#photochair" transform="translate(362,182) scale(0.46)"/>
+<text x="406" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#0e7c6b">物體特寫</text>
+<text x="406" y="346" text-anchor="middle" font-size="15" fill="#5b6b7a">看細節</text>
+<text x="406" y="382" text-anchor="middle" font-size="26" font-weight="800" fill="#2f6fb2">＋</text>
+<rect x="330" y="394" width="152" height="104" rx="10" fill="#e9eef4" stroke="#2f6fb2" stroke-width="2.5"/>
+<rect x="330" y="462" width="152" height="36" fill="#d8c3a5"/>
+<use href="#photochair" transform="translate(372,404) scale(0.34)"/>
+<polygon points="430,452 482,452 482,466 436,466" fill="#6b4a2f"/>
+<text x="406" y="522" text-anchor="middle" font-size="17" font-weight="800" fill="#2f6fb2">整張照片</text>
+<text x="406" y="546" text-anchor="middle" font-size="15" fill="#5b6b7a">認身分與位置</text>
+<line x1="406" y1="556" x2="406" y2="580" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="406" y="612" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">→ 粗形狀與位置</text>
+<text x="406" y="640" text-anchor="middle" font-size="14.5" fill="#5b6b7a">再補細節與顏色</text>
+</g>
+<line x1="508" y1="388" x2="532" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ③ 正背面並排 -->
+<g><rect x="540" y="96" width="464" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="772" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">③ 同一椅子，正面與背面並排</text>
+<text x="772" y="158" text-anchor="middle" font-size="15" fill="#5b6b7a">共用量尺對齊：椅背頂／椅面／地面</text>
+<line x1="566" y1="176" x2="978" y2="176" stroke="#9db8d2" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="566" y1="358" x2="978" y2="358" stroke="#9db8d2" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="566" y1="460" x2="978" y2="460" stroke="#173A5E" stroke-width="3"/>
+<use href="#front" transform="translate(578,176) scale(0.95)"/>
+<use href="#back" transform="translate(800,176) scale(0.95)"/>
+<rect x="578" y="476" width="190" height="38" rx="9" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="673" y="501" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0e7c6b">✓ 正面：照片確認面</text>
+<rect x="800" y="476" width="190" height="38" rx="9" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="895" y="501" text-anchor="middle" font-size="17.5" font-weight="800" fill="#9a6a00">⚠ 背面：想像補出</text>
+<text x="680" y="550" text-anchor="middle" font-size="16" fill="#24313d">實心＝看得到 · 斜紋虛線＝猜的</text>
+<text x="680" y="578" text-anchor="middle" font-size="15" fill="#5b6b7a">背面是同一椅子的背面，橫檔對齊正面</text>
+<g transform="translate(934,598)"><circle r="48" fill="#fff" stroke="#c2412f" stroke-width="3.5"/>
+<g clip-path="url(#zoomclip)"><rect x="-54" y="-54" width="108" height="108" fill="#fdf8e8"/>
+<rect x="-32" y="-54" width="22" height="108" fill="none" stroke="#9a6a00" stroke-width="5" stroke-dasharray="12 9"/>
+<rect x="12" y="-54" width="22" height="108" fill="none" stroke="#9a6a00" stroke-width="5" stroke-dasharray="12 9"/></g>
+<text y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c2412f">放大：虛線椅腳</text></g>
+<path d="M227 438 L227 652 L882 652 L900 622" fill="none" stroke="#c2412f" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="560" y="640" font-size="15" fill="#c2412f" font-weight="700">紅虛線連回原圖紅框：這隻腳照片裡沒拍到</text>
+</g>
+<line x1="1008" y1="388" x2="1032" y2="388" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+
+<!-- ④ 判讀 -->
+<g><rect x="1040" y="96" width="220" height="584" rx="14" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="1150" y="132" text-anchor="middle" font-size="21" font-weight="800" fill="#173A5E">④ 轉背面判讀</text>
+<rect x="1058" y="148" width="184" height="212" rx="10" fill="#fdf8e8" stroke="#d9a92c" stroke-width="2"/>
+<use href="#back" transform="translate(1086,158) scale(0.68)"/>
+<circle cx="1196" cy="318" r="30" fill="none" stroke="#173A5E" stroke-width="5"/><line x1="1217" y1="339" x2="1234" y2="356" stroke="#173A5E" stroke-width="7" stroke-linecap="round"/>
+<text x="1058" y="392" font-size="16" fill="#24313d">依據一：<tspan font-weight="800" fill="#0e7c6b">對照原圖</tspan>確認正面</text>
+<text x="1058" y="422" font-size="16" fill="#24313d">依據二：<tspan font-weight="800" fill="#9a6a00">多做幾次</tspan>，看背面</text>
+<text x="1058" y="448" font-size="16" fill="#24313d">每次差多少；差很多＝沒把握</text>
+<rect x="1058" y="466" width="184" height="84" rx="10" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="1150" y="500" text-anchor="middle" font-size="20" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="1150" y="528" text-anchor="middle" font-size="16" fill="#24313d">預覽、展示、原型</text>
+<rect x="1058" y="564" width="184" height="84" rx="10" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="1150" y="598" text-anchor="middle" font-size="20" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="1150" y="626" text-anchor="middle" font-size="16" fill="#24313d">量尺寸、抓取、製造</text>
+</g>
+<rect x="20" y="696" width="1240" height="68" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="640" y="740" text-anchor="middle" font-size="27" font-weight="800" fill="#173A5E">💡 先問「背面猜錯會不會出事」，再決定要不要用 SAM 3D。</text>
+</svg>
+
+<!-- ===== MOBILE CORE ===== -->
+<svg class="mob" viewBox="0 0 390 1064" role="img" aria-label="核心圖手機版：被桌子擋住一半的木椅圈選後，特寫加全圖先定粗形狀與位置，接著同一椅子正面與背面並排共用量尺，正面標照片確認、背面斜紋虛線標想像補出，紅虛線沿右緣連回原圖沒拍到的椅腳紅框；最後依對照原圖、多做幾次看背面差異，分可用與別用。">
+<rect width="390" height="1064" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="22" font-weight="800" fill="#173A5E">正面能確認，背面只能想像</text>
+<text x="195" y="58" text-anchor="middle" font-size="14" fill="#5b6b7a">教學示意重畫，不是論文原圖／實測輸出</text>
+
+<g><rect x="10" y="68" width="344" height="246" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#173A5E">① 日常照片＋圈選</text>
+<rect x="34" y="106" width="296" height="168" fill="#e9eef4"/><rect x="34" y="232" width="296" height="42" fill="#d8c3a5"/>
+<use href="#photochair" transform="translate(84,112) scale(0.68)"/>
+<polygon points="196,220 330,220 330,242 206,242" fill="#6b4a2f"/>
+<rect x="212" y="242" width="10" height="32" fill="#54381f"/><rect x="312" y="242" width="10" height="32" fill="#54381f"/>
+<rect x="118" y="122" width="112" height="152" fill="none" stroke="#0e7c6b" stroke-width="3.5" stroke-dasharray="9 6" rx="9"/>
+<rect x="184" y="188" width="148" height="30" rx="8" fill="#fdf3d7" stroke="#e8c56a" stroke-width="2"/>
+<text x="258" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 被桌子擋住一半</text>
+<rect x="232" y="230" width="48" height="48" fill="none" stroke="#c2412f" stroke-width="3.5"/>
+<text x="182" y="300" text-anchor="middle" font-size="15" fill="#24313d">圈出物體（mask）· <tspan fill="#c2412f" font-weight="700">紅框＝沒拍到的椅腳</tspan></text>
+</g>
+<line x1="182" y1="318" x2="182" y2="338" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="344" width="344" height="126" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="370" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 特寫＋全圖 → 粗形狀與位置</text>
+<rect x="26" y="382" width="92" height="62" rx="8" fill="#e9eef4" stroke="#0e7c6b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<use href="#photochair" transform="translate(48,386) scale(0.24)"/>
+<text x="72" y="462" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e7c6b">特寫看細節</text>
+<text x="132" y="420" text-anchor="middle" font-size="22" font-weight="800" fill="#2f6fb2">＋</text>
+<rect x="148" y="382" width="92" height="62" rx="8" fill="#e9eef4" stroke="#2f6fb2" stroke-width="2.5"/>
+<rect x="148" y="424" width="92" height="20" fill="#d8c3a5"/>
+<use href="#photochair" transform="translate(172,390) scale(0.2)"/>
+<text x="194" y="462" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2f6fb2">全圖認身分位置</text>
+<line x1="248" y1="413" x2="268" y2="413" stroke="#2f6fb2" stroke-width="5" marker-end="url(#arr)"/>
+<use href="#back" transform="translate(276,382) scale(0.22)"/>
+<text x="298" y="462" text-anchor="middle" font-size="13.5" font-weight="800" fill="#173A5E">粗形狀與位置</text>
+</g>
+<line x1="182" y1="474" x2="182" y2="494" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="500" width="344" height="336" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="528" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 正面與背面並排（共用量尺）</text>
+<line x1="26" y1="544" x2="338" y2="544" stroke="#9db8d2" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="26" y1="682" x2="338" y2="682" stroke="#9db8d2" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="26" y1="760" x2="338" y2="760" stroke="#173A5E" stroke-width="3"/>
+<use href="#front" transform="translate(30,544) scale(0.72)"/>
+<use href="#back" transform="translate(190,544) scale(0.72)"/>
+<rect x="24" y="770" width="152" height="32" rx="8" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="100" y="792" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7c6b">✓ 正面：照片確認</text>
+<rect x="184" y="770" width="156" height="32" rx="8" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="262" y="792" text-anchor="middle" font-size="15" font-weight="800" fill="#9a6a00">⚠ 背面：想像補出</text>
+<text x="24" y="824" font-size="14" fill="#24313d">實心＝看得到 · 斜紋虛線＝猜的</text>
+</g>
+<line x1="182" y1="840" x2="182" y2="860" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+
+<g><rect x="10" y="866" width="344" height="124" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="182" y="892" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">④ 轉背面判讀</text>
+<text x="24" y="918" font-size="14.5" fill="#24313d">依據：<tspan font-weight="800" fill="#0e7c6b">對照原圖</tspan>確認正面；<tspan font-weight="800" fill="#9a6a00">多做幾次</tspan>看背面差多少</text>
+<rect x="24" y="930" width="156" height="46" rx="9" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="102" y="950" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="102" y="969" text-anchor="middle" font-size="13" fill="#24313d">預覽、展示、原型</text>
+<rect x="188" y="930" width="152" height="46" rx="9" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="264" y="950" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="264" y="969" text-anchor="middle" font-size="13" fill="#24313d">量尺寸、抓取、製造</text>
+</g>
+<rect x="10" y="1002" width="344" height="52" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="182" y="1026" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 先問背面猜錯會不會出事，</text>
+<text x="182" y="1048" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">再決定要不要用 SAM 3D。</text>
+<!-- 紅虛線沿右緣走，不穿標題與文字 -->
+<path d="M280 254 L372 254 L372 796 L338 796" fill="none" stroke="#c2412f" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="372" cy="254" r="4" fill="#c2412f"/><circle cx="338" cy="796" r="4" fill="#c2412f"/>
+</svg>
+<figcaption id="cap">紅框標出的椅腳沒有被照片拍到，圖中的背面是以斜紋和虛線補齊的。模型看起來完整，是因為它把沒拍到的部分想像補齊了，並不代表那些部分真的被量測到。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">先認出「這是什麼」，再把看不到的背面一起想像出來。</p>
+<p>可以把模型想成一位做模型的師傅：它認出這是一張椅子後，即使椅子被桌子擋住一半，也能推測整張椅子的形狀。你要先標出想重建的物體範圍，論文把這個範圍稱為 mask；模型會同時看這個物體的特寫和整張照片，先估計粗略形狀與位置，再補上細節與顏色。</p>
+<p><strong>如果不給圈選範圍，模型不知道你要重建哪一個物體；如果只給物體特寫、不給整張照片，它判斷物體種類和所在位置時就會比較不可靠。</strong>同樣的限制也適用於背面：如果背面有照片沒拍到的特殊零件，模型只能猜它長什麼樣子。論文也指出，由於模型解析度不足，細長結構、手指和臉這類細部容易變形。它一次只重建一個物體，也沒有學物體之間如何接觸、如何穩定站立，所以把多個物體放進同一個房間場景時，結果可能不符合物理常識。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>以前的方法主要用背景乾淨、只有單一物體的照片訓練；一旦改用物體被擋住一半、背景又雜亂的日常照片，重建結果就容易出錯。Trellis 和 Hunyuan3D 就是這類以乾淨照片訓練的方法 <span class="tag paper">論文數據</span>。這篇論文最主要的改變，是訓練資料的取得方式：它的兩段式模型仍沿用 Trellis 路線的基本架構，作者主要把心力放在改進訓練資料上。</p>
+<p>訓練資料分三步準備：第一步先用合成的 3D 物體建立基礎訓練資料；第二步把合成物體貼進真實照片，讓模型練習在物體被遮擋、而且有圈選範圍提示的情況下重建物體；第三步再用真實照片微調模型。在這一步，一般標註人員會從模型產生的候選結果中挑出最像照片中物體的一個，並協助對齊它的位置；較困難的案例則交給專業 3D 美術處理。</p>
+<div class="callout amber"><b>作者相信三件事：</b>只要模型能認出照片裡是什麼物體，就能進一步推測它完整的形狀；先用合成資料打底、再用真實照片調整，可以縮小合成資料與真實照片之間的差距；一般標註人員能挑出最像照片中物體的候選結果，也能準確對齊模型在照片中的位置。</div>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一張椅子，你的用途落在哪邊</h2>
+<div class="cards">
+<article class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3>
+<p>作者拿同一張真實照片，讓 SAM 3D 和對手方法各做一個模型，再請標註人員挑哪一個更像照片裡的物體。結果 SAM 3D 被挑中的次數，約為對手的：</p><p class="big">5 : 1</p>
+<p>這是單一物體的比例；換成整場景，約為六比一。不過這項測試是作者自己辦的，論文也沒有報告重跑一次結果會差多少，所以別把這個比例當成定論。形狀分數在 03 看。</p></article>
+<article class="card"><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3>
+<ul>
+<li><b>先試官方線上示範：</b>它不用安裝，你可以直接拿自己的照片測試。</li>
+<li><b>如果要自己執行程式：</b>你需要 Linux，以及至少有 32 GB 顯示記憶體的 NVIDIA 顯示卡；模型權重也要先申請並獲得批准，才能下載。</li>
+<li><b>授權：</b>採用 Meta 的 SAM License，不是 MIT 或 Apache 授權；如果你想把模型用在產品中，請先閱讀授權條款確認限制。</li>
+</ul>
+</article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3>
+<ul>
+<li>它適合用來把<b>日常照片快速做成 3D 素材</b>，例如用於預覽、展示或原型，而且只要看起來合理就足夠的用途。</li>
+<li>它也適合處理物體<b>被遮擋、背景雜亂</b>的照片；如果照片中有多個物體，模型也能估計它們的位置，並把重建結果放回同一個場景中。</li>
+</ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3>
+<ul>
+<li>如果用途是<b>量測尺寸、抓取物體或製造零件</b>，而且不能接受猜測造成的誤差，就不適合使用它，因為背面和被擋住的部分都是模型想像出來的。</li>
+<li>如果<b>細長結構、手指或臉</b>必須重建得很精細，也不適合，因為論文指出模型解析度不足以保留這些細部。</li>
+<li>如果場景中的物體<b>不能互相穿透、必須穩定站立</b>，也不適合，因為模型沒有學過物體之間的接觸和穩定站立方式。</li>
+</ul></article>
+</div>
+<p class="decision-line"><b>請對照自己的用途（我的判斷）：</b>如果只要看起來合理的 3D 模型，可以繼續往下看；如果需要準確量測，請改用多角度拍攝或掃描。</p>
+</section>
+
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+
+<div class="igrid"><div>
+<fieldset><legend>第一步：改哪一個條件？</legend><div class="choices" id="cond-choices">
+<button type="button" class="choice" data-cond="measure" aria-pressed="false">用途改量椅面高度</button>
+<button type="button" class="choice" data-cond="clean" aria-pressed="false">照片改乾淨背景</button>
+<button type="button" class="choice" data-cond="thin" aria-pressed="false">換細長落地燈</button></div></fieldset>
+<fieldset><legend>第二步：你預測結論是？</legend><div class="choices" id="pred-choices">
+<button type="button" class="choice" data-pred="use" aria-pressed="false">✓ 可以用</button>
+<button type="button" class="choice" data-pred="care" aria-pressed="false">⚠ 要小心，先驗證</button>
+<button type="button" class="choice" data-pred="switch" aria-pressed="false">✕ 換別的方法</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="inter-result" role="status" aria-live="polite"></div></div>
+<svg viewBox="0 0 520 400" role="img" aria-label="互動示意圖：依所選條件顯示量椅面高度、乾淨背景椅子或細長落地燈" id="inter-svg">
+<rect width="520" height="400" fill="#fbfdff"/>
+<g id="scene-base"><rect x="40" y="30" width="440" height="300" fill="#e9eef4"/><rect x="40" y="262" width="440" height="68" fill="#d8c3a5"/>
+<use href="#photochair" transform="translate(150,56) scale(1.05)"/>
+<polygon points="300,228 480,228 480,262 316,262" fill="#6b4a2f"/><rect x="320" y="262" width="14" height="62" fill="#54381f"/><rect x="452" y="262" width="14" height="62" fill="#54381f"/>
+<rect x="196" y="72" width="176" height="258" fill="none" stroke="#0e7c6b" stroke-width="4" stroke-dasharray="10 7" rx="10"/></g>
+<g id="scene-measure" style="display:none"><line x1="120" y1="200" x2="120" y2="324" stroke="#c2412f" stroke-width="5"/>
+<line x1="104" y1="200" x2="136" y2="200" stroke="#c2412f" stroke-width="5"/><line x1="104" y1="324" x2="136" y2="324" stroke="#c2412f" stroke-width="5"/>
+<rect x="42" y="238" width="156" height="36" rx="8" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="120" y="262" text-anchor="middle" font-size="17" font-weight="800" fill="#c2412f">✕ 高度是猜的</text></g>
+<g id="scene-clean" style="display:none"><rect x="40" y="30" width="440" height="300" fill="#fff"/><rect x="40" y="262" width="440" height="68" fill="#eef2f6"/>
+<use href="#front" transform="translate(160,36) scale(0.95)"/>
+<rect x="140" y="342" width="240" height="36" rx="8" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="260" y="366" text-anchor="middle" font-size="17" font-weight="800" fill="#0e7c6b">✓ 乾淨照片：優勢不明顯</text></g>
+<g id="scene-thin" style="display:none"><rect x="40" y="30" width="440" height="300" fill="#e9eef4"/><rect x="40" y="262" width="440" height="68" fill="#d8c3a5"/>
+<polygon points="226,56 294,56 310,118 210,118" fill="#e8c56a"/>
+<path d="M260 118 q14 70 -6 130 q-8 40 2 76" fill="none" stroke="#8a5a33" stroke-width="9"/>
+<ellipse cx="260" cy="328" rx="52" ry="10" fill="#6b4a2f"/>
+<rect x="196" y="46" width="128" height="288" fill="none" stroke="#d9a92c" stroke-width="4" stroke-dasharray="10 7" rx="10"/>
+<rect x="140" y="342" width="240" height="36" rx="8" fill="#fdf3d7" stroke="#d9a92c" stroke-width="2"/>
+<text x="260" y="366" text-anchor="middle" font-size="17" font-weight="800" fill="#9a6a00">⚠ 細長結構容易變形</text></g>
+<text x="260" y="392" text-anchor="middle" font-size="14" fill="#5b6b7a">教學示意，不是模型實測輸出</text></svg>
+</div></section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>SA-3DAO 是作者自製的評測資料集，包含 1,000 張真實照片，並由專業 3D 美術根據照片製作參考模型作為標準答案；閱讀分數時，要記得這套考題是作者自己設計的。</p>
+<div class="bar-row"><span>SAM 3D</span><div class="bar-track"><div class="bar-fill" style="width:23.44%"></div></div><span class="bar-val">0.2344</span></div>
+<div class="bar-row"><span>最強對手 Hi3DGen</span><div class="bar-track"><div class="bar-fill opp" style="width:16.29%"></div></div><span class="bar-val">0.1629</span></div>
+<p>這個分數表示重建形狀有多接近標準答案，兩種方法使用同一個評分指標，滿分是 1；SAM 3D 明顯高於對手，但距離滿分仍很遠。在體積重疊分數上，SAM 3D 是 0.2311，對手是 0.1531；在位置與大小分數上，SAM 3D 是 0.4254，對手是 0.2937。在背景乾淨的照片上，SAM 3D 和對手的表現差不多；它的優勢主要出現在日常照片上。</p>
+<details><summary>每增加一個訓練步驟，形狀分數如何變化？</summary>
+<p>只用合成資料訓練時分數是 0.1349；加入把合成物體貼進真實照片的練習後升到 0.1705；再加入真實照片調整後升到 0.2027；最後加入專業美術處理的難題和依人類偏好進行的調整後，達到前面提到的最終分數 0.2344。分數隨著每一步增加，與作者「先用合成資料打底，再用真實照片調整」的想法一致。</p></details>
+<div class="callout coral"><b>⚠ 先對齊才比：</b>這個形狀分數是在比較前先把預測模型縮放並旋轉到與標準答案對齊後計算的，所以它只反映形狀像不像，<b>不會懲罰位置和大小估計錯誤</b>。</div>
+</section>
+
+<details id="details"><summary>想自己執行程式時再看的細節（6 條）</summary>
+<ul>
+<li>輸入是一張照片加上物體的圈選範圍；模型會同時看物體特寫和整張照片，如果有深度資訊，也可以一併輸入，幫助模型估計物體位置。</li>
+<li>論文 v2：模型第一段約有 12 億個參數，負責估計粗略形狀、角度、位置和大小；第二段約有 6 億個參數，負責補上細節和顏色。粗略形狀的解析度是 64×64×64，因此細長結構、手指和臉容易缺少細節；如果只拍局部特寫，讓細部在畫面中占比較大，結果通常會好很多。</li>
+<li>資料規模包括約 270 萬個合成物體、約 6,100 萬筆把合成物體貼進真實照片的訓練範例，以及約 100 萬張真實照片；真實照片部分約有 314 萬個未上色模型和約 10 萬個有顏色模型。</li>
+<li>決定粗略形狀的計算原本需要 25 步，作者把它減少到 4 步，並表示這一段可以在不到一秒內完成；但論文沒有寫使用什麼顯示卡，也沒有寫整個流程需要多久。限制包括：模型一次只處理一個物體，沒有學過物體接觸與穩定站立，而且對稱物體表面的顏色有時會被放到錯誤的方向。</li>
+<li>如果要自己執行程式，門檻是 Linux 和至少 32 GB 顯示記憶體的 NVIDIA 顯示卡；模型權重必須先申請並獲得批准才能下載，授權為 Meta 的 SAM License（以上資訊來自官方程式說明，查閱日期為 2026-12-22）。</li>
+<li>這一頁介紹的是重建一般物體的 SAM 3D Objects；重建人體的是 SAM 3D Body，標出物體範圍的是 SAM 3；三者名字很像，但功能不同，不要把它們的成績混為一談。</li>
+</ul></details>
+<details id="ledger"><summary>每個數字從哪來（5 條）</summary>
+<ul>
+<li>人來挑的測試：同一張真實照片，SAM 3D 與對手各做一個模型，標註人員挑哪個更像照片裡的物體；SAM 3D 被挑中的次數約為對手的 5 倍（單一物體），整場景約 6 倍。照片由作者挑選，論文沒有報告重跑結果會差多少。（論文 v2）</li>
+<li>SA-3DAO 的形狀、體積重疊與位置分數列在第 03 節；其中形狀分數是在比較前先縮放並對齊模型後計算的，因此不包含位置誤差。（論文 v2 對照表）</li>
+<li>每增加一個訓練步驟後的分數，列在第 03 節的摺疊區塊中。（論文 v2）</li>
+<li>SA-3DAO 是作者自製的評測資料集，包含 1,000 張真實照片，標準答案是由專業 3D 美術根據照片製作的參考模型。（論文 v2）</li>
+<li>論文承認的限制包括：解析度不足使細長結構、手指和臉缺少細節；模型一次只處理一個物體，也沒有學過接觸與穩定站立；對稱物體表面的顏色有時會被放到錯誤的方向。（論文 v2 限制一節）</li>
+</ul></details>
+
+<footer>論文 <a href="https://arxiv.org/abs/2511.16624">arxiv.org/abs/2511.16624</a>（v2，2026-06-02；初版 2025-11-20）· 程式 <a href="https://github.com/facebookresearch/sam-3d-objects">github.com/facebookresearch/sam-3d-objects</a>（SAM License）· 示範 <a href="https://aidemos.meta.com">aidemos.meta.com</a><br>
+標示為「我的判斷」的內容不是作者的說法，圖和互動也都是教學示意；使用模型前，請閱讀原文，並用自己的照片實際測試。</footer>
+</div>
+<script>
+(function(){
+function wire(c,cb){c.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){c.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(b.dataset.cond||b.dataset.pred||b.dataset.v)})})}
+var cond=null,pred=null,reveal=document.getElementById('reveal'),result=document.getElementById('inter-result');
+function en(){reveal.disabled=!(cond&&pred)}
+wire(document.getElementById('cond-choices'),function(v){cond=v;result.className='result';result.innerHTML='';en()});
+wire(document.getElementById('pred-choices'),function(v){pred=v;result.className='result';result.innerHTML='';en()});
+var DATA={
+measure:{scene:'scene-measure',answer:'switch',cls:'bad',title:'✕ 換別的方法：量椅面高度不能靠想像',body:'只改用途，結論就翻了。椅面高度一部分被桌擋，補出來的高度是猜的。展示猜錯沒事，量測猜錯就是錯數字；用捲尺、多角度拍攝或掃描先量到。'},
+clean:{scene:'scene-clean',answer:'care',cls:'warn',title:'⚠ 要小心：乾淨照片上沒有明顯領先',body:'只改照片條件，優勢就消失。論文裡乾淨背景單一物體時它和對手差不多。可以用，但別預設比現有流程好，先同圖各做一次再決定。'},
+thin:{scene:'scene-thin',answer:'care',cls:'warn',title:'⚠ 要小心：細長結構先受害',body:'只換物體，風險就上升。粗形狀 64×64×64，細燈桿分到的格子少、易變形，論文也承認。先用示範試、轉一圈看燈桿；糊到不能用就只拍局部或換方法。'}};
+reveal.addEventListener('click',function(){var d=DATA[cond];
+['scene-base','scene-measure','scene-clean','scene-thin'].forEach(function(id){document.getElementById(id).style.display='none'});
+if(cond==='measure')document.getElementById('scene-base').style.display='';
+document.getElementById(d.scene).style.display='';
+result.className='result show '+d.cls;
+result.innerHTML='<h3>'+d.title+'</h3><p>'+(pred===d.answer?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。')+'</p><p>'+d.body+'</p>'});
+})();
+</script></body></html>
