@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新接手 20 萬行程式，先看地圖再讀檔案｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GitHub 開源專案 · MIT 授權 · 2026-12-26 查閱 README</div>
+<h1>新接手 20 萬行程式，<br>先看地圖再讀檔案</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你剛接手一個沒人講得清的大型程式庫，或想讓新人快速搞懂付款流程這種跨檔案的邏輯，這個工具值得試一次。它把程式庫掃成一張可以點、可以搜尋的知識圖：檔案、函式和依賴關係是節點，旁邊附白話摘要和導覽路線。先講清楚邊界：它沒有公布「理解正確率」這類評測，圖上的摘要是模型寫的，可能寫錯；第一次掃全庫也很花 token，適合偶爾建圖、長期使用，不適合每次改一行就重掃。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 545" role="img" aria-label="新團隊員要搞懂付款流程"><rect width="390" height="545" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">新團隊員要搞懂付款流程</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，依 README 功能重畫，不是實際畫面</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 面對 20 萬行程式庫</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">不知道付款流程從哪個檔案開始</text><text x="195" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 逐檔亂讀，讀完也拼不出全貌</text><rect x="10" y="192" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="222" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 先掃成一張知識圖</text><text x="195" y="250" text-anchor="middle" font-size="15" fill="#24313d">檔案、函式、依賴都是可點的節點</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">搜尋「auth」就找到登入相關節點</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">導覽路線照依賴順序帶你走一遍</text><rect x="10" y="335" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="365" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 改程式前先看影響範圍</text><text x="195" y="393" text-anchor="middle" font-size="15" fill="#24313d">點開節點看它連到哪些地方</text><text x="195" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 改動會波及哪裡，先有概念</text><rect x="10" y="451" width="370" height="78" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="485" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 它給的是地圖和導覽，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是保證正確的說明書。</text></svg><figcaption>核心圖是教學示意，依 README 描述的功能重畫：面對大型程式庫，先把結構掃成可搜尋的圖，再沿著導覽和依賴關係理解付款流程，而不是逐檔亂讀。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要盲讀程式碼，先把整個程式庫變成一張看得懂的地圖，再決定要深入哪裡。</p>
+<p>先講它怎麼做到的。它分成兩半：結構那一半用 Tree-sitter 這種程式解析工具，機械地抽出匯入、匯出、函式定義和呼叫關係，同一份程式每次掃出來結果都一樣；意義那一半交給語言模型，負責寫白話摘要、判斷這個檔案屬於哪一層架構、把業務流程對應出來。作者的說法是，圖的目標不是炫耀程式庫有多複雜，而是讓你看懂每一塊怎麼拼在一起。</p><p>用貫穿全頁的例子來看。你剛加入團隊，要搞懂付款流程。傳統做法是從入口檔案開始一路追呼叫，追到一半就迷路。這個工具先花一次成本掃全庫，產出一張圖和一份 JSON 檔案；你打開儀表板搜尋付款相關節點，點開看摘要和它連到的檔案，還有照依賴順序排好的導覽路線帶你走一遍。之後你要改付款邏輯，改之前先看影響範圍分析，知道這次改動會波及哪些部分。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，理解程式庫的瓶頸不是讀得不夠快，而是沒有全貌。逐檔閱讀時，你永遠不知道自己漏了哪一塊；先有地圖，你才能決定哪裡值得深讀、哪裡掃過就好。這也是為什麼它同時支援很多種 coding agent 平台，包括 Claude Code、Codex、Cursor 和 Copilot 等等：地圖建一次，團隊裡用不同工具的人都能看同一張。</p><p>另一個設計選擇是把圖存成普通的 JSON 檔案，可以直接提交進版本控制。隊友拉下程式碼就能看圖，不必每個人都重跑一次昂貴的掃描；程式改了之後，增量更新只重掃改過的檔案，也可以設定每次提交後自動更新。雲端版則是把圖上傳成連結分享，方案從每月 5 美元起，這是 README 上的價格。</p><p>如果作者相信錯了，會長什麼樣子？如果你的程式庫其實不大，或團隊本來就有寫得很好的架構文件，這張圖就是多餘的。更重要的是，摘要和業務對應是模型生成的，模型可能把付款流程的某一步講錯，而圖看起來越權威，人越容易不查證就相信。這是這類工具共同的風險，README 沒有提供摘要正確率的數字。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">README 數據</span></h3><p class="big">97,703<small> 顆 GitHub 星星（2026-12-26 查閱）</small></p><p>先說清楚，這個數字證明的是受歡迎程度，不是理解品質。專案 2026 年 3 月建立，到查閱時有 97,703 顆星、8,285 次 fork、1,422 次提交，社群採用度很高；但 README 沒有公布任何正確率評測，例如摘要寫對的比例、導覽路線的品質分數。所以「贏多少」這一格誠實的答案是：沒有受控比較，只有採用度證據，值不值得用要靠你自己在真實程式庫上試。</p></div><div class="card"><h3>② 代價 <span class="tag paper">README 數據</span></h3><p>主要成本是第一次掃描的 token。README 明說，第一次分析整個程式庫在大專案上會消耗大量 token，建議用訂閱方案或本機模型跑；之後的增量更新只重掃改過的檔案，便宜很多。圖檔本身是 JSON，超過 10 MB 建議用 git-lfs 管理。雲端分享是付費功能，方案從每月 5 美元起；本機看圖不需要帳號，只要 Node.js 18 以上。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你剛接手大型或歷史悠久的程式庫，需要先建立全貌。</li><li>團隊常有新人加入，想把導覽和架構圖變成可重複使用的資產。</li><li>你改程式前想先估影響範圍，減少改 A 壞 B 的意外。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的程式庫很小，逐檔讀完也花不了多久，建圖成本不划算。</li><li>你需要的是保證正確的文件，模型寫的摘要不能直接當規格用。</li><li>你的程式碼不能送到外部模型，又沒有本機模型可用，第一次掃描就卡住。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>程式庫大到讀不完、又常有人需要理解它，就建一次圖長期用；程式庫小或文件已經很好，跳過。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是付款流程那個例子。假設團隊把圖提交進版本控制，之後三個月沒人更新圖，但付款程式改了很多次。新人打開圖看導覽，你猜最可能發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">圖會自動跟上，因為它連著程式碼</button><button type="button" class="choice" aria-pressed="false" data-i="1">圖停留在三個月前，新人被舊資訊誤導</button><button type="button" class="choice" aria-pressed="false" data-i="2">圖會直接打不開，提醒你過期了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3>"<p>圖是掃描當下產生的 JSON 快照，不會自己跟著程式碼變。README 提供的解法是增量更新和提交後自動更新的 hook，但這些都要團隊主動開啟；沒開的話，圖就靜靜地過期，而且看起來跟新的一樣權威。這是把圖提交進版本控制的代價：省下每個人重掃的成本，但多了一個必須維護的資產。導入時先決定誰負責讓圖保持新鮮，再決定要不要建圖。</p>"';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這一節的數字驗證的是採用度和運作方式，不是品質。查閱當天專案有 97,703 顆星和 8,285 次 fork，代表很多團隊願意試；支援平台從 Claude Code、Codex、Cursor 到 Copilot、Gemini CLI 等十多種，表示它走的是跨平台路線，不綁單一 agent。掃描管線由 5 個專門的 agent 分工，檔案分析最多 5 個平行工作者、每批處理 20 到 30 個檔案，這解釋了為什麼第一次掃描快但花 token。</p>
+<table><tr><th>項目</th><th>README 上的事實</th></tr>
+<tr><td>授權</td><td>MIT，可自由使用</td></tr>
+<tr><td>輸出語言</td><td>支援繁體中文（zh-TW）等 7 種</td></tr>
+<tr><td>圖的格式</td><td>JSON，可提交進版本控制，隊友免重掃</td></tr>
+<tr class="hl"><td>正確率評測</td><td>README 未公布，這是主要缺口</td></tr></table>
+<p>讀這些數字要注意，星星數和支援平台數都不能證明摘要寫得對。結構關係那一半由解析工具機械抽取，可信度高；白話摘要、架構分層和業務流程對應那一半是模型生成的，錯了也不會有警告。把圖當地圖用、關鍵結論回原始碼查證，是比較安全的用法。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>安裝和使用方式</summary><p>Claude Code 用外掛市集安裝，Codex 等平台用一行安裝腳本；Codex 的指令前綴是 $ 不是斜線，這是 README 特別提醒的。基本流程是先跑分析指令掃全庫，再開儀表板看圖，之後可以問問題、看改動影響、請它解釋單一檔案，或產生新人導覽。也可以只掃子目錄，適合超大型 monorepo。更新檢查最多一天一次、不送專案資料，可以用環境變數關掉。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 GitHub 專案 KnowifyLab/Understand-Anything 的 README，2026-12-26 查閱；連結原本指向 Egonex-AI，現在已轉到 KnowifyLab 名下。星星數等數字是查閱當天的快照，會隨時間變。這頁沒有實際安裝試用，也沒有查核摘要品質、掃描速度和 token 實際消耗；這些在 README 裡都沒有量化數字，導入前請在自己的程式庫上小範圍試一次。</p></details></section>
+<footer>來源：<a href="https://github.com/Egonex-AI/Understand-Anything">Understand-Anything GitHub 專案</a>（MIT 授權，2026-12-26 查閱 README）。本頁由 AI 整理自 README，未實際安裝試用，導入前請以專案文件和自己的實測為準。</footer>
+</div></body></html>

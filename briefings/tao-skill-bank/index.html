@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NVIDIA 把 TAO 訓練流程做成 agent 技能包｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GitHub 官方專案 · Apache-2.0 · 2026-12-26 查閱 README</div>
+<h1>NVIDIA 把 TAO 訓練流程做成<br>agent 技能包</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你用 NVIDIA TAO 訓練視覺模型，又已經在用 Claude Code 或 Codex 這類 coding agent，這個官方技能包值得裝。它把訓練、評估、推論的流程寫成 agent 看得懂的技能，讓 agent 幫你組指令、追蹤工作、處理失敗，而不是你自己背 TAO 的參數。先講兩個邊界：它沒有公布「agent 操作成功率」這類評測，效果要自己試；而且安裝要挑對版本，裝到開發中的 main 分支可能拉到外部帳號拉不下來的內部映像檔，README 特別警告要裝正式發布版。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 545" role="img" aria-label="同一個訓練任務，換三個平台跑"><rect width="390" height="545" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個訓練任務，換三個平台跑</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，依 README 設計重畫，不是實際畫面</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 你對 agent 說一句話</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">「用這批資料訓練偵測模型」</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">agent 先過啟動檢查：平台、憑證、映像檔</text><rect x="10" y="192" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="222" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 背後是四個統一動作</text><text x="195" y="250" text-anchor="middle" font-size="15" fill="#24313d">submit 送出、status 查狀態</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">logs 看紀錄、cancel 取消</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">本機 Docker、SLURM、Kubernetes 都一樣</text><rect x="10" y="335" width="370" height="98" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="365" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 不需要額外的 SDK</text><text x="195" y="393" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 工作追蹤和失敗重試內建在技能裡</text><text x="195" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 但憑證和 GPU 環境還是你的責任</text><rect x="10" y="451" width="370" height="78" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="485" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 它統一的是操作方式，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是幫你保證訓練結果。</text></svg><figcaption>核心圖是教學示意，依 README 描述重畫：同一個訓練任務在不同平台上，都用送出、查狀態、看紀錄、取消四個動作操作，agent 不必為每個平台學一套。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">把專家操作 TAO 的流程寫成 agent 技能，讓 agent 用同一套動作在任何平台上幫你訓練模型。</p>
+<p>先講背景。NVIDIA TAO 是訓練視覺模型的工具包，功能強，但參數和流程複雜，過去要靠人查文件、組指令、盯工作。這個技能包把這些流程寫成符合 Agent Skills 開放標準的技能檔案，Claude Code、Codex、Gemini CLI 等 agent 都能讀。技能分成模型、資料、平台、應用和核心輔助幾類，安裝時一次全裝。</p><p>用貫穿全頁的例子來看。假設你要用一批標好的圖片訓練物件偵測模型，先在本機 Docker 試跑，之後搬到公司的 SLURM 叢集正式訓練。沒有技能包時，兩個平台的指令、資料搬運和工作追蹤都要重學一次。有了技能包，agent 在啟動前先過一道檢查：選平台、確認憑證、確認映像檔、確認資料位置，然後用同樣的四個動作送出工作、查狀態、看紀錄、取消工作，平台差異由技能處理，你面對的操作方式不變。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>NVIDIA 相信的是，agent 缺的不是智力，而是正確的操作流程。TAO 的參數組合、映像檔版本、憑證位置這些細節，模型靠記憶猜很容易錯；把流程寫成技能，agent 每一步照著做，錯誤率自然下降。這也是為什麼啟動檢查是強制關卡：任何會產生副作用的動作，例如開始訓練或匯出模型，都要先確認平台、憑證和設定，確認完才准啟動。</p><p>另一個關鍵設計是不需要 SDK。過去這類工具常要求安裝專屬的 Python 套件，版本衝突和環境問題一堆；這個技能包讓平台技能直接呼叫各平台原生的指令工具，本機用 docker、叢集用 kubectl 或 sbatch，工作追蹤、S3 資料搬運、多機訓練都內建在技能裡。少一層相依，就少一類安裝失敗。</p><p>如果 NVIDIA 相信錯了，會長什麼樣子？如果你的 TAO 流程本來就已經自動化得很穩定，agent 技能只是多一層不確定性。另外，技能寫得再好，agent 仍然可能誤解你的意圖，啟動檢查能擋住格式錯誤，擋不住「訓練錯資料集」這種語意錯誤，所以重要工作啟動前的人工確認不能省。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">README 數據</span></h3><p class="big">7.3.1<small>（查閱時的最新正式版）</small></p><p>先說清楚，這一格沒有成績數字可報。專案 2026 年 4 月建立，查閱時有 109 顆星、31 次 fork，屬於官方維護但還在成長的專案；README 沒有公布 agent 操作成功率、省下多少時間這類評測。它通過 NVIDIA 官方外掛市集的驗證流程，代表安裝包有簽名和掃描，但這證明的是供應鏈安全，不是操作品質。值不值得用，要在你的訓練流程上試一次才知道。</p></div><div class="card"><h3>② 代價 <span class="tag paper">README 數據</span></h3><p>代價主要是環境和憑證。本機跑需要 Docker 加 NVIDIA Container Toolkit，幾乎所有功能都需要 NGC 帳號金鑰來拉映像檔，用到 Hugging Face 或 S3 的流程還要對應的憑證，憑證要自己保管，agent 只檢查有沒有、不讀取內容。版本陷阱是最大坑：main 分支是開發版，可能指向外部帳號拉不下來的內部映像檔，README 明說要裝正式發布標籤；Codex 使用者還需要 0.142.0 以上版本，舊版會裝了卻找不到外掛。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你已經在用 TAO 訓練視覺模型，想把操作交給 agent。</li><li>你的訓練要在本機、叢集和雲端之間搬來搬去，受夠了每個平台學一套。</li><li>你用 Claude Code 或 Codex 工作，想讓 agent 直接接手訓練流程。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你不用 TAO，或你的訓練流程已經穩定自動化，不需要 agent 介入。</li><li>你沒有 NVIDIA GPU 環境或 NGC 帳號，映像檔根本拉不下來。</li><li>你期待裝完就全自動，重要工作連啟動確認都不想看。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>已經在用 TAO 加 coding agent，就裝正式版試一次真實訓練；還沒用 TAO 的人，這不是入門理由。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個偵測模型訓練。假設你圖方便，直接裝了 main 分支的最新版，agent 啟動訓練時一直拉不到映像檔。你猜最可能的原因是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">你的 NGC 金鑰過期了</button><button type="button" class="choice" aria-pressed="false" data-i="1">main 分支指向 NVIDIA 內部映像檔，外部帳號本來就拉不下來</button><button type="button" class="choice" aria-pressed="false" data-i="2">TAO 不支援偵測模型</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3>"<p>README 明確警告，main 分支和未發布的 release 分支可能指向 nvstaging 開頭的內部映像檔，外部 NGC 帳號就算金鑰有效也拉不下來；正式發布時這些指向會被改成公開映像檔。所以正確做法是裝最新正式標籤，查閱時是 7.3.1，不要追 main。這是這類官方技能包常見的陷阱：開發版看起來最新，實際上是給內部用的。</p>"';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這一節的數字驗證的是專案的成熟度和設計完整度，不是效果。查閱時最新正式版是 7.3.1，已經有 6 次發布，代表它不是一次性丟出來的專案。平台技能有五個，分別對應 Docker、SLURM、Kubernetes、Brev 和虛擬環境，全部實作同樣的四個動作，這是它宣稱「換平台不用重學」的具體依據。</p>
+<table><tr><th>項目</th><th>README 上的事實</th></tr>
+<tr><td>授權</td><td>Apache-2.0</td></tr>
+<tr><td>支援 agent</td><td>Claude Code、Codex、Gemini CLI 等</td></tr>
+<tr><td>額外 SDK</td><td>不需要，AutoML 是唯一例外</td></tr>
+<tr class="hl"><td>操作成功率評測</td><td>README 未公布，這是主要缺口</td></tr></table>
+<p>讀這些事實要注意，設計完整不等於實測可靠。啟動檢查、四個統一動作、不需要 SDK，這些都是好的設計選擇，但 agent 照著技能做到底多常成功、失敗時能不能自己修好，README 沒有數字。把它當成官方提供的操作手冊升級版，而不是已驗證的自動化保證。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>安裝細節</summary><p>Claude Code 從外掛市集安裝，Codex 建議用官方一行腳本，它會同時裝外掛和把 agent 身份檔複製到正確位置，Codex 需要 0.142.0 以上。憑證從環境變數讀取，啟動前先設定好；agent 只檢查憑證存不存在，不讀取內容，也不會把憑證寫進檔案，除非你批准。更新時要注意，安裝綁定發布標籤，更新指令只會重抓同一版，要換新版必須重新加入市集並指定新標籤。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 GitHub 專案 NVIDIA-TAO/tao-skill-bank 的 README，2026-12-26 查閱。版本和星星數是查閱當天的快照。這頁沒有實際安裝試用，也沒有查核技能內容的完整清單和每個模型技能的覆蓋範圍；README 後段的技能目錄我們只讀到大綱層級。導入前請在自己的環境用正式版跑一次小訓練確認。</p></details></section>
+<footer>來源：<a href="https://github.com/NVIDIA-TAO/tao-skill-bank">NVIDIA TAO Skill Bank GitHub 專案</a>（Apache-2.0，2026-12-26 查閱 README）。本頁由 AI 整理自 README，未實際安裝試用，導入前請以專案文件和自己的實測為準。</footer>
+</div></body></html>

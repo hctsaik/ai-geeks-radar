@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elvis 說驗證是新的擴展軸，這句話證據夠嗎｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">X 貼文 @omarsar0 · 2026-07-07 · 對應論文 arXiv:2607.05391</div>
+<h1>Elvis 說驗證是新的擴展軸，<br>這句話證據夠嗎</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這是一則 X 貼文的好讀版。DAIR.AI 的 Elvis Saravia 在 2026 年 7 月 7 日推薦一篇新論文，說「驗證已經成為一個重要的新擴展軸」，而且他早就這樣判斷、這篇論文證實了它。我的判斷是：論文的證據確實支持「升級驗證能回收很多浪費」，但「新的擴展軸」這個說法比證據大一號，因為論文只證明了在幾個測驗上加碼驗證有效，沒有證明它能像預訓練擴展那樣長期、可預測地換到能力。把這則貼文當成值得讀論文的訊號，不要當成結論本身。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 545" role="img" aria-label="貼文主張 vs 論文證據"><rect width="390" height="545" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">貼文主張 vs 論文證據</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，數字依論文專案頁，不是貼文截圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 貼文的主張</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">「驗證成為重要的新擴展軸」</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">「我早就這樣判斷，論文證實了」</text><rect x="10" y="192" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="222" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 論文實際證明的事</text><text x="195" y="250" text-anchor="middle" font-size="15" fill="#24313d">裁判平手率 27%，改法後平手消失</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">挑答案讓成績 83.1% 升到 86.5%</text><text x="195" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 加碼驗證，在這幾個測驗上有效</text><rect x="10" y="335" width="370" height="98" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="365" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 論文沒有證明的事</text><text x="195" y="393" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 長期加碼是否持續換到能力</text><text x="195" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 換任務、換模型是否同樣成立</text><rect x="10" y="451" width="370" height="78" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="485" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 貼文是訊號，論文是證據，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">兩者的強度不要混為一談。</text></svg><figcaption>核心圖是教學示意：貼文提出「驗證是新擴展軸」的大主張，論文證明的是較小但扎實的一步，兩者之間還有一段沒有被證明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">這則貼文的精神一句話：過去大家擴展的是生成，現在該擴展的是驗證，因為模型常常已經生得出正確答案，卡住的是挑不出來。</p>
+<p>先交代來源。這則貼文的原文我們無法直接讀取 X 的頁面，是從週報彙整站引用的開頭確認內容的：Elvis 說這是一篇值得收藏的新論文，他早就判斷驗證會成為重要的擴展軸，這篇論文證實了它，接著他用白話解釋論文在講什麼，並回顧大家在預訓練和後訓練擴展上的進展。貼文後半的完整文字查不到，這頁只根據查到的開頭和對應論文來寫，不替他補沒說的話。</p><p>他推薦的論文是 LLM-as-a-Verifier。用貫穿全頁的例子來看：任務是把慢的 SQL 查詢改快，兩個候選答案都變快了，只有一個驗證了結果等價。傳統裁判用整數分評這兩個答案，重複評 100 次有 88 次打成平手；改看裁判給每個分數的機率分布、把評分拉細之後，正確答案勝出 77 次。Elvis 看中的就是這件事：生成端已經能產出正確答案，驗證端跟不上，於是大量正確答案被平手和亂挑浪費掉。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>Elvis 相信的是，擴展的槓桿正在換位置。過去幾年的進展主要來自擴展預訓練和後訓練，也就是讓模型本身更強；當模型強到常常生得出正確答案，下一個瓶頸就變成驗證，誰能把挑答案做得更準，誰就能用同樣的模型拿到更好的成績。論文的數字和這個故事合得起來：在 Terminal-Bench 上每題取樣 100 次，agent 幾乎能解完整個測驗，代表正確答案大多已在候選池裡，缺的正是挑選。</p><p>但要分清主張和證據的距離。「擴展軸」在這個領域有特定含義，通常指投入越多、能力越強，而且這種關係穩定到可以預測。論文證明的是三個加碼方向在幾個測驗上有效：評分拉細、重複評分、拆評分標準。它沒有畫出「驗證預算加十倍，成績穩定漲多少」的曲線，也沒有證明換到沒測過的任務還成立。所以比較準確的說法是：驗證是一個被低估的槓桿，至於它是不是一條新的擴展軸，還需要更多證據。</p><p>如果 Elvis 相信錯了，會長什麼樣子？如果多數任務的瓶頸其實還在生成，候選池裡根本沒有正確答案，那麼升級驗證只是把錯誤答案排得更整齊。或者，如果裁判的偏好本身不可靠，加碼驗證只會更穩定地挑錯。這兩種情況論文都沒有排除，它證明的是在它測的場景裡，驗證確實是瓶頸。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+3.4<small> 個百分點（Terminal-Bench V2，83.1% → 86.5%）</small></p><p>這是貼文主張背後最硬的數字：同一個 agent，單次成績 83.1%，用論文的驗證方法從多次嘗試裡挑最好的，升到 86.5%，理論上限是 92.1%。裁判的平手率從 27% 降到零。這些是論文作者自己辦的實驗，專案頁沒有報告重跑波動；而且貼文本身沒有提供新證據，它是轉述和背書，證據強度等於論文的強度，不會因為推薦的人有名就變強。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>照貼文的建議做，代價是驗證預算。重複評分、拆標準、兩兩比較都要多呼叫模型，候選越多花越多；論文用種子選手淘汰制壓成本，但沒有公布完整的 token 帳。另一個條件是需要模型提供分數機率，封閉模型要繞一層，效果打折。換句話說，「擴展驗證」不是免費的，它是把錢從生成端搬到驗證端，搬之前要先確認你的瓶頸真的在驗證。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你想快速判斷這篇論文值不值得讀，貼文的框架幫你抓重點。</li><li>你的 agent 已經在多次取樣，挑選環節常常平手或亂挑。</li><li>你在規劃預算，想知道下一筆錢該花在生成還是驗證。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你把貼文的「新擴展軸」當成已證明的定論，直接據此做長期投資。</li><li>你的任務瓶頸在生成，候選池裡很少有正確答案。</li><li>你需要的是論文的實驗細節，貼文的白話版取代不了原文。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>把貼文當成「這篇值得讀」的訊號，把「新擴展軸」當成待驗證的主張，讀論文時專門檢查它證明到哪裡。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那道 SQL 題。假設你的 agent 取樣 100 次，裡面只有 2 次是正確答案，其餘 98 次都改錯語意。你猜升級驗證的收益會怎樣？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">收益更大，因為更需要把稀有的正確答案挑出來</button><button type="button" class="choice" aria-pressed="false" data-i="1">收益有限，裁判要在 98 個錯誤答案裡分辨，錯誤偏好容易把錯的推上來</button><button type="button" class="choice" aria-pressed="false" data-i="2">收益不變，驗證只看分數分布，跟正確答案比例無關</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3>"<p>正確答案越稀有，驗證的任務越難：裁判只要稍微偏愛某種錯誤寫法，那種錯誤就會在排名裡壓過稀有的正確答案。論文的場景是正確答案大多已在候選池裡，驗證負責回收浪費；正確答案稀有時，瓶頸回到生成端，先提高取樣品質或次數，比升級驗證更划算。這也是判斷「擴展軸」主張時最該問的問題：你的候選池裡，正確答案到底有多常見。</p>"';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是貼文主張的哪一部分站得住。站得住的是「驗證被低估」：裁判平手率 27%，改法後平手消失，挑答案讓三個測驗的成績都上升，Terminal-Bench V2 從 83.1% 到 86.5%，SWE-Bench Verified 從 76.1% 到 78.2%，MedAgentBench 從 70.2% 到 73.3%。把驗證分數當訓練獎勵，在機器人任務上樣本效率約 1.8 倍，在數學題上約 1.1 倍。</p>
+<table><tr><th>主張</th><th>證據狀態</th></tr>
+<tr><td>驗證太粗會浪費正確答案</td><td>有直接證據，平手率和挑選收益都量到了</td></tr>
+<tr><td>加碼驗證能換到更好成績</td><td>在三個測驗上成立，幅度 2 到 3 個百分點</td></tr>
+<tr class="hl"><td>驗證是新的擴展軸</td><td>未證明，缺長期、可預測的擴展曲線</td></tr></table>
+<p>所以這則貼文的正確用法是分兩層讀：第一層是事實，論文確實證明了驗證槓桿存在；第二層是詮釋，「新擴展軸」是 Elvis 的判斷框架，不是論文的結論。兩層都值得知道，但做決策時只能靠第一層。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>貼文出處和查證方式</summary><p>貼文是 @omarsar0 在 2026 年 7 月 7 日發布的，編號 2074556579580711050。我們無法直接讀取 X 頁面，是透過週報彙整站 ethanbholland.com 引用的貼文開頭，確認它推薦的是 LLM-as-a-Verifier 論文，主張是驗證成為新的擴展軸。貼文後半的完整文字沒有查到，這頁沒有引用或推測那部分內容；如果你能打開原貼文，建議對照看看他的完整論證。</p></details><details><summary>論文出處和這頁沒查核的事</summary><p>對應論文是 arXiv:2607.05391，專案頁在 llm-as-a-verifier.com，作者群包括 Jacky Kwok、Chelsea Finn、Ion Stoica 等人，是未經同儕審查的預印本。這頁的數字來自專案頁，沒有查核論文全文的實驗設定和驗證成本。同一篇論文的完整好讀版在本站另有一頁，講方法本身；這一頁講的是貼文主張和證據的距離。</p></details></section>
+<footer>來源：<a href="https://x.com/omarsar0/status/2074556579580711050">@omarsar0 的 X 貼文</a>（2026-07-07，經週報彙整引用查證開頭）與 <a href="https://llm-as-a-verifier.com/">LLM-as-a-Verifier 專案頁</a>。本頁由 AI 整理，貼文全文未能直接讀取，缺口已在內文標明。</footer>
+</div></body></html>

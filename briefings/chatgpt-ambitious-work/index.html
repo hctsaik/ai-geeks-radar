@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT 從回答問題，變成接手整件工作｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">OpenAI 官方公告 · 繁體中文版 · 2026-12-26 查閱</div>
+<h1>ChatGPT 從回答問題，<br>變成接手整件工作</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你已經在用 ChatGPT 處理工作，這次更新值得認真看，因為它把 Codex 的 agent 能力搬進 ChatGPT，推出可以連續工作數小時的「ChatGPT 工作」。我的判斷是，這代表 OpenAI 把產品重心從對話轉向委派：你交代一件完整的事，它跨應用程式蒐集資料、產出試算表和簡報、排程追蹤，你負責核准重要動作。先講邊界：公告裡的成效數字全部來自 OpenAI 內部使用經驗，沒有獨立驗證；而且複雜任務消耗的用量比對話多很多，成本要先算清楚。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 545" role="img" aria-label="月底預算差異分析，交給誰做"><rect width="390" height="545" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">月底預算差異分析，交給誰做</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，依公告案例重畫，不是產品截圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 過去的做法</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">你自己找資料、貼進 Excel 對帳</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">做完投影片，月底結帳花好幾天</text><rect x="10" y="192" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="222" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② ChatGPT 工作的做法</text><text x="195" y="250" text-anchor="middle" font-size="15" fill="#24313d">跨應用程式蒐集來源資料</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">建試算表、對帳、產出投影片</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">排程追蹤，重要動作等你核准</text><rect x="10" y="335" width="370" height="98" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="365" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 公告宣稱的結果</text><text x="195" y="393" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 財務團隊結帳從數天縮短為數小時</text><text x="195" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 這是 OpenAI 內部經驗，未經獨立驗證</text><rect x="10" y="451" width="370" height="78" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="485" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 產品從「回答」變成「委派」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">你的角色從操作者變成核准者。</text></svg><figcaption>核心圖是教學示意，依公告的財務案例重畫：月底結帳這類跨工具的完整工作，現在可以整件委派給 agent，但成效數字是官方內部經驗。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">ChatGPT 不再只是回答問題，而是接手整件工作：跨你的應用程式蒐集資料、產出完整成果、持續推進數小時。</p>
+<p>先講清楚它是什麼。「ChatGPT 工作」是 ChatGPT 裡的一個 agent，由 GPT-5.6 模型支援，內建原本給開發者用的 Codex 技術。它可以連接 Slack、Teams、Google 雲端硬碟、電子郵件、行事曆等工具，自己拆解複雜專案、逐步完成，產出試算表、投影片、文件，甚至互動式網站。你可以追蹤進度、中途改方向，重要動作要經過你核准。</p><p>用貫穿全頁的例子來看。月底你要做預算差異分析，過去是自己找來源資料、搬進 Excel 對帳、做投影片給主管。現在你把這件事整件交給它：它去連接的工具裡找資料、建試算表、對帳、產出簡報，還能排程在下個月自動重跑，你不在電腦前它也繼續推進。公告建議的入門方式很務實：先委派一件你已經很熟悉的任務，因為你才看得出來它做得對不對。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>OpenAI 相信的是，Codex 的能力不該只給開發者。公告給了兩個數字：每週有超過 500 萬人使用 Codex，其中超過 100 萬人用在軟體開發以外的工作。也就是說，使用者已經自己發現 agent 能做更廣的事，這次更新是把這個用法正式做成產品，同時把 Codex 應用程式和 ChatGPT 桌面版合併，讓對話、工作和寫程式在同一個地方。</p><p>另一個相信是，工作應該能跨裝置和時間持續。手機上開始的任務可以在網頁版接續，排程任務能在你不在時監控 Slack 更新、檢查網站、整理客戶回饋。桌面版還能操作你的本機檔案和應用程式，內建瀏覽器處理網頁工作。這整套設計把 ChatGPT 從「你問一句它答一句」變成「你交代一件它做幾小時」。</p><p>如果 OpenAI 相信錯了，會長什麼樣子？如果 agent 的可靠性還不足以整件委派，使用者就要花大量時間檢查和修正，省下的時間又賠回去。公告沒有公布任務成功率或錯誤率，只給了內部團隊的使用故事。另外，連接的工具越多，它能存取的公司資料越廣，權限管理做不好，風險也跟著放大，這是企業導入時最該先想清楚的。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方宣稱</span></h3><p class="big">近 100%<small>（OpenAI 內部團隊使用率，官方宣稱）</small></p><p>公告說 OpenAI 內部近 100% 的團隊，包括財務和銷售，都在用 ChatGPT 工作和 Codex；銷售案例是 24 小時內把探索性對話變成概念驗證，過去需要數週；財務案例是月底結帳從數天縮短為數小時。這些是作者自己辦的展示，也就是 OpenAI 用自家產品的內部經驗，沒有獨立驗證，也沒有公布失敗案例和錯誤率。把它讀成「官方展示的上限」，不要讀成「你導入後保證得到的結果」。</p></div><div class="card"><h3>② 代價 <span class="tag paper">官方資料</span></h3><p>代價有三層。第一是方案：網頁和行動版先開放 Pro、Enterprise 和 Edu，之後擴展到 Plus 和 Business；桌面版所有方案包括免費版都能用。第二是用量：它採用和 Codex 相同的使用量結構，複雜任務消耗更多方案額度，企業管理員可以設支出控制。第三是權限：要連接 Slack、雲端硬碟等工具才能發揮，管理員需要決定誰能連什麼、哪些動作要核准，這套治理的設定成本不能省。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的工作常跨多個工具蒐集資料再產出文件或簡報。</li><li>你有重複性的追蹤工作，想用排程讓它自動推進。</li><li>你已經在用 Codex，想把同樣的委派方式用在非程式工作上。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務要求百分之百正確且沒時間檢查，agent 的錯誤率未知。</li><li>你的公司資料不能連接外部服務，或權限治理還沒準備好。</li><li>你只是偶爾問問題，對話版就夠了，不必為委派功能升級方案。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>先委派一件你熟悉、做錯也看得出來的完整工作，量它省多少時間、錯多少次，再決定要不要擴大。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是月底預算那件事。假設你把結帳分析排程成每月自動執行，但沒有設定任何核准關卡，某個月來源資料格式變了。你猜最可能發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它會自動發現格式變了並停下來問你</button><button type="button" class="choice" aria-pressed="false" data-i="1">它照樣產出簡報，數字可能悄悄錯了，而你因為自動化不再檢查</button><button type="button" class="choice" aria-pressed="false" data-i="2">排程會直接失敗，不會產出任何東西</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3>"<p>自動化最大的風險不是停下來，而是照常產出看起來正常、實際錯誤的成果，而人因為習慣了自動化，檢查越來越隨便。公告的設計有核准關卡和自動審查，就是為了擋這種情況，但關卡要你自己設定。正確用法是把核准點放在數字定版和對外分享之前，讓 agent 做蒐集和草稿，人做最後確認。這是依產品機制推演的教學示意，公告沒有公布這類錯誤的發生率。</p>"';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這一節的數字驗證的是 OpenAI 相信的那件事：使用者已經把 agent 用在寫程式以外。每週超過 500 萬人使用 Codex、超過 100 萬人用於非開發工作，這是需求面的證據；內部近 100% 團隊採用、銷售概念驗證從數週變 24 小時、財務結帳從數天變數小時，這是效果面的宣稱。兩類數字的可信度不同：使用人數是產品統計，效果故事是挑選過的案例。</p>
+<table><tr><th>數字</th><th>來源性質</th></tr>
+<tr><td>每週超過 500 萬人用 Codex</td><td>官方產品統計</td></tr>
+<tr><td>超過 100 萬人用於非開發工作</td><td>官方產品統計</td></tr>
+<tr class="hl"><td>結帳數天變數小時</td><td>內部案例，未經獨立驗證</td></tr></table>
+<p>公告沒有給的數字同樣重要：任務完成率、需要人工修正的比例、每個任務平均消耗多少用量，都沒有公布。這些正是導入前最該自己量的三件事，先用一件熟悉的工作試，量完再擴大。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>產品細節</summary><p>桌面版合併了 Codex，開發者可以把 Codex 設為預設檢視；現有桌面版改名 ChatGPT Classic。新增的工作站功能可以把想法變成互動式網站或網頁應用程式，用連結分享，底層資料變了還能更新。Chrome 擴充功能更新後，獨立的 Atlas 瀏覽器將逐步淘汰。企業版有管理員控制和 Compliance API，自動審查會在重要動作執行前檢查，防止敏感資訊被未授權分享。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 OpenAI 官方公告的繁體中文版，2026-12-26 查閱。公告沒有標示發布日期在我們讀到的文字裡，方案開放時程以公告當下為準，現在可能已經擴展。這頁沒有實際試用 ChatGPT 工作，也沒有查核用量計費的實際換算；成效數字全為官方宣稱，導入前請以自己的試用結果為準。</p></details></section>
+<footer>來源：OpenAI <a href="https://openai.com/zh-Hant/index/chatgpt-for-your-most-ambitious-work/">ChatGPT 現可與你搭檔完成最具企圖心的工作</a>（官方公告，2026-12-26 查閱）。本頁由 AI 整理自公告，成效為官方宣稱，未實際試用。</footer>
+</div></body></html>
