@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>colibri：把 744B 模型塞進你現有的電腦，代價是速度由硬碟決定｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GitHub 開源專案 · Apache 2.0 · 速度為作者與社群在特定機器上的量測</div>
+<h1>大模型不用塞進記憶體，<br>擺對位置就能跑</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想在自己現有的電腦上跑幾百 B 參數的開放模型，又沒有伺服器級 GPU，colibri 值得一試：它把常用部分放記憶體、不常用的專家留在硬碟上要用才讀。代價要先講清，大模型在一般機器上可能慢到每秒不到 2 個 token，Kimi K3 甚至約 9.4 秒才出一個 token。這是能跑，不是好用，適不適合看你的耐心和用途。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個 GLM-5.2，放在不同機器上"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個 GLM-5.2，放在不同機器上</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依專案 README 量測表，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">模型本體</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">GLM-5.2 共 744B 參數</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">每個 token 只用約 40B</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">會變動的專家約 11 GB</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">一般筆電（25 GB 記憶體）</text><text x="195" y="279" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 冷啟動每秒 0.05 到 0.1 token</text><text x="195" y="306" text-anchor="middle" font-size="15" fill="#24313d">等一個 token 要十幾秒</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">（專家全從硬碟讀）</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">128 GB 桌機／6 張 5090</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#24313d">128 GB 機器：每秒 1.83 token</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#24313d">6 張 RTX 5090：每秒 9.0 到 9.2 token</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#0e7c6b">✓ 同一個模型，速度差百倍量級</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「擺放位置決定速度」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「大模型在筆電上好用」。</text></svg><figcaption>核心圖是教學示意：同一個 744B 模型，放在不同機器上速度差百倍量級，差別只在專家權重離計算多近。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">混合專家模型每個 token 只用一小部分自己，所以它不必全部塞進快速記憶體，只要把每一部分擺在對的位置。</p>
+<p>先講名詞。混合專家模型（MoE）總參數很大，但每個 token 只啟用其中一小部分。以 GLM-5.2 為例，總共 744B 參數，每個 token 用約 40B，其中會隨 token 變動的「被路由的專家」約 11 GB。colibri 是用 C 寫的推論引擎，做法是把固定部分（注意力、共享專家、詞嵌入）常駐記憶體，被路由的專家留在硬碟上，路由器點名才讀進來，再用快取學你的工作常用哪些專家；有 GPU 時，最熱的專家放 GPU。</p><p>用貫穿全頁的例子來看。你在 25 GB 記憶體的筆電上跑 GLM-5.2，冷啟動時專家幾乎都要從硬碟讀，速度是每秒 0.05 到 0.1 個 token，一句話要等好幾分鐘。同一模型搬到 128 GB 的桌機，更多專家能留在記憶體，速度變成每秒 1.83 個 token。模型沒變、答案沒變，變的只有權重擺在哪裡。這就是這個專案的全部主張：少一點快速記憶體可以賠速度，但不能偷偷把模型改小或改精度。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，跑大模型的門檻不該是買伺服器，而是把權重分層擺好：熱的放 GPU、溫的放記憶體、冷的從 NVMe 硬碟串流讀取。安裝程式會先量你的記憶體頻寬、看硬碟種類和 GPU，估每個模型的解碼速度，推薦最強但還能流暢跑的那個，流暢的門檻定在每秒 20 個 token 以上；從硬碟串流的模型，估計值還要先打對折，避免高估。</p><p>邊界也很實際。第一，速度數字是作者與社群在特定機器上量的，README 的表格把機器編號和條件都標出來，空白就代表還沒人量過，你的機器可能完全不同。第二，下載量驚人：GLM-5.2 要 429 GB，Kimi K3 要 1.56 TB，硬碟空間先過關再說。第三，這是快速演進的專案，查閱時宣稱有十三個引擎、支援一長串模型，功能與速度都還在變。如果作者相信錯了，也就是你的工作每一步都要用到冷門專家，快取學不起來，那硬碟就會成為永遠的瓶頸。</p><p>專案的另一條原則是可量測：優化要靠可重現的端到端量測才能進預設路徑，預設策略永遠不偷偷改變模型精度或路由器語意。這在本地推論工具裡並不常見，很多工具會用降精度換速度還不講明。對想研究推論優化的工程師來說，這個引擎小到可以量測和改進，本身就是一個開放研究平台，而不只是消費型工具。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">專案數據</span></h3><p class="big">744B<small> 模型在 16 GB 記憶體起跑</small></p><p>贏的是門檻：GLM-5.2 下載 429 GB、記憶體 16 GB 能啟動、24 GB 起是量測時的配置；最小的模型只要 8 GB 記憶體和 22 GB 硬碟空間，GPU 完全可選。速度則是另一回事，見代價卡。這些是專案自己的量測表，機器條件有標明。</p></div><div class="card"><h3>② 代價 <span class="tag paper">專案數據</span></h3><p>代價是速度和硬碟。大模型從硬碟串流時，一般機器每秒約 1 到 3 個 token，Kimi K3 約 9.4 秒一個 token；小模型就快得多，Qwen3.6-35B 在 CPU 上每秒 6.0 個 token、用內顯 Vulkan 加速到 9.9。硬碟要快，NVMe 幫助最大；下載量從幾十 GB 到 1.56 TB 不等。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你想在自己的機器上摸幾百 B 的開放模型，接受慢速但完整的答案。</li><li>你重視隱私或離線使用，不想把資料送到雲端 API。</li><li>你有大容量 NVMe 和 32 GB 以上記憶體，想跑中型模型求流暢。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要即時互動或高吞吐量服務，大模型串流速度遠遠不夠。</li><li>你的硬碟空間或網路頻寬有限，光下載模型就是一場仗。</li><li>你期待開箱即穩定的產品體驗，這是快速演進中的開源專案。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想摸大模型且能等，就裝來試；要流暢互動，先選能全進記憶體的中型模型。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 GLM-5.2 那個例子。假設你的筆電記憶體夠大，但硬碟是慢速傳統硬碟、不是 NVMe，你猜跑大模型時會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">沒差，記憶體夠就好</button><button type="button" class="choice" aria-pressed="false" data-i="1">專家讀取成為瓶頸，速度被硬碟拖住</button><button type="button" class="choice" aria-pressed="false" data-i="2">模型會自動變小來配合</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>README 明說大模型的專家從硬碟串流讀取，硬碟決定速度，快速 NVMe 幫助最大；安裝程式甚至會偵測硬碟種類來估速，串流模型的估計還要打對折。而且專案的原則是不偷偷改模型精度或路由語意，所以它不會為了配合慢硬碟把模型變小，你只會得到慢。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：位置決定速度，模型本身不變。同一台內顯桌機（Ryzen 7 PRO 8700GE、61 到 64 GB 記憶體）上的量測如下。</p>
+<table><tr><th>情境</th><th class="num">CPU</th><th class="num">加 Vulkan GPU</th></tr>
+<tr><td>Qwen3.6-35B 解碼</td><td class="num">6.0 tok/s</td><td class="num">9.9 tok/s</td></tr>
+<tr><td>Qwen3.6-35B 讀 512 token 提示</td><td class="num">35.7 秒</td><td class="num">9.5 秒</td></tr>
+<tr><td>OLMoE 解碼（小模型）</td><td class="num">23.1 tok/s</td><td class="num">17.3 tok/s</td></tr></table>
+<p>最後一列值得注意：OLMoE 這種小模型專家本來就全在記憶體裡，硬用內顯反而變慢，因為內顯和 CPU 共用記憶體。專案的安裝程式因此只對量測過真的變快的模型開啟內顯加速。這種「量了才開」的態度，比宣稱全面加速可信；但所有數字都是特定機器的量測，換機器請重測。</p><p>安裝程式的推薦邏輯也值得一提，它先量你的記憶體頻寬、讀 GPU 記憶體與頻寬、判斷硬碟種類，估每個模型在各種擺放方式下的解碼速度，預設選最強但還能流暢跑的那個，選單上每個選項都標估計速度。這種先量測再推薦的做法，讓「我的機器能跑什麼」不用靠猜。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>支援範圍與介面</summary><p>查閱時 README 宣稱十三個引擎：十個語言模型（GLM、Kimi K3、DeepSeek、Qwen 等家族）、一個畫圖模型、兩個決策模型，也能直接讀已發布的 GGUF 檔案。介面有瀏覽器聊天、終端機 UI，並提供 OpenAI 與 Anthropic 相容的本機 API 位址，其他 app 可以直接接。安裝程式會偵測硬體、推薦模型、下載可中斷續傳，Windows、Linux、macOS 都有路徑。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 GitHub 專案 JustVugg/colibri 的 README，2026-12-26 查閱，查閱時約 57,694 stars、Apache 2.0 授權。速度數字是作者與社群在標明機型上的量測，這頁沒有在任何機器上實際安裝驗證，支援模型清單也隨版本快速變動。下載前先確認硬碟空間與模型授權。</p></details></section>
+<footer>來源：<a href="https://github.com/JustVugg/colibri">JustVugg/colibri</a>（2026-12-26 查閱）。本頁由 AI 整理自專案 README；速度為特定機器量測，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

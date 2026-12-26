@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Interpreter 新版：同一個便宜模型，換對 harness 多解 11 題｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Open Interpreter 官方部落格 · 新版發布文 · 廠商自辦評測</div>
+<h1>便宜模型不好用，<br>可能是外殼不合身</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在用 DeepSeek、Kimi 這類低成本模型跑程式 agent，卻覺得效果不如預期，這篇發布文的主張值得看：問題可能不在模型，而在它被迫使用不熟悉的工具介面。Open Interpreter 模擬每個模型最習慣的 harness，在廠商自辦測試裡，同一個模型多解了 11 題。但這是廠商自己的測試、沒有重跑波動，先當成值得驗證的假設，不要當成保證。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個模型，兩種外殼"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個模型，兩種外殼</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依官方部落格，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">DeepSeek V4 Flash</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">通用 harness（OpenCode）：42／89 題</text><text x="195" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">模擬專屬 harness：53／89 題</text><text x="195" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">多解 11 題</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">Kimi-K2.5</text><text x="195" y="279" text-anchor="middle" font-size="15" fill="#24313d">通用 harness（OpenCode 1.15.7）：39／89 題</text><text x="195" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">模擬專屬 harness：50／89 題</text><text x="195" y="333" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">同樣多解 11 題</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">測試的身分</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 廠商自己辦的測試</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 沒有報告重跑會差多少</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 對照組只有一個競品</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「外殼影響成績」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「換了就保證多解 11 題」。</text></svg><figcaption>核心圖是教學示意：同一個模型、同一套 Terminal-Bench 2.1 題目，只換它操作的工具介面，解題數差了 11 題。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">模型是在某種工具介面裡被訓練出來的，讓它用回最熟悉的那套介面，比硬套通用介面更能發揮實力。</p>
+<p>先講名詞。Harness 是 agent 的外殼：工具長什麼樣、系統指令怎麼寫、上下文太長時怎麼壓縮，都算在內。Claude Code 是為 Claude 做的外殼，Codex 是為 GPT 做的。Open Interpreter 是新版的開源程式 agent，基於 OpenAI 的 Codex CLI 改造，Apache 2.0 授權；它的做法是模擬每個模型最習慣的外殼，Claude 用仿 Claude Code 的、GPT 用 Codex 的、Kimi 和 DeepSeek 用各家官方推薦的那套。</p><p>用貫穿全頁的例子來看。同一個 DeepSeek V4 Flash，在 Terminal-Bench 2.1 的 89 道終端機任務裡，放在通用外殼的 OpenCode 裡解了 42 題，放在 Open Interpreter 模擬的專屬外殼裡解了 53 題。模型沒換、題目沒換，差別只在工具介面和指令的形狀。作者相信便宜模型已經夠聰明，缺的是合身的外殼和安全的沙箱。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的背景是經濟問題：前沿模型太貴，企業開始配給用量；開放權重模型已經有前沿模型八成以上的智慧、成本低一百倍（這是發布文引述 Artificial Analysis 與 DeepSeek 定價的說法），但好用的產品外殼都是為閉源模型做的。他們相信與其在模型之間路由挑便宜的，不如把每個便宜模型的外殼做到位。另一個主張是沙箱：開放模型的 agent 普遍缺內建沙箱，使用者只能盯著權限提示或開 Docker；他們繼承 Codex 在 Windows、macOS、Linux 上的輕量沙箱，讓 agent 能長時間自主工作又被作業系統限制住。</p><p>證據邊界要講清。多解 11 題是廠商自辦測試，對照組只有 OpenCode 一個競品，部落格沒有報告重跑波動，也沒有拆解提升來自工具形狀、系統指令還是壓縮流程哪一部分。如果作者相信錯了，也就是提升主要來自其他實作細節而非外殼模擬本身，那換到你的模型和任務上，效果可能小得多。另外這是全新改寫的版本，2023 年的 Python 原版已交給社群維護，老使用者要注意這不是同一個專案的升級。</p><p>作者還邀請模型實驗室把外殼規格提供給他們實作，理由是開發者第一次用某個模型的體驗變好，實驗室也能拿到產品回饋，不必自己做完整產品。這個提議透露了他們相信的方向：外殼會變成模型發布的一部分，就像權重和 API 一樣。如果這個方向成立，未來評估新模型時，「官方推薦外殼是什麼」會和分數一樣重要。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方數據</span></h3><p class="big">+11 題<small> 89 題中，兩個模型一致</small></p><p>DeepSeek V4 Flash 從 42 題變 53 題，Kimi-K2.5 從 39 題變 50 題，都是 Terminal-Bench 2.1、對照 OpenCode。這是廠商自辦測試，單一競品、單一基準、沒報告重跑波動，所以正確讀法是「外殼值得一試」，不是「保證多解 11 題」。</p></div><div class="card"><h3>② 代價 <span class="tag paper">官方數據</span></h3><p>軟體本身免費開源，代價在遷移：它是 Codex 的分支，終端介面和技能格式相容，但外殼模擬的品質取決於各家模型的規格是否公開，作者還在邀請模型實驗室提供規格。便宜模型的帳單優勢也要連任務成功率一起算，不能只看單價，解不出來的任務再便宜也是浪費。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你已經在用低成本或開放權重模型，覺得效果被工具介面拖累。</li><li>你想讓 agent 長時間自主工作，又需要作業系統層級的沙箱限制。</li><li>你的團隊已經在用 Codex，想低成本試開放模型又不想換介面。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你用的是前沿閉源模型且效果滿意，換外殼的收益不明顯。</li><li>你需要的是 2023 年 Python 原版的功能，那已是社群維護的另一個專案。</li><li>你打算只看 +11 題就全量遷移，沒在自己的任務上對照測過。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>便宜模型效果不彰時，先懷疑外殼不合身，值得花一小時對照測；別直接換更貴的模型。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 DeepSeek 那 89 題。假設你把模型換成更貴的前沿模型，但外殼維持通用介面，你猜發布文的邏輯會怎麼預測？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">一定解得比 53 題多</button><button type="button" class="choice" aria-pressed="false" data-i="1">不一定，外殼不合身照樣拖累，只是拖累幅度未知</button><button type="button" class="choice" aria-pressed="false" data-i="2">分數會完全一樣</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>發布文的主張是模型在訓練時熟悉的外殼裡表現最好，通用外殼與訓練環境差太多就會掉分，這個機制對貴模型同樣成立，只是幅度沒有測過。作者甚至認為外殼模擬比模型路由更重要。所以正確的下一步不是直接買貴模型，而是先把外殼對照測一次。注意這是依發布文機制推演，原文沒有這個對照數據。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：外殼本身值多少分。兩個模型、同一基準、同一對照組。</p>
+<table><tr><th>模型</th><th class="num">OpenCode（通用外殼）</th><th class="num">Open Interpreter（模擬外殼）</th></tr>
+<tr class="hl"><td>DeepSeek V4 Flash</td><td class="num">42／89</td><td class="num">53／89</td></tr>
+<tr class="hl"><td>Kimi-K2.5</td><td class="num">39／89</td><td class="num">50／89</td></tr></table>
+<p>兩個模型都恰好多解 11 題，方向一致是加分，但也要小心：這是廠商挑的基準和對照組，OpenCode 版本只在 Kimi 那組標明是 1.15.7，設定細節和重跑波動都沒公布。背景數字同樣要標身分：開放模型用量一個月變三倍是引述 Factory 的貼文，八成智慧、百分之一成本是引述第三方指數與定價，都不是這篇自己量的。</p><p>沙箱是發布文的第二個主張，值得單獨看。過去開放模型的 agent 缺內建沙箱，開發者只能盯著不斷跳出的權限提示、只在隔離機器上跑，或搬出 Docker 這種重虛擬化。Open Interpreter 繼承 Codex 的輕量沙箱，在 Windows、macOS、Linux 上由作業系統限制 agent 的網路與檔案存取，讓它能在一個工作目錄裡自主工作數小時甚至數天。對企業來說，這是能不能把 agent 放著跑的分界線。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>相容性與企業主張</summary><p>它可以取代 Codex 的 app-server SDK 工作流，CI 指令也幾乎一對一對應；同時支援 Agent Client Protocol，能被 Zed、JetBrains、VS Code 等編輯器直接啟動。企業版主張是幫團隊找出能用低成本模型可靠取代前沿模型的工作流，並估算省下的帳單，這部分是業務宣稱，沒有公開數據。非開發者則有類似 Claude Cowork 的桌面 app。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Open Interpreter 官方部落格的新版發布文，2026-12-26 查閱。這是廠商發布文加自辦評測，沒有同儕審查。這頁沒有實際安裝驗證沙箱行為，也沒有查核 +11 題的測試設定細節。遷移前請在自己的任務上做對照測試。</p></details></section>
+<footer>來源：Open Interpreter <a href="https://www.openinterpreter.com/blog/open-interpreter">Introducing Open Interpreter</a>（2026-12-26 查閱）。本頁由 AI 整理自官方部落格；這是廠商自辦評測，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

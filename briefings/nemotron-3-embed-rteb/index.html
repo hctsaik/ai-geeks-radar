@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemotron 3 Embed 登上 RTEB 第一：8B 衝品質、1B 衝成本，證據多為廠商自辦｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">NVIDIA 官方部落格（Hugging Face）· 廠商自辦評測 · 排行榜為 2026-07-15 快照</div>
+<h1>檢索模型換不換，<br>先看你缺的是品質還是成本</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做企業 RAG 或 agent 檢索，NVIDIA 這組 Nemotron 3 Embed 值得進候選名單：8B 版在 RTEB 排行榜拿到第一，1B 版把大部分品質塞進小得多的部署成本。但要先講清楚，證據幾乎全部來自 NVIDIA 自己和它的合作夥伴，排行榜是 2026 年 7 月 15 日的快照，換之前請在自己的資料上測。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個 agent 查詢，三種檢索模型"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個 agent 查詢，三種檢索模型</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，分數依 NVIDIA 部落格，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">8B 旗艦版</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">RTEB 78.5 分，排行榜第一</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">MMTEB 檢索 75.5 分</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">給品質優先的企業 RAG</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">1B 高效版</text><text x="195" y="279" text-anchor="middle" font-size="15" fill="#24313d">RTEB 72.4 分</text><text x="195" y="306" text-anchor="middle" font-size="15" fill="#24313d">錯誤率比上一代 1B 少 27%</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">給成本與延遲敏感的正式環境</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">1B 量化版（NVFP4）</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 需要 Blackwell 架構 GPU</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#24313d">吞吐量最高約 2 倍</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#24313d">保留 99% 以上檢索品質</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「一組模型覆蓋品質到成本」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「任何場景都該換成它」。</text></svg><figcaption>核心圖是教學示意：同一個 agent 查詢進來，三種尺寸的檢索模型各自站在品質與成本的哪個位置。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">檢索品質不只是找得準，還決定 agent 後面要花多少 token 補救；把檢索做好，下游推理跟著省。</p>
+<p>先講名詞。Embedding 模型把文字轉成向量，讓系統用「意思相近」找文件，是 RAG 和 agent 檢索的第一關。RTEB 是檢索能力的排行榜，NDCG@10 是常用的排名品質指標，滿分 100，越高代表正確文件排得越前面。這組模型有三個版本：8B 旗艦、1B 高效版、和 1B 的 NVFP4 量化版，全部支援 32k 上下文、多語言和程式碼檢索。</p><p>用一個貫穿全頁的例子來看。假設你的搜尋 agent 要回答一個企業內部問題，第一輪檢索如果把正確證據排在前面，agent 一次就能答完；如果檢索回來的是不相關文件，agent 要重查、要多想幾輪、還要把噪音帶進後面的推理。NVIDIA 的主張就是這條鏈：檢索越準，agent 總花費越低。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，檢索模型應該用「品質對成本的整條曲線」來比，而不是只比誰分數最高。所以他們同時推 8B 定品質天花板、1B 進正式環境、量化版衝吞吐量，並且開放權重、資料集和訓練配方，讓團隊能自己微調和部署。1B 版不是從零訓的小模型，而是從 3B 骨幹經過兩輪剪枝和蒸餾壓到 1.14B，再用 8B 教師模型把排名品質教回來。</p><p>證據的邊界也要講清。RTEB 第一是 2026 年 7 月 15 日排行榜截圖的快照，之後排名可能變。Agent 省 token 的實驗是 NVIDIA 自己辦的：搜尋 agent 用自家 Nemotron 3 Ultra，下游成本是用 GPT-5.5 的定價公式估算的，不是實際帳單。合作夥伴的證言也是挑過的。如果作者相信錯了，也就是你的資料分布和他們的評測差很多，那麼 78.5 分在你的場景可能完全是另一回事，這正是他們開放微調配方的原因。</p><p>合作夥伴證言的讀法也要分級。Automation Anywhere、Boomi、ServiceNow、Zoom 這類是「正在評估」的表態，屬於意向訊號；Mem0 和 Zep 給了自家系統的對照結果，屬於夥伴自測；Elastic、turbopuffer 是整合宣布，屬於生態訊號。三種證言的證據強度不同，混在一起讀會高估成熟度。真正能定案的，還是你在自己語料上的對照測試。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方數據</span></h3><p class="big">78.5<small> 分，RTEB 第一（8B 版）</small></p><p>8B 版 RTEB 78.5 分、MMTEB 檢索 75.5 分；1B 版 RTEB 72.4 分，錯誤率比上一代 1B 少 27%。這些是 NVIDIA 自辦評測加排行榜快照，部落格沒有報告重跑波動，也沒有給出與第二名的差距，別把第一名當成大幅領先。</p></div><div class="card"><h3>② 代價 <span class="tag paper">官方數據</span></h3><p>8B 版向量維度 4096、1B 版 2048，維度越大儲存與搜尋成本越高。NVFP4 量化版吞吐量最高約 2 倍、保留 99% 以上品質，但需要 Blackwell 架構 GPU 才吃得到加速。微調有現成配方，官方舉例在自家文件評測上微調 1B 版，NDCG@10 從 56.7 提升到 63.3 分。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做企業 RAG、agent 記憶或程式碼檢索，想把檢索品質往上推一階。</li><li>你需要開放權重、能自己部署和微調，不想被 API 綁住。</li><li>你有 Blackwell 硬體，想用 1B 量化版衝高吞吐量。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你打算只看排行榜第一就全量換掉，沒在自己的資料上測過。</li><li>你沒有 Blackwell GPU，卻期待 NVFP4 版的 2 倍吞吐量。</li><li>你的檢索瓶頸在關鍵字精確比對，而不是語意相近，換 embedding 幫不上忙。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>缺品質看 8B、缺成本看 1B，但先在自己的資料上測，再決定換不換。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個 agent 查詢。假設你把 1B 版換成 NVFP4 量化版，但你的伺服器是舊一代 GPU、不是 Blackwell，你猜會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">照樣拿到約 2 倍吞吐量</button><button type="button" class="choice" aria-pressed="false" data-i="1">2 倍加速吃不到，因為它靠 Blackwell 的原生支援</button><button type="button" class="choice" aria-pressed="false" data-i="2">品質會掉到不能用</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>部落格明說 NVFP4 版是為 Blackwell 架構最佳化的，用硬體原生加速換吞吐量，保留 99% 以上品質的前提也是在那個部署路徑上。沒有 Blackwell，你頂多拿到檔案變小的好處，2 倍吞吐量不要預期。這是典型的「數字連硬體條件一起讀」。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：一組模型能不能同時覆蓋品質天花板和部署成本。先看品質與尺寸的對照。</p>
+<table><tr><th>模型</th><th class="num">RTEB</th><th class="num">MMTEB 檢索</th><th>定位</th></tr>
+<tr class="hl"><td>8B BF16</td><td class="num">78.5</td><td class="num">75.5</td><td>品質天花板，排行榜第一</td></tr>
+<tr><td>1B BF16</td><td class="num">72.4</td><td class="num">71.0</td><td>正式環境的成本選擇</td></tr>
+<tr><td>1B NVFP4</td><td class="num">—</td><td class="num">—</td><td>Blackwell 上衝吞吐量，保留 99% 以上品質</td></tr></table>
+<p>Agent 實驗的讀法要小心。NVIDIA 說在三個檢索基準上，8B 版同時拿到最高平均檢索準確率和最低估算下游 token 成本，但成本是用 GPT-5.5 定價公式估的，agent 是自家模型，這是廠商自辦實驗。合作夥伴證言裡有一個可對照的數字：Mem0 說在自家系統測 LongMemEval，1B 版 80.38 分對 Qwen3-0.6B 的 78.71 分，這是夥伴自測，同樣要打折看。</p><p>部署路徑是這組模型的另一半賣點。權重在 Hugging Face 上，支援 SentenceTransformers、Transformers 和 vLLM；1B 版有最佳化的 NIM 微服務，官方說在 GB200 和 RTX PRO 6000 上追平或勝過 vLLM 版本；雲端推論夥伴也能直接用。微調與蒸餾配方用 NeMo AutoModel 開源，意思是你不只可以換模型，還可以把 8B 的品質蒸餾進自己的小模型，或針對自己的語料微調，這是閉源 embedding API 給不了的。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>1B 版是怎麼壓出來的</summary><p>8B 版把 Ministral-3-8B 的因果解碼器改成雙向編碼器，再用網路與合成文字對做對比預訓練、多語言檢索資料微調。1B 版先在 3B 骨幹上做同樣的雙向改造，再兩輪「結構剪枝加 8B 老師蒸餾」壓到 1.14B，最後兩階段把上下文從 1024 拉到 4096 訓練，部署時支援 32k。輸入格式要用 query: 和 document: 前綴，池化方式是平均池化。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 NVIDIA 在 Hugging Face 的官方部落格，2026-12-26 查閱，排行榜截圖日期是 2026-07-15。這是廠商發布文加自辦評測，沒有同儕審查。這頁沒有查核目前 RTEB 排名是否仍是第一，也沒有驗證與競品的逐項差距。換模型前請在自己的資料上做對照測試。</p></details></section>
+<footer>來源：NVIDIA <a href="https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb">Nemotron 3 Embed Ranks #1 Overall on RTEB</a>（2026-12-26 查閱）。本頁由 AI 整理自官方部落格；這是廠商自辦評測，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

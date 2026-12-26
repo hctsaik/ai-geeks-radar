@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness Effect：只換編排層，成本降 41%，但這是廠商測自己的產品｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2607.06906v2 · 2026-10-05 修訂 · Writer 團隊 · 廠商自辦評測</div>
+<h1>Agent 帳單貴，<br>可能貴在編排不在模型</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在管企業 agent 的 token 帳單，這篇值得讀：固定六個模型、只換編排層，每任務成本降 41%、時間降 44%、token 降 38%，品質大致持平。但要先講身分，作者是 Writer 團隊，測的是自家 Writer Agent Harness，22 道任務的樣本不大，品質提升作者自己都說只是方向性。機制值得借，數字不要直接搬。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個企業任務，兩種編排"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個企業任務，兩種編排</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">傳統生產迴圈（凍結版）</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">每任務 0.21 美元、14.2k token</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">中位時間 48 秒</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">品質分數 0.78</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">Writer Agent Harness</text><text x="195" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">每任務 0.12 美元、8.8k token</text><text x="195" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">中位時間 27 秒</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">品質分數 0.81（方向性）</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">實驗的身分</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 廠商測自家產品</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 22 道任務、六個模型</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 品質差距在樣本誤差量級</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「編排層值很多錢」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「換這家產品就省 41%」。</text></svg><figcaption>核心圖是教學示意：同一個企業任務、同一批模型，只換編排層，成本、時間、token 和品質怎麼變。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">Token 帳單主要由編排層決定：上下文怎麼組、快取打不打得中、失敗時怎麼花錢，都是編排的選擇，不是模型的命運。</p>
+<p>先講名詞。Harness 是編排層：組上下文、暴露工具、安排輪次、分派子任務、管觀測與治理的那層程式。作者把現在的開發方式叫做 token maxing，用更長的推理、更多輪次、更大的工具回傳買能力，結果每任務 token 漲得比任務價值快，單價下跌也遮不住總支出上升。</p><p>用貫穿全頁的例子來看。這組企業任務的混合平均是每任務 0.21 美元、14.2k token、48 秒。模型不換、任務不換，只把編排層換成 Writer 的 harness，變成 0.12 美元、8.8k token、27 秒，品質從 0.78 到 0.81。作者說在這組工作負載上，編排層對成本的影響，比模型選單裡最便宜到最貴的差距還大。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，編排效率會乘到組織用的每一個模型上，所以是槓桿最大的投資。他們拆出六個機制：讓提示前綴逐字穩定以打中供應商快取、到預算 80% 時用便宜模型增量壓縮歷史、子 agent 只回傳上限 8 KB 的摘要、等待核准時不花 token 輪詢、失敗分類並管制重試花費、保持模型無關的底層。快取是最關鍵的一條：快取讀取約是原價的十分之一，前綴穩不穩定完全由編排程式決定，等於編排同時決定你送多少 token、和用什麼價格計費。官方研究頁給了一個樣本輪次，7,886 個提示 token 裡 7,876 個是快取讀取，命中率 99.9%。</p><p>證據邊界要講清。這是 Writer 測自家產品，對照組是凍結的傳統生產迴圈，傳統迴圈有多傳統、是不是稻草人，讀者要自己判斷。22 道任務、六個模型，品質 0.78 到 0.81 作者明說在這個樣本下只是方向性。每個模型都變便宜 33% 到 61%，這點跨模型一致；但品質提升幅度與模型原本強度幾乎完全相關（r=0.99，n=6），作者稱為 harness leverage，意思是強模型從好編排賺到的品質更多，弱模型主要賺到便宜。如果你的編排本來就做得不錯，這 41% 大部分你已經拿到了。</p><p>把六個機制對照自己的系統時，順序很重要。快取前綴紀律通常是最大的一塊，因為它同時影響價格倍率；增量壓縮和上下文卸載影響 token 數量；零 token 等待和失敗治理影響的是長尾浪費，平常看不見、帳單來了才痛。先量測再動手：快取命中率、每任務 token 分布、失敗重試占比，三個數字就能告訴你洞在哪裡。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">−41%<small> 每任務成本</small></p><p>成本 0.21 降到 0.12 美元、token 降 38%、中位時間降 44%，每百萬 token 完成的任務從 54.9 升到 92.0，品質每美元升 82%。但這是廠商自辦評測，22 道任務，品質持平只是方向性結論，論文沒報告重跑波動，別把 41% 當成你的預期值。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>代價是工程投入：前綴穩定、增量壓縮、子 agent 摘要上限、零 token 等待、失敗治理，每一項都是要自己寫和維護的編排邏輯。論文沒有量化導入成本或維護負擔，也沒有給出在別人產品上複現的結果。機制可以逐項借，不必整套買。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 帳單在漲，但換便宜模型又怕品質掉。</li><li>你的提示前綴每輪都在變，快取命中率低得可疑。</li><li>你同時跑多個模型，想找一個能乘到全部模型的投資。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的編排已經做過快取與壓縮優化，剩下的空間可能很小。</li><li>你期待弱模型靠好編排追上強模型的品質，證據顯示品質收益偏向強模型。</li><li>你打算把 41% 寫進預算承諾，這是單一廠商單一工作負載的數字。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>先量自己的快取命中率和每任務 token，編排有洞就先補編排，再談換模型。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個企業任務。假設你的編排每輪都把工具清單順序打亂、重寫系統提示開頭，你猜帳單會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">沒差，token 數一樣</button><button type="button" class="choice" aria-pressed="false" data-i="1">快取打不中，輸入價格回到原價，成本大漲</button><button type="button" class="choice" aria-pressed="false" data-i="2">品質會自動變好</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這篇的核心機制是快取價格：供應商對重複前綴的快取讀取約收十分之一價格，前提是前綴逐字相同。每輪打亂順序等於親手把快取命中率歸零，token 數沒變、價格變十倍量級。作者樣本輪次 99.9% 的快取讀取，就是靠前綴紀律換來的。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：效率收益跨模型一致，品質收益看模型強度。實驗是 22 道鎖定任務、六個模型（Claude Sonnet 4.6、Gemini 3.1、Gemini Flash 3.5、Qwen 3.6、GLM 5.1、Palmyra X6），只換編排層。</p>
+<table><tr><th>指標</th><th class="num">傳統迴圈</th><th class="num">Writer Harness</th><th class="num">變化</th></tr>
+<tr class="hl"><td>每任務成本</td><td class="num">0.21 美元</td><td class="num">0.12 美元</td><td class="num">−41%</td></tr>
+<tr><td>每任務 token</td><td class="num">14.2k</td><td class="num">8.8k</td><td class="num">−38%</td></tr>
+<tr><td>中位時間</td><td class="num">48 秒</td><td class="num">27 秒</td><td class="num">−44%</td></tr>
+<tr><td>品質分數</td><td class="num">0.78</td><td class="num">0.81</td><td class="num">方向性</td></tr></table>
+<p>每個模型都變便宜 33% 到 61%，這是全篇最穩的結果；品質提升與模型基準強度的相關 r=0.99 只有六個點，漂亮但脆弱，一個模型換位置結論就可能變。作者還比較了六個常用 agent 系統在相同軸上的位置，但那是設計層面的對照，不是同場量測。正確的借法是逐項檢查六個機制在你系統裡的現況，而不是整包相信 41%。</p><p>作者還把 token 經濟學形式化，核心是快取下的有效輸入價格：快取命中比例越高，有效價格越接近原價的十分之一，而命中比例由提示前綴的逐字穩定性決定，完全是編排程式的屬性。這條公式的價值在於它與供應商無關，你可以用自己的帳單參數重算。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>六個機制，逐項白話</summary><p>一、前綴紀律：工具規格、系統提示和只增不改的對話紀錄放前面逐字穩定，變動的內容只放尾巴。二、增量壓縮：用到輸入預算 80% 時，用便宜的輔助模型把歷史折成有型別的檢查點，摘要品質變差就中止壓縮。三、上下文卸載：子 agent 回傳摘要上限 8 KB，技能需要時才載入。四、零 token 等待：等核准時持久暫停、事件來了才醒，不輪詢。五、失敗花費治理：失敗分類、備援走白名單。六、模型無關底層：串流格式正規化、只用原生工具呼叫。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2607.06906v2，2026-07-08 首投、2026-10-05 修訂，作者為 Writer 團隊 32 人，預印本未經同儕審查；機制細節另參 Writer 官方研究頁。這頁沒有查核對照組傳統迴圈的實作是否具代表性，也沒有驗證六個系統的對照表。借機制前請先量自己系統的快取命中率與每任務成本。</p></details></section>
+<footer>來源：Ali 等人 <a href="https://arxiv.org/abs/2607.06906">The Harness Effect</a>（arXiv:2607.06906v2，2026-12-26 查閱）。本頁由 AI 整理自論文摘要與官方研究頁；這是廠商自辦評測的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

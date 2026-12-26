@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓 coding agent 復現論文：12 次全過關，但過關不等於數字精確重現｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2607.02134v2 · 2026-07-10 修訂 · cs.AI 預印本，未經同儕審查</div>
+<h1>復現論文的完成標準，<br>應該由證據決定，不是由 agent 宣稱</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想讓 coding agent 幫你復現科學機器學習論文，這篇給了一個可借用的流程：把每個主張變成有紀錄的目標，證據齊全才准宣稱完成。12 次運行全部通過完成門檻、158 個目標全數對上。但先講最重要的一句：通過門檻不等於數字精確重現，有兩個目標在自己的規則下算對上、用固定門檻檢查卻沒過。這篇是預印本，證據來自四篇論文的案例研究。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個主張，兩種「完成」"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個主張，兩種「完成」</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要與公開摘要整理，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">薛丁格方程那個目標</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">復現誤差 4.8%，門檻是 1%</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">在該次運行的自訂規則下：對上 ✓</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">用固定門檻檢查：沒過 ⚠</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">整體結果</text><text x="195" y="279" text-anchor="middle" font-size="15" fill="#24313d">12 次運行全部通過完成門檻</text><text x="195" y="306" text-anchor="middle" font-size="15" fill="#24313d">158 個目標全數對上並寫進報告</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">39 個數值錨點中 37 個在門檻內</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">沒有做的對照</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 沒有不用這套流程的對照組</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 四篇論文、案例研究</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 完成不等於證明流程有效</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「復現變得可檢查」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「agent 已能精確重現科學」。</text></svg><figcaption>核心圖是教學示意：同一個論文主張，在工作區自訂規則下算完成、用外部固定門檻看卻沒過，兩種完成要分開讀。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">把論文的每個計算主張變成有證據紀錄的目標，完成與否由工作區裡的紀錄和檢查決定，不由 agent 的最後一句話決定。</p>
+<p>先講背景。科學機器學習論文的主張通常是計算性的，例如相對誤差小於 5%、信賴區間涵蓋測試資料。直接叫 coding agent 照論文材料復現，它可能中途遺失進度，也可能產出一堆東西卻沒檢查是否真的支持原主張。這篇提出 Paper-replication 工作流，做成 coding-agent skill：先把選定的主張登記成目標、重建方法、跑實驗、把產出連到來源紀錄和與原主張的比較、記錄證據在報告的哪裡、通過驗證檢查才算完成。</p><p>用貫穿全頁的例子來看。論文主張某個薛丁格方程求解的誤差在 1% 以內，agent 跑出 4.8%。在那次運行自己登記的接受規則下，這個目標被標成對上；但作者另外用固定門檻檢查 39 個數值錨點時，這一筆沒過。兩件事同時成立，說明這套流程保證的是「每一步可檢查」，不是「數字一定精確」。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，復現的瓶頸不在寫程式，而在追蹤還剩什麼要復現、以及證明產出來自忠於論文的運行。所以流程的核心是證據契約：每個目標連著方法筆記、一次執行、來源紀錄（指令、程式、設定、隨機種子、依據的論文段落）、一次比較和報告位置，缺一不可。驗證器檢查規格、進度、證據和報告涵蓋，雜湊檢查防止拿現成資產冒充產出，但作者也承認雜湊擋不住變形複製、來源紀錄不證明重建方式唯一。</p><p>證據邊界要講清。評估是四篇科學機器學習論文、每篇三次獨立運行，共 12 次，全部通過門檻、158 個目標全對上。但沒有對照組：沒有跑過「只給提示、不給流程」的版本，所以不能宣稱流程造成了這個結果。重複運行之間差異不小：同一篇論文被切成 8 個或 25 個目標都有，耗時從 1.2 到 13 小時，紀錄裡有 25 次被取代的執行，代表試錯過程被留下來了。如果作者相信錯了，也就是你的論文主張多半是定性的、或依賴未公開資料，那這套以計算主張為中心的流程幫不上忙。</p><p>作者對雜湊檢查的提醒也值得借：把論文提供的資產和自己產生的產出分開存放並建立雜湊索引，是防止冒充的第一道防線。這種把防護的邊界講清楚的寫法，是這篇論文最可信的部分，也提醒借用者不要把流程當成防作弊的保證。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">158／158<small> 目標對上，12／12 過門檻</small></p><p>但數值精確度是另一回事：39 個可重算的數值錨點中 37 個在固定門檻內，2 個沒過卻仍在自訂規則下算對上。這是作者自己流程的案例研究，沒有對照組、沒有重跑波動的統計，贏的是可檢查性，不是已證明的勝率。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>時間代價不小：單次復現耗時 1.2 到 13 小時，同一篇論文重跑耗時可差約一倍。流程還要求維護目標登記、來源紀錄和驗證，紀錄裡 25 次被取代的執行說明試錯是常態。論文量了耗時和修正工作量，沒有量 token 成本或相對人工的速度提升。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你要復現的是有明確計算主張的論文，想讓過程可稽核而不是只拿到結論。</li><li>你用 coding agent 做長時間任務，怕它遺失進度或宣稱未驗證的完成。</li><li>你的團隊需要復現報告能逐項對回原論文主張。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你期待的是精確重現每個數字，這篇自己證明完成門檻保證不了。</li><li>你的論文主張是定性的、或依賴專有資料，目標登記法使不上力。</li><li>你想知道這套流程比普通提示好多少，這篇沒有做這個對照。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>要可稽核的復現過程就借這套證據契約；要數字精確重現，先自己定固定門檻再檢查。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是薛丁格那個目標。假設你的 agent 報告說「全部目標對上，復現完成」，你猜最該追問的是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它花了多少 token</button><button type="button" class="choice" aria-pressed="false" data-i="1">每個目標的接受規則是誰定的、門檻是多少</button><button type="button" class="choice" aria-pressed="false" data-i="2">它用了哪個模型</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這篇最重要的教訓是，對上指的是通過該次運行登記的接受規則，不是通過統一的精確門檻。39 個錨點裡有 2 個在自訂規則下對上、用固定門檻卻沒過。所以看到完成宣稱，先問規則和門檻，再看證據紀錄，最後才信結論。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：流程讓復現可檢查，但完成不等於精確。先看整體與錨點檢查的對照。</p>
+<table><tr><th>檢查</th><th class="num">結果</th><th>怎麼讀</th></tr>
+<tr class="hl"><td>完成門檻</td><td class="num">12／12 通過</td><td>相對各自登記的目標與規則</td></tr>
+<tr><td>目標對上</td><td class="num">158／158</td><td>含報告涵蓋紀錄</td></tr>
+<tr><td>固定門檻錨點</td><td class="num">37／39 在門檻內</td><td>2 個沒過：4.8% 對 1%、16.4% 對 10%</td></tr>
+<tr><td>耗時</td><td class="num">1.2 到 13 小時</td><td>同篇重跑差異可達約一倍</td></tr></table>
+<p>目標切分的不穩定也值得記住：同一篇論文三次運行切出 8、8、25 個目標，另一篇是 9、9、15 個，代表完成門檻的嚴格程度取決於 agent 怎麼切。作者的結論很克制：流程讓復現變得可檢查，僅此而已。沒有對照組、單一模型設定、四篇論文，這個克制是正確的讀法。</p><p>和最接近的 PaperBench 相比，差別在定位：PaperBench 讓 agent 從零復現機器學習研究、用作者協助制定的評分表打分；Paper-replication 提供的是持久工作區裡的證據契約，每個主張連著方法筆記、執行、來源、比較和報告位置才能標記對上。兩者設定不同、沒有正面對照。目標的比較方式也依主張類型分工，分布主張比覆蓋率與眾數，結構主張比關係與圖形，視覺比對只用在外觀重要的地方，這些分工是借用流程時最值得抄的部分。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>流程的紀錄長什麼樣</summary><p>Agent 先盤點論文的 LaTeX 原始碼、圖表、附錄和資料引用，把選定的計算主張登記進復現矩陣，任務帳本追蹤目前唯一進行中的目標，規格檔記錄方法重建與假設。每個候選結果要連到一次成功執行和它的來源：指令、程式、設定、隨機種子、依據的論文段落或方程式。比較方式依主張類型不同：數值主張用誤差與容忍度、分布主張比覆蓋率或眾數、結構主張比關係與圖形。Skill 與案例工作區已公開在作者的 repo。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2607.02134v2，2026-07-02 首投、2026-07-10 修訂，作者 Hans 與 Bilionis，預印本未經同儕審查。這頁的細節來自論文摘要與 alphaXiv 的公開摘要整理，全文抓取受限，逐表數字未逐一核對；四篇被復現論文的身分與模型設定細節以原文為準。借用流程前請先讀原文的方法與限制章節。</p></details></section>
+<footer>來源：Hans 與 Bilionis <a href="https://arxiv.org/abs/2607.02134">Coding-agents can replicate scientific machine learning papers</a>（arXiv:2607.02134v2，2026-12-26 查閱）。本頁由 AI 整理自論文摘要與公開摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

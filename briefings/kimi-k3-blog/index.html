@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kimi K3 官方發布：2.8 兆參數貼近第一梯隊，整體仍落後 Fable 5 與 GPT 5.6 Sol｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Moonshot AI 官方部落格 · Kimi K3 發布文 · 廠商自辦評測</div>
+<h1>Kimi K3：開放權重的最大模型，<br>但官方自己說還不是最強</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你需要一個能長時間跑程式任務、又希望權重開放的模型，Kimi K3 值得放進候選名單實測；但不要把它當成 Claude Fable 5 或 GPT 5.6 Sol 的平替，因為 Moonshot 自己的發布文就明說，整體表現仍然落後這兩個閉源模型。這篇是廠商發布文，成績是廠商自己辦的評測，讀的時候要連同這個身分一起讀。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個長程式任務，K3 站在哪裡"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個長程式任務，K3 站在哪裡</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依官方發布文，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">模型本體</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">2.8 兆參數，原生看圖</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">100 萬 token 上下文</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">896 個專家中每次啟用 16 個</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">官方定位</text><text x="195" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">整體落後 Fable 5 與 GPT 5.6 Sol</text><text x="195" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">在其餘受測模型中領先</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">（官方評測套件的結果）</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">用起來的代價</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#24313d">API 輸出每百萬 token 15 美元</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#24313d">快取命中輸入只要 0.30 美元</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 官方建議 64 張以上加速器的部署</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「開放模型追到第一梯隊門口」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「開放模型已經贏了」。</text></svg><figcaption>核心圖是教學示意：同一個長程式任務交給 Kimi K3，它的本體規格、官方自己承認的定位、和實際用起來的代價，一次看完。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">把開放模型的規模推到 2.8 兆參數，同時用稀疏啟用把每次計算壓下來，讓開放權重第一次站到第一梯隊的門口。</p>
+<p>先講名詞。Kimi K3 是 Moonshot AI 的模型，總參數 2.8 兆，是官方宣稱的第一個 3 兆級開放模型。它用的是混合專家架構（MoE）：模型裡有 896 個「專家」子網路，每處理一個 token 只啟用其中 16 個，所以總參數很大，但每一步實際計算的量小得多。它還原生支援看圖，上下文視窗是 100 萬 token，也就是一次能讀進非常大量的程式碼與文件。</p><p>用一個貫穿全頁的例子來看。假設你把一個 GPU 核心程式的優化任務交給它：要在沙箱裡自己量測、改寫、再量測，四個任務、最多跑 24 小時，幾乎不用人盯。官方說在這種設定下，K3 的表現和 Fable 5（帶 fallback 的版本）有競爭力，並且明顯勝過 Opus 4.8、GPT 5.6 Sol 和 GPT 5.5。這就是這篇想證明的事：開放模型不只參數大，長時間自主工作的能力也跟上來了。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，開放模型和閉源前沿的差距可以用規模加架構效率追回來。K3 的兩個架構更新，一個叫 Kimi Delta Attention，改的是資訊沿著序列長度怎麼流動；另一個叫 Attention Residuals，改的是資訊沿著模型深度怎麼取用。再加上把專家稀疏度拉高、訓練配方調整，官方宣稱整體擴展效率比上一代 K2 好了約 2.5 倍，意思是同樣的算力能換到更多能力。</p><p>但要看清功勞和邊界。第一，官方自己承認整體仍落後 Fable 5 和 GPT 5.6 Sol，而且使用者體驗的差距「明顯」。第二，評測是官方自己辦的：K3 用自家的 Kimi Code 框架跑，對手模型有時用別的框架，Fable 5 還帶著 fallback，也就是它拒答的請求會被轉給 Opus 4.8，這會壓低 Fable 5 的測得成績。如果作者相信錯了，也就是 2.5 倍效率主要來自評測條件對自己有利，那麼換到你的任務和框架上，差距可能比發布文看起來大。</p><p>還有一件事值得注意：官方說在開發後期，早期版 K3 處理了團隊大部分的 GPU 核心優化工作。這句話如果屬實，代表它已經在真實工程流程裡被當工具用，而不只是展示品；但這同樣是官方自述，沒有外部查核。讀發布文的正確姿勢，是把這類敘述當成待驗證的線索：它告訴你該測什麼，也就是長時間自主工程任務，而不是直接告訴你結論。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方數據</span></h3><p class="big">2.8 兆<small> 參數，開放權重</small></p><p>贏的不是某一科分數，而是定位：官方說 K3 在自家評測套件裡持續勝過其他受測模型，只輸給 Fable 5 和 GPT 5.6 Sol。長程式任務的案例裡，它在 24 小時沙箱優化 GPU 核心的測試中與 Fable 5 有競爭力。這些都是廠商自辦評測，發布文沒有報告重跑一次結果會差多少，所以別把「有競爭力」當成定論。</p></div><div class="card"><h3>② 代價 <span class="tag paper">官方數據</span></h3><p>API 定價是快取命中輸入每百萬 token 0.30 美元、未命中 3 美元、輸出 15 美元，官方說程式工作負載的快取命中率超過 90%，所以實際帳單高度取決於你的快取命中率。自己部署的代價更高：官方建議用 64 張以上加速器的超節點配置。發布當下只有最高思考強度一種模式，低與高強度要等後續更新。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你需要權重開放、可自己部署或稽核的模型，又要接近前沿的能力。</li><li>你的任務是長時間程式工作或知識工作，能吃滿 100 萬 token 上下文。</li><li>你的工作負載快取命中率高，API 帳單能壓在低的那一檔。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是目前最強的整體表現和使用者體驗，官方自己說這兩項都還輸給 Fable 5 與 GPT 5.6 Sol。</li><li>你的框架不會把完整的思考歷史傳回模型，官方警告這樣品質會變得非常不穩定。</li><li>你需要模型嚴守邊界、不要自作主張，官方承認它有「過度主動」的毛病。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>要開放權重加長任務能力，K3 值得實測；要最強體驗，先別換掉 Fable 5 或 GPT 5.6 Sol。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個 GPU 核心優化任務。假設你跑到一半，把同一個工作階段從別的模型切換到 K3 繼續，你猜官方警告會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">沒事，上下文接得上就好</button><button type="button" class="choice" aria-pressed="false" data-i="1">品質可能變得非常不穩定</button><button type="button" class="choice" aria-pressed="false" data-i="2">速度變快但分數不變</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>官方在限制一節明說，K3 是在「保留思考歷史」的模式下訓練的，如果框架沒有把歷史思考內容完整傳回，或是把別的模型的工作階段中途切給 K3，生成品質可能變得非常不穩定。他們建議用驗證過相容性的框架，例如 Kimi Code，並且不要在工作階段中途切換。這是官方自己寫的限制，不是推測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：規模加上架構效率，能把開放模型推到第一梯隊門口。先看效率宣稱，官方說架構與配方改進帶來約 2.5 倍的整體擴展效率提升（相對 K2），這是官方自己的估計，發布文沒有給出可重算的原始數據。</p>
+<table><tr><th>項目</th><th class="num">官方數字</th><th>怎麼讀</th></tr>
+<tr><td>總參數／啟用專家</td><td class="num">2.8 兆／16 of 896</td><td>大的是總量，每步算的少得多</td></tr>
+<tr><td>上下文</td><td class="num">100 萬 token</td><td>長任務與整庫閱讀的本錢</td></tr>
+<tr><td>API 定價（每百萬 token）</td><td class="num">0.30／3／15 美元</td><td>快取命中／未命中／輸出</td></tr>
+<tr><td>程式負載快取命中率</td><td class="num">超過 90%</td><td>官方 API 的宣稱，決定實際帳單</td></tr></table>
+<p>案例數字也要連條件一起讀。晶片設計案例是 48 小時自主運行、在模擬中達到每秒 8,700 token 以上的解碼吞吐，這是模擬不是實體晶片。研究復現案例說約兩小時做完研究者一到兩週的工作，這是官方挑的單一案例，沒有對照組。這些案例證明的是「能自主跑很久」，不是「每次都跑得好」。</p><p>案例的另一半是知識工作。官方舉了三個例子：42 年 AI ASIC 產業研究網站，經過 120 多輪遞迴自我改進、2,800 多次搜尋抓取；融合產業的顧問式報告；以及 391 個重力波事件、20 多個子 agent 並行的分析。這些案例和程式案例指向同一件事，K3 的賣點是能自主跑很長的任務並產出成品，而不是單輪問答的聰明程度。可用管道包括 Kimi.com、Kimi Work、Kimi Code 和 API，發布當下預設最高思考強度。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>架構與部署細節，官方怎麼說</summary><p>K3 從微調階段就用量化感知訓練，權重用 MXFP4、啟用值用 MXFP8，目的是相容更多硬體。因為新的注意力機制對傳統前綴快取不友善，官方把對應實作貢獻給了 vLLM 社群，預計隨模型一起發布。發布文說完整權重將在 2026 年 7 月 27 日前釋出，技術報告隨後跟上；這頁查閱時發布文仍是這個說法，權重與報告的實際現況請以官方頁面為準。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Moonshot AI 官方部落格的 Kimi K3 發布文，2026-12-26 查閱。這是廠商發布文，不是同儕審查論文，所有成績都是官方自辦評測。發布文的完整 benchmark 表格在這次抓取中沒有以文字呈現，所以這頁沒有引用逐科分數，只用文中可讀到的定位宣稱與案例；想看逐科數字，請直接開原文的表格。導入前請用自己的任務實測，不要只看發布文。</p></details></section>
+<footer>來源：Moonshot AI <a href="https://www.kimi.com/blog/kimi-k3">Kimi K3 Tech Blog</a>（2026-12-26 查閱）。本頁由 AI 整理自官方發布文；這是廠商自辦評測，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

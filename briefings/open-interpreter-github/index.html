@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Interpreter repo 實況：外殼可切換、格式可攜，但 README 沒有成績證據｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GitHub 開源專案 · Apache 2.0 · 星數為 2026-12-26 查閱快照</div>
+<h1>這個 repo 賣的是相容性，<br>不是分數</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在評估要不要把 Open Interpreter 放進團隊工具鏈，這頁只看 repo 本身：它能切換十種 agent 外殼、相容 Codex SDK 和編輯器協定、共用 AGENTS.md 與技能目錄，遷移成本看起來低。但要先講清，README 裡沒有任何 benchmark 數字，效果宣稱在官方部落格那邊，repo 本身證明的是「裝得起來、接得上去」，不是「跑得比較好」。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個團隊，從 Codex 遷移過來"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個團隊，從 Codex 遷移過來</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，內容依專案 README，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">不用換的東西</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">Codex SDK 只改一行 binary 路徑</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">AGENTS.md 與 .agents/skills 共用</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">MCP、ACP、exec 協定相容</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">可以切換的外殼</text><text x="195" y="279" text-anchor="middle" font-size="15" fill="#24313d">/harness 切換十種模式</text><text x="195" y="306" text-anchor="middle" font-size="15" fill="#24313d">含 kimi-code、claude-code 等</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">/model 切換供應商與模型</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">README 沒給的東西</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 沒有 benchmark 分數</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 沒有速度或成本量測</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 效果要去部落格看自辦測試</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 repo 證明的是「接得上去」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「跑得比較好」。</text></svg><figcaption>核心圖是教學示意：同一個已經在用 Codex 的團隊，遷移到 Open Interpreter 時，哪些東西不用換、哪些可以切換、哪些證據還缺。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要把使用者鎖進自家格式；共用標準目錄和協定，讓人隨時能搬進來、也能搬走。</p>
+<p>先講身分。Open Interpreter 是 OpenAI Codex 的分支，Rust 改寫版，定位是給低成本和開放權重模型用的程式 agent，Apache 2.0 授權。查閱時約 69,124 stars、5,954 forks、82 個 releases，這些是熱度快照，不是品質證據。它和 2023 年的 Python 原版是不同專案，原版已交給社群維護，repo 裡有明說。</p><p>用貫穿全頁的例子來看。你的團隊已經用 Codex SDK 寫了自動化流程，想試便宜的 Kimi 模型：README 說只要把 binary 路徑換成 interpreter，SDK 程式碼不用改；專案裡的 AGENTS.md 和技能目錄直接共用；編輯器那邊走 ACP 協定啟動。進到終端機後，用 /harness 切換外殼模式（native、claude-code、kimi-code、qwen-code、deepseek-tui 等十種），用 /model 切換供應商。整個主張就是遷移摩擦低。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，可攜性本身是產品力：偏好共用、工具中立的標準和目錄，使用者寫的資料放在可讀檔案裡，產品專屬儲存只留設定和執行狀態。這背後的判斷是，agent 工具還在快速演進，誰讓使用者搬家最容易，誰就更容易被試用。外殼模擬是另一半主張：每個模型在自己最習慣的工具介面裡表現最好，所以外殼做成可切換的 Rust 原生實作，而不是一套通用介面打天下。</p><p>邊界在證據。README 列了功能：三平台原生沙箱、任意 OpenAI 相容供應商、QA 技能能操作瀏覽器和原生 app 測介面、支援 exec、MCP、skills、hooks、權限。但沒有一個數字證明這些功能的效果或穩定性，效果測試在官方部落格，是廠商自辦的。如果作者相信錯了，也就是外殼模擬的收益在你的模型上不存在，那你得到的只是一個相容性不錯的 Codex 分支，值不值得換就要看你多在意開放模型支援。</p><p>文件結構也透露專案的成熟度訊號：有沙箱與權限專頁、品牌化分支指南、供應商清單自動產生腳本，甚至有一個不用供應商憑證就能跑的 SDK 相容性檢查腳本。這些都是給整合者看的東西，說明它想被當基礎設施用，而不只是個人工具。評估時建議實際跑那支相容性檢查，再決定要不要把流程遷過來。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">專案數據</span></h3><p class="big">十種<small> 可切換外殼</small></p><p>repo 層面贏的是相容性：Codex SDK 一行改動、ACP 編輯器整合、AGENTS.md 與技能目錄共用、十種外殼模式。效果分數不在 README 裡，官方部落格的自辦測試宣稱同模型多解 11 題，但那是另一份文件的證據，這頁不混用。</p></div><div class="card"><h3>② 代價 <span class="tag paper">專案數據</span></h3><p>安裝是一行指令（macOS／Linux 用 curl、Windows 用 PowerShell），軟體免費。真正的代價是評估成本：功能清單很長但沒有量測數據，你要自己驗證沙箱邊界、外殼品質和供應商相容性。專案演進快，版本行為可能變動，鎖定版本前先看 changelog。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的團隊已在用 Codex 或 ACP 編輯器，想低摩擦試開放權重模型。</li><li>你在意可攜性，不想把指令檔和技能鎖進單一工具的格式。</li><li>你需要三平台一致的原生沙箱來跑自主 agent。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是有公開 benchmark 背書的工具，README 給不了。</li><li>你找的是 2023 年 Python 原版，那是社群維護的另一個 repo。</li><li>你的流程依賴某家閉源模型的專屬功能，外殼模擬補不回來。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想低摩擦試開放模型，這個 repo 值得裝來測；要效果保證，先看部落格測試再自己驗證。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個遷移的團隊。假設你把外殼從 native 切到 kimi-code，配 Kimi 模型跑同一個任務，你猜 README 能告訴你分數會變多少嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">能，README 有對照表</button><button type="button" class="choice" aria-pressed="false" data-i="1">不能，README 沒有任何分數，要自己測</button><button type="button" class="choice" aria-pressed="false" data-i="2">能，星數越高分數越高</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>README 只列功能和相容性，沒有 benchmark 表格。效果宣稱在官方部落格，是廠商自辦測試：同模型換模擬外殼在 Terminal-Bench 多解 11 題。把 repo 的功能清單和部落格的效果宣稱分開看，是評估開源工具的基本紀律：功能存在不等於效果成立。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的對照驗證的是這頁的主張：repo 證明相容性，不證明效果。左邊是 README 明寫的，右邊是它沒給的。</p>
+<table><tr><th>面向</th><th>README 明寫</th><th>README 沒給</th></tr>
+<tr><td>外殼</td><td>十種模式可切換</td><td>各模式的效果差距</td></tr>
+<tr><td>相容性</td><td>Codex SDK、ACP、MCP、AGENTS.md</td><td>相容性測試的通過率</td></tr>
+<tr><td>沙箱</td><td>三平台原生沙箱</td><td>沙箱邊界的驗證報告</td></tr>
+<tr><td>熱度</td><td>約 69,124 stars、82 releases</td><td>活躍使用者或留存數據</td></tr></table>
+<p>熱度數字要正確讀：星數和 release 數說明專案有人關注、迭代頻繁，但不說明它在你的任務上跑得好。README 還提到供應商與模型清單是自動產生的、即時模型來源需要你的供應商憑證，這類實作細節反而是評估時該注意的：它接的是你自己的 API 金鑰，成本和資料流向都在你這邊。</p><p>repo 裡還有一個容易被忽略的功能：內建 QA 技能讓任何模型能操作和測試介面，用 agent-browser 駕駛真實瀏覽器裡的網頁 app，或用 trycua 操作原生 app。這把工具的定位從寫程式擴到驗證程式，agent 改完前端能自己打開來看。文件方面有終端、快速開始、安裝、設定、CLI 參考、外殼說明和各供應商指南，另有本機串流網頁聊天與桌面工作站的路徑。評估時這些都要實際試，因為 README 只證明文件存在。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>可攜性的具體邊界</summary><p>共用的是 AGENTS.md、.agents/skills 目錄、MCP、ACP 和 Codex exec 協定；產品專屬的 ~/.openinterpreter 只放設定和執行狀態，舊版專屬技能目錄仍可讀但新技能建議放共用目錄。文件有終端、快速開始、安裝、設定、CLI 參考、外殼和供應商指南。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 GitHub 專案 openinterpreter/openinterpreter 的 README，2026-12-26 查閱。這頁沒有實際安裝或執行任何指令，功能清單是 README 的宣稱，未逐項驗證；效果證據在官方部落格，屬廠商自辦測試。導入前請在隔離環境試裝並驗證沙箱行為。</p></details></section>
+<footer>來源：<a href="https://github.com/openinterpreter/openinterpreter">openinterpreter/openinterpreter</a>（2026-12-26 查閱）。本頁由 AI 整理自專案 README；功能為專案宣稱未逐項驗證，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

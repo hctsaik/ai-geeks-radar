@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倉庫機器人不靠雲端：小模型分工加總管 agent，但還只在模擬裡成立｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2607.07403v1 · 2026-07-08 · cs.MA 預印本，未經同儕審查 · 模擬驗證</div>
+<h1>機器人的大腦放回身上，<br>靠的是分工不是大模型</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做倉庫或工廠的自主機器人，又不想依賴雲端算力，這篇的架構值得看：多個專門 agent 跑在機器人自己的小電腦上，用 3B 等級的視覺語言模型分工，包裹檢查準確率微調後從 76.7% 升到 91.5%。但要先講最重要的一句，這一切只在硬體在環模擬裡驗證過，沒有真實機器人、沒有真實倉庫，而且抓取位置用了模擬器的標準答案。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 617" role="img" aria-label="同一個破損包裹，檢查準確率"><rect width="390" height="617" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個破損包裹，檢查準確率</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要與索引片段，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">微調前（3B 視覺模型）</text><text x="195" y="134" text-anchor="middle" font-size="15" fill="#24313d">包裹狀況判斷準確率 76.7%</text><text x="195" y="161" text-anchor="middle" font-size="15" fill="#24313d">誤報率 46%</text><text x="195" y="188" text-anchor="middle" font-size="15" fill="#24313d">（好包裹常被判成壞的）</text><rect x="10" y="221" width="370" height="125" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="251" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">微調後（模擬資料訓一輪）</text><text x="195" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">準確率 91.5%，F1 從 0.755 到 0.915</text><text x="195" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">誤報率降到 4.5%</text><text x="195" y="333" text-anchor="middle" font-size="15" fill="#24313d">好包裹正確放行率 54% 升到 95.5%</text><rect x="10" y="366" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="396" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">驗證的身分</text><text x="195" y="424" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 模擬倉庫，非真實場域</text><text x="195" y="451" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 抓取位置用模擬標準答案</text><text x="195" y="478" text-anchor="middle" font-size="15" fill="#9a6a00">⚠ 單一硬體、單一場景</text><rect x="10" y="511" width="370" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="545" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「全機載架構跑得起來」，</text><text x="195" y="571" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「真實倉庫能直接部署」。</text></svg><figcaption>核心圖是教學示意：同一個破損包裹的檢查任務，微調前後準確率與誤報率怎麼變，以及這個證據的身分。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要等一個又大又全能的雲端模型；把任務拆給多個專門的小 agent，全部跑在機器人自己身上，再用一個總管記住長任務的脈絡。</p>
+<p>先講背景。視覺語言模型和視覺語言動作模型在機器人控制上很有潛力，但有三個老問題：難解釋、泛化不穩、算力需求大，實務上常要靠雲端。這篇提出多 agent 系統架構，專門 agent 全部部署在機載硬體上，控制一台多用途自主移動機械臂，在模擬的工業倉庫裡做五類任務：安全巡檢、倉庫維護、倉庫搜尋、包裹品質驗證、回應人類請求。用的都是 3B 到 20B 的緊湊視覺語言模型。</p><p>用貫穿全頁的例子來看。機器人巡到一箱包裹，要判斷箱子有沒有破損。負責看的檢查 agent 用共享的 3B 視覺模型，原本準確率只有 76.7%、誤報率 46%，等於好包裹快一半被判成壞的。作者用模擬產生的資料微調一輪，準確率升到 91.5%、誤報率降到 4.5%。而決定先巡哪裡、發現異常後下一步做什麼的，是一個叫 Megamind 的總管 agent，專門補小模型在長任務裡記不住脈絡的弱點。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，機載部署的關鍵不是把模型做大，而是分工加編排：總管 agent 在規劃與分析兩種狀態之間循環，規劃時選任務分派給子 agent，分析時評估成功與否、失敗就產生修正步驟；檢查與安全 agent 負責看，低層控制 agent 負責導航和抓取。全部跑在一台 AMD Ryzen AI 迷你電腦上做硬體在環模擬，證明不靠外部算力也跑得起來，模擬環境還以 Apache 2.0 開源。</p><p>邊界要講得比成績大聲。第一，這是模擬倉庫加真實機載電腦的硬體在環驗證，機器人本體和場域都是模擬的，作者自己說真實轉移是潛力、不是已證明。第二，抓取用的三維位置直接取自模擬器的標準答案，不是純靠視覺算出來的，這是真實部署時必須自己補上的一塊。第三，微調資料來自模擬，91.5% 是在模擬分布內的成績。如果作者相信錯了，也就是真實倉庫的光線、遮擋和包裹種類讓小模型泛化崩掉，那這套架構需要的不只是微調，而是重新評估感知方案。</p><p>為什麼不用一個大模型全包？作者的答案藏在三個老問題裡：大模型難解釋、泛化不穩、算力需求逼你上雲端。分工之後，每個 agent 的職責窄、行為可檢查，總管負責脈絡，微調只針對單一任務的感知。這種架構的代價是編排複雜度，但換來的是每塊都能單獨換掉和驗證。對工業場域來說，可檢查性往往比單點聰明更重要。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">76.7% → 91.5%<small> 包裹檢查準確率</small></p><p>微調一輪後 F1 從 0.755 升到 0.915，誤報率從 46% 降到 4.5%。這是模擬資料微調、在模擬場景測的成績，作者自辦實驗，沒有報告重跑波動，也沒有與雲端大模型的對照，別把 91.5% 當成真實倉庫的預期值。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>硬體代價是一台 AMD Ryzen AI 迷你電腦等級的機載算力，換來的是不依賴雲端、沒有網路延遲和雲端費用。隱藏代價在工程：多 agent 編排、每個任務的微調資料、以及真實部署時要自己補的視覺定位。論文沒有量化總成本或與雲端方案的價格對照。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的場域網路不可靠或資料不能上雲，機器人必須自給自足。</li><li>你的任務可以拆成巡檢、搜尋、驗證這類專門子任務。</li><li>你想先在開源模擬環境裡驗證架構，再投入真實硬體。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要現在就能部署的真實倉庫方案，這篇還停在模擬驗證。</li><li>你的抓取任務依賴精確視覺定位，這篇用了模擬標準答案繞過。</li><li>你的場域變化大、包裹種類多，模擬微調的泛化未被證明。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想驗證全機載多 agent 架構，就用它開源的模擬環境試；要真實部署，先補視覺定位和真實場域測試。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個破損包裹。假設把機器人搬到真實倉庫，光線和遮擋都和模擬不同，抓取位置也不能再用標準答案，你猜 91.5% 會怎麼樣？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">維持 91.5%，微調過就沒問題</button><button type="button" class="choice" aria-pressed="false" data-i="1">大概率下降，下降多少沒人量過</button><button type="button" class="choice" aria-pressed="false" data-i="2">會變更高，真實資料比較豐富</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>91.5% 是模擬資料微調、在模擬場景測出的成績，作者明說真實轉移是潛力而非已證明；抓取位置還用了模擬器的標準答案。搬到真實倉庫，感知分布和定位方式同時改變，準確率大概率下降，幅度未知。這正是模擬驗證和部署就緒之間的距離。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：小模型分工加微調，能在機載硬體上把單點任務做到可用。先看包裹檢查的微調前後。</p>
+<table><tr><th>指標</th><th class="num">微調前</th><th class="num">微調後</th></tr>
+<tr class="hl"><td>包裹狀況準確率</td><td class="num">76.7%</td><td class="num">91.5%</td></tr>
+<tr><td>F1 分數</td><td class="num">0.755</td><td class="num">0.915</td></tr>
+<tr><td>誤報率</td><td class="num">46%</td><td class="num">4.5%</td></tr>
+<tr><td>好包裹正確放行率</td><td class="num">54%</td><td class="num">95.5%</td></tr></table>
+<p>誤報率的下降比準確率更值得注意：誤報 46% 代表快一半的好包裹被攔下，產線根本跑不動；降到 4.5% 才進入可用範圍。但五類任務裡，只有包裹檢查有這種量化成績公開在摘要與索引片段中，其他任務的成功率、耗時和失敗模式，這頁沒有抓到可靠數字，不替作者補。證據形狀是「單點任務量化加整體架構演示」，讀的時候要分清。</p><p>五類任務由同一台移動機械臂切換執行，說明了架構的野心。總管 Megamind 的兩狀態循環就是為這種切換設計的，規劃時分派、分析時驗收與修正，避免小模型在長任務裡迷失。模擬環境以 Apache 2.0 開源，代表其他團隊可以在同一個倉庫裡換自己的 agent 架構對照，這是這篇除了架構本身之外，另一個可直接利用的產出。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>架構分工，誰做什麼</summary><p>Megamind 總管在規劃與分析兩狀態循環：規劃時選任務、分派子 agent，分析時評估結果、失敗就產生修正步驟，目的是補小模型長任務記不住脈絡的問題。檢查與安全 agent 用共享的 LFM2-VL-3B 視覺模型，微調資料每張圖標三個屬性：有無異常、箱況好壞、有無安全危害，訓一輪得到單一檢查點供所有視覺任務共用。低層控制 agent 負責導航與抓取，模擬機器人是 RB-KAIROS+ 移動機械臂，環境以 Apache 2.0 開源。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2607.07403v1，2026-07-08 提交，作者 Rachwał 等人，預印本未經同儕審查。這頁的數字來自論文摘要與搜尋索引到的論文 HTML 片段，全文抓取當下受限，其他四類任務的量化結果未取得，硬體規格細節以原文為準。評估架構前請先讀原文的實驗與限制章節。</p></details></section>
+<footer>來源：Rachwał 等人 <a href="https://arxiv.org/abs/2607.07403">Multi-Agent Robotic Control with Onboard Vision-Language Models</a>（arXiv:2607.07403v1，2026-12-26 查閱）。本頁由 AI 整理自論文摘要與索引片段；這是模擬驗證的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>
