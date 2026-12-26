@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>細線不見了不是輸出不夠大：是編碼時就沒看見｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV:2612.15486 · CS.CV · 2026-12-09 預印本（未經同行評審）</div>
+<h1>細線不見了不是輸出不夠大：<br>是編碼時就沒看見</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：CROSSBOW 是一個小小的附加模組，裝在已經訓練好的 4D 重建模型上，不用重訓大模型，就能讓它把影片裡的細線、欄杆和物體邊界重建得更清楚。如果你做 3D／4D 重建、又苦於細節糊掉，這篇值得看；如果你需要的是已經能直接上線的成熟工具，它還只是 2026 年 12 月的預印本，專案頁也沒有公布程式碼釋出狀況。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 691" role="img" aria-label="同一根欄杆：細節在哪一步弄丟的">
+<rect width="390" height="691" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一根欄杆：細節在哪一步弄丟的</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本的模型：先縮小再理解</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">影片先被壓成較低解析度的表示</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">細欄杆在這一步就被平均掉了</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">之後不管輸出放大多少倍</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">✕ 沒被看見的細節，變不回來</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② CROSSBOW：把細節另外送進去</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">另一個影像模型用高解析度看每一幀</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">把看到的細節送進編碼器中段</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">大模型本體和解碼器全部凍結不動</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 只訓練這個小附加模組</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="139" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 結果：同一根欄杆回來了</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 細線和邊界變清楚</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 深度和位置誤差都下降（見 03）</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 畫面糊掉的影片，幫助就有限</text>
+<rect x="10" y="625" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="655" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「細節要在編碼時送進去」，</text><text x="195" y="681" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「輸出放大就能補回細節」。</text>
+</svg><figcaption>核心圖是教學示意，用「一根細欄杆」貫穿全頁：細節是在編碼階段弄丟的，所以要在編碼階段補回去。圖中的做法和結果來自論文摘要與專案頁。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">重建的品質上限，在編碼器看見多少細節的那一刻就決定了；解碼器再努力，也補不回沒被看見的東西。</p><p>從影片重建 3D 和 4D 場景的模型，通常先把畫面壓成一份比較小的表示，再從這份表示讀出每個位置的深度和形狀。問題是，細線、欄杆、物體邊緣這類細節，在壓縮的那一步就被平均掉了。之後你把輸出解析度調得再高，讀的還是同一份缺了細節的表示，結果只是把糊掉的形狀放大，細欄杆不會自己回來。論文的對照實驗也證實了這一點：直接用高解析度解碼，和把低解析度結果放大，兩者看起來幾乎一樣，都丟了細節。</p><p>CROSSBOW 的做法是把「看清細節」和「理解多幀關係」拆開。理解影片前後幀的關係，繼續用原本的模型；看清每一幀的細節，交給另一個專門看影像的模型，用高解析度逐幀看，再把細節送進編碼器的中段。原本的大模型和解碼器全部凍結、不重新訓練，只訓練中間這個小附加模組。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：細節是單幀就能看清的事，不需要讓整個大模型用高解析度重跑一遍。欄杆的邊緣、物體的輪廓，在一張畫面裡就看得出來；需要跨幀理解的，是物體怎麼移動、場景怎麼連貫。把這兩件事拆開，就能用便宜的方式補上細節，又不用付出重訓大模型、或收集昂貴的高解析度 3D 資料的代價。</p><p>如果這個相信是對的，你會看到：同一個凍結的解碼器，讀出來的形狀變銳利了，細線回來了，而且誤差數字也下降。如果相信錯了，也就是細節其實需要跨幀一起理解才能補對，那送進去的細節可能會跟場景對不起來，邊界反而更亂。論文在三個不同的基礎模型上都試了，結果都改善，這讓「拆開做」這個相信比較站得住腳；但它畢竟還是預印本，沒有經過同行評審。</p><p>還有一個邊界要先講：如果原始影片本身就是糊的，例如快速移動造成的動態模糊，畫面裡根本沒有細節可看，CROSSBOW 也變不出來。論文裡有兩個資料集的改善就很有限，作者推測原因正是畫面模糊、沒有額外細節可補。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">誤差 −10%<small>（Sintel 深度）</small></p><p>在 Sintel 這個影片基準上，CROSSBOW 把基礎模型 D4RT 的深度誤差從 0.189 降到 0.170，位置誤差從 0.844 降到 0.780。這些是作者自己跑的實驗，論文沒有報告重跑一次結果會差多少，所以別把小數點後的差距當成定論。</p></div><div class="card "><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>要多跑一個影像模型逐幀看高解析度畫面，編碼階段會變慢一些；但論文報告，在測試的 48 幀影片上，整體時間增加不超過 0.4%。要訓練的只有附加模組，小版約 2,080 萬個參數，相比之下基礎模型 D4RT 有 12 億個參數。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你已經在用 D4RT、VGGT 這類重建模型，細節糊掉是你的主要痛點。</li><li>你沒有高解析度 3D 資料，也不想重訓整個大模型。</li><li>你的影片畫面夠清楚，細節本來就存在，只是模型沒看見。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的影片本身就糊，例如動態模糊嚴重：沒有細節可補，幫助有限。</li><li>你需要現成可上線的工具：這是預印本，程式碼釋出狀況專案頁沒寫。</li><li>你的瓶頸不在細節，而在場景理解或追蹤錯誤：補細節解決不了那類問題。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的重建結果形狀大致對、只是細節糊掉，這篇正對症；你的畫面本身就糊，或錯誤出在理解層面，先別指望它。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你把重建模型的輸出解析度調高一倍，但不改其他任何東西。照這篇的說法，細欄杆會回來嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">不會，編碼時沒看見的細節，輸出放大也補不回來</button><button type="button" class="choice" aria-pressed="false" data-i="1">會，輸出越大細節越多</button><button type="button" class="choice" aria-pressed="false" data-i="2">要看欄杆有多細，粗的會回來、細的不會</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文的對照實驗正是這樣：直接用高解析度解碼，和把低解析度結果放大，兩者幾乎一樣，都丟了細節。因為解碼器讀的是同一份缺了細節的表示，輸出再大也只是把糊掉的形狀放大。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字在驗證一件事：把細節在編碼階段送進去，誤差是不是真的下降，而且代價是不是真的很小。誤差數字越小越好。</p><div class="bar-row"><span>Sintel 深度誤差（原模型）</span><div class="bar-track"><div class="bar-fill base" style="width:100%"></div></div><span class="bar-val">0.189</span></div><div class="bar-row"><span>Sintel 深度誤差（加 CROSSBOW）</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">0.170</span></div><div class="bar-row"><span>Sintel 位置誤差（原模型）</span><div class="bar-track"><div class="bar-fill base" style="width:100%"></div></div><span class="bar-val">0.844</span></div><div class="bar-row"><span>Sintel 位置誤差（加 CROSSBOW）</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-val">0.780</span></div><p class="small">長條依論文報告的誤差值等比例繪製，基準是原模型的誤差。數字出自論文實驗段落，作者自辦測試，未報告重跑波動。</p><table><tr><th>項目</th><th>數字</th><th>說明</th></tr><tr><td>要訓練的參數</td><td class="num">約 2,080 萬（小版）</td><td>基礎模型 D4RT 有 12 億個參數，全部凍結</td></tr><tr><td>整體時間增加</td><td class="num">不超過 0.4%</td><td>48 幀測試影片的端到端時間；編碼階段本身會變慢</td></tr><tr><td>換模型還有效嗎</td><td class="num">3 個模型都改善</td><td>D4RT、VGGT、VGGT-Ω，顯示不是只對單一模型有效</td></tr><tr><td>幫助有限的情況</td><td class="num">2 個資料集接近原模型</td><td>作者推測是動態模糊讓畫面沒有細節可補</td></tr></table></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>做法細節，想自己試再看</summary><p>看細節的影像模型是 DINOv3 的大型版本，每一幀用 512×512 解析度看，取它中間幾層的特徵。CROSSBOW 把這些特徵送進重建模型編碼器的中段，小版送進 3 個位置、大版送進 9 個位置，送進去的量由一個從零開始學的開關控制，避免一開始就把原本的表示沖掉。訓練不需要額外的高解析度標註資料。把影像解析度再拉高到 720×720，幫助就變小了，顯示細節補到一個程度就夠了。</p></details><details><summary>出處與證據等級</summary><p>論文是 Han 等人的 CROSSBOW，arXiv:2612.15486，2026 年 12 月 9 日提交，屬於電腦視覺領域，目前是預印本、未經同行評審。專案頁有互動結果和影片可以看，但沒有公布程式碼是否釋出。這頁的數字整理自論文與專案頁，作者自辦實驗的部分已在正文標明。</p></details></section>
+<footer>來源：<a href="https://crossbow-paper.github.io/">CROSSBOW 專案頁</a>、<a href="https://arxiv.org/abs/2612.15486">arXiv:2612.15486</a>（2026-12-09）。本頁由 AI 整理；預印本未經同行評審，數字以原文與實測為準。</footer>
+</div></body></html>

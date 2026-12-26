@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOCA 文件好讀版｜Agent 住沙盒，被操作的電腦在另一邊</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.core-title{font-size:21px;font-weight:800;color:var(--navy);text-align:center;margin:0 0 4px}
+.core-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.good{border-color:var(--teal);background:#e6f4f0}.box.warn{border-color:#e8c56a;background:#fdf3d7}.box.bad{border-color:var(--coral);background:#fdeeea}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}.box p{font-size:14.5px;margin:0}
+.arrow{align-self:center;font-size:22px;color:var(--blue);font-weight:800}
+.yellow{background:var(--yellow);border:1px solid #e8c56a;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:800;color:var(--navy);text-align:center;font-size:17px}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:20px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--navy);line-height:1.25}.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}.decision-line b{color:#9fd8cf}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none;background:#e6f4f0;border:1px solid #bfe0d7}
+.result.show{display:block}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:12px;margin:10px 0 4px}section{margin:10px 0;padding:13px 14px}
+.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+.cards{grid-template-columns:1fr}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 58px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}td.num,th.num{white-space:normal}.spirit{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">NVIDIA 官方文件 · 2026-12-21 更新 · Agent／電腦操作自動化</div><h1>NOCA 把 Agent 和被操作的電腦分開：<br>想讓 AI 操作電腦，先看你能不能接受這套分工</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這份文件總覽值得讀，如果你想研究怎樣讓 AI 安全地操作桌面、瀏覽器和終端機。NOCA 是 NVIDIA 開源的電腦操作 Agent 工具組，它最重要的設計不是模型多聰明，而是把「做決定的 Agent」和「被操作的電腦」拆成兩邊。如果你只想要一個裝好就能用的桌面助理，這份文件幫不上忙，因為它要求你自己準備沙盒、目標機器和模型路線。</p>
+<p class="small">本頁由 AI 整理自 NVIDIA 官方文件總覽（2026-12-21 更新）；標「我的判斷」的是整理者的落地判斷，不是文件原句。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><p class="core-title">同一個任務：幫我訂火車票，再把訂單存成檔案</p><p class="core-sub">教學示意重畫，不是原文截圖或實測畫面；數字出處見 03</p>
+<div class="flow"><div class="box warn"><h3>① 操作者主機</h3><p>你在一台 Linux 或 macOS 上用 noca 指令管理一切：註冊目標機器、建立沙盒、設定模型路線、啟動或檢查任務。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box good"><h3>② 沙盒裡的 Agent</h3><p>Agent 住在 OpenShell 沙盒裡做決定，沙盒就是一個被限制權限的隔離環境。它拿不到你主機的全部權限，只能透過連結好的通道發出請求。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box "><h3>③ 目標機器</h3><p>瀏覽器、桌面程式和終端機真的在這台機器上跑。它可以是同一台電腦、一台虛擬機，或另一台實體機器。</p></div></div><div class="yellow">💡 這張圖證明的是分工方式，不證明 Agent 訂票一定訂得對。</div><figcaption>圖中的訂票任務是本頁的貫穿案例。文件把三件事分開講：註冊目標機器、建立沙盒、把兩邊連結起來，是三個獨立操作，不是一鍵完成。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2><p class="spirit">不要讓 Agent 直接住進被操作的電腦裡。讓它住在沙盒裡，隔著受控的通道，去操作另一台目標機器。</p>
+<p>回到訂票案例：Agent 需要看瀏覽器畫面、點選車次、再把訂單寫進檔案。文件的做法是，目標機器上跑三個控制器，分別管桌面、瀏覽器和終端機；每個控制器都提供需要驗證身分的加密網路接口（HTTPS），沙盒只能透過這些接口發請求。換句話說，Agent 能碰到什麼，是由連結時給它的通道和網路規則決定的，不是它自己說了算。</p>
+<p>這套分工的代價也寫在同一頁：Linux 上看畫面和送輸入需要 X11 桌面環境，每個平台還需要正確的登入桌面和原生權限。分工越清楚，安裝時要對齊的東西就越多。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼 <span class="tag judge">我的判斷</span></h2><p>文件相信，把 Agent 和目標機器分開，安全和規模化才有辦法談。作者相信的是：如果 Agent 的權限邊界由沙盒、驗證和網路規則在模型外面決定，那麼就算模型判斷錯了，它能造成的影響也被通道限制住。反過來說，如果你讓 Agent 直接在你的主力電腦上用你的帳號操作，模型每一步的錯誤都直接作用在你的檔案和瀏覽器上。</p>
+<p>文件還給了三種執行模式，讓你自己選誰做決定。Native 模式由 NOCA 自己的 Agent 自主規劃和執行；Codex 模式讓 Codex 在沙盒裡跑任務；Lite 模式則由你本機的程式設計 Agent 或你本人看著畫面、一步步下指令，Lite 的直接請求甚至不需要設定模型路線。訂票這種要付錢的任務，你可以先用 Lite 模式一步步看，確認流程沒問題，再考慮讓它自主跑。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>決策卡：你的問題落在哪邊</h2><div class="cards">
+<article class="card"><h3>① 它做到什麼，證據在哪 <span class="tag paper">原文數據</span></h3><p>文件證明的是架構完整，不是任務成功率。總覽頁列出三個控制器和三種模式，訂票案例需要的瀏覽器操作、桌面輸入和檔案讀寫都有對應通道。</p><p class="big">3 <small>個控制器（桌面／瀏覽器／終端機）</small></p><p>成功率數字不在這份總覽裡，要看論文或 GitHub 的基準測試，別把文件完整誤讀成效果保證。</p></article>
+<article class="card"><h3>② 代價與門檻 <span class="tag paper">原文有寫</span></h3><ul><li>操作者主機要是 Linux（amd64 或 arm64）或 Apple Silicon 的 macOS，還需要 Docker 和容器引擎。</li>
+<li>沙盒執行環境由 OpenShell v0.1.4 管理，預設還要做映像簽章驗證，需要 Cosign 這個簽章驗證工具。</li>
+<li>目標機器要有登入中的桌面環境和對應權限；自主模式另外要設定模型路線。</li></ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你正在研究電腦操作 Agent 的安全邊界，想看大廠怎麼拆沙盒和目標機器。</li>
+<li>你想在虛擬機裡批量跑桌面或瀏覽器任務，又不想讓 Agent 碰主力電腦。</li></ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">限制</span></h3><ul><li>你只想要裝好就能用的個人助理，不想維護虛擬機、沙盒和模型設定。</li>
+<li>你的目標機器是 Wayland 桌面或沒有登入中的桌面環境，文件明說 Linux 視覺擷取需要 X11 這種桌面顯示系統。</li></ul></article></div>
+<p class="decision-line"><b>一句話分流（我的判斷）：</b>你願意維護一台隔離的目標機器，就往下看安裝文件；你只想在主力電腦上一鍵代辦，這套分工對你就是負擔。</p></section>
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div><h2>改一個條件，先預測再揭曉</h2><p>改一個條件：訂票任務改成直接在你的主力電腦上跑，不用沙盒、不用目標機器。你預測會發生什麼事？</p><div class="choices"><button type="button" class="choice" data-pred="a" aria-pressed="false">✓ 一樣安全，只是比較快</button><button type="button" class="choice" data-pred="b" aria-pressed="false">⚠ 方便了，但權限邊界也消失了</button><button type="button" class="choice" data-pred="c" aria-pressed="false">✕ 完全不能跑</button></div>
+<div class="result" id="ires" data-answer="b" role="status" aria-live="polite"><p><b id="iverdict"></b></p><p>文件整套設計的重點就是那道邊界。拿掉沙盒和目標機器的分工，Agent 的每一步都直接作用在你的帳號、檔案和瀏覽器上；它還是能訂票，但你失去了限制它能碰什麼的通道。這也是為什麼文件把註冊、建沙盒、連結拆成三個獨立操作。</p></div>
+<p class="small">這是教學示意，不點互動也能在決策卡和 03 讀到同樣的結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節的數字要驗證的只有一件事：這套分工的通道長什麼樣子，門檻有多高。數字全部來自文件總覽頁。</p>
+<table><tr><th>控制器</th><th>管什麼</th><th class="num">預設連接埠</th></tr>
+<tr><td>桌面（Computer）</td><td>擷取畫面、看可存取的控制項、執行輸入</td><td class="num">HTTPS 8000</td></tr>
+<tr><td>瀏覽器（Browser）</td><td>讀頁面狀態、導覽、操作元素和分頁、追蹤下載</td><td class="num">HTTPS 8001</td></tr>
+<tr><td>終端機（Terminal）</td><td>執行指令、看非同步操作、讀寫目標機器檔案</td><td class="num">HTTPS 8002</td></tr></table>
+<p>訂票案例會用到瀏覽器控制器選車次，再用終端機控制器把訂單存檔；如果要傳檔案回沙盒的工作區，文件說那是另一條用 SSH 和 SFTP 的通道，跟控制器的 HTTPS 請求分開。這些數字證明的是接口設計，不證明任務成功率，總覽頁沒有給成功率。</p>
+<div class="callout amber"><b>⚠ 文件完整不等於效果保證。</b>這頁是架構總覽，沒有基準測試分數；想看成功率要去看論文和 GitHub，而且那是作者自辦的測試。</div></section>
+<details id="details"><summary>安裝前先看的細節（4 條）</summary><ul>
+<li>操作者平台：Linux amd64／arm64 需要可用的 systemd 使用者服務，或 Apple Silicon macOS 需要登入中的 launchd 工作階段；WSL2 要滿足 Linux 要求。（文件總覽「Before you start」表）</li>
+<li>映像驗證預設開啟；用自己的未簽章映像時要明確跳過驗證，而且跳過只適用於那一次建立的簽章檢查。（文件總覽）</li>
+<li>三個控制器可以獨立於 CLI 和 Agent 運作，文件有各自的獨立使用指南。（文件總覽）</li>
+<li>安全控制的設計和評測在論文裡，文件總覽只給連結。（文件總覽開頭）</li></ul></details>
+<details><summary>每個數字從哪來（3 條）</summary><ul>
+<li>三個控制器與連接埠 8000、8001、8002：文件總覽「Controllers and target access」表。</li>
+<li>OpenShell v0.1.4：文件總覽「Before you start」表。</li>
+<li>文件更新時間 2026-12-21：文件總覽頁尾。</li></ul></details>
+<footer>來源 <a href="https://docs.nvidia.com/noca/docs/overview">docs.nvidia.com/noca/docs/overview</a>（2026-12-21 更新）· 論文 arXiv:2612.29645（2026-12-17 提交）<br>
+標示為「我的判斷」的內容不是 NVIDIA 的說法，圖和互動都是教學示意。安裝前請以官方文件最新版為準。</footer></div>
+<script>
+(function(){var btns=document.querySelectorAll('.choice'),res=document.getElementById('ires'),ans=res.dataset.answer;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');res.classList.add('show');
+document.getElementById('iverdict').textContent=(b.dataset.pred===ans?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。');});});})();
+</script>
+</body></html>

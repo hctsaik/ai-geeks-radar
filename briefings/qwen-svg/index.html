@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一杯茶、一段話、一個聲音：全部寫在同一個程式檔案裡｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GITHUB 開源專案 · QWENLM · ARXIV:2612.15631（2026-12-09）</div>
+<h1>一杯茶、一段話、一個聲音：<br>全部寫在同一個程式檔案裡</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：Qwen-SVG 是阿里巴巴 Qwen 團隊的開源專案，嘗試用同一種程式碼，同時產生影像、影片、文字和聲音。如果你做多模態生成、或對「可編輯的生成結果」有興趣，這個想法值得看；但它自己也承認還只是初步探索，表達能力離真實世界的複雜度還很遠，別期待它現在就能取代像素和波形那套做法。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 691" role="img" aria-label="同一杯茶：四種東西，一個檔案">
+<rect width="390" height="691" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一杯茶：四種東西，一個檔案</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 現在的做法：各說各話</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">影像是像素，聲音是波形，文字是符號</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">模型把影像和聲音壓成看不懂的內部表示</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">再想辦法跟文字的意思對齊</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 對齊的過程不透明，也很難修改</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Qwen-SVG：全部寫成程式碼</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">路徑畫出角色和茶杯的形狀</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">動畫指令讓他把茶杯舉起來</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">文字元素寫下他的台詞字幕</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">聲音用頻率係數寫進同一個檔案</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="139" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 結果：打開瀏覽器就能看能聽</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 瀏覽器直接把畫面畫出來</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 一小段 JavaScript 把聲音還原出來</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 想改哪個部分，就改哪段程式碼</text>
+<rect x="10" y="625" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="655" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「四種模態能寫進同一份程式碼」，</text><text x="195" y="681" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「這樣生成的品質已經夠好」。</text>
+</svg><figcaption>核心圖是教學示意，用專案頁裡「角色端茶杯」這個範例貫穿全頁：外觀、動作、字幕、聲音，四種東西寫在同一個 SVG 檔案裡。範例內容來自專案的 README。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">與其讓模型生成看不懂的像素和波形，不如讓它寫程式碼：程式碼裡每個元素是什麼、參數怎麼控制結果，人都看得懂、改得動。</p><p>多模態生成有一個根本的麻煩：文字的意思很明確，一個詞就是一個意思；但影像是像素、聲音是波形，意思藏在裡面，看不出來。現在的做法是把影像和聲音壓成模型內部的表示，再訓練模型把這些表示跟文字的意思對齊。這個對齊過程不透明，生成出來的東西也很難精確修改，你想把茶杯往左移一點，只能重新生成碰運氣。</p><p>Qwen-SVG 換了一個方向：讓模型寫程式碼。影像用路徑和漸層畫形狀和光影，影片用動畫指令控制物體怎麼動，文字用文字元素排版、或用路徑描出書法筆畫，聲音則用頻率係數寫進同一個檔案，再由一小段 JavaScript 還原成波形。專案頁的範例是同一個角色端著茶杯：外觀、舉杯的動作、台詞字幕、說話的聲音，全部在一個 SVG 檔案裡，用瀏覽器打開就能看、能聽。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：程式碼是少數同時滿足三個條件的表示方式。它意思明確，每個元素寫的是什麼一目了然；它可以執行，瀏覽器和 JavaScript 能直接把它變成畫面和聲音；它可以編輯，想改茶杯的位置、字幕的內容、聲音的高低，改對應的參數就好。如果這個相信是對的，多模態生成就能從「抽樣碰運氣」變成「可控制的創作」，而且生成、推理、使用工具這幾件事，有機會用同一種語言接起來。</p><p>如果相信錯了，問題會出在表達能力：程式碼畫得出茶杯和蝴蝶，但真實世界的光影、材質、聲音細節，用路徑和係數寫不完，或者寫出來長到不切實際。作者自己在結論裡就承認，SVG 的表達能力還捕捉不了真實世界的完整複雜度，這只是一個初步探索。所以這篇的價值在方向，不在完成度：它示範了九種任務都能用同一種程式碼生成的方式來做，但沒有給出跟主流方法比品質的數字。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 它做到什麼／證據 <span class="tag paper">專案頁</span></h3><p class="big">9 種任務<small>，同一種做法</small></p><p>論文在九種任務上示範了同一種程式碼生成方式能涵蓋影像、影片、文字排版、書法和聲音。聲音的範例裡，107 行程式碼還原出 73,168 個音訊取樣點。但這些是示範，不是跟主流方法的品質對照，專案頁沒有給出勝負數字。</p></div><div class="card "><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>表達能力是主要代價：複雜場景用路徑和漸層寫，細節會不夠。專案在 GitHub 上公開，2026 年 12 月 8 日建立，查核時有 3,933 顆星、197 個 fork；但倉庫裡主要是技術報告和說明文件，模型權重和授權條款我沒有在頁面上看到明確說明，想商用前要先確認。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做多模態生成，想找像素和波形之外的表示方式。</li><li>你的應用需要生成結果可編輯，例如圖表、動畫、教材。</li><li>你想研究生成、推理、工具使用怎麼用同一種語言接起來。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是照片級的影像品質或高傳真的聲音：作者明說還做不到。</li><li>你需要現成能商用的模型：權重與授權狀況不明，先確認再說。</li><li>你需要有量化對照的證據才做決定：這篇給的是示範，不是勝負表。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你在意生成結果看得懂、改得動，這個方向值得追；你在意的是現在就能用的最高品質，這篇還沒到那一步。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設生成好的茶杯場景裡，你想把茶杯往左移一點、字幕換一句話。照 Qwen-SVG 的做法，你會怎麼做？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">改檔案裡茶杯位置和字幕文字的參數就好</button><button type="button" class="choice" aria-pressed="false" data-i="1">重新生成很多次，挑一個剛好符合的</button><button type="button" class="choice" aria-pressed="false" data-i="2">用修圖軟體把茶杯剪下來貼過去</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>這正是作者主張的重點：程式碼裡每個元素和參數都寫得明明白白，茶杯的位置、字幕的內容都是可以直接改的參數，不必重新抽樣碰運氣。代價是複雜場景的細節，程式碼還寫不完。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這篇的數字很少，而且性質跟一般論文不同：它們驗證的是「這件事做得出來」，不是「做得比別人好」。看的時候要分清楚。</p><table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr><tr class="hl"><td class="num">9 種任務</td><td>同一種程式碼生成方式涵蓋的任務數</td><td>論文摘要；是示範覆蓋範圍，不是品質勝負</td></tr><tr><td class="num">107 行 → 73,168 點</td><td>聲音範例中，程式碼行數與還原出的音訊取樣點</td><td>README 範例；顯示表示方式很精簡，不代表音質好壞</td></tr><tr><td class="num">16 kHz／64 毫秒</td><td>語音範例的取樣率與分析窗長</td><td>README 說明；是設定值，不是成績</td></tr><tr><td class="num">3,933 顆星</td><td>GitHub 倉庫的星數（2026-12-26 查核）</td><td>顯示社群關注度高；關注度不等於方法已被驗證</td></tr></table><p>換句話說，這篇目前的證據等級是「方向示範」：它證明了影像、文字、聲音能寫進同一份可執行的程式碼，也老實承認表達能力還不夠。下一步要看的，是有沒有量化對照、模型權重會不會釋出、以及複雜場景能做到什麼程度。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>四種程式碼分別怎麼寫</summary><p>影像用路徑和基本形狀畫物體，用漸層表現光影和材質，用群組把物體的零件組織起來，方便找到和修改。影片在影像上加動畫指令，控制物體移動、旋轉、縮放的時間和方式。文字有兩種寫法：一種是直接排版，保留文字本身；另一種是用路徑描出每個字的輪廓和筆畫順序，可以寫出直式書法。聲音用的是改良過的餘弦變換：每個時間窗存一組頻率係數和噪音能量，JavaScript 解碼器把每個窗的波形合成出來、再把重疊的部分相加。</p></details><details><summary>出處與證據等級</summary><p>論文是 Zhang 等人的 Qwen-SVG，arXiv:2612.15631，2026 年 12 月 9 日提交，屬於人工智慧領域。GitHub 倉庫 QwenLM/Qwen-SVG 於 2026 年 12 月 8 日建立，查核日 2026 年 12 月 26 日有 3,933 顆星、197 個 fork、20 次提交。倉庫內容以技術報告 PDF 和中英文說明文件為主；模型權重與授權條款未在頁面明確看到，這頁不替它宣稱。</p></details></section>
+<footer>來源：<a href="https://github.com/QwenLM/Qwen-SVG">GitHub：QwenLM/Qwen-SVG</a>、<a href="https://arxiv.org/abs/2612.15631">arXiv:2612.15631</a>（2026-12-09）。本頁由 AI 整理；星數為 2026-12-26 查核值，實際狀況以倉庫為準。</footer>
+</div></body></html>

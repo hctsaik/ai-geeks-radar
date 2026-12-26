@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOCA 開源專案好讀版｜分數很高，但先看是誰考的</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.core-title{font-size:21px;font-weight:800;color:var(--navy);text-align:center;margin:0 0 4px}
+.core-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.good{border-color:var(--teal);background:#e6f4f0}.box.warn{border-color:#e8c56a;background:#fdf3d7}.box.bad{border-color:var(--coral);background:#fdeeea}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}.box p{font-size:14.5px;margin:0}
+.arrow{align-self:center;font-size:22px;color:var(--blue);font-weight:800}
+.yellow{background:var(--yellow);border:1px solid #e8c56a;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:800;color:var(--navy);text-align:center;font-size:17px}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:20px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--navy);line-height:1.25}.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}.decision-line b{color:#9fd8cf}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none;background:#e6f4f0;border:1px solid #bfe0d7}
+.result.show{display:block}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:12px;margin:10px 0 4px}section{margin:10px 0;padding:13px 14px}
+.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+.cards{grid-template-columns:1fr}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 58px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}td.num,th.num{white-space:normal}.spirit{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">GitHub 開源專案 · NVIDIA/NOCA · Apache 2.0 · 2026-12 發布</div><h1>NOCA 在基準測試拿了高分，<br>但它自稱是研究用的實驗工具，不是成品</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這個倉庫值得看，如果你在做電腦操作 Agent 的研究或評測。NVIDIA 把 Agent、命令列工具和目標機器上的服務全部開源，還附上基準測試分數和可重複的範例任務。但 README 自己寫明這是給研究者的實驗工具組，分數是作者用特定模型自辦測試的結果。如果你想找能直接上線的產品，這個定位不適合你。</p>
+<p class="small">本頁由 AI 整理自 GitHub 倉庫 README（2026-12-26 查閱）；標「我的判斷」的是整理者的落地判斷。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><p class="core-title">同一個案例：八台虛擬機同時訂票、修圖、查地點</p><p class="core-sub">教學示意重畫，不是原文截圖或實測畫面；數字出處見 03</p>
+<div class="flow"><div class="box "><h3>① 一個終端機下令</h3><p>README 的示範影片用一個終端機同時啟動八台虛擬機、八個沙盒和八個任務，平行跑完。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box good"><h3>② 每個沙盒各跑各的</h3><p>每個 Agent 在自己的沙盒裡規劃、執行、評估結果，工具核准和動作紀錄都能事後檢查。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box warn"><h3>③ 分數要連條件一起看</h3><p>基準分數綁著特定模型和任務集；換模型、換任務，分數就會變，README 沒有報告重跑波動。</p></div></div><div class="yellow">💡 這張圖證明它能平行跑很多任務，不證明你的任務也會拿到同樣分數。</div><figcaption>八台虛擬機平行跑是 README 示範影片的內容。範例任務包含訂火車票、找照片拍攝地點、把影片重建成 3D 零件等，結果取決於你設定的模型、任務和目標環境。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2><p class="spirit">把電腦操作 Agent 做成可以拆開研究的實驗台：模型可以換、權限可以調、每一步動作都有紀錄可查。</p>
+<p>回到八個任務平行的案例：研究者真正想問的不是「訂票訂到了沒」，而是換一個規劃模型會不會更好、工具核准擋不擋得住危險動作、失敗是失敗在哪一步。倉庫的研究焦點就寫了這四件事：安全控制、規劃與執行、模型配置比較、任務分析。Agent 內部分成規劃者、執行者和評估者三個角色，規劃和執行還可以用不同的模型。</p>
+<p>要注意的是，倉庫不附模型權重。你要自己接上相容 OpenAI 接口的模型端點，分數裡用的模型也要你自己取得。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼 <span class="tag judge">我的判斷</span></h2><p>作者相信，電腦操作 Agent 的進步需要可重複的實驗，而不是一次性的示範影片。如果這個相信是對的，那麼把沙盒、控制器、核准機制和紀錄格式都開源，別人就能在同一套條件下換模型、比結果。範例任務都附了提示、輸入檔案、模型設定和預期結果，就是為了讓別人重跑。</p>
+<p>如果作者相信錯了，也就是大家只需要一個好用的成品，那麼這套實驗台的維護成本就會變成負擔。README 把定位寫得很清楚：這是實驗工具組，程式、安裝指南和範例是為了支援實驗和評測，不是為了開箱即用。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>決策卡：你的問題落在哪邊</h2><div class="cards">
+<article class="card"><h3>① 它做到什麼，證據在哪 <span class="tag paper">原文數據</span></h3><p>作者自辦的基準測試結果（README 表格）：OSWorld 1.0 這套桌面操作基準測試共 360 個任務，用 Claude Opus 5.5，完整成功率是：</p><p class="big">88.1% <small>（含部分給分 90.8%）</small></p>
+<p>這是作者自己跑的測試，README 沒有報告重跑一次結果會差多少，別把這個分數當成定論。倉庫在 2026-12-26 查閱時有 13,116 顆星、1,139 次被複製去改的紀錄（forks），熱度很高，但熱度不等於成熟度。</p></article>
+<article class="card"><h3>② 代價與門檻 <span class="tag paper">原文有寫</span></h3><ul><li>你要自己準備目標虛擬機、沙盒環境和模型端點，倉庫不附模型權重。</li>
+<li>授權是 Apache 2.0，NVIDIA 自寫程式可用，但第三方元件各有自己的授權條款。</li>
+<li>定位是實驗工具，接口和行為可能隨版本改變，上線前要自己承擔維護。</li></ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你在研究 Agent 安全、工具核准或模型配置，需要一套能重跑、能查紀錄的實驗台。</li>
+<li>你想在隔離虛擬機裡批量評測桌面、瀏覽器和終端機任務。</li></ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">限制</span></h3><ul><li>你需要穩定支援和版本保證的產品，這個實驗定位給不了。</li>
+<li>你沒有可用的模型端點或虛擬機環境，光看分數無法重現結果。</li></ul></article></div>
+<p class="decision-line"><b>一句話分流（我的判斷）：</b>你要做實驗和評測，就往下看範例任務；你要的是成品，先等它脫離實驗定位再說。</p></section>
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div><h2>改一個條件，先預測再揭曉</h2><p>改一個條件：把基準測試的模型換成你手邊的小模型，其他條件不變。你預測分數會怎樣？</p><div class="choices"><button type="button" class="choice" data-pred="a" aria-pressed="false">✓ 分數大致不變，功勞在框架</button><button type="button" class="choice" data-pred="b" aria-pressed="false">⚠ 分數很可能明顯不同，要重測</button><button type="button" class="choice" data-pred="c" aria-pressed="false">✕ 分數會更高</button></div>
+<div class="result" id="ires" data-answer="b" role="status" aria-live="polite"><p><b id="iverdict"></b></p><p>README 的分數每一列都綁著模型名稱，範例影片也明說結果取決於你設定的模型、任務和目標環境。框架提供的是實驗台和紀錄方式，任務能不能完成主要還是模型的能力；換模型就要重跑，不能直接借用 88.1%。</p></div>
+<p class="small">這是教學示意，不點互動也能在決策卡和 03 讀到同樣的結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節的數字要驗證的只有一件事：作者自辦測試的成績長什麼樣子，條件是什麼。數字全部來自 README 的基準測試表。</p>
+<table><tr><th>基準測試</th><th>模型</th><th class="num">任務數</th><th class="num">結果</th></tr>
+<tr><td>OSWorld 1.0</td><td>Claude Opus 5.5</td><td class="num">360</td><td class="num">88.1%（部分給分 90.8%）</td></tr>
+<tr><td>OSWorld 2.1</td><td>Claude Opus 5.5</td><td class="num">108</td><td class="num">44.4%（部分給分 83.0%）</td></tr>
+<tr><td>WebArena-Verified</td><td>Claude Opus 5.5</td><td class="num">678／812</td><td class="num">76.4%</td></tr>
+<tr><td>MyPCBench</td><td>Claude Opus 4.8</td><td class="num">184</td><td class="num">63.6%</td></tr>
+<tr><td>WeaveBench</td><td>Claude Opus 4.7</td><td class="num">114</td><td class="num">42.1%</td></tr></table>
+<p>同一個模型在 OSWorld 1.0 拿 88.1%，到更難的 OSWorld 2.1 只剩 44.4% 完整成功，部分給分才到 83.0%。這組對照比單一高分更有資訊：任務變難時，完整做完的比例掉得很快。這些都是作者自己跑的結果，README 沒有報告重跑波動，也沒有給其他框架在同條件下的對照分數。</p>
+<div class="callout coral"><b>⚠ 不要只引用 88.1%。</b>引用時要連模型、任務集和「作者自辦、重跑波動未報告」一起寫，否則就是把實驗分數講成產品保證。</div></section>
+<details id="details"><summary>倉庫裡有什麼（4 條）</summary><ul>
+<li>命令列工具用 Go 寫，負責建虛擬機和沙盒、路由模型請求、啟動和監控任務。（README 倉庫組成表）</li>
+<li>Agent 用 Python 寫，跑在 OpenShell 沙盒裡，以容器映像發布，建立沙盒時會驗證映像。（README）</li>
+<li>目標機器上的服務是 HTTPS 接口，讓 Agent 控制畫面、瀏覽器和終端機，由命令列工具安裝。（README）</li>
+<li>模型供應商的憑證留在主機的路由器，不進沙盒。（README「How it works」）</li></ul></details>
+<details><summary>每個數字從哪來（3 條）</summary><ul>
+<li>基準測試分數與任務數：README「Benchmark Results」表，2026-12-26 查閱。</li>
+<li>13,116 顆星、1,139 次 forks：GitHub 倉庫頁，2026-12-26 查閱。</li>
+<li>八台虛擬機平行示範：README 示範影片說明。</li></ul></details>
+<footer>來源 <a href="https://github.com/NVIDIA/NOCA">github.com/NVIDIA/NOCA</a>（Apache 2.0；論文 arXiv:2612.29645，2026-12-17）<br>
+標示為「我的判斷」的內容不是 NVIDIA 的說法，圖和互動都是教學示意。星數和分數會隨時間變動，引用前請再查一次。</footer></div>
+<script>
+(function(){var btns=document.querySelectorAll('.choice'),res=document.getElementById('ires'),ans=res.dataset.answer;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');res.classList.add('show');
+document.getElementById('iverdict').textContent=(b.dataset.pred===ans?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。');});});})();
+</script>
+</body></html>

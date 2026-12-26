@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器人不用再餵海量資料：讓 AI 團隊寫程式、在模擬裡練｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">BERKELEY NEWS · 2026-11-09 · 新聞報導（非論文）</div>
+<h1>機器人不用再餵海量資料：<br>讓 AI 團隊寫程式、在模擬裡練</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這篇 Berkeley 新聞在講一個叫「agentic robotics」的新做法，也就是讓一組 AI 代理自己寫機器人的控制程式、先在模擬環境裡反覆測試和修改，再交給真機器人執行。如果你做機器人或工業自動化，這篇值得看，因為它給了一個已經上線的工廠案例；但它畢竟是新聞報導，不是同行評審的論文，關鍵數字只有一家公司的一個結果。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一塊金屬條：擦墨水這件事怎麼學會">
+<rect width="390" height="718" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一塊金屬條：擦墨水這件事怎麼學會</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 傳統兩條路，都很貴</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">工程師手寫程式：每個動作都要調</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">或餵海量示範資料：讓機器人模仿學</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 機器人資料不像網路文字那麼多</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">教授曾說有「十萬年的資料差距」</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 新做法：AI 團隊在模擬裡練</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">給 AI 一段真機器人擦墨水的短影片</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">不到一小時，它做出逼真的物理模擬</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">再寫控制程式，在模擬裡反覆試錯修改</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 最後把程式放到真機器人上，能動</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 失敗也變成教材</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">有一次機器人把金屬條推倒了</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">原因是它沒估準金屬條的重量</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ AI 看失敗影片，修正模擬和程式</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">再試一次，而不是等人來重寫</text>
+<rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「模擬裡練、真機上能用」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「家用機器人快來了」。</text>
+</svg><figcaption>核心圖是教學示意，用新聞裡「用海綿擦掉金屬條上墨水」這個真實案例，呈現新做法和傳統兩條路的差別。圖中的時間和結果來自 Berkeley 新聞原文。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">機器人缺的不是更多資料，而是有人能快速寫程式、試錯、再改程式——這件事現在可以交給 AI 團隊做。</p><p>過去做機器人有兩條路。一條是工程師直接寫程式，告訴機器人怎麼看物體、怎麼規劃動作、怎麼控制手臂，缺點是每個行為都要花大量工程時間手調。另一條是讓機器人看示範學動作，缺點是需要龐大的資料和時間，而機器人的真實操作資料不像網路文字那樣到處都是。Berkeley 的 Ken Goldberg 教授去年甚至說，機器人有一個「十萬年的資料差距」，不可能像語言模型那樣靠海量資料快速變強。</p><p>新做法繞開了這兩條路：把機器人的任務拆成一個個小技能，像積木一樣拼起來，再讓一組 AI 代理負責產生程式、在模擬環境裡測試、發現失敗就修改。工程師看得懂產生的程式，可以檢查和微調。Goldberg 說，這是他 40 年機器人生涯裡，少數讓他起雞皮疙瘩的時刻；上一次有這種感覺，是 1993 年全球資訊網公開和 2022 年 ChatGPT 推出。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>Goldberg 和團隊相信的是：機器人進步慢，卡住的不是機器人本身，而是開發迴圈太慢。寫程式、測試、改程式，每一輪都要人來做，而且真機測試又貴又慢。如果 AI 能把這個迴圈搬進模擬環境裡高速運轉，開發速度就能完全不同，而且不需要額外收集資料。</p><p>擦墨水的案例就是這個相信的證據：研究人員給 AI 一段真機器人用海綿擦金屬條的短影片，不到一小時，AI 就做出一個能準確重現影片的物理模擬，連海綿被壓變形的樣子都很逼真。接著 AI 用這個模擬寫出控制程式、反覆測試改進，最後放到真機器人上，真的能動。</p><p>更關鍵的是失敗怎麼處理。有一次機器人把金屬條推倒了，因為它沒有估準金屬條的重量。過去這種失敗要等工程師來查；這次 AI 自己看失敗的影片，修正模擬、改程式、再試。這就是 Goldberg 說起雞皮疙瘩的時刻：如果這個相信是對的，機器人就能靠自己的失敗持續進步；如果相信錯了，也就是模擬和真實世界的差距大到補不回來，那模擬裡練得再好，上真機還是會出錯。新聞沒有給失敗率或成功率的統計，所以這一點還不能下定論。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 它做到什麼／證據 <span class="tag paper">新聞報導</span></h3><p class="big">+15,000 件<small>／年／台</small></p><p>Berkeley 的 Ambi Robotics 把這套方法用在包裹分揀上，測試顯示每台機器人每年多分揀超過 15,000 件包裹，現在已經部署到該公司美國機隊的 30%。但這是新聞引述的公司結果，不是獨立驗證的數字，新聞也沒有說明比較基準怎麼算。</p></div><div class="card "><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>這套方法需要模擬環境和工程師把關。團隊釋出了開源程式碼，建在 NVIDIA 的 Isaac 模擬框架上，也釋出了一個工業任務的評測基準。但新聞沒有交代導入成本、需要多少工程人力，或模擬跟真機之間的落差有多大，這些都要自己評估。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做工業機器人，任務重複、量大，而且有模擬環境可用。</li><li>你卡在「資料不夠」或「手調程式太慢」，想找第三條路。</li><li>你想試開源程式碼和評測基準，評估這套方法適不適合你的任務。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你期待家用機器人很快能摺衣服：Goldberg 明說還不要期待。</li><li>你的任務沒辦法在模擬裡重現，或失敗的代價高到不能靠試錯學習。</li><li>你需要的是已經被獨立驗證的成熟方案：這篇是新聞和會議發表，不是定論。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的機器人任務重複、量大、能在模擬裡練，這篇值得認真看；你想要的是走進家裡的通用機器人，這篇明說還沒到那一步。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你的工廠機器人分揀時偶爾會把包裹推倒。照這篇的方法，下一步最可能發生什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">AI 看失敗紀錄，修正模擬和程式，再重新測試</button><button type="button" class="choice" aria-pressed="false" data-i="1">工程師把所有行為重新手寫一遍</button><button type="button" class="choice" aria-pressed="false" data-i="2">先收集十萬年的示範資料再說</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>新聞裡的擦墨水案例正是這樣：機器人推倒金屬條後，AI 用失敗影片修正模擬、改控制程式、再測試。這套方法的重點就是讓失敗變成教材，而不是等工程師重寫，或先去收集海量資料。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這篇新聞的數字不多，而且要分清楚哪些是結果、哪些只是形容。下面每個數字都標了出處；新聞沒寫的，我也明說沒寫。</p><table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr><tr class="hl"><td class="num">+15,000 件／年／台</td><td>Ambi Robotics 每台機器人每年多分揀的包裹</td><td>Berkeley 新聞引述公司測試；比較基準未說明，未經獨立驗證</td></tr><tr><td class="num">30%</td><td>上述改進已部署的美國機隊比例</td><td>同上，顯示不是只停在實驗室</td></tr><tr><td class="num">不到 1 小時</td><td>AI 從一段影片做出逼真物理模擬的時間</td><td>研究團隊的單一案例，不是平均值</td></tr><tr><td class="num">未公布</td><td>真機成功率、失敗率、重跑波動</td><td>新聞沒有寫，所以不能把單一案例當成可靠度證明</td></tr></table><p>換句話說，這些數字驗證的是「這條路走得通，而且已經有一家公司在用」，還沒有驗證「它在各種任務上都可靠」。團隊在機器人學習會議上發表了這套方法，也釋出開源程式碼和評測基準，後續有沒有更多獨立結果，才是判斷它是不是真典範轉移的關鍵。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>名詞和背景，展開看</summary><p>「agentic robotics」是 Goldberg 團隊給這個新做法取的名字，意思是讓一組 AI 代理負責產生、測試和修改機器人程式。「Graph-as-Policy」是他們先前提出的框架，把任務拆成找物體、規劃抓取、避開碰撞移動這類小技能，再像積木一樣拼成完整程式。模擬用的是 NVIDIA 的 Isaac 框架。Goldberg 近期入選美國國家工程院，這是新聞提到的背景，不等於方法已被驗證。</p></details><details><summary>這篇沒回答的問題</summary><p>新聞沒有交代：模擬和真實世界的落差有多大、真機測試的成功率是多少、導入需要多少成本和人力、這套方法在非工業任務上表現如何。這些問題沒答案之前，把它當成「值得追蹤的方向」比當成「已經證明的結論」更準確。</p></details></section>
+<footer>來源：<a href="https://news.berkeley.edu/2026/11/09/recent-advances-in-ai-are-creating-a-paradigm-shift-for-robotics/">Berkeley News（2026-11-09，Jason Pohl）</a>。本頁由 AI 整理自該新聞；數字為新聞引述，未經獨立驗證，部署前請以原文與實測為準。</footer>
+</div></body></html>

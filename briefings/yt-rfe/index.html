@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT 開始直接操作電腦：快的是反應，不是保證做對｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">YOUTUBE 影片 · AI 大人說 · 主題：OPENAI SKYDIVE（2026-12 發表）</div>
+<h1>ChatGPT 開始直接操作電腦：<br>快的是反應，不是保證做對</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這支影片在講 OpenAI 新推出的 Skydive，也就是讓 ChatGPT 看著你的螢幕、直接移動游標幫你操作電腦的功能。如果你常被重複的點選和切換程式拖慢，這支值得看；但影片是介紹和示範，不是獨立評測，它沒有證明 Skydive 在你的日常工作上成功率有多高。影片的觀看數我查不到可靠數字，所以這頁不寫觀看數，免得編造。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 691" role="img" aria-label="同一句話：截圖接力 vs 即時看著做">
+<rect width="390" height="691" fill="#f7fafd"/>
+<text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一句話：截圖接力 vs 即時看著做</text>
+<text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 以前的做法：截圖接力</text><text x="195" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">你說：「幫我把圖例移到右邊」</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">截一張圖 → 想一下 → 點一下</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">再截一張圖，確認剛才點對了嗎</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 你中途改口，它要等下一輪才聽到</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Skydive：即時影像＋即時聲音</text><text x="195" y="328" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">整個桌面畫面持續串流給模型</text><text x="195" y="355" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">你講話的聲音也直接送進模型</text><text x="195" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 你話還沒講完，它可能已經先動手</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 做到一半改口，它當場聽得到</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="139" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 但快，不等於做對</text><text x="195" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#24313d">官方說反應快很多（數字見 03）</text><text x="195" y="547" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">✕ 準確度只說「相近」，沒給數字</text><text x="195" y="574" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">✕ 送出訊息、刪檔這類動作仍要你盯著</text>
+<rect x="10" y="625" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="655" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 這支影片證明的是「反應變快了」，</text><text x="195" y="681" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「交給它就不用檢查了」。</text>
+</svg><figcaption>核心圖是教學示意：同一句「把圖例移到右邊」，以前的電腦操作功能要靠截圖一步步接力，Skydive 則是即時看著畫面和聽著聲音做。圖裡的速度說法來自 OpenAI 官方公告，不是影片作者自己測的。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這支影片的精神，一句話</h2>
+<p class="spirit">操作電腦的 AI，瓶頸從「看不看得懂畫面」，變成「反應跟不跟得上人講話的速度」。</p><p>以前請 AI 操作電腦，它像一個傳話的人：截一張圖、想一下、點一下，再截一張圖確認。Skydive 把這件事改成連續的影像和聲音直接送進模型，所以它看得到畫面正在變，也聽得到你中途改口。這支影片的價值，就是把這個差別講清楚，並且拿它跟 Gemini 的電腦操作功能對照，讓你判斷自己該用哪一種。</p><p>要先說清楚的是：這頁能查到的，是影片的標題、所屬頻道「AI 大人說」，以及它引用的 OpenAI 官方直播素材。影片裡作者的逐句評論我沒有逐字稿可查，所以這頁只整理影片主題指向的事實，不替作者補他沒說過的結論。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會比較快，作者相信什麼</h2><p>OpenAI 相信的是：電腦操作慢，主要是慢在來回等待，而不是模型想不清楚。截圖接力的每一輪都要等模型看完圖、想完、再回傳動作，累積起來就很慢。把畫面和聲音改成即時串流之後，模型可以一邊看、一邊聽、一邊做，你還沒把話講完，它就能先做第一步。</p><p>如果這個相信是對的，Skydive 的體驗會像一個坐在旁邊的人：你邊講它邊動，改口也來得及。如果相信錯了，也就是瓶頸其實在模型判斷對錯的能力，那它只會變成一個動作很快、但還是會點錯的人。官方公布的數字正好卡在這裡：速度給了明確倍數，準確度卻只說跟舊版「相近」，沒有給數字。所以目前能確認的是它變快了，不能確認的是它變準了。</p><p>跟 Gemini 比，差別在產品形狀。Gemini 的電腦操作主要是給開發者用的工具：模型看截圖、回傳下一步該點哪裡，真正執行點擊的是你自己寫的程式。Skydive 則是做在 ChatGPT 桌面程式裡的成品功能，你講話它就直接動手。前者讓你能把每一步檢查和攔截，後者省事，但你能插手的點比較少。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 它做到什麼／證據 <span class="tag paper">官方數據</span></h3><p class="big">約 11 分 → 約 2 分</p><p>這是 OpenAI 在 OSWorld 2.1 這個桌面任務測試上公布的每題平均時間，舊版電腦操作約 11 分鐘，Skydive 約 2 分鐘。要注意，這是 OpenAI 自己測的，準確度只說「相近」，沒有公布數字，也還沒有第三方公布日常任務的成功率。</p></div><div class="card "><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>Skydive 先在 ChatGPT 桌面程式推出，2026 年 12 月 14 日先出 Mac 版，12 月 18 日加入 Windows 版。它主要開放給 Pro 等較高階方案，Plus 只有到 2027 年 1 月 2 日的限時試用，每週最多 60 分鐘。而且它跟 ChatGPT、Codex 共用額度，開著聆聽、你沒講話也會扣。</p></div><div class="card fit"><h3>③ 適合誰看／用 <span class="tag judge">我的判斷</span></h3><ul><li>你常做重複的桌面操作，想知道 AI 代勞能省多少時間。</li><li>你想學不熟的軟體，希望 AI 在畫面上圈給你看該點哪裡。</li><li>你在評估要不要升級方案，需要先搞懂它跟 Gemini 差在哪。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的畫面常有敏感資料，又不想讓整個桌面即時送出去給模型看。</li><li>你需要的是可稽核、可攔截每一步的自動化流程，那比較像 Gemini 那種開發者工具。</li><li>你期待它完全不用盯：送訊息、刪檔前它會停下來等你確認，你還是要負責檢查結果。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你想省下重複點選的時間、也願意在旁邊盯著，Skydive 值得試；你需要的是沒人看著也能跑完的可靠自動化，這支影片還沒給你那個證據。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你叫 Skydive 改簡報，講到一半改口說圖例改放右邊。跟舊版截圖接力比，哪個說法最符合官方公布的資訊？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它會立刻聽到並改方向，反應比舊版快很多</button><button type="button" class="choice" aria-pressed="false" data-i="1">它一定會改對，不需要你再檢查</button><button type="button" class="choice" aria-pressed="false" data-i="2">它跟舊版一樣，要等下一輪截圖才聽得到</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>官方說 Skydive 即時接收畫面和聲音，所以你中途改口它當場聽得到，反應時間也比舊版快很多。但準確度官方只說「相近」、沒給數字，所以「一定改對」是沒有證據的說法。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這支影片背後的數字，要分清楚是誰測的。下面三個數字全部來自 OpenAI 自己的公告和測試，不是影片作者測的，也不是第三方驗證的。它們驗證的是「反應變快了」，沒有驗證「做得更準了」。</p><table><tr><th>數字</th><th>量的是什麼</th><th>出處與但書</th></tr><tr><td class="num">快 17 倍</td><td>模型看到畫面出現新資訊，到依此點下去的反應時間（一般速度）</td><td>OpenAI 自測，對照組是同一個模型的舊版電腦操作</td></tr><tr><td class="num">快 26 倍</td><td>同上，但用最快的速度設定</td><td>OpenAI 自測；最快設定燒額度也快很多</td></tr><tr class="hl"><td class="num">約 11 分 → 約 2 分</td><td>OSWorld 2.1 桌面任務每題平均完成時間</td><td>OpenAI 自測；準確度只說「相近」，未公布數字</td></tr></table><p>還有一件事值得注意：反應快 17 倍，整題只快 5 倍多。這兩個數字來自不同測試，不能直接相除推論，但 OpenAI 自己也承認，有些時間是花在等網頁載入、等程式算預覽，這些等待不是模型變快就能消掉的。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>影片與來源資訊（查得到與查不到的）</summary><p>影片標題是「ChatGPT 能直接操作電腦了：OpenAI 示範 Skydive，跟 Gemini 差在哪？」，頻道為「AI 大人說」。影片說明欄指出原素材是 OpenAI 官方直播「Introducing Skydive in ChatGPT」，長度 23 分 13 秒。影片本身的觀看數和發布日期，我用公開搜尋查不到可靠數字，所以不在這頁填寫。Skydive 的功能、方案與速度數字，整理自 OpenAI 公告與說明中心的公開報導整理，查核日期為 2026 年 12 月 26 日；方案與試用期限可能變動，以官方最新說明為準。</p></details><details><summary>隱私與安全，官方怎麼說</summary><p>Skydive 執行任務時，整個桌面的畫面會即時送到 OpenAI 給模型看；你開啟聆聽後，麥克風收到的聲音也會傳送。OpenAI 說不保存原始的螢幕影像和麥克風錄音，資料也不拿來訓練模型；但安全檢查標記疑慮時，可能保留指令逐字稿、畫面文字摘要和操作紀錄。這些都是官方說法，這頁沒有能力驗證，所以畫面上有敏感資料時，保守一點總是對的。</p></details></section>
+<footer>來源：<a href="https://www.youtube.com/watch?v=RFeRCi9NTgs">YouTube 影片（AI 大人說）</a>；Skydive 功能與數字整理自 OpenAI 公告與公開報導（查核日 2026-12-26）。本頁由 AI 整理，影片觀看數查不到、未填寫；實際功能與方案以官方說明為準。</footer>
+</div></body></html>

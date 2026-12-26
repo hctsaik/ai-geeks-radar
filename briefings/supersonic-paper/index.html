@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperSONIC 論文好讀版｜方法與數字</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.core-title{font-size:21px;font-weight:800;color:var(--navy);text-align:center;margin:0 0 4px}
+.core-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.good{border-color:var(--teal);background:#e6f4f0}.box.warn{border-color:#e8c56a;background:#fdf3d7}.box.bad{border-color:var(--coral);background:#fdeeea}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}.box p{font-size:14.5px;margin:0}
+.arrow{align-self:center;font-size:22px;color:var(--blue);font-weight:800}
+.yellow{background:var(--yellow);border:1px solid #e8c56a;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:800;color:var(--navy);text-align:center;font-size:17px}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:20px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--navy);line-height:1.25}.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}.decision-line b{color:#9fd8cf}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none;background:#e6f4f0;border:1px solid #bfe0d7}
+.result.show{display:block}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:12px;margin:10px 0 4px}section{margin:10px 0;padding:13px 14px}
+.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+.cards{grid-template-columns:1fr}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 58px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}td.num,th.num{white-space:normal}.spirit{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">NVIDIA 技術報告 v0 · 2026-12-18 · 人形機器人方法篇</div><h1>SuperSONIC 的關鍵不是更大的模型，<br>是讓上層和下層用同一種語言交接</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這篇技術報告值得讀，如果你想知道統一策略在方法上怎麼做到。它的核心設計是兩種交接訊號：一種描述身體怎麼動，一種描述手和腳接下來要去哪裡。報告給了訓練規模和拿掉某個設計再測一次的對照數字（消融），讓你判斷這條路線的成本。如果你只想看機器人整理公寓的成果，本站的專案頁那篇就夠了，這篇講的是方法與數字。</p>
+<p class="small">本頁由 AI 整理。誠實標記：撰寫時技術報告 PDF 抓取失敗，本頁數字取自 NVIDIA 專案頁對報告的摘要，報告書目資訊經作者個人頁查證；引用前請再對一次 PDF 原文。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><p class="core-title">同一個案例：爬樓梯時，腳要踩在哪一階</p><p class="core-sub">教學示意重畫，不是原文截圖或實測畫面；數字出處見 03</p>
+<div class="flow"><div class="box warn"><h3>① 只說怎麼動，不夠</h3><p>如果上層只告訴下層身體怎麼動，機器人一偏離路線，腳就可能踩空。長樓梯片段上成功率只有 30.3%。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box good"><h3>② 加上目標位置</h3><p>新設計另外告訴下層：未來 0.9 秒內，14 個身體部位的目標位置。腳的落點固定在階梯上，偏了也能修正。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box "><h3>③ 成功率跳上去</h3><p>同樣的長樓梯片段，加上目標位置後模擬成功率變成 77.3%；全部片段則從 97.7% 升到 99.3%。</p></div></div><div class="yellow">💡 這張圖證明交接訊號的設計有差，不證明真實樓梯也一樣。</div><figcaption>爬樓梯的對照數字來自專案頁的地形穿越表，條件是模擬環境。真實世界的分項成功率在專案頁那篇，這篇不重複。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2><p class="spirit">上層負責看懂世界，下層負責穩住身體，兩邊之間用「接下來身體要去哪裡」來交接，而不是用關節指令硬接。</p>
+<p>回到爬樓梯：中間層看著攝影機，判斷階梯在哪裡；它不直接命令每個關節，而是給下層兩份訊號。一份叫動作訊號，描述全身怎麼動；另一份叫意圖訊號，寫明未來 0.9 秒內、每 0.1 秒一個時間點，手、腳和骨盆的目標位置。下層把這兩份訊號和感測器回饋合起來，每秒更新 50 次、共 29 個關節的目標。腳的落點寫在意圖訊號裡，所以機器人偏離路線時，下層知道要往哪裡修正。</p>
+<p>這份交接訊號被壓縮成 32 個數字，拿東西時還能加上手的軌跡和夾爪指令。壓縮得越小，上層越容易學著預測它，這是整個設計的樞紐。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼 <span class="tag judge">我的判斷</span></h2><p>作者相信，統一策略的瓶頸不在模型大小，而在上下層交接的介面。如果介面只描述動作、不描述目標，長流程裡的小偏差會累積成失敗；爬樓梯的對照正好驗證這一點：短片段本來就接近滿分，差別出現在長片段，30.3% 對 77.3%。</p>
+<p>訓練方式也配合這個相信。下層控制器在模擬裡同時學四組任務，每個任務配一個場景，例如開門時必須真的壓下把手；訓練時改變摩擦力、推它讓它失去平衡，腳滑太遠就結束這一回合。中間層先用示範資料學，再用強化學習在模擬裡微調，微調時下層固定不動。作者相信的是分層訓練、介面對齊，比端到端硬學更省資料；相信錯了的話，介面就會變成資訊瓶頸，上層想表達的東西傳不下去。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>決策卡：你的問題落在哪邊</h2><div class="cards">
+<article class="card"><h3>① 它做到什麼，證據在哪 <span class="tag paper">原文數據</span></h3><p>方法證據最強的一組是意圖訊號的拿掉對照（消融，模擬，地形穿越）：長片段成功率從 30.3% 升到：</p><p class="big">77.3% <small>（全部 39,262 個片段：97.7% → 99.3%）</small></p>
+<p>這是作者自辦的模擬測試，沒有報告重跑波動；它證明介面設計在模擬裡有差，不直接保證真實樓梯。</p></article>
+<article class="card"><h3>② 代價與門檻 <span class="tag paper">原文有寫</span></h3><ul><li>下層訓練用了約 3,328 小時全身動作資料，中間層用了模擬 8,827.9 小時加真實 1,467.5 小時示範。</li>
+<li>模擬訓練同時跑 524,288 個環境、用 256 張 GPU，這不是一般實驗室能重現的規模。</li>
+<li>程式和權重尚未釋出，方法細節要等開源後才能驗證實作。</li></ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你在設計分層控制或策略介面，想看意圖訊號這種交接方式的消融證據。</li>
+<li>你在評估統一策略的訓練成本，資料時數和 GPU 規模都寫得很具體。</li></ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">限制</span></h3><ul><li>你想直接拿程式來跑或微調，現在還沒有釋出。</li>
+<li>你只需要成果展示和真實世界成功率，那在專案頁那篇，不必讀這篇。</li></ul></article></div>
+<p class="decision-line"><b>一句話分流（我的判斷）：</b>你關心介面設計和訓練成本，就往下看數字；你關心能不能用，現在還不能。</p></section>
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div><h2>改一個條件，先預測再揭曉</h2><p>改一個條件：爬樓梯時拿掉意圖訊號，只留動作訊號，片段越長你預測會怎樣？</p><div class="choices"><button type="button" class="choice" data-pred="a" aria-pressed="false">✓ 沒什麼差別</button><button type="button" class="choice" data-pred="b" aria-pressed="false">⚠ 長片段成功率大幅掉下來</button><button type="button" class="choice" data-pred="c" aria-pressed="false">✕ 反而更穩</button></div>
+<div class="result" id="ires" data-answer="b" role="status" aria-live="polite"><p><b id="iverdict"></b></p><p>專案頁的地形穿越表顯示：全部片段只差 1.6 個百分點，但 1,024 個長片段從 77.3% 掉到 30.3%。偏差需要時間累積，片段越長、沒有目標位置修正，失敗就越明顯。這正是作者設計意圖訊號要解決的問題。</p></div>
+<p class="small">這是教學示意，不點互動也能在決策卡和 03 讀到同樣的結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節的數字要驗證兩件事：介面設計有沒有差，以及強化學習微調有沒有差。數字來自專案頁對技術報告的摘要，條件是模擬環境。</p>
+<p style="font-weight:800;color:var(--navy)">強化學習微調前後（模擬，用 Flow-GRPO 這種比較同組嘗試好壞的方法）</p>
+<div class="bar-row"><span>放置，微調前</span><div class="bar-track"><div class="bar-fill base" style="width:77.7%"></div></div><span class="bar-val">77.7%</span></div>
+<div class="bar-row"><span>放置，微調後</span><div class="bar-track"><div class="bar-fill" style="width:96.1%"></div></div><span class="bar-val">96.1%</span></div>
+<div class="bar-row"><span>拿取，微調前</span><div class="bar-track"><div class="bar-fill base" style="width:82.7%"></div></div><span class="bar-val">82.7%</span></div>
+<div class="bar-row"><span>拿取，微調後</span><div class="bar-track"><div class="bar-fill" style="width:86.8%"></div></div><span class="bar-val">86.8%</span></div>
+<p>放置從 77.7% 升到 96.1%，拿取只從 82.7% 升到 86.8%。同一個微調方法，改善幅度差很多，表示瓶頸不一樣：放置的問題多半在最後對準，微調能修正；拿取的問題可能在抓握本身。這次微調排程了 2,073,600 次模擬嘗試，成本要連數字一起看。這些都是作者自辦的模擬測試，沒有報告重跑波動。</p>
+<div class="callout amber"><b>⚠ 模擬數字不能直接當真實成功率。</b>模擬裡放置 96.1%，真實世界放到指定位置是 88%（專案頁那篇），中間的落差就是模擬和現實的距離。</div></section>
+<details id="details"><summary>方法細節（5 條）</summary><ul>
+<li>意圖訊號：14 個身體部位、每 0.1 秒一個目標位置、看到 0.9 秒後，壓縮成 32 個數字；拿東西時可加手部軌跡和夾爪指令。（專案頁 Intention token）</li>
+<li>中間層往前規劃 80 步，也就是 1.6 秒，每步預測動作訊號、意圖訊號和夾爪指令。（專案頁 Architecture）</li>
+<li>下層訓練：524,288 個模擬環境平行跑在 256 張 GPU 上，每個任務有自己的評分網路，也就是估計還能拿到多少獎勵的網路，控制器不接收任務標籤。（專案頁 Training）</li>
+<li>其中一個中間層版本用 20 億參數的影像生成模型，同時預測機器人怎麼動和攝影機將看到什麼。（專案頁 Flow matching）</li>
+<li>技術報告 v0 共 123 頁、42 位作者，2026-12-18 發布；書目資訊經作者個人頁與第三方整理查證，PDF 本次抓取失敗。（查證紀錄）</li></ul></details>
+<details><summary>每個數字從哪來（4 條）</summary><ul>
+<li>地形穿越 97.7%／99.3% 與長片段 30.3%／77.3%：專案頁地形穿越表（模擬）。</li>
+<li>微調前後放置與拿取成功率：專案頁 Flow-GRPO 表（模擬）。</li>
+<li>資料時數 3,328／8,827.9／1,467.5 小時：專案頁開頭統計。</li>
+<li>2,073,600 次模擬嘗試：專案頁 RL post-training 段落。</li></ul></details>
+<footer>來源 <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf">SuperSONIC_v0.pdf</a>（技術報告 v0，2026-12-18；本次抓取失敗，數字經專案頁摘要）· <a href="https://nvlabs.github.io/SuperSONIC/">專案頁</a><br>
+標示為「我的判斷」的內容不是作者的說法，圖和互動都是教學示意。引用數字前請對一次 PDF 原文。</footer></div>
+<script>
+(function(){var btns=document.querySelectorAll('.choice'),res=document.getElementById('ires'),ans=res.dataset.answer;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');res.classList.add('show');
+document.getElementById('iverdict').textContent=(b.dataset.pred===ans?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。');});});})();
+</script>
+</body></html>

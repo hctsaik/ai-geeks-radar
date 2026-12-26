@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanford CS329Z 播放清單好讀版｜一學期的 Agent 工程課</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.core-title{font-size:21px;font-weight:800;color:var(--navy);text-align:center;margin:0 0 4px}
+.core-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.good{border-color:var(--teal);background:#e6f4f0}.box.warn{border-color:#e8c56a;background:#fdf3d7}.box.bad{border-color:var(--coral);background:#fdeeea}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}.box p{font-size:14.5px;margin:0}
+.arrow{align-self:center;font-size:22px;color:var(--blue);font-weight:800}
+.yellow{background:var(--yellow);border:1px solid #e8c56a;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:800;color:var(--navy);text-align:center;font-size:17px}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:20px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--navy);line-height:1.25}.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}.decision-line b{color:#9fd8cf}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none;background:#e6f4f0;border:1px solid #bfe0d7}
+.result.show{display:block}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:12px;margin:10px 0 4px}section{margin:10px 0;padding:13px 14px}
+.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+.cards{grid-template-columns:1fr}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 58px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}td.num,th.num{white-space:normal}.spirit{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">YouTube 播放清單 · Stanford Online 頻道 · 2026 秋季課程</div><h1>這不是零散影片，是一整學期的 Agent 工程課：<br>值不值得看，取決於你要不要照順序學</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這個播放清單值得收藏，如果你正在做 AI Agent，又想把基礎補齊。它是 Stanford 2026 年秋季的 CS329Z 課程「Engineering AI Agents」，由 Stanford Online 頻道發布，內容從什麼是 Agent 一路講到評測和安全。如果你只想找某個工具的十分鐘教學，這門課每堂超過一小時，節奏不適合你。</p>
+<p class="small">本頁由 AI 整理自播放清單頁與 Stanford 課程站（2026-12-26 查閱）。誠實標記：YouTube 頁面只抓到清單標題，影片總數以第三方 2026-12-03 的紀錄為準，可能已增加。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><p class="core-title">同一個案例：你要做一個能查文件、用工具、還能被評測的 Agent</p><p class="core-sub">教學示意重畫，不是原文截圖或實測畫面；數字出處見 03</p>
+<div class="flow"><div class="box "><h3>① 先學地基（9–10 月）</h3><p>前半學期依序講 Agent 的組成、語言模型基礎、查文件的方法、工具使用和框架選擇。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box good"><h3>② 再學變好（10–11 月）</h3><p>後半學期講記憶、多 Agent、優化、資料，以及怎樣設計評測來判斷 Agent 到底好不好。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box warn"><h3>③ 最後補安全（11–12 月）</h3><p>安全與防護、程式設計 Agent、主動式 Agent 排在學期末；跳著看很容易漏掉前面的鋪陳。</p></div></div><div class="yellow">💡 這張圖證明課程有完整順序，不證明看完就做得出好 Agent。</div><figcaption>課程順序來自 Stanford 課程站的課表，2026 年 9 月 23 日到 12 月 2 日，每週一和週三上課。播放清單的影片數在 2026-12-03 的第三方紀錄是 16 支，之後可能增加。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2><p class="spirit">Agent 不是一個模型，是一套要工程化的系統：組成、工具、資料、評測和安全，每一塊都要學會取捨。</p>
+<p>回到你要做的 Agent：它要查文件，你需要懂檢索，也就是先從文件裡找出相關段落再回答；它要用工具，你需要懂工具呼叫的介面和失敗模式；它上線後好不好，你需要懂評測設計。這門課的順序正好對著這個案例排：先用兩週講地基，再講檢索和工具，接著框架和設計模式，然後記憶、多 Agent、優化與資料，最後用三週講評測，再收在安全和兩種進階 Agent。課程站的介紹也明說，學生要先從零做核心元件，再學框架怎樣抽象這些做法。</p>
+<p>授課教師是 Diyi Yang、Michael Ryan 和 John Yang，另外有 Terminal-Bench（終端機任務評測）和 SWE-bench（程式修復評測）的客座講座，以及一場 Andrew Ng 的對談。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼 <span class="tag judge">我的判斷</span></h2><p>這門課相信，Agent 工程的核心能力是判斷取捨，而不是背工具清單。課程介紹寫得很直白：學生要學會挑問題、拆問題、選元件、準備資料、建立評測，並推理設計上的取捨。如果這個相信是對的，照順序看完的人，遇到新框架時能自己判斷它解決了哪一塊問題。</p>
+<p>如果作者相信錯了，也就是工具迭代太快、原理跟不上實作，那麼這門課的價值就會打折。課表裡的閱讀清單同時放了經典論文和 2026 年的新文章，看得出他們試著在原理和現況之間取得平衡，但這一點要你自己看過才算數，本頁沒有逐堂驗證內容品質。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>決策卡：你的問題落在哪邊</h2><div class="cards">
+<article class="card"><h3>① 它做到什麼，證據在哪 <span class="tag paper">原文數據</span></h3><p>證據是課程的完整性和公開程度：課表從 2026-09-23 到 12-02 共 19 個時段（含客座與對談），投影片和閱讀清單都公開在課程站。播放清單第一堂課的觀看數，第三方統計在 2026 年 12 月約為：</p><p class="big">82.9 萬 <small>次觀看（第三方統計，非 YouTube 官方數字）</small></p>
+<p>觀看數只能證明熱度，不能證明教學品質；本頁沒有逐堂看完影片。</p></article>
+<article class="card"><h3>② 代價與門檻 <span class="tag paper">原文有寫</span></h3><ul><li>每堂課約 70 到 85 分鐘，全部看完是二十小時以上的投入。</li>
+<li>這是研究所課程，第三方整理提醒它預設你有語言 AI 的背景。</li>
+<li>影片發布可能落後課表，播放清單支數會隨學期增加，引用時要註明日期。</li></ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你正在做 Agent，想用一套有順序的課程把檢索、工具、評測和安全補齊。</li>
+<li>你帶團隊，需要共同的詞彙和判斷框架，課表和閱讀清單可以直接當讀書會材料。</li></ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">限制</span></h3><ul><li>你只需要某個框架的快速上手教學，這門課的節奏太慢。</li>
+<li>你完全沒有語言模型的背景，直接從第一堂看可能會很吃力。</li></ul></article></div>
+<p class="decision-line"><b>一句話分流（我的判斷）：</b>你要的是系統性補齊，就照課表順序看；你要的是馬上解決手邊問題，先找工具文件。</p></section>
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div><h2>改一個條件，先預測再揭曉</h2><p>改一個條件：你的 Agent 已經上線，最痛的是不知道它到底好不好。你預測先看哪一段最有用？</p><div class="choices"><button type="button" class="choice" data-pred="a" aria-pressed="false">✓ 第一堂，什麼是 Agent</button><button type="button" class="choice" data-pred="b" aria-pressed="false">⚠ 評測那幾週（11 月）</button><button type="button" class="choice" data-pred="c" aria-pressed="false">✕ 最後一堂，主動式 Agent</button></div>
+<div class="result" id="ires" data-answer="b" role="status" aria-live="polite"><p><b id="iverdict"></b></p><p>課表在 11 月安排了評測基礎、評測設計和用模型當評審三個主題，正好對著「不知道好不好」這個問題。課程的順序是設計過的，但你的痛點決定入口；先補評測，再回頭補地基，也是一種看法。</p></div>
+<p class="small">這是教學示意，不點互動也能在決策卡和 03 讀到同樣的結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節的數字要驗證的只有一件事：這門課的規模和順序，值不值得你排時間。數字來自課程站課表和第三方紀錄。</p>
+<table><tr><th>階段</th><th>主題</th><th class="num">時間</th></tr>
+<tr><td>地基</td><td>Agent 組成、語言模型基礎、檢索、工具使用</td><td class="num">9/23–10/5</td></tr>
+<tr><td>設計</td><td>框架、設計模式、記憶、多 Agent</td><td class="num">10/7–10/19</td></tr>
+<tr><td>變好</td><td>優化、資料需求與挑選</td><td class="num">10/21–11/2</td></tr>
+<tr><td>評測</td><td>評測設計、用模型當評審、SWE-bench 客座</td><td class="num">11/4–11/16</td></tr>
+<tr><td>收尾</td><td>安全、程式設計 Agent、主動式 Agent</td><td class="num">11/18–12/2</td></tr></table>
+<p>回到你要做的 Agent：查文件對應檢索那堂，用工具對應工具使用那堂，判斷好不好對應評測那三週。課表還包含兩次作業和一個學期專案，影片只是其中一部分；只看影片、不做作業，吸收程度會打折，這是我的判斷。</p>
+<div class="callout amber"><b>⚠ 播放清單支數是會變的。</b>2026-12-03 的第三方紀錄是 16 支，課程站另外連結了清單裡還沒有的影片；本頁查閱時 YouTube 頁面只回傳清單標題，無法確認當下確切支數。</div></section>
+<details id="details"><summary>課程細節（4 條）</summary><ul>
+<li>上課時間是每週一和週三下午 1:30 到 2:50，課表註明可能調整。（課程站）</li>
+<li>客座講座包含 Terminal-Bench 共同作者和 SWE-bench 作者，另有 Andrew Ng 對談。（課程站課表）</li>
+<li>兩次作業分別在 10 月 5 日和 11 月 1 日釋出，學期專案 12 月 11 日截止。（課程站 Deadlines）</li>
+<li>授課教師 Diyi Yang、Michael Ryan、John Yang：第三方課程整理，課程站課表可見其中兩位主持的時段。（查證紀錄）</li></ul></details>
+<details><summary>每個數字從哪來（3 條）</summary><ul>
+<li>課表日期與主題：cs329z.stanford.edu，2026-12-26 查閱。</li>
+<li>播放清單 16 支：第三方整理 2026-12-03 紀錄，當下支數未確認。</li>
+<li>第一堂約 82.9 萬次觀看：第三方頻道統計，2026 年 12 月，非官方數字。</li></ul></details>
+<footer>來源 <a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">YouTube 播放清單</a>（Stanford Online）· <a href="https://cs329z.stanford.edu/">cs329z.stanford.edu</a><br>
+標示為「我的判斷」的內容不是 Stanford 的說法，圖和互動都是教學示意。影片支數和觀看數會變動，引用前請再查一次。</footer></div>
+<script>
+(function(){var btns=document.querySelectorAll('.choice'),res=document.getElementById('ires'),ans=res.dataset.answer;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');res.classList.add('show');
+document.getElementById('iverdict').textContent=(b.dataset.pred===ans?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。');});});})();
+</script>
+</body></html>

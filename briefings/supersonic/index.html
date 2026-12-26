@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperSONIC 專案頁好讀版｜一個策略走完整理公寓</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.core-title{font-size:21px;font-weight:800;color:var(--navy);text-align:center;margin:0 0 4px}
+.core-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.good{border-color:var(--teal);background:#e6f4f0}.box.warn{border-color:#e8c56a;background:#fdf3d7}.box.bad{border-color:var(--coral);background:#fdeeea}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}.box p{font-size:14.5px;margin:0}
+.arrow{align-self:center;font-size:22px;color:var(--blue);font-weight:800}
+.yellow{background:var(--yellow);border:1px solid #e8c56a;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:800;color:var(--navy);text-align:center;font-size:17px}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:20px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--navy);line-height:1.25}.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}.decision-line b{color:#9fd8cf}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none;background:#e6f4f0;border:1px solid #bfe0d7}
+.result.show{display:block}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:12px;margin:10px 0 4px}section{margin:10px 0;padding:13px 14px}
+.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+.cards{grid-template-columns:1fr}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:118px 1fr 58px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}td.num,th.num{white-space:normal}.spirit{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">NVIDIA GEAR 專案頁 · 2026-12-18 發布 · 人形機器人</div><h1>SuperSONIC 用一個策略整理完整間公寓，<br>但程式還沒開源，你現在只能看證據</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這個專案頁值得看，如果你關心人形機器人能不能用同一個策略走路、爬樓梯、拿東西和開門。NVIDIA 展示了一台 Unitree G1 整理公寓的完整流程，成功率數字也給得比一般示範影片詳細。但頁面明說程式和平板應用程式之後才會開源，現在沒有東西可以下載來跑；所有成功率都是作者自己測的。</p>
+<p class="small">本頁由 AI 整理自 NVIDIA 專案頁；標「我的判斷」的是整理者的落地判斷。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><p class="core-title">同一個案例：整理一間公寓，從撿瓶子到把鑰匙放進背包</p><p class="core-sub">教學示意重畫，不是原文截圖或實測畫面；數字出處見 03</p>
+<div class="flow"><div class="box "><h3>① 看懂房間，決定下一步</h3><p>機器人先把地上的瓶子和用過的紙巾丟掉，再把托盤和杯子拿到水槽，最後找到床上的鑰匙放進背包。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box good"><h3>② 同一個策略做完全部</h3><p>走路、彎腰撿東西、拿托盤、開門，背後是同一個感知策略加同一個全身控制器，不是每個動作換一個模型。</p></div><div class="arrow" aria-hidden="true">→</div><div class="box warn"><h3>③ 成功率有條件</h3><p>真實世界測試每個設定跑 100 個物件，每次試驗允許機器人自己重試兩次，不需要人幫忙。</p></div></div><div class="yellow">💡 這張圖證明流程能連起來做完，不證明換一間公寓也一樣順。</div><figcaption>整理公寓的流程和重試條件都寫在專案頁上。頁面沒有報告換不同公寓、不同光線時成功率會差多少。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2><p class="spirit">不要為走路、爬樓梯、拿東西各做一個模型。用一個策略同時學會看、走和拿，技能之間才能互相幫忙。</p>
+<p>回到整理公寓：機器人撿瓶子時要彎腰又不能跌倒，拿托盤去水槽時手被佔住、走路姿勢要跟著調整，找鑰匙時又要先看懂床在哪裡。如果每個技能是獨立模型，這些銜接處最容易出錯。SuperSONIC 把系統分成三層：最下層管全身動作，中間層看攝影機畫面決定怎麼動，也就是感知策略，最上層把一句指令拆成步驟。整理公寓的每一步，都是這三層一起完成的。</p>
+<p>使用者給指令的方式也值得注意：除了文字，還可以在機器人的頭部攝影機畫面裡點一個位置，告訴它要拿哪個東西、放到哪裡。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼 <span class="tag judge">我的判斷</span></h2><p>作者相信，技能統一訓練會比各自訓練更好，因為走路時學到的平衡感、拿東西時學到的手眼配合，可以互相支援。如果這個相信是對的，一個策略就能在沒見過的房間裡把長流程做完，頁面上的公寓整理和五次配送就是他們給的證據：上層模型用一句指令，指揮機器人走完八段導覽、完成五次配送，全程 7.5 分鐘。</p>
+<p>如果作者相信錯了，統一訓練也可能讓技能互相干擾，某個動作練得好、另一個被拖累。專案頁給了分項成功率讓你自己看：桌面拿東西 94%，地上拿東西只有 78%，開門、開櫃子、開抽屜是 78%。差距還在，統一不等於全部都強。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>決策卡：你的問題落在哪邊</h2><div class="cards">
+<article class="card"><h3>① 它做到什麼，證據在哪 <span class="tag paper">原文數據</span></h3><p>真實世界測試（專案頁，每個設定 100 個物件，允許重試兩次）：桌面拿東西成功率是：</p><p class="big">94% <small>（地上拿 78%，十個其他位置 87%）</small></p>
+<p>這是作者自己辦的測試，頁面沒有報告重跑波動，也沒有和其他方法在同條件下對照。94% 要連「桌面、100 個物件、可重試兩次」一起讀。</p></article>
+<article class="card"><h3>② 代價與門檻 <span class="tag paper">原文有寫</span></h3><ul><li>程式和權重還沒發布，頁面只說之後會開源、會釋出平板應用程式，沒有給日期。</li>
+<li>硬體是 Unitree G1 這台人形機器人，沒有這台機器就無法重現真實世界結果。</li>
+<li>訓練規模很大，細節在論文篇講；想自己重訓不是一般實驗室的預算。</li></ul></article>
+<article class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你在做人形機器人或具身智慧研究，想看統一策略的完整系統長什麼樣子。</li>
+<li>你想評估「一個策略做全部」這條路線值不值得跟，分項成功率夠你做初步判斷。</li></ul></article>
+<article class="card nofit"><h3>④ 不適合 <span class="tag limit">限制</span></h3><ul><li>你現在就需要能下載來跑的程式或權重，頁面明說還沒釋出。</li>
+<li>你需要的是保證成功率的產品規格，這些是作者自測的研究數字。</li></ul></article></div>
+<p class="decision-line"><b>一句話分流（我的判斷）：</b>你關心的是路線和證據，就往下看分項數字；你關心的是能不能馬上用，答案是還不能。</p></section>
+<section id="interact"><div class="sec-no">決策卡旁 · 互動</div><h2>改一個條件，先預測再揭曉</h2><p>改一個條件：整理公寓時，瓶子不是在桌上，而是掉在地上。你預測撿起來的成功率會怎樣？</p><div class="choices"><button type="button" class="choice" data-pred="a" aria-pressed="false">✓ 跟桌面一樣，約 94%</button><button type="button" class="choice" data-pred="b" aria-pressed="false">⚠ 明顯更低，專案頁測到 78%</button><button type="button" class="choice" data-pred="c" aria-pressed="false">✕ 完全撿不起來</button></div>
+<div class="result" id="ires" data-answer="b" role="status" aria-live="polite"><p><b id="iverdict"></b></p><p>專案頁的真實世界測試裡，桌面拿東西 94%，地上拿只有 78%，同樣是 100 個物件、允許重試兩次。位置從桌面換到地面，彎腰幅度和視角都變了，成功率就差了 16 個百分點。引用 94% 時一定要講清楚是哪個位置。</p></div>
+<p class="small">這是教學示意，不點互動也能在決策卡和 03 讀到同樣的結論。</p></section>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節的數字要驗證的只有一件事：統一策略在真實世界各項技能的成功率，條件是什麼。數字全部來自專案頁。</p>
+<table><tr><th>真實世界任務（Unitree G1）</th><th class="num">試驗數</th><th class="num">成功率</th></tr>
+<tr><td>桌面拿東西</td><td class="num">100</td><td class="num">94%</td></tr>
+<tr><td>地上拿東西</td><td class="num">100</td><td class="num">78%</td></tr>
+<tr><td>十個其他位置拿東西（含沙發、抽屜）</td><td class="num">100</td><td class="num">87%</td></tr>
+<tr><td>放到畫面指定的位置</td><td class="num">100</td><td class="num">88%</td></tr>
+<tr><td>開門、開櫃子、開抽屜</td><td class="num">105</td><td class="num">78%</td></tr></table>
+<p>開門那組試了五扇門、五個櫃子和五個抽屜。這些數字合起來看，結論不是「機器人什麼都會了」，而是「桌面拿放已經很穩，地面和開關類動作還有兩成左右的失敗」。這是作者自辦的測試，頁面沒有報告重跑波動，也沒有對照組。</p>
+<div class="callout amber"><b>⚠ 示範影片是挑過的流程，成功率表才是證據。</b>看影片時記得對照這張表，失敗的那兩成不會出現在影片裡。</div></section>
+<details id="details"><summary>專案頁還寫了什麼（4 條）</summary><ul>
+<li>上層模型指揮的配送示範：八段導覽、五次配送、7.5 分鐘，沙發擋路時它自己選了繞路點。（專案頁 System 2）</li>
+<li>指令方式：文字指令加上在頭部攝影機畫面點選目標位置，手腕攝影機在手擋住視線時補看抓取。（專案頁 Interface）</li>
+<li>操作介面做得像遊戲，平板應用程式之後會釋出。（專案頁 App）</li>
+<li>訓練方法和模擬數字在技術報告裡，本站另有一篇專門講方法與數字。（專案頁連結）</li></ul></details>
+<details><summary>每個數字從哪來（3 條）</summary><ul>
+<li>真實世界成功率與試驗數：專案頁「Success by task」表。</li>
+<li>重試兩次的條件：專案頁 Capabilities 段落。</li>
+<li>五次配送、7.5 分鐘：專案頁 System 2 段落。</li></ul></details>
+<footer>來源 <a href="https://nvlabs.github.io/SuperSONIC/">nvlabs.github.io/SuperSONIC</a>（2026-12-18 發布）<br>
+標示為「我的判斷」的內容不是 NVIDIA 的說法，圖和互動都是教學示意。開源時間以專案頁最新公告為準。</footer></div>
+<script>
+(function(){var btns=document.querySelectorAll('.choice'),res=document.getElementById('ires'),ans=res.dataset.answer;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');res.classList.add('show');
+document.getElementById('iverdict').textContent=(b.dataset.pred===ans?'你預測對了。':'你的預測和結果不同，這正是改一個條件的用意。');});});})();
+</script>
+</body></html>
