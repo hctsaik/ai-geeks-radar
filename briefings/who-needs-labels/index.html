@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>標籤不夠，就用你已經有的資料說明來教模型｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">NEURIPS 2026 · ARXIV:2606.05107v2</div>
+<h1>標籤不夠，就用你已經有的<br>資料說明來教模型</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做科學影像，標籤很貴、但每張圖本來就附著拍攝條件這類資料說明，這篇值得認真看。作者報告，不用任務標籤、只用這些現成的資料說明去調整一個視覺基礎模型，在四個科學領域都贏過用標籤完整微調的版本。但要先講清楚：它省掉的是調整模型那一步的標籤，最後訓練分類器那一步，還是需要標籤。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="同一批顯微鏡影像：三種調整方式的分數對照"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一批顯微鏡影像，三種教法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 直接用通用模型，不調整</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">每張圖附著用了哪種抗體染色</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">但通用模型沒看過這類影像</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">它分不清蛋白質在細胞的哪個位置</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 分數 42.2，離能用還很遠</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 用標籤完整微調整個模型</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">請專家標好每張圖的蛋白質位置</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">拿標籤把整個模型重新訓練一遍</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">換到沒看過的細胞種類就掉分</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 分數 52.6，而且標籤最貴</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 只用抗體說明調整，不用標籤</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">抗體決定哪個結構被染色標亮</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">模型被要求記住抗體的差別</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">最後再用標籤訓練小分類器</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 分數 61.2，三種教法裡最高</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「資料說明可以代替標籤</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">來調整模型」，不是完全不需要標籤。</text></svg><figcaption>核心圖是教學示意，用顯微鏡影像貫穿三種教法：不調整、用標籤完整微調、只用抗體這項資料說明調整。圖中的三個分數來自論文表 1，是同一個模型、同一個評測方式下的蛋白質位置分類分數。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要等標籤齊了才開始教模型認識你的領域；每張圖本來就附著的拍攝說明，已經足夠告訴模型哪些差別重要、哪些差別只是拍攝條件造成的假象。</p>
+<p>先把名詞講清楚。這裡說的資料說明，就是每筆資料本來就記錄下來的附帶資訊。顯微鏡影像會記錄用了哪種抗體染色、在哪個培養盤拍的；衛星影像會記錄拍攝的地區和年份；相機陷阱拍的野生動物照片會記錄拍攝時間；胸腔 X 光會記錄拍攝角度。這些資訊不用另外請人標，資料收集的時候就有了。論文的方法叫 FINO，它做的事情是：在不用任務標籤的情況下，用這些說明去調整一個通用視覺模型，讓它先學會你的領域長什麼樣子。</p>
+<p>關鍵是說明有兩種。一種是真的和內容有關的，例如抗體決定哪個細胞結構被標亮，記住抗體的差別，就等於在學蛋白質位置的線索。另一種只是拍攝條件造成的假象，例如衛星影像的拍攝年份，模型如果太在意年份，換一年拍的圖就會判斷錯誤。所以 FINO 讓你指定：哪些說明要模型記住，哪些說明要模型學會忽略。就像上面的顯微鏡例子，最後只要求模型記住抗體，不用任何蛋白質位置的標籤。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：用標籤微調反而會把通用模型學壞。因為標籤只告訴模型最後的答案，模型很容易走捷徑，去記拍攝條件這類和答案碰巧相關的假象，換到沒看過的條件就垮掉。而資料說明講的是資料本身的結構，模型照著結構學，學到的東西比較能搬到新條件下用。</p>
+<p>如果作者相信的是對的，我們會看到一個很反直覺的結果：就算標籤就在手邊，拿標籤來引導調整，也不如拿資料說明來引導。論文真的做了這個對照。在衛星影像上，只用資料說明調整，分數是 53.3；只用任務標籤引導，分數只有 48.3 到 48.5；兩個一起用是 51.0，還是不如只用資料說明。顯微鏡影像上也是同樣的排序，只是差距比較小。</p>
+<p>如果作者相信錯了，或者你的資料說明和任務沒什麼關係，這個方法就不會贏。論文也提醒，有些說明不管叫模型記住還是忽略都會幫倒忙，因為它同時混著內容和拍攝條件，拆不開。還有一個前提不能忘：你要先判斷每個說明該記住還是該忽略，這個判斷要靠領域知識，或者拿一小批驗證資料來試，不是完全不用人管。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">四個領域都第一<small> 同條件對照</small></p><p>在同一個模型、同一批資料、同一種評測方式下，FINO 在顯微鏡、野生動物、衛星影像和胸腔 X 光四個領域都贏過用標籤完整微調，也贏過不用說明的自監督調整。其中三個領域重跑了五到八次完整流程，分數的標準差在正負 0.1 到 0.8 分之間；顯微鏡那個 61.2 分是單次高解析度結果，論文沒有在表裡給它的波動。這些是作者自己跑的實驗，不是第三方複現。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>你還是要付調整模型的訓練成本，也要有人判斷每個說明該記住還是該忽略。好消息是，論文說加上資料說明的額外計算很少，在同一張顯示卡上每步從 0.74 秒變成 0.76 秒。最後訓練小分類器那一步仍然需要標籤；論文另外顯示，標籤只剩百分之一到十分之一時，表現也還維持得住。另外，作者公開了程式碼，但不公開訓練好的模型權重。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的影像本來就附著豐富的拍攝說明，例如染色方式、地區、時間、角度。</li><li>你的標籤很貴或很少，但你有一批沒標籤的影像可以拿來調整模型。</li><li>你的部署條件會變，例如換地區、換年份、換細胞種類，你在意換條件之後還準不準。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的資料沒有附帶說明，或者說明和任務完全無關，那就沒有東西可以拿來引導。</li><li>你以為這樣就完全不用標籤：最後的小分類器還是要用標籤訓練，這一步省不掉。</li><li>你的說明裡有性別、地理出身這類敏感屬性，拿來引導可能會放大偏見，論文特別提醒要先審查。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>說明豐富、標籤稀少、又在意換條件之後的表現，這篇值得試；沒有說明可用，或期待完全不用標籤，先不要用。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你懶得判斷每個說明該記住還是該忽略，把衛星影像的全部十三種說明都叫模型記住。你猜分數會如何？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">分數更高，因為資訊越多越好</button><button type="button" class="choice" aria-pressed="false" data-i="1">分數掉回和完全不用說明一樣，挑選這一步省不得</button><button type="button" class="choice" aria-pressed="false" data-i="2">分數只掉一點點，幾乎沒差</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文在衛星影像上真的做了這個對照。挑選過的版本是 53.3 分，全部說明都叫模型記住，掉到 48.4 分，和完全不用說明一模一樣。原因是那十三種說明裡有很多是重疊的地理資訊，全部一起記住反而互相干擾。不過在另外兩個領域，全部記住的結果和挑選過的差不多。所以結論不是一定要挑，而是說明越雜、越重疊，挑選這一步越省不得。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：資料說明講的是資料的結構，照著結構調整模型，學到的東西比照著標籤答案學更能搬到新條件。下面每個數字都來自論文的表格，實驗是作者自己設計和執行的，沒有第三方複現，這一點要先講清楚。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">61.2／52.9／53.3／81.7</td><td>FINO 在四個領域的分數，顯微鏡、野生動物、衛星影像、胸腔 X 光</td><td>論文表 1；後三個是五到八次完整重跑的平均，顯微鏡是單次高解析度結果</td></tr>
+<tr><td class="num">52.6／43.4／40.5／80.7</td><td>同樣四個領域，用標籤完整微調的分數</td><td>論文表 1，同一個模型；四個領域都輸給不用標籤調整的 FINO</td></tr>
+<tr><td class="num">53.3 對 48.3</td><td>衛星影像上，只用說明引導，對上只用標籤引導</td><td>論文表 4，其他條件完全相同，只換引導訊號</td></tr>
+<tr><td class="num">48.4</td><td>衛星影像上，全部說明都記住、或者完全不用說明，分數都是這個</td><td>論文表 3；說明太雜又不挑選，等於沒用</td></tr>
+<tr><td class="num">58.8／62.3／88.0</td><td>調整完搬到同領域的另一個資料集測，三個搬移任務的分數</td><td>論文表 5；三個都贏過用標籤調整的版本</td></tr></table>
+<p>把顯微鏡的例子放回這些數字裡看：只要求模型記住抗體，分數從不調整的 42.2 跳到 61.2，甚至贏過請專家標好答案再完整微調的 52.6。這說明抗體這個說明，確實抓住了蛋白質位置的結構。論文還另外和別人發表過的專用系統比，在三個領域分數更高、一個領域打平，但作者明說那些比較的資料、標籤用量和評測方式都不一樣，不能當成同條件的勝負。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>方法是怎麼運作的</summary><p>FINO 從一個公開的 DINOv3 視覺模型出發，先用標準的自監督方法讓模型看沒標籤的影像，同時加上資料說明的引導。類別型的說明，例如抗體種類，模型要學會把同類的影像看得相近；連續型的說明，例如拍攝時間，模型要能預測它的數值。叫模型忽略的說明，做法是把學習方向反過來，讓模型越學越不在意那個因素。四個領域共用同一組設定，說明引導的強度也共用同一個數值，沒有逐領域另外調。</p></details>
+<details><summary>版本和可信度提醒</summary><p>這篇論文被 NeurIPS 2026 錄取，這一頁的數字以 arXiv 第二版為準，2026 年 11 月更新。實驗全部由作者自己執行，用的是一個三億參數的視覺模型；換成另一種預訓練模型，排序不變，但絕對分數低很多，說明起點模型本身的品質還是很重要。作者公開了完整程式碼和設定，但不公開訓練好的權重。這一頁沒有實際去跑它，數字都以論文表格為準。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2606.05107">arXiv:2606.05107</a>（Gardès 等人，NeurIPS 2026，第二版）。本頁由 AI 整理自論文全文；所有數字都是作者自辦實驗的結果，沒有第三方複現，導入前請以原文和自己的資料實測為準。</footer>
+</div></body></html>

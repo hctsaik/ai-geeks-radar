@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多個 agent 聊久了會變有把握：Physics of Agents 用統計力學預測群體走向｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">ARXIV:2608.16578 · 2026 · 預印本（未確認會議錄取）</div><h1>多個 agent 聊久了會變有把握<br>群體走向可以用簡單規則預測</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在設計多個 agent 互相討論、投票或辯論的系統，這篇值得看。作者報告，只看每個 agent 一開始的意見，再套一條「往社會壓力小的方向挪」的簡單規則，就能比常用基準更好地預測誰會改口、群體最後偏向哪邊。但這條規則把每個人的意見壓成二選一，也完全不看訊息內容寫了什麼，所以它適合拿來預警共識和極化風險，不適合拿來保證某一次討論的結果。</p><nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="32 個 agent 答同一道數學題，8 輪後會怎樣"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">32 個 agent 答同一道數學題，8 輪後會怎樣</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#9a6a00" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 一開始：大家其實沒什麼把握</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">32 個 agent 各有不同專長背景</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">每個人先在 A、B 兩個答案中選一個</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">多數人的意見強度都很弱</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 起點接近「沒意見」，不是兩派對峙</text><text x="195" y="264" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 互動中：朋友拉你，敵人推你</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">每輪大家互傳短訊息，再重新投票</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">友善關係讓你傾向跟對方同邊</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">不友善關係讓你傾向站到對面</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 一條簡單規則：往社會壓力小的方向挪</text><text x="195" y="456" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 8 輪後：多半形成有把握的共識</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">有標準答案時，群體常往正確答案靠</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">但換成政治這類主觀題，群體意見</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">常往政治光譜右邊漂移</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 共識變強，不等於共識變對</text><text x="195" y="648" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="664" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="694" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「群體走向可以被簡單規則預測」，</text><text x="195" y="720" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「讓 agent 多聊幾輪就一定更正確」。</text></svg><figcaption>核心圖是教學示意，用同一群 32 個 agent 回答一道二選一數學題貫穿全頁：起點意見弱，互動中被友善和不友善關係拉推，8 輪後多半形成有把握的共識。換成主觀題時，同樣的互動卻可能讓意見系統性漂移，這是圖中最重要的對照。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2><p class="spirit">不要逐字追蹤每個 agent 說了什麼；先看每個人的初始傾向，再看誰跟誰是友善關係、誰跟誰是不友善關係，群體的走向大半就被這兩件事決定了。</p>
+<p>先把設定講清楚。作者讓 32 個語言模型 agent 組成一個社群，每個人有不同的背景設定：答數學題時，背景代表各自看過不同的範例題；答政治陳述時，背景是不同人的年齡、政治傾向和性格描述。每個人只能在兩個答案之間選一個，彼此的關係分成友善、不友善和不往來三種。大家同步進行 8 輪，每一輪先收到鄰居的短訊息，再重新投票並寫一句支持自己立場的理由。</p>
+<p>作者借用的是統計力學裡研究磁鐵的想法。磁鐵裡每個小磁針會受鄰居影響，傾向排成一致的方向；這裡每個 agent 的意見就像一個小磁針，友善關係希望兩邊同向，不友善關係希望兩邊反向，再加上每個人自己原本的傾向。所謂社會壓力，就是這三件事互相拉扯的總和，作者的模型假設 agent 會隨機地、但偏向往壓力較小的那一邊改口。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：群體行為看起來複雜，是因為人數多、訊息多，但真正推動每個人改口的，其實只是「我原本傾向哪邊」加上「我的鄰居站在哪邊、我跟他們關係如何」這幾件事。訊息的具體內容，也就是理由寫得好不好，在這個模型裡被完全丟掉，只留下說話的人站在哪一邊。</p>
+<p>如果作者相信的是對的，那麼一個不讀訊息內容、只看初始意見和關係網路的模型，應該能預測沒看過的新題目和新網路，而且應該明顯贏過「假設大家都不改口」和「只看全體平均意見」這類簡單基準。論文的結果正是這樣，細節在下方數字段。如果作者相信錯了，也就是理由的內容其實才是關鍵，那麼在需要查證據、跑工具、寫程式的真實任務裡，這個模型就會失準，因為在那些任務裡，一句話對不對比說話的人站在哪邊重要得多。</p>
+<p>還有一個很容易誤讀的地方：互動讓群體變得更有把握，不代表變得更正確。有標準答案的數學題上，群體確實常往正確答案靠；但在沒有標準答案的政治陳述上，作者報告四個模型裡有三個出現意見往右漂移的現象。也就是說，同一套互動機制，在有答案時幫忙找答案，在沒答案時可能只是放大模型原本就有的偏向。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2><div class="cards"><div class="card"><h3>① 證據有多強 <span class="tag paper">論文數據</span></h3><p class="big">75–86 分<small> 下一步預測的平衡準確率</small></p><p>平衡準確率是把「改口」和「不改口」兩種情況等權計算的成績，避免靠猜多數灌水。這是作者在沒看過的新題目上，預測每個 agent 下一輪站哪邊的成績，橫跨四個模型和兩種題型；只用初始意見一路推演 8 輪，成績是 61–77 分。對照組裡「假設不改口」在這個計分方式下是 50 分，也就是亂猜水準。這些是作者自己設計的模擬實驗，不是第三方複現。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價是你要先把問題簡化到只剩二選一。意見必須是二選一，關係網路必須固定不變，而且模型完全不看訊息內容。你還需要一批同類型的互動紀錄來把模型參數調出來，換一個模型或換一種任務，參數可能就要重調。論文沒有報告把這套模型拿去即時干預一個正在運行的系統會發生什麼事，所以它目前是預測工具，不是控制工具。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的系統讓多個 agent 討論後投票，你想在上線前先估計會不會形成共識或分裂成兩派。</li><li>你在意主觀議題上群體意見會不會系統性漂移，想先量測再決定要不要加制衡。</li><li>你想比較不同的溝通網路設計，例如全連通和分組討論，哪一種比較容易收斂。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務是開放式的寫程式或做研究，意見不是二選一，訊息內容本身就是證據。</li><li>你的 agent 之間的關係會隨任務動態改變，或是誰能跟誰說話由系統即時決定。</li><li>你需要保證某一次討論的結果；論文說同樣設定重跑，群體結局常常不一樣，模型預測的是各種結局出現的比例，不是某一次會怎麼結束。</li></ul></div></div><p class="decision-line"><b>一句話分流：</b>你的多 agent 系統最後要收斂成一個決定、而且你擔心共識或極化，這篇的模型值得拿來做事前預測；你的任務靠的是訊息內容和工具證據，先不要用它下結論。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你把友善和不友善關係的影響力設成一樣強，也就是模型不再區分「朋友拉你」和「敵人推你」的力道不同，只剩一個共同的影響係數。你猜預測成績會如何？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">幾乎不變，因為關係的方向還在</button><button type="button" class="choice" aria-pressed="false" data-i="1">在某些模型和題型上掉到接近亂猜的 50 分</button><button type="button" class="choice" aria-pressed="false" data-i="2">反而變好，因為模型更簡單</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button><div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文真的做了這個對照。把影響力合成單一係數之後，在某些情況下成績掉到接近亂猜：Llama-3.1-8B 答政治題時只有 53.9 分，Qwen3.5-9B 答數學題時只有 50.6 分，而分開估計友善和不友善力道的版本在同類設定下是 75 到 86 分。原因是朋友的拉力和敵人的推力本來就不對等，硬把它們設成一樣，模型就同時把兩邊都算錯。這也是為什麼作者需要三個係數，而不是一個。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這些數字要驗證的是作者相信的那件事：只看初始傾向和關係網路，就足以預測群體走向。下面每個數字都來自論文的表格和正文，實驗是作者自己設計的模擬，沒有第三方複現，這一點要先講清楚。作者總共模擬了一萬多個社群，其中核心分析用了 9,600 個，每個社群 32 個 agent、互動 8 輪，題目包含 40 道數學題和 20 則政治陳述，模型用了四個不同的語言模型。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">75–86 分</td><td>預測每個 agent 下一輪站哪邊的平衡準確率</td><td>論文表 1 與第 5.1 節；在沒看過的新題目上測，四個模型、兩種題型</td></tr>
+<tr><td class="num">61–77 分</td><td>只用初始意見、自己一路推演 8 輪的準確率</td><td>論文表 1 括號內數字；推得越遠誤差累積越多，所以比下一步預測低</td></tr>
+<tr><td class="num">85.0–97.8 分</td><td>換到訓練時沒見過的網路形狀，下一步預測的準確率</td><td>論文表 2；只用 GPT-4o-mini 測，在 16 個欄位裡有 15 個是所有方法中最好的</td></tr>
+<tr><td class="num">約 3／5 個百分點</td><td>模型推演出的群體結局分布，和真實分布的平均差距</td><td>論文第 5.2 節；數學題約 3 個百分點、政治題約 5 個百分點，最大單一差距約 10 點</td></tr>
+<tr><td class="num">11–12%</td><td>一開始的領先方最後被削弱或翻盤的社群比例</td><td>論文第 3.1 節，GPT-4o-mini 和 Qwen3.5-9B；說明互動不是單純鎖定初始多數</td></tr></table>
+<p>模型調出來的參數還解釋了為什麼群體多半走向共識而不是分裂。友善關係的實際影響力落在 0.99 到 3.03 之間，不友善關係的影響力最高只有 0.73，在兩個情況下甚至接近零或為負。換句話說，朋友拉你的力道明顯大於敵人推你的力道，所以兩派很難長期僵持。另外，在數學題上，站在正確答案那邊的鄰居拉力更強，站在錯誤答案那邊的不友善鄰居推力也更強，兩個方向都把群體往正確答案推，這和作者觀察到群體準確率上升是同一件事的兩種說法。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>模型到底怎麼算，參數怎麼調出來</summary><p>每個 agent 下一輪選哪邊，機率由三部分相加後經過一個平滑函數決定：友善鄰居的意見乘上一個係數、不友善鄰居的意見乘上另一個係數、只要有往來關係就存在的第三個係數，再加上這個人自己的初始傾向。初始傾向不是直接量測的，而是用這個人背景描述和題目的文字向量算出來的。所有係數都是看著訓練題目的真實改口紀錄，一步一步調到預測最準為止，然後才拿去測沒看過的題目。論文把這套數學對應到統計力學的 Ising 模型，並用「社會溫度」描述隨機程度，溫度越高代表越隨機亂改。作者報告這些社群的隨機程度低於一個臨界點，所以意見會越聊越有把握，而不是一直搖擺。</p></details>
+<details><summary>版本和可信度提醒</summary><p>這是 arXiv 預印本，2026 年 8 月 17 日提交、9 月 9 日更新到第二版，我查不到它被會議錄取的可靠來源，所以不宣稱。作者有公開程式碼和資料集，但這頁沒有實際去跑它，數字都以論文表格為準。論文自己列的限制包括：意見被壓成二選一、關係網路固定且對稱、每個 agent 只看這一輪收到的訊息而不看完整歷史，而且模型丟掉了訊息的自然語言內容。主觀題往右漂移是這四個模型在這批政治陳述上的觀察，換一批題目或換一個模型會不會一樣，論文沒有給出保證。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2608.16578">arXiv:2608.16578</a>（El 等人，2026，第二版）。本頁由 AI 整理自論文全文；所有數字都是作者自辦模擬實驗的結果，沒有第三方複現，導入前請以原文和自己的系統實測為準。</footer>
+</div></body></html>

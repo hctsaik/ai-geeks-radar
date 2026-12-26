@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓模型自己說要看哪一段，長上下文就不用每步全掃｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV:2609.02737v2 · 2026 · 預印本（未確認會議錄取）</div>
+<h1>讓模型自己說要看哪一段，<br>長上下文就不用每步全掃</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做長上下文推論服務，而且全域注意力讀 KV cache 已經是你主要的延遲來源，這篇值得認真看。作者報告，不用重新訓練模型，只要讓模型在推理過程中自己宣告「現在要看全文、看某一段、還是只看自己剛寫的」，推論引擎照著宣告跳過大部分 KV cache 讀取，兩個大模型平均少讀了約兩成到四成六的 token，正確率只掉 1.40 到 2.10 個百分點。但它只在非思考模式下驗證過，小模型跟不上這個協議，需要把證據散在很多段落裡拼起來的題目，掉分也明顯比較多。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="同一個問題：Acme 公司成立到上市隔了幾年，模型分三步看文件"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個問題：成立到上市隔了幾年？</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① &lt;global&gt; 先掃全文找位置</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">長文件先切成編號的段落</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">模型說：成立年份應該在第 2 段</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">這一步讀全文，成本和原本一樣</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 導航這步省不到錢，省的是後面</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② &lt;focus&gt; 只讀指定的那一段</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">模型宣告只看第 2 段，引擎照做</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">讀到「2003 年在聖荷西成立」</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">上市年份再用同樣方式去第 7 段讀</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 其他段落的 KV cache 這幾步都不讀</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ &lt;local&gt; 只看自己寫的筆記</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">兩個年份都拿到了，不再看文件</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">模型只讀題目和自己剛寫的內容</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">算出 2011 − 2003 = 8 年</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ Gemma 上平均少讀 45.8% 的 token</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「模型宣告的閱讀範圍</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">可以真的拿來跳過讀取」，不是免費加速。</text></svg><figcaption>核心圖是教學示意，案例取自論文第 2 節的 Acme 公司範例：先掃全文找位置，再只讀指定的段落，最後只看自己的筆記算答案。圖中的 45.8% 來自論文表 2，是 Gemma-4-31B 在 15 個長上下文任務上的平均。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要另外找一個方法猜模型需要看哪裡；模型自己最清楚下一步要看什麼，就讓它先說出來，推論引擎再照它說的範圍去讀。</p>
+<p>先把背景講清楚。語言模型生成每一個 token 的時候，全域注意力層都要把前面所有 token 的 KV cache 讀一遍。KV cache 是模型把讀過的內容算好、存起來備用的中間結果。上下文越長，每一步要讀的量就越大，可是真正影響這一步答案的，通常只是其中一小部分。以前的做法是另外用一個輕量的方法，先掃一遍、猜哪些 token 重要，再只讀那些；問題是猜之前的那一掃，本身還是要碰全部的內容。</p>
+<p>這篇的方法叫 Declarative Attention，簡稱 DA。它把長文件切成編號的段落，每段大約兩千個 token，然後要求模型在推理文字裡用標籤宣告自己現在的閱讀範圍：看全文、只看某幾段、或者只看題目和自己剛寫的內容。推論引擎像解析工具呼叫一樣解析這些標籤，真的把沒被點名的段落從這一步的讀取範圍裡拿掉。就像上面的 Acme 例子，模型找年份的時候只讀那一段，算減法的時候連文件都不看。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：模型在寫下推理文字之前，心裡其實已經知道下一步需要哪一段證據，只是以前沒有人讓它把這件事說出來、再拿去控制實際的讀取。所以他們不需要訓練模型，也不需要另外訓練一個挑 token 的小模型，只要用一段提示詞把這個協議講清楚，現成的模型就會自己宣告，而且宣告得夠準。</p>
+<p>如果作者相信的是對的，我們會看到兩個現象。第一，省下來的讀取應該來自「真的不讀」，而不是提示詞讓模型寫得比較短。論文做了這個對照：同樣的提示詞、同樣的宣告，但不真的遮掉任何內容，結果讀取量反而比原本更高，因為宣告讓模型多寫了不少步；一旦真的照宣告遮掉，讀取量才降到原本以下。第二，模型越大、越聰明，宣告應該越準、掉分越少，論文在兩個模型家族上都看到這個趨勢。</p>
+<p>如果作者相信錯了，或者你的題目不適合把證據切成一段一段來看，這個方法就會打折。論文自己說，15 個任務之外還有 6 個來源的表現不好，原因不外乎兩種：切段把答案需要的證據切壞了，或者答案本身要隨著文件長度一起變長，沒辦法只盯著一小段寫。需要把很多段落的資訊拼在一起推理的題目，掉分也比只需要找一處證據的題目多。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">少讀 45.8%<small> Gemma-4-31B</small></p><p>這是和同一個模型原本每步全讀相比，在 15 個長上下文任務上平均每份回答少讀的 token 比例，三次重跑的平均，標準誤是正負 5.6 個百分點。Qwen-3.6-27B 少讀 19.6%，標準誤是正負 7.4 個百分點，而且它三次重跑的結果差很多。代價是正確率分別掉 1.40 和 2.10 個百分點。這些是作者自己跑的實驗，不是第三方複現。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>你不用訓練模型，但你要改推論引擎：論文是在 vLLM 裡改 KV cache 的區塊表，讓注意力核心真的少讀，不用改核心本身。另外，模型因為要寫宣告，生成步數多了約三成，所以少讀不完全等於同比例變快。論文估計整份回答的解碼時間約為原本的 0.76 倍和 0.87 倍，但那是模型推算，不是直接量到的總時間，而且不含一開始讀入文件的成本。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的上下文很長、批次很大，全域注意力讀 KV cache 已經佔了解碼時間的大部分。</li><li>你用的模型夠大、指令跟隨夠好，能穩定照協議寫出宣告標籤。</li><li>你的任務大多是先找到一兩處證據、再根據證據回答，就像 Acme 那個例子。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要模型開思考模式：論文說模型在思考標籤裡跟不上這個協議，所以全部實驗都關掉思考。</li><li>你的模型比較小：最小的模型用了這個協議之後，正確率只剩原本的三成左右。</li><li>你的答案要把散在很多段落的資訊拼起來，或者輸出長度要跟著文件一起長。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>長上下文、大模型、證據集中在少數段落，這篇值得試；需要思考模式、小模型、或證據散在整份文件裡，先不要用。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你保留一模一樣的提示詞，模型照樣宣告要看哪一段，但推論引擎不真的遮掉任何內容，每一步還是全讀。你猜讀取量會如何？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">讀取量一樣會下降，因為模型寫得更有條理</button><button type="button" class="choice" aria-pressed="false" data-i="1">讀取量反而上升，因為宣告讓模型多寫了步數，每步又全讀</button><button type="button" class="choice" aria-pressed="false" data-i="2">讀取量不變，正確率大幅上升</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文真的做了這個對照，叫做不遮罩版。提示詞本身不傷正確率，但它讓生成變長，讀取量反而比原本高出 50.2%（Gemma）和 35.2%（Qwen）。把遮罩打開之後，讀取量才降到原本以下。所以省錢的不是提示詞寫得好，而是引擎真的照著模型的宣告少讀；少了這一步，宣告只會讓你多付錢。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：模型宣告的閱讀範圍夠準，準到可以真的拿來跳過讀取，而且省下的讀取大於多寫宣告的成本。下面每個數字都來自論文的表格，實驗是作者自己設計和執行的，沒有第三方複現，這一點要先講清楚。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">45.8%／19.6%</td><td>每份回答少讀的 token 比例，Gemma 和 Qwen</td><td>論文表 2，15 個任務、三次重跑平均；波動正負 5.6 和 7.4 個百分點</td></tr>
+<tr><td class="num">掉 1.40／2.10 點</td><td>平均正確率的下降，86.49% 掉到 85.09% 和 84.92% 掉到 82.83%</td><td>論文表 2；需要拼多段證據的題目掉得更多，單段找證據的題目掉得少</td></tr>
+<tr><td class="num">步數多 38%／32%</td><td>模型因為要寫宣告，生成步數變多</td><td>論文第 5.2 節；這是少讀沒有同比例變快的主要原因</td></tr>
+<tr><td class="num">0.76×／0.87×</td><td>估計的整份回答解碼時間，相對於原本</td><td>論文表 3 的模型推算，不是直接量測；不含讀入文件的成本，Qwen 的三次結果有一次接近沒省到</td></tr>
+<tr><td class="num">29% → 98%</td><td>最小的 Gemma 到最大的 Gemma，正確率相對原本的比例</td><td>論文第 5.1 節；說明這個協議需要模型本身夠強，小模型跟不上</td></tr></table>
+<p>把 Acme 的例子放回這些數字裡看：找年份那幾步只讀一段，確實省很多；但一開始掃全文導航的那幾步完全沒省，而且論文說導航步佔了 DA 全部讀取量的八成以上。所以總共能省多少，取決於模型願意多快結束導航、開始只看一小段。Qwen 省得比 Gemma 少，就是因為它更常回到看全文的模式。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>版本提醒：你可能看過更大的數字</summary><p>這篇論文的第一版報告少讀 52.0% 和 31.1%，正確率掉 1.27 和 2.75 個百分點。第二版改成三次重跑的平均，數字變成這一頁用的 45.8% 和 19.6%。如果你在別的地方看到第一版的數字，不要和這一頁的混在一起比。論文在摘要的註腳裡有明說這個差別。</p></details>
+<details><summary>實作方式和還沒驗證的部分</summary><p>論文把文件切成大約兩千個 token 的段落，在 vLLM 裡改 KV cache 的區塊表來遮罩，不用改注意力核心；遮罩只作用在全域注意力層，滑動窗口這類本來就只看附近的層不動。還沒驗證的部分包括：思考模式下能不能用、訓練模型專門配合這個協議能再省多少、以及和「先輕量掃一遍再挑 token」的方法正面比較誰比較好。作者有公開程式碼，但這一頁沒有實際去跑它，數字都以論文第二版的表格為準。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2609.02737">arXiv:2609.02737</a>（Ho 等人，2026，第二版）。本頁由 AI 整理自論文全文；所有數字都是作者自辦實驗的結果，沒有第三方複現，導入前請以原文和自己的任務實測為準。</footer>
+</div></body></html>

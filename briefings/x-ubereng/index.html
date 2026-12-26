@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber 的 agent 用量漲了 9.4 倍，帳單卻沒有跟著漲｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">X · 2026 · UBER ENGINEERING（@UberEng）</div>
+<h1>Uber 的 agent 用量漲了 9.4 倍，<br>帳單卻沒有跟著漲</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你正在煩惱團隊用 AI agent 的費用一直往上跑，這篇值得看。Uber 報告，他們每週的 agent 請求從 2 月到 8 月中成長到 9.4 倍，但總 AI 花費從 2026 年 4 月之後大致穩定下來。關鍵不是換便宜模型這麼簡單，而是把每一筆花費拆開，逐項找出 agent 在做無用功的地方。先講清楚一個缺口：這則 X 貼文的全文我抓不到，所以這頁依據的是 Uber 工程部落格在相近時間公開的長文，數字都標明出處，不假裝讀過 X 全文。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一個 agent 工作階段：錢花在哪裡"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個工作階段，錢花在哪裡</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="150" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 工程師提出一個請求</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">例如請 agent 找一張資料表並回答問題</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">這是真正有價值的那一部分工作</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 用的人變多、請求變多，是 Uber 想看到的成長</text>
+<text x="195" y="248" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="254" width="370" height="150" rx="12" fill="#fff" stroke="#c2412f" stroke-width="2"/><text x="195" y="284" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② agent 還沒開始做事，先背上一堆東西</text><text x="195" y="314" text-anchor="middle" font-size="15" fill="#24313d">工具說明先佔掉五萬到七萬個 token</text><text x="195" y="341" text-anchor="middle" font-size="15" fill="#24313d">找不到資料時，一輪一輪慢慢搜尋</text><text x="195" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 這些花費沒有幫工程師多完成任何事</text>
+<text x="195" y="426" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="432" width="370" height="150" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="462" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 把無用功拿掉，帳單就穩下來</text><text x="195" y="492" text-anchor="middle" font-size="15" fill="#24313d">工具用到時才載入，資料先整理好再給 agent</text><text x="195" y="519" text-anchor="middle" font-size="15" fill="#24313d">簡單的子任務，預設用便宜一點的模型</text><text x="195" y="546" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 請求成長 9.4 倍，總花費大致穩定</text>
+<rect x="10" y="614" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="644" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 省錢的重點不是少用 agent，</text><text x="195" y="670" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">是不要為 agent 的無用功付錢。</text></svg>
+<figcaption>核心圖是教學示意，用同一個找資料表的工作階段貫穿三步：工程師的請求有價值，工具說明和搜尋是額外負擔，把負擔拿掉後用量成長而帳單穩定。圖中的數字來自 Uber 工程部落格。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要用限制用量來省錢；把 agent 的每一筆花費拆開，留下真正完成工作的部分，拿掉它自己製造的無用功。</p>
+<p>先把背景講清楚。Uber 說，AI 工具已經進入他們軟體開發的每個階段，超過七成的 pull request，也就是工程師提交程式碼變更請同事審查的那種請求，可以歸因於本機或雲端的 agent。工程師還做了超過 3,600 個 agent 技能，每天執行超過三萬次。這裡要小心讀：七成是「可以歸因於 agent」，不是七成程式碼完全沒人看就上線，Uber 自己也寫了人類審查和升級處理還在流程裡。</p>
+<p>用量漲這麼快，帳單本來應該跟著漲。Uber 的做法是把總花費拆成六個相乘的項目：使用人數、每人工作階段數、每階段輪數、每輪請求數、每次請求的 token 數，以及每個 token 的價格。前兩項代表大家願意用，他們想讓它繼續成長；中間三項大多是 agent 為了完成請求自己多做的工作，這正是他們下手的地方。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，agent 花費裡有很大一部分不是在完成工程師的要求，而是在背工具說明、重複傳送上下文、慢慢搜尋資料。這些花費只要拆得出來，就能一項一項拿掉，而且不必犧牲用量。舉例來說，他們發現裝了上百個工具之後，光是工具說明就先佔掉五萬到七萬個 token，而且每一輪對話都要重送一次。改成用到工具時才載入之後，這筆固定開銷就大幅下降。</p>
+<p>如果作者相信的是對的，那麼把同一個模型固定住、只看他們自己的優化，單位成本應該明顯下降。Uber 正是這樣量的：從 2026 年 2 月到 7 月固定同一個模型，每一千次模型請求的成本從高點下降將近 34%，每個工作階段的成本從 6 月高點下降 52%。這樣量是為了避免把模型廠商降價或新模型變便宜，誤算成自己的功勞。</p>
+<p>如果作者相信錯了，或者你的團隊規模小很多，這套做法的回報就會打折。Uber 有專門的平台團隊，能做工具閘道、內部評測和一個很大的知識圖譜。一般團隊照抄全部基礎建設，成本可能比省下的帳單還高。Uber 自己也寫了，具體省多少取決於你的程式碼、團隊大小和工作方式。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 做到什麼 <span class="tag paper">Uber 自行報告</span></h3><p class="big">請求 9.4 倍，帳單大致穩定</p><p>2026 年 2 月到 8 月中，每週使用 agent 工具的人成長到 7 倍，每週 agent 請求成長到 9.4 倍，但總 AI 花費從 4 月之後大致穩定。這些是 Uber 自己的內部統計，沒有第三方查核，也沒有公開實際金額。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價是平台工程。你要能量測每一項花費、替不同工作選不同模型、整理內部知識讓 agent 不必慢慢搜尋。Uber 的知識圖譜有 2,400 萬個節點和 8,000 萬條關係，這不是小團隊週末就能做完的東西。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的團隊 agent 用量正在快速成長，帳單已經變成管理問題。</li><li>你能改工具的載入方式、預設模型和快取設定這類平台層面的東西。</li><li>你願意先量測花費花在哪裡，而不是直接訂一個用量上限。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的團隊還在試用階段，用量很小，先把工作流程跑通比省錢重要。</li><li>你沒有人能維護平台工具，照抄 Uber 的基礎建設只會增加負擔。</li><li>你期待一個保證省下固定百分比的數字，Uber 明說結果因環境而異。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的帳單跟著用量一起漲，先拆花費找無用功；你的用量還很小，先讓 agent 真正幫上忙，不要急著做平台。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你的 agent 裝了上百個工具，每次開始工作都先把全部工具說明載進上下文。你猜光是這一步，在工程師還沒提出任何請求之前，大約先佔掉多少 token？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">幾百個，幾乎可以忽略</button><button type="button" class="choice" aria-pressed="false" data-i="1">五萬到七萬個，而且每一輪對話都要重送</button><button type="button" class="choice" aria-pressed="false" data-i="2">要看模型而定，Uber 沒有量過</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>Uber 量到，裝了上百個工具之後，工具說明先佔掉約五萬到七萬個 token，而且之後每一輪對話都會重送。他們的解法是把工具改成用到時才載入，或讓 agent 先搜尋工具目錄、只載入需要的工具。這正是這篇說的無用功：工程師還沒開始工作，帳單已經先跑了一段。</p>';});
+})();</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：用量可以繼續成長，同時靠拿掉無用功把單位成本壓下來。下面每個數字都來自 Uber 工程部落格，是他們自己的內部統計，沒有公開實際金額，也沒有第三方查核，這一點要先講清楚。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">超過 70%</td><td>可以歸因於本機或雲端 agent 的 pull request 比例</td><td>Uber 部落格開頭；是歸因比例，人類審查仍在流程裡，不是無人審查就上線</td></tr>
+<tr><td class="num">7 倍／9.4 倍</td><td>每週使用人數和每週 agent 請求的成長</td><td>2026 年 2 月到 8 月中；總花費從 4 月之後大致穩定，實際金額未公開</td></tr>
+<tr><td class="num">下降約 34%／52%</td><td>每一千次請求成本和每個工作階段成本的下降</td><td>固定同一個模型量測，避免把廠商降價算成自己的功勞；工作階段成本從 6 月高點起算</td></tr>
+<tr><td class="num">38 秒對 20 分鐘</td><td>同一個找資料表問題，有無知識圖譜的差距</td><td>Uber 部落格的單一對照例子；沒有圖譜時 agent 還答錯了，但這只是一個例子，不是平均值</td></tr></table>
+<p>最後一個例子最能說明精神。同一個問題、同一個模型，有知識圖譜幫忙時，agent 很快找到超過五十位分析師在用的那張表，38 秒就答對。沒有圖譜時，它花了二十分鐘、開了兩個子 agent、遇到三次錯誤，最後還錯誤地得出資料不存在的結論。所以 Uber 說，沒有整理好知識的 agent 不是比較便宜，而是慢慢地失敗。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>他們實際做了哪些優化</summary><p>主要做法包括：用真實工作做評測，替每種工作選性價比最好的模型；簡單的子任務預設用便宜一點的模型；上下文太長時自動壓縮，推理強度預設中等；配合工程師的停頓習慣調整快取時間；工具用到時才載入；把多次工具呼叫寫成一段程式一次跑完，只回傳摘要；以及在介面上即時顯示花費，用提醒取代硬性上限。每一項都對應到前面六項花費公式裡的一項。</p></details>
+<details><summary>來源缺口：X 貼文全文我抓不到</summary><p>這頁的入口是 Uber Engineering 在 X 上的一則貼文，但我無法取得那則貼文的全文，所以我不能宣稱這頁是那則貼文的逐字整理。這頁的內容依據 Uber 工程部落格 2026 年 8 月 27 日公開的長文〈Running a Software Factory Efficiently at Uber Scale〉，時間和主題都與該時期 Uber 公開分享的內容相符，但 X 貼文實際寫了什麼、附了什麼連結，我沒有查證到，這個缺口明寫在這裡。</p></details></section>
+<footer>來源：入口貼文 <a href="https://x.com/ubereng/status/2093444169037762840">Uber Engineering 在 X 的貼文</a>（全文未能取得，見上方缺口說明）；內容依據 Uber 工程部落格 <a href="https://www.uber.com/np/en/blog/efficient-software-factory">Running a Software Factory Efficiently at Uber Scale</a>（2026-08-27）。本頁由 AI 整理自上述公開內容；所有數字都是 Uber 自行報告的內部統計，沒有第三方查核。</footer>
+
+</div></body></html>

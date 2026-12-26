@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先挑再跑：AI Research Preference Models 把 GPU 預算花在最有希望的候選上｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">ARXIV:2608.13940 · 2026 · 預印本（未確認會議錄取）</div><h1>先挑再跑：把 GPU 預算<br>花在最有希望的候選上</h1><p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的 agent 會生出很多候選方案、但每個方案跑完驗證都要幾小時 GPU，這篇值得認真看。作者報告，在候選真正執行之前先用一個模型挑出最有希望的那個，平均分從 0.684 提高到 0.711；如果挑之前再跑縮小版的小實驗，分數可以到 0.729，而且大約 15 小時就追平原本 24 小時的成績。但這只在一個研究 agent 框架、一個基準測試、一個模型上驗證過，搬到你的系統會不會一樣，論文沒有保證。</p><nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="同一個父方案生出 15 個候選，只跑 1 個"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個父方案生出 15 個候選，只跑 1 個</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#9a6a00" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本：想到什麼就跑什麼</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">研究 agent 從目前最好的方案出發</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">改出一個新方案，就花幾小時 GPU 跑完</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">跑完才知道這個方向值不值得</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 候選想得快，驗證跑得慢，預算花在試錯</text><text x="195" y="264" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 加上 RPM：先挑，再跑</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">一次平行生出 15 個候選方案</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">RPM 看計畫、程式碼和過去的成績</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">兩兩比較淘汰，只留下最有希望的 1 個</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 挑選不跑完整實驗，所以幾乎不花 GPU</text><text x="195" y="456" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 進階版：先小跑，再挑</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">挑之前先在沙盒裡跑縮小版實驗</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">例如少用一點資料、少跑幾輪訓練</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">用小跑的結果再決定跑哪一個</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 平均分 0.684 → 0.729，約 15 小時追平 24 小時</text><text x="195" y="648" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="664" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="694" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「先挑再跑比想到就跑划算」，</text><text x="195" y="720" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「RPM 能準確預言每個方案會得幾分」。</text></svg><figcaption>核心圖是教學示意，用同一個父方案生出 15 個候選貫穿全頁：原本想到什麼就跑什麼，加上 RPM 後先挑再跑，進階版還先跑縮小版實驗再挑。圖中的分數來自論文第 5.1 節的 AIRS-Bench 平均標準化分數，1 分代表公開的最佳成績水準。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2><p class="spirit">不要試著預言每個候選方案會得幾分；只要在它們之間兩兩比較、挑出最有希望的那一個，把昂貴的執行預算集中花在它身上就好。</p>
+<p>先把名詞講清楚。AI 研究 agent 是一種會自己提出機器學習實驗、寫程式、跑訓練、看成績、再改下一版的系統。問題是，提出候選方案只要幾分鐘，真的跑完一個方案卻可能要幾小時甚至幾天的 GPU 時間。所以 agent 想到的方案，遠比它跑得起的方案多，進步的關鍵就變成：有限的執行預算，到底要花在哪幾個候選身上。</p>
+<p>作者提出的 RPM，全名是 AI Research Preference Model，研究偏好模型。它不做新方案，也不跑完整實驗，專門負責挑選。每一步，系統先從目前最好的方案平行改出 15 個候選，RPM 看每個候選的計畫和程式碼，再對照過去已經跑過的方案和它們的成績，兩兩比較淘汰，最後只留一個去真正執行。進階版還會先在隔離的測試環境（沙盒）裡跑縮小版的小實驗，例如少用一點資料、少跑幾輪，用小跑的結果輔助挑選。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是：語言模型預測「這個方案會得幾分」很不可靠，但比較「這兩個方案哪個比較有希望」就可靠得多。所以他們把問題從預測分數改成排序挑選，而且挑選時要把過去跑過的方案和成績一起給模型看，讓它知道什麼做法在這個任務上已經試過、結果如何。RPM 本身是權重固定不動的預訓練語言模型，沒有為了這個任務再訓練它，靠的是提示設計和上下文。</p>
+<p>如果作者相信的是對的，那麼同樣的 24 小時預算下，先挑再跑應該比想到就跑得到更高的分數，或是更快達到同樣的分數。論文的結果正是這樣，細節在下方數字段。如果作者相信錯了，也就是挑選品質其實跟亂挑差不多，那麼多生 14 個候選再淘汰，就只是多花了生成和挑選的時間，執行預算一點也沒省到。作者也承認，離線挑選測試的標準答案來自過去的搜尋紀錄，本身帶有偏向，所以他們的主要結論建立在把整個系統真的跑滿 24 小時的實驗上，而不是事後拿舊紀錄算的挑選準確率。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2><div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">0.684 → 0.729<small> 平均標準化分數</small></p><p>這是進階版 RPM 的成績，只看計畫和程式碼挑選的版本是 0.711；把每個候選都跑完再挑最好的，那個實際做不到的上限是 0.748。兩個版本都在大約 15 小時追平原本 24 小時的成績。這些是作者自己跑的實驗，20 個任務、每個任務重複 10 次，不是第三方複現。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價付在挑選端。每一步要平行生出 15 個候選，再讓 RPM 兩兩比較，作者報告只看計畫挑選的版本，每跑滿 24 小時要多花約 0.66 小時在挑選模型的推論上。進階版還需要一個和正式環境一模一樣的沙盒，含一張 H200 GPU，讓它跑縮小版實驗；而且進階版只用在提出新方向和改進方案的步驟，修程式錯誤的步驟還是隨機挑。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 能生出的候選遠多於跑得起的數量，驗證一個候選要幾小時以上。</li><li>你有過去跑過的方案和成績可以當上下文，讓挑選模型知道什麼已經試過。</li><li>你能平行生成多個候選，也接受每一步多花一點挑選時間換執行預算。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的驗證很便宜，跑完所有候選也不心疼，那就直接全跑，不需要先挑。</li><li>你想用它在最後一步從成品裡挑最好的；論文試過，在最終挑選上沒有明顯贏過看驗證分數挑。</li><li>你的框架和模型跟論文完全不同，又不能先小規模驗證；論文只在一個框架、一個模型、一個基準上證明過。</li></ul></div></div><p class="decision-line"><b>一句話分流：</b>你的瓶頸是「候選太多、跑不完」，這篇的先挑再跑值得試；你的瓶頸是「想不出好候選」或「驗證本身很便宜」，先不要加這一層。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>進階版 RPM 挑之前會跑縮小版小實驗，論文在端到端實驗裡把小跑的時間上限設成 5 分鐘。假設你把上限放寬到 4 小時，讓它跑得更接近完整實驗，你猜挑選準確率和整體划算程度會如何？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">準確率大幅上升，而且整體更划算，因為挑得更準</button><button type="button" class="choice" aria-pressed="false" data-i="1">準確率會上升，但多花的時間換到的準確率越來越少，而且小跑本身吃掉太多預算</button><button type="button" class="choice" aria-pressed="false" data-i="2">準確率不變，因為小跑的結果跟完整實驗無關</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button><div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文在離線測試裡量過這件事。小跑上限 5 分鐘時挑選準確率是 78.52%，拉長到 30 分鐘是 82.78%，拉到 4 小時也只有 84.02%。準確率確實上升，但越拉長增加得越少，而且小跑和正式執行共用同一份時間預算，4 小時的小跑等於把六分之一的總預算花在挑選上。所以作者在端到端實驗裡把上限設成 5 分鐘，用省下來的時間去跑更多被挑中的候選。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這些數字要驗證的是作者相信的那件事：先挑再跑，能讓同樣的執行預算得到更好的結果。下面每個數字都來自論文正文，實驗是作者自己設計和執行的，沒有第三方複現。端到端實驗用的是 AIRS-Bench 的 20 個文字和表格類任務，每個任務給一張 H200 GPU 跑 24 小時、重複 10 次；生成候選和負責挑選用的是同一個 Qwen3.6-27B 模型，所以進步不是來自換了更強的挑選模型。平均標準化分數的 1 分代表公開的最佳成績，0 分代表最差的基準。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">0.711／0.729</td><td>只看計畫挑選、和先小跑再挑選的平均分</td><td>論文第 5.1 節；不挑選直接跑是 0.684，都跑完再挑的上限是 0.748</td></tr>
+<tr><td class="num">14.88／15.50 小時</td><td>兩個版本追平原本 24 小時成績所需的時間</td><td>論文第 5.1 節；相當於約 1.6 倍和 1.55 倍的速度</td></tr>
+<tr><td class="num">0.59 左右</td><td>隨機抽一個任務和一次運行，RPM 版贏過原本版的機率</td><td>論文第 5.1 節的顯著性檢定；0.5 代表沒差別，信賴區間下限剛好高於 0.5</td></tr>
+<tr><td class="num">94.1%／95.7%</td><td>在 WinoGrande 和 SVAMP 兩個任務上的新最佳成績</td><td>論文第 5.1 節；作者報告分別高於先前的 90.4% 和 94.2%，是單一任務的結果</td></tr>
+<tr><td class="num">約 69%</td><td>離線測試裡，挑選模型選中較好候選的準確率</td><td>論文第 5.2.1 節，1,000 對候選；亂挑是 50%，但標準答案來自過去紀錄，帶有偏向</td></tr></table>
+<p>有兩個但書要跟數字一起看。第一，贏的幅度不大：隨機抽一個任務比較，RPM 版贏的機率約 0.59，信賴區間下限只是剛好高過沒差別的 0.5，所以這是穩定但溫和的進步，不是碾壓。第二，離線挑選準確率用的候選來自另一批未公開任務的舊紀錄，和端到端實驗的任務不同類，作者明說主要結論要看端到端結果，離線數字只能當開發時的參考。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>挑選是怎麼進行的，小跑又跑什麼</summary><p>每一步先從目前最好的方案平行改出 15 個候選，RPM 把過去跑過的方案和成績當上下文，兩兩比較淘汰到剩一個，再把這一個送去完整執行。只看計畫的版本，提示經過自動優化，會要求模型有條理地分析每個方案、對小毛病寬容一點。進階版的小跑在和正式環境相同的沙盒裡進行，常用手法包括只用一部分資料、減少驗證切分、少跑幾輪訓練和拿掉集成；作者發現用完整資料判斷比較可靠，拿掉學習率排程或簡化資料增強反而會讓判斷失準。離線測試裡，小跑時間從 5 分鐘拉長到 30 分鐘，挑選準確率從 78.52% 升到 82.78%，拉到 4 小時也只有 84.02%，所以端到端實驗把上限設在 5 分鐘。</p></details>
+<details><summary>版本和可信度提醒</summary><p>這是 arXiv 預印本，2026 年 8 月 14 日提交、8 月 25 日更新到第二版，我查不到它被會議錄取的可靠官方來源，所以不宣稱。作者來自 Meta FAIR、牛津大學和倫敦大學學院，實驗全部由作者自己執行。論文自己列的限制包括：只在 AIRA-dojo 這一個框架的候選挑選步驟驗證過，生成和挑選都只用 Qwen3.6-27B 一個模型，基準只有 AIRS-Bench；挑選模型的推論時間在主要結果裡被假設可以忽略，計入後分數從 0.711 變成 0.708，差距不大，但換到你的基礎設施上成本會不一樣。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2608.13940">arXiv:2608.13940</a>（Foster 等人，2026，第二版）。本頁由 AI 整理自論文全文；所有數字都是作者自辦實驗的結果，沒有第三方複現，導入前請以原文和自己的任務實測為準。</footer>
+</div></body></html>

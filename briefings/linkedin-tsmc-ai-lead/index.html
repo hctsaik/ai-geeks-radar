@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台積電亞利桑那廠在找 AI 技術主管：要帶隊，也要自己下場做｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">LINKEDIN · 2026-09-14 · MARK PENG 招募貼文</div>
+<h1>台積電亞利桑那廠在找 AI 技術主管：<br>要帶隊，也要自己下場做</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這不是單純寫模型的研究職，也不是只管人的主管職。貼文和職缺頁寫得很清楚，這個人要帶一個團隊，把 AI 應用從想法做到在晶圓廠裡長期穩定運作。如果你有把 AI 系統真正上線、長期維運的經驗，又願意搬到美國亞利桑那州鳳凰城現場工作，這個職缺值得認真看。貼文和我查到的職缺頁都沒有公開薪資，所以這頁不會猜薪水。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一個晶圓廠問題：從發現異常到長期運作"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個晶圓廠問題，要走完整條路</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text>
+<rect x="10" y="76" width="370" height="150" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 產線出現一個問題</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">例如某道製程的良率突然變差</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">先和製程專家一起把問題講清楚</text><text x="195" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 問題沒定義好，模型做得再準也沒用</text>
+<text x="195" y="248" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="254" width="370" height="150" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="284" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 選對方法，做出來上線</text><text x="195" y="314" text-anchor="middle" font-size="15" fill="#24313d">可能是影像檢查、異常偵測或預測分析</text><text x="195" y="341" text-anchor="middle" font-size="15" fill="#24313d">主管要帶隊，也要自己看架構和程式</text><text x="195" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 做到能被產線真正使用，才算完成一半</text>
+<text x="195" y="426" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text>
+<rect x="10" y="432" width="370" height="150" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="462" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 上線後還要長期守住</text><text x="195" y="492" text-anchor="middle" font-size="15" fill="#24313d">監控模型有沒有慢慢變差，出事能回復</text><text x="195" y="519" text-anchor="middle" font-size="15" fill="#24313d">做得好的做法，再推廣到其他廠區</text><text x="195" y="546" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 從亞利桑那做到全球廠區，是職缺明寫的期待</text>
+<rect x="10" y="614" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="644" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 這職缺買的不是一個模型，</text><text x="195" y="670" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">是把 AI 做進產線並長期守住的能力。</text></svg>
+<figcaption>核心圖是教學示意，用同一個良率問題貫穿三個階段：先把問題定義清楚，再選方法做到上線，最後長期監控並推廣。圖中的工作內容來自職缺頁明寫的職責。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">台積電想找的不是只會做模型的專家，而是能帶隊把 AI 做進晶圓廠、長期運作，還能把成功做法推廣到其他廠區的人。</p>
+<p>先講這篇貼文到底是什麼。2026 年 9 月 14 日，Mark Peng 在 LinkedIn 發文，說台積電亞利桑那廠正在招募一位 AI 工程技術主管，並附上職缺連結。他的說法是，AI 正在改變世界，而他們想重新想像製造 AI 晶片的方法。這句話聽起來很大，但職缺頁把工作寫得很具體，所以我們應該看職缺頁，不要只看口號。</p>
+<p>職缺頁說，這個人要和晶圓廠的領域專家合作，把複雜的營運問題變成可靠、可以擴大的應用。工作範圍可能包括電腦視覺、異常偵測、預測分析、機器人、強化學習、生成式 AI 和代理式 AI。換句話說，方法不是先決定的，而是看問題適合哪一種工具，再選哪一種。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣找人，作者相信什麼</h2>
+<p>從職缺內容可以看出，台積電相信真正的難點不在做出一個看起來厲害的原型，而在把系統送進產線之後，還能長期穩定運作。所以職責裡同時寫了帶多個專案從概念做到上線、自己設計架構和看程式、建立模型上線後的監控和回復流程，還要確保重要決策有驗證、權限控管、紀錄追蹤和人類監督。</p>
+<p>如果這個相信是對的，那麼最有價值的經驗就不是論文數量或模型分數，而是你曾經把 AI 系統交到真實使用者手上，並且在它出問題時負責修好。職缺頁也正是這樣寫資格的：它要求申請人證明自己把 AI 方案從原型做到長期使用，而且在品質、生產力、可靠性或成本上帶來可以量測的改善。</p>
+<p>如果這個相信錯了，或者你的強項其實是前沿研究，這個職缺可能就不適合你。因為它要處理的是產線問題、跨團隊合作和長期維運，研究自由度不會像研究院或大學實驗室那樣高。職缺頁沒有寫研究發表的期待，這一點也要先看清楚。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 這個職缺要做到什麼 <span class="tag paper">職缺頁內容</span></h3><p class="big">帶隊＋下場做</p><p>你要同時負責多個 AI 專案，帶領和指導工程師，自己也要設計架構、開發和審查程式、處理效能與可靠性問題。做得好的方案，還要整理成其他廠區也能用的做法。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>工作地點在美國亞利桑那州鳳凰城，而且職缺頁明寫必須能在現場工作。資格門檻也不低：相關領域碩士學位、五年以上 AI 或機器學習應用經驗，還要有帶領至少七位工程師的經驗。薪資沒有公開，這是目前最大的資訊缺口。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你把 AI 系統真正上線過，而且負責過上線後的監控、故障處理和持續改善。</li><li>你帶過七人以上的團隊，同時還能自己看架構和程式，不會只開會。</li><li>你喜歡和製程、製造等領域專家一起定義問題，而不是只等別人給資料集。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只想做研究或只做模型，不想處理產線整合和長期維運。</li><li>你不能搬到鳳凰城現場工作，或只接受遠端工作。</li><li>你需要先知道薪資範圍才願意投入，職缺頁目前沒有給這個資訊。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你有帶隊把 AI 做上線並長期守住的紀錄、又能去鳳凰城現場工作，就值得投；你主要想做研究或只能遠端，就先跳過。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設有兩位候選人。一位發表過很多論文，但從來沒有把系統交給真實使用者長期使用。另一位論文較少，卻帶過八位工程師，把影像檢查系統做上產線並負責維運兩年。依照職缺頁寫的資格，你猜哪一位比較符合？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">論文很多的那一位，因為技術最強</button><button type="button" class="choice" aria-pressed="false" data-i="1">帶隊上線並維運的那一位，因為職缺明寫要證明長期使用和可量測改善</button><button type="button" class="choice" aria-pressed="false" data-i="2">兩位一樣符合，職缺沒有寫這種要求</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>職缺頁明寫，申請人要有把 AI 方案從原型做到長期使用、並帶來可量測改善的紀錄，也要有帶領至少七位工程師的經驗。所以第二位候選人明顯比較符合。這不代表論文沒有價值，而是這個職缺最看重的是落地和帶隊的證據。</p>';});
+})();</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這篇不是論文，沒有實驗數字。下面這些數字是職缺頁寫的門檻和背景，它們能驗證的是台積電到底在找多資深、能帶多大團隊的人。薪資和錄取條件這類關鍵資訊，貼文和職缺頁都沒有公開，我不會用其他職缺的薪水來代替。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">5 年以上</td><td>開發 AI 或機器學習應用的專業經驗</td><td>職缺頁必要資格；還要包含上線部署和長期維運的實質責任</td></tr>
+<tr><td class="num">至少 7 人</td><td>曾經帶領的工程師團隊規模</td><td>職缺頁寫通常是 7 到 10 人或更多，而且要跨多個 AI 專案</td></tr>
+<tr><td class="num">碩士學位</td><td>學歷門檻</td><td>職缺頁列出 AI、資訊、工業工程、電腦工程、電機或相關領域</td></tr>
+<tr><td class="num">沒有公開</td><td>薪資範圍</td><td>貼文和我查到的職缺頁都沒有寫；其他台積電職缺的薪資不能拿來猜這個職缺</td></tr></table>
+<p>職缺頁還提到亞利桑那廠的背景：第一座廠使用 N4 製程，第二座廠預計使用 N3 和 N2 製程並在 2028 年運作，第三座廠則是更先進的製程。這些是職缺頁的背景說明，能幫助你理解工作環境，但不代表你加入後一定會負責哪一座廠，這一點職缺頁沒有寫清楚。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>加分條件有哪些，哪些不是必要條件</summary><p>職缺頁把半導體製造或工業自動化經驗、LLM 微調與大型模型服務、RAG、多代理系統、邊緣裝置部署等經驗列為加分條件，不是必要條件。它甚至把 Anthropic 的 Claude 架構認證和 Kaggle Master 或 Grandmaster 列為加分項目。我的判斷是，這表示他們希望候選人跟得上新的 AI 工具，但真正不能缺的還是帶隊、上線和維運的紀錄。</p></details>
+<details><summary>我查不到什麼，投遞前要確認什麼</summary><p>我能查到貼文全文和職缺頁內容，但查不到薪資、簽證協助、搬遷補助和實際面試流程。職缺頁只寫了工作地點在鳳凰城、必須現場工作，以及錄用前會做身分、工作資格、學歷和背景查核。這些缺口在投遞或私訊 Mark Peng 之前，值得直接問清楚，不要自己假設。</p></details></section>
+<footer>來源：Mark Peng 的 LinkedIn 貼文（2026-09-14）<a href="https://www.linkedin.com/posts/markpeng_hiring-an-ai-engineering-tech-lead-tsmc-share-7505182951660474368-2FKs/">原文連結</a>，以及貼文指向的職缺頁 <a href="https://www.linkedin.com/jobs/view/ai-engineering-tech-lead-%E2%80%94-intelligent-manufacturing-at-tsmc-4500560302">AI Engineering Tech Lead — Intelligent Manufacturing</a>。本頁由 AI 整理自上述公開內容；薪資等未公開資訊已明寫缺口，投遞前請以職缺頁現況為準。</footer>
+
+</div></body></html>

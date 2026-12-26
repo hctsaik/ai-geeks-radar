@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek Harness：整個 agent 系統都做成外掛，但還在預覽期｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GITHUB · 2026 · DEEPSEEK 官方開源專案（開發者預覽）</div>
+<h1>DeepSeek Harness：整個 agent 系統都做成外掛，<br>但還在預覽期、介面會改</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想研究或改造一套 agent 系統的骨架，這個專案值得花時間看，因為它把「一切都是外掛」當成架構原則，模型、工具、介面和權限這類部件都用同一種方式組裝。但如果你要的是今天就能穩定上線的工具，先不要押在它身上：README 明說它還在開發者預覽、快速迭代，而且會有破壞相容性的變更。另外要先講清楚，README 沒有給任何效能或成功率數字，所以這頁不會宣稱它比別家 agent 更強。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一個修 bug 任務：固定骨架對上全外掛組裝"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個修 bug 任務，兩種骨架</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是專案原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="172" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 一般做法：骨架寫死在程式裡</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">你請 agent 修一個 repo 裡的 bug</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">讀檔、跑指令、問你要不要核准</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">這些流程都寫死在主程式裡面</text><text x="195" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 想換一個部件，常常要改核心</text><rect x="10" y="268" width="370" height="196" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② DeepSeek Harness：一切都是外掛</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">同一個修 bug 任務，部件改用外掛組裝</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">模型、工具、介面、權限策略</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">都以同一種外掛方式接進系統</text><text x="195" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 換部件不用動核心，這是架構宣稱</text><text x="195" y="440" text-anchor="middle" font-size="14" fill="#5b6b7a">（部件清單是示意，README 沒有逐項列）</text><rect x="10" y="484" width="370" height="92" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="514" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 但它還在開發者預覽</text><text x="195" y="542" text-anchor="middle" font-size="15" fill="#24313d">README 明說會有破壞相容性的變更</text><rect x="10" y="596" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「架構這樣設計」，</text><text x="195" y="654" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「它修 bug 比別人厲害」。</text></svg><figcaption>核心圖是教學示意，用同一個修 bug 任務對照兩種骨架：流程寫死在主程式裡，或者把部件都做成外掛來組裝。圖裡的部件清單是示意，README 只宣稱「一切都是外掛」的架構，沒有逐項列出哪些部件已經是外掛，也沒有給效能數字。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">agent 系統不要有一顆寫死的心臟；把每個部件都做成外掛，系統就是這些外掛組裝起來的結果。</p>
+<p>先把名詞講清楚。harness 是包在模型外面的那一層系統，它負責給模型工具、管上下文、決定什麼操作要先問你核准，也提供你實際操作的那個介面。同一個模型換一套 harness，能做的事和做事的可靠程度可以差很多。DeepSeek Harness，簡稱 dsh，是 DeepSeek 官方開源的一套 agent harness，README 對它的定位只有一句話：它建立在「一切都是外掛」的架構上，底層用的是 Cordis 這個框架。</p>
+<p>回到修 bug 這個例子。官方文件說，啟動之後你在 Web 介面裡選一個工作區、設定好模型，就可以請 agent 讀寫工作區裡的檔案、執行指令、把工作分派出去並維護計畫；如果某個操作依權限策略需要核准，介面會先問你。這些能力在一般產品裡通常是寫死的功能，而這個專案的架構宣稱是，它們可以全部用外掛的方式組裝出來，你要換掉或加上一個部件，不需要去改系統的核心。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：agent 系統變化太快，模型、工具和介面幾乎每個月都在換，所以骨架本身不應該寫死。與其做一個功能齊全但改不動的成品，不如先把組裝方式定好，讓每個部件都能被換掉、被別人寫的外掛取代。專案還特別請外掛作者在自己的 repo 加上專屬標籤方便被找到，這表示作者期待的是一個外掛生態系，而不只是一個單一產品。</p>
+<p>如果作者相信的是對的，你得到的好處會出現在改造和擴充的時候。還是修 bug 的例子：你想讓 agent 改用你公司內部的模型、換一套更嚴格的核准規則、或者加一個專門跑你們測試流程的工具，在全外掛的架構裡，這些應該都是換一個外掛或加一個外掛，而不是去改主程式再自己維護一個分叉版本。</p>
+<p>如果作者相信錯了，代價也會出現在同一個地方。部件全部外掛化之後，系統的行為就取決於外掛之間怎麼互相配合，出了問題比較難判斷是誰的責任；而且架構還在快速變動時，你今天寫的外掛，明天可能就因為介面改版而不能用。README 把這件事講得很直白：它還在開發者預覽、迭代很快，而且會有破壞相容性的變更，執行之前還請你先看安全須知。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 做到什麼／證據 <span class="tag paper">README 宣稱</span></h3><p class="big">30 萬<small> GitHub stars（查閱當下）</small></p><p>先講證據的邊界：README 沒有給任何任務成功率或效能對照數字，所以「它有多強」這件事，目前沒有公開數字可以判斷。能確認的是它已經是一個可以跑起來的完整系統，一行指令就能啟動 Web 介面，官方文件也寫了設定模型、選工作區和執行任務的流程。stars 很多只代表關注度很高，不代表它修 bug 比別家厲害。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>最大的代價是穩定性還沒到。專案還在開發者預覽，README 明說會有破壞相容性的變更，你今天整合的東西之後可能要跟著改。執行上需要先裝 Node.js，模型要另外設定，官方文件是以輸入 DeepSeek 的 API 金鑰為例；讓 agent 讀寫檔案和執行指令本來就有風險，所以官方請你執行前先看安全須知。授權是 MIT，這一點對商用和改造都很友善。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做自己的 agent 系統，想看一套「一切都是外掛」的骨架實際上怎麼組裝。</li><li>你想替它寫外掛，或想把它的某個部件換成你自己的版本。</li><li>你能接受介面還會改，願意跟著預覽版一起迭代。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是穩定上線的工具，不能接受升級就壞掉的風險。</li><li>你需要先看到效能證據再做決定，因為 README 目前沒有給這類數字。</li><li>你不想自己處理模型設定和執行指令的安全邊界。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想研究或改造 agent 骨架、能接受預覽期的變動，這個專案值得看；要穩定上線或要先看效能證據，先等它脫離預覽再說。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你用它修 bug 修得很順手，於是把自己的核准規則寫成外掛接上去，又把整個流程放進公司正式環境。幾週後專案發布新版，你猜最可能發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">外掛保證繼續能用，因為架構定案了</button><button type="button" class="choice" aria-pressed="false" data-i="1">外掛可能因為介面改版而不能用，要跟著修改</button><button type="button" class="choice" aria-pressed="false" data-i="2">新版會自動幫你把外掛改好</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據是 README 自己寫的預覽警告；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>README 用全大寫提醒：這個專案還在開發者預覽、迭代很快，而且會有破壞相容性的變更。換句話說，作者已經先告訴你介面還會改，你寫的外掛要預期跟著改。這不是缺點被藏起來，而是作者明講的現況；適不適合你，取決於你能不能接受這種變動速度。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這一篇沒有論文表格，數字主要來自 GitHub 頁面本身。這些數字能驗證的是關注度和專案規模，驗證不了它做事的品質，這個區別要先講清楚。下面是查閱當下 GitHub 頁面顯示的數字，之後還會變動。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">300,485</td><td>GitHub stars，代表關注這個專案的人很多</td><td>GitHub 頁面，2026-12-26 查閱；stars 不是效能證據</td></tr>
+<tr><td class="num">37,888</td><td>forks，也就是有人把專案複製回去研究或改造的次數</td><td>同上；fork 不等於有人在正式環境使用</td></tr>
+<tr><td class="num">53</td><td>已發布的版本數量</td><td>同上；版本多也呼應 README 說的快速迭代</td></tr>
+<tr><td class="num">無</td><td>任務成功率、速度這類效能對照數字</td><td>README 沒有給；repo 裡有 benchmarks 資料夾，但這頁沒有查核裡面的內容</td></tr></table>
+<p>所以這組數字真正告訴你的只有兩件事：這個專案受到非常高的關注，而且它還在快速變動。至於它修 bug 的成功率、跟其他 agent 工具比起來如何，README 沒有提供對照，這頁就不替它下結論。想判斷它做事的品質，目前只能自己拿一個真實任務去試。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>怎麼跑起來，需要準備什麼</summary><p>README 給的最快方式是先裝 Node.js，再用一行指令啟動，Web 介面預設開在本機的 3080 埠。也可以從原始碼建置，流程是複製 repo、安裝相依套件、建置，再啟動。啟動後還要在設定裡輸入模型的 API 金鑰，官方文件以 DeepSeek 的金鑰為例，也提到可以設定其他提供方和自訂的 OpenAI 相容端點。執行前官方請你先看安全須知，因為這個系統會讀寫你的檔案、執行指令。</p></details>
+<details><summary>版本、授權和這頁沒查核的事</summary><p>專案在 2026 年 8 月建立，引用格式裡的年份也是 2026 年，授權是 MIT，第三方相依套件的授權另外列在 repo 的說明檔裡。這頁只查核了 README 和官方文件首頁，沒有實際安裝執行，也沒有查核 repo 裡 benchmarks 資料夾的內容，更沒有驗證外掛介面實際上有多完整。所以「一切都是外掛」在這頁是 README 的架構宣稱，不是這頁實測後的結論。</p></details></section>
+<footer>來源：GitHub <a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness</a> 的 README 與官方文件（2026-12-26 查閱）。本頁由 AI 整理自 README；效能數字 README 沒有提供，導入前請以原文和自己的任務實測為準。</footer>
+</div></body></html>

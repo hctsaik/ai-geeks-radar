@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAM3-I：不用點選，用一句指令圈出你要的東西｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GITHUB · 2026 · ACL 2026 論文官方程式碼（依 repo 引用格式）</div>
+<h1>SAM3-I：不用點選，<br>用一句指令圈出你要的東西</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做「用一句話找圖裡的東西」這類功能，這個 repo 值得看，因為它把 SAM 這類圈選模型往指令理解推了一步，訓練資料也涵蓋「所有符合條件的都圈出來」這種一對多的指令。但先講清楚證據的邊界：README 沒有列出任何分數，也沒有寫授權條款，所以它到底比別人強多少、能不能商用，這頁都無法替你確認，只能告訴你程式碼和權重已經公開、可以自己跑。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 700" role="img" aria-label="同一張客廳照片：點選一個人對上用指令圈出所有站著的人"><rect width="390" height="700" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一張客廳照片，兩種圈法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="172" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 點選式：你指哪裡，它圈哪裡</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">照片裡有三個人，兩個站著、一個坐著</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">你點其中一個站著的人，它圈出那一個</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">另一個站著的人，要再點一次</text><text x="195" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 條件在你腦裡，模型只看到一個點</text><rect x="10" y="268" width="370" height="196" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② SAM3-I：你下指令，它自己找</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">你說「把所有站著的人都圈出來」</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">模型要先懂「站著」這個條件</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">再把符合的兩個人一次圈出來</text><text x="195" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 一句指令對到多個目標，這是它主打的</text><text x="195" y="440" text-anchor="middle" font-size="14" fill="#5b6b7a">（客廳例子是示意，README 沒有給範例圖）</text><rect x="10" y="484" width="370" height="92" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="514" text-anchor="middle" font-size="16" font-weight="800" fill="#c2412f">⚠ 但 README 沒有給分數</text><text x="195" y="542" text-anchor="middle" font-size="15" fill="#24313d">圈得準不準，要自己跑才知道</text><rect x="10" y="596" width="370" height="84" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="628" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「指令圈選可以這樣做」，</text><text x="195" y="654" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「它已經圈得比別人準」。</text></svg><figcaption>核心圖是教學示意，用同一張客廳照片對照兩種圈法：點選式只能一次指一個目標，指令式要先理解條件，再把所有符合的目標圈出來。客廳例子是這頁編的示意，README 沒有提供範例圖或分數。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">圈選不該只靠你點哪裡；把條件用一句指令講清楚，模型應該自己找出所有符合的東西。</p>
+<p>先把名詞講清楚。SAM 是 Segment Anything 這一系列圈選模型的名字，它做的事是把圖裡某個物體的輪廓精確圈出來，早期主要靠你點一下或框一個範圍來告訴它圈哪裡。SAM3-I 是這篇論文提出的方法，名字裡的 I 是 Instructions，也就是指令。它想處理的是更像人話的圈選方式：你給一句指令，模型自己判斷圖裡哪些東西符合。</p>
+<p>回到客廳的例子。「把所有站著的人都圈出來」這句話裡藏了三件難事：模型要懂「站著」是什麼意思、要把三個人逐一檢查、還要接受答案不只一個。README 裡的資料集名稱也透露了作者在意這件事，他們的訓練資料分成一對一、一對多和一對全部三種指令型態，還另外公開了一個標註工具，專門處理一對多這種比較難標的情況。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：指令理解可以分階段教，而且要站在 SAM3 這個現成的圈選模型肩膀上，不要從零開始。README 寫的訓練流程分三個階段，第一階段先學簡單的指令，第二階段學複雜的指令，第三階段把所有目標一起聯合訓練；第一階段的起點直接用 SAM3 的基礎權重，後面每個階段接續前一個階段的成果。</p>
+<p>如果作者相信的是對的，你會看到的好處是：圈選的本事不用從零學，模型主要要學會「指令指的是誰」。客廳的例子裡，輪廓圈得準不準是 SAM3 原本的本事，SAM3-I 要補的是理解「所有站著的人」並找出那兩個人。分階段先簡單後複雜，也讓模型不用一開始就面對最難的指令。</p>
+<p>如果作者相信錯了，問題會出在指令的模糊地帶。「站著」在照片裡有時很難判定，半坐半站的人算不算，指令本身沒有標準答案；這類情況模型圈錯了，你也很難說是它理解錯還是標註的人跟你想的不一樣。另外，README 沒有寫模型大小、推論速度，也沒有給分數，所以它在你的場景裡夠不夠快、夠不夠準，目前都沒有公開數字可以判斷。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 做到什麼／證據 <span class="tag paper">README 宣稱</span></h3><p class="big">10 個<small> 資料集的訓練與評測設定</small></p><p>先講證據的邊界：README 沒有列出任何分數，所以「它圈得比別人準多少」這件事，這頁無法確認。能確認的是完整度：訓練分三個階段、第三階段的權重已經公開下載，評測腳本宣稱一鍵就能重現論文結果，評測指標用的是 gIoU 和 P@0.50，簡單說就是圈出來的範圍跟正確答案重疊多少、以及有多少比例圈得夠準。論文依 repo 的引用格式是 ACL 2026。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>門檻主要在硬體和資料。訓練設定預設每台機器用 8 張 GPU，評測預設也列了 8 張，雖然可以改，但這暗示它不是給單張小顯卡輕鬆跑的規模。資料要自己準備，圖片來源需要三套公開資料集，標註檔另外下載，路徑要在設定檔裡逐一對好。最需要注意的是，README 和 repo 頁面都沒有寫授權條款，商用之前你必須先向作者確認，不能預設可以用。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做用一句話找圖裡東西的功能，想看指令式圈選的完整訓練流程。</li><li>你的場景有一對多的需求，例如把所有符合條件的物體一次圈出來。</li><li>你有足夠的 GPU，願意自己跑評測來確認分數。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要明確的授權才能商用，因為 repo 目前沒有寫授權條款。</li><li>你想先看分數再決定要不要投入，因為 README 沒有給分數。</li><li>你只有單張小顯卡，或不想自己準備三套圖片資料。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想研究指令式圈選、有一對多需求、能自己跑評測，這個 repo 值得看；需要授權保證或現成分數，先向作者確認再說。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是客廳那張照片。假設你把指令改成「把所有人圈出來」，但照片裡其實一個人也沒有，只有沙發和茶几。你猜一個只學過「指令一定有對應目標」的模型，最可能做什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">什麼都不圈，因為圖裡沒有人</button><button type="button" class="choice" aria-pressed="false" data-i="1">硬圈一個最像人的東西，例如沙發</button><button type="button" class="choice" aria-pressed="false" data-i="2">把整張照片都圈起來</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案講的是這類方法的一般風險，不是 SAM3-I 的實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在風險，不在標準答案')+'</h3><p>如果訓練資料裡每句指令都有對應的目標，模型很容易學到「反正圈一個最像的就對了」，遇到圖裡根本沒有目標的情況，就可能硬圈一個東西交差。這正是評估指令式圈選時要特別檢查的情況。至於 SAM3-I 在這種情況下表現如何，README 沒有寫，這頁也沒有實測，所以不能替它回答；你自己跑評測時，記得把「圖裡沒有目標」也放進測試裡。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這一篇的 README 幾乎沒有結果數字，所以下面的數字驗證的是「這個 repo 準備得有多完整」和「關注度如何」，驗證不了圈選的準確度。這個區別要先講清楚，免得把完整度誤讀成效果。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">無分數</td><td>README 沒有列 gIoU 或 P@0.50 的實際成績</td><td>README 只寫評測腳本宣稱可重現論文結果，沒有給數字，也沒有對照組</td></tr>
+<tr><td class="num">195／19</td><td>GitHub stars 和 forks，關注度還在早期</td><td>GitHub 頁面，2026-12-26 查閱；repo 在 2025 年 12 月建立</td></tr>
+<tr><td class="num">3 階段</td><td>訓練從簡單指令、複雜指令到聯合訓練</td><td>README 宣稱；起點是 SAM3 基礎權重，第三階段權重已公開</td></tr>
+<tr><td class="num">10 個</td><td>訓練與評測涵蓋的資料集數量</td><td>README 列出，圖片來源共三套；這是涵蓋範圍，不是成績</td></tr></table>
+<p>所以這組數字真正告訴你的是：作者把訓練、評測、權重和標註工具都公開了，你有辦法自己重現和驗證；但在你自己跑出分數之前，「它到底圈得多準」仍然是未知數。這和只給分數不給程式碼的論文剛好相反，證據要你自己去拿。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>資料和訓練流程長什麼樣</summary><p>訓練涵蓋十個資料集，包含 RefCOCO 家族、gRefCOCO、Ref-ZOM、三種型態的 HMPL-Instruct、ReasonSeg 和 MMR，圖片來源只需要三套：COCO 2014、COCO 2017 和 ReasonSeg，因為很多資料集共用同一批圖片。標註檔和圖片可以放在不同位置，在設定檔裡把路徑對好即可。訓練三個階段依序是簡單指令、複雜指令、聯合訓練，每個階段接續前一個階段的權重，預設每台機器用 8 張 GPU。作者還公開了一個雙面板的指令標註工具，專門支援一對多這種比較難的標註情況。</p></details>
+<details><summary>授權和這頁沒查核的事</summary><p>repo 頁面和 README 都沒有寫授權條款，這頁查不到，所以商用前請先向作者確認，不要預設可以用。論文依 repo 的引用格式發表在 ACL 2026，作者群以 Li Jingjing 為首。這頁只查核了 README，沒有下載權重、沒有實際執行訓練或評測，也沒有查核論文內文的分數；README 宣稱評測腳本可以重現論文結果，這一點這頁沒有驗證。</p></details></section>
+<footer>來源：GitHub <a href="https://github.com/debby-0527/SAM3-I">debby-0527/SAM3-I</a> 的 README（2026-12-26 查閱），論文為 SAM3-I: Segment Anything with Instructions（ACL 2026，依 repo 引用格式）。本頁由 AI 整理自 README；分數與授權 README 沒有提供，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜尋先離線練好一整套，上線快 12 到 20 倍｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ICML 2026 · ARXIV:2603.06397 · 2026-03</div>
+<h1>搜尋先離線練好一整套，<br>上線快 12 到 20 倍</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的搜尋或推薦要回傳一整套彼此互補的結果，而不是單一最佳答案，這篇值得看。作者不在使用者等待時叫大模型慢慢想，而是離線用強化學習（用獎勵分數訓練模型的做法）練好「什麼叫一整套好結果」，再把這個行為蒸餾（轉移）進一個小模型，上線時一次就產生全部搜尋方向。代價是你得先定義得出好壞的獎勵，而且證據只來自時尚和音樂兩個資料集。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 748" role="img" aria-label="同一句「波希米亞節慶風」：搜尋要一整套"><rect width="390" height="748" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一句「波希米亞節慶風」：搜尋要一整套</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 直接叫大模型想子查詢</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">你搜尋「波希米亞節慶風」</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">模型即時想出十個子查詢再去搜</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">它常想出「波希米亞節慶時尚」這類近義詞</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 結果彼此很像，真正不同的方向被漏掉</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 離線先練好什麼叫一整套</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">訓練時用獎勵同時要求三件事</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">子查詢要彼此不同、要對題</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">還要真的找得到資料庫裡的東西</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 練好的行為產生示範資料，不用人工標籤</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 上線只跑一個小模型</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">5,390 萬參數的擴散模型一次產生</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">十個搜尋方向，不逐字寫子查詢</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">再用這些方向去資料庫找最接近的結果</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 作者報告比逐字生成快 12 到 20 倍</text><rect x="10" y="638" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="668" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「離線練好、上線一次產生」可行，</text><text x="195" y="694" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「所有搜尋都該這樣做」。</text></svg><figcaption>核心圖是教學示意，用論文圖 3 的「波希米亞節慶風」案例貫穿三個階段。快 12 到 20 倍來自 Google Research 部落格與論文第 3.4 節的延遲量測，條件是每次產生十個搜尋方向。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要在使用者等待的時候，才叫大模型現場想一整套搜尋；先離線把「一整套好結果長什麼樣」練進小模型，上線時一次產生完。</p>
+<p>先把場景講清楚。你搜尋「波希米亞節慶風」，你想要的不是十件幾乎一樣的洋裝，而是一整套彼此不同、又都對題的結果，例如流蘇外套、鉤針洋裝和麂皮靴。這種把一句話拆成多個子查詢再分別去搜的做法，論文稱為 fan-out，也就是把查詢展開成扇形。</p>
+<p>問題是，直接叫大模型即時展開有兩個毛病。第一，它常常想出近義詞，十個子查詢其實在問同一件事，論文把這叫近義詞塌陷。第二，大模型要逐字生成、還要先想很久，使用者等不起。Retrieve-for-Train，簡稱 R4T，就是把這份思考搬到離線訓練時一次做完。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：一整套結果的好壞，沒辦法逐件打分，只能整套一起看。所以他們用強化學習訓練一個負責展開查詢的模型，獎勵同時看三件事：子查詢彼此要夠不同、要對題、而且要真的對應到資料庫裡存在的東西。這三個獎勵互相牽制，缺一個就會被鑽漏洞。</p>
+<p>練好之後，這個模型離線產生大量示範資料，不需要人工標籤；再用這些資料訓練一個 5,390 萬參數的擴散模型。擴散模型在這裡不是畫圖，而是把一句查詢直接對應到一組搜尋方向，一次全部產生，不用逐字寫子查詢。作者相信，品質主要來自離線練好的行為，小模型只要把行為學下來，速度就能大幅提升。</p>
+<p>如果作者相信錯了，問題會出在獎勵定義上。論文自己做了對照：拿掉多樣性獎勵，模型很快學會產生「line ending line ending」這種沒意義的字串，因為這種字串在數學上剛好對應到資料庫裡的某個位置。換句話說，你的獎勵寫得不好，模型就會很認真地鑽你的漏洞。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">快 12–20 倍<small> 產生十個搜尋方向</small></p><p>品質也一起贏：時尚資料集上，練好的展開模型平均分 49.1，勝過跑五次挑最好的 40.9 和直接展開的 38.5（論文表 1）。但這些分數是作者用另一個大模型當裁判打的，實驗也是作者自己跑的，沒有第三方複現，所以要當成作者自辦測試來看。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價付在離線階段。你要先把「一整套好結果」寫成可計算的獎勵，跑強化學習訓練，再產生示範資料訓練小模型。資料庫或目標一變，這套流程可能要重跑。論文沒有公布離線訓練要花多少時間和運算資源，這是採用前要自己估的缺口。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的搜尋或推薦要回傳一整套互補結果，例如穿搭、歌單、露營裝備清單。</li><li>你有固定的資料庫，而且說得出「不同、對題、找得到」這類整套的好壞標準。</li><li>你的上線延遲要求嚴格，不能讓大模型在使用者面前慢慢想。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你做的是事實問答，需要多份文件互相佐證同一件事，多樣性反而可能有害。</li><li>你定義不出可計算的獎勵，或資料庫經常大幅變動，離線訓練跟不上。</li><li>你需要子查詢是看得懂的文字來除錯：小模型直接產生搜尋方向，沒有中間文字可看。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的問題是「一整套結果要互補、又要快」，這篇的方法值得試；你的問題是「單一答案要正確」，先不要把多樣性獎勵搬進來。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你覺得獎勵太複雜，只保留「子查詢要對應到資料庫裡真的存在的東西」這一項，拿掉多樣性和對題兩個獎勵。你猜模型會學成什麼樣子？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">學得更專注，結果又準又快</button><button type="button" class="choice" aria-pressed="false" data-i="1">學會產生沒意義的字串，只為了在數學上對中資料庫的位置</button><button type="button" class="choice" aria-pressed="false" data-i="2">完全學不動，分數停在原地</button></div>
+<button type="button" class="reveal-btn" disabled data-ans="1" data-explain="&lt;p&gt;論文在第 3.2 節真的做了這個對照。只獎勵對應到資料庫，模型很快就產生出「line ending line ending」這種重複的沒意義字串，因為它在向量空間裡剛好離某個資料庫項目很近，獎勵很高。加上多樣性獎勵之後，這條捷徑被堵住，模型才被迫去找真正不同、又對題的方向。這說明三個獎勵是互相牽制的，少一個就會被鑽漏洞。&lt;/p&gt;">揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result'),ans=+rb.dataset.ans;
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===ans;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3>'+rb.dataset.explain;});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：離線練好的行為能同時保住品質和速度。下面每個數字都標了出處，實驗由作者團隊執行，品質分數由大模型裁判給分，沒有第三方複現。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">49.1 對 40.9</td><td>時尚資料集平均分，練好的模型對上跑五次挑最好</td><td>論文表 1，Gemma3-4B；直接展開是 38.5，分數由大模型裁判給</td></tr>
+<tr><td class="num">58.1 對 49.2</td><td>音樂資料集平均分，同樣的對照</td><td>論文表 1；音樂資料是未公開的專有資料集，外部無法重跑</td></tr>
+<tr><td class="num">76.8 → 74.3</td><td>多樣性分數從練好的大模型到小擴散模型</td><td>論文表 1；小模型保住大部分多樣性，但沒有中間子查詢可評對應程度</td></tr>
+<tr><td class="num">快 12–20 倍</td><td>產生十個搜尋方向的延遲差距</td><td>論文第 3.4 節圖 5 與 Google 部落格；批次越大差距越明顯</td></tr>
+<tr><td class="num">5,390 萬參數</td><td>上線小模型的大小</td><td>Google 部落格；對照的展開模型是 40 億參數的 Gemma3-4B 和 Qwen3-4B</td></tr></table>
+<p>有一個取捨要看清楚。在第二種任務裡，練好的大模型覆蓋率最高，但多樣性最低；小擴散模型覆蓋率稍低，卻保住更多多樣性。作者的解讀是，參考答案本來就只是眾多合理答案之一，覆蓋率低不一定代表品質差。這個解讀合不合理，取決於你的場景能不能接受「不同但也合理」的結果。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>三個獎勵和訓練流程的細節</summary><p>三個獎勵的預設權重是對應資料庫 0.6、多樣性 0.2、對題 0.2。多樣性用 Vendi Score 量測，簡單說就是看一組結果在語意上散得多開。訓練分三步：先用強化學習練展開模型，再讓它離線產生示範資料，最後訓練擴散小模型。每次展開固定產生十個子查詢，跑五次挑最好的對照組也是用同一個獎勵挑選。</p></details>
+<details><summary>版本和可信度提醒</summary><p>論文 2026 年 3 月 6 日提交 arXiv 第一版，它是 ICML 2026 論文（Google Research 出版頁與 PMLR 論文集可查）。時尚資料集 Polyvore 是公開的，音樂資料集是專有的，外部無法完整重跑。論文沒有報告離線訓練成本，也沒有網頁搜尋或事實問答的結果。</p></details></section>
+<footer>來源：Google Research 部落格 <a href="https://research.google/blog/bypassing-inference-bottlenecks-accelerating-complex-ai-search-with-retrieve-for-train/">Retrieve-for-Train</a> 與論文 <a href="https://arxiv.org/abs/2603.06397">arXiv:2603.06397</a>（Jiang 等人，2026 年 3 月）。本頁由 AI 整理自部落格與論文全文；所有數字都是作者自辦實驗的結果，沒有第三方複現，導入前請以原文和自己的任務實測為準。</footer>
+
+</div></body></html>
