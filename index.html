@@ -86,7 +86,7 @@ function render(){
     <div class="links">${orig}${brief}${slides}</div></div>`;
   }).join("")||"<p>沒有符合的列。</p>";
 }
-fetch("data.json").then(r=>r.json()).then(d=>{
+fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
   items=d;
   const done=items.filter(i=>i.briefing).length, sl=items.filter(i=>i.slides).length;
   document.getElementById("progress").textContent=`共 ${items.length} 列・好讀版完成 ${done}・投影片完成 ${sl}・待補 ${items.length-done}`;
