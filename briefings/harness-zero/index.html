@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>專用外掛拿掉，模型反而更強：Harness-Zero 把好習慣練進權重｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV:2609.24974 · 2026 · 預印本（未確認會議錄取）</div>
+<h1>專用外掛拿掉，模型反而更強：<br>Harness-Zero 把好習慣練進權重</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在維護好幾套領域專用的 agent harness，這篇值得認真看。作者報告，把專用 harness 的行為蒸餾進一個 9B 模型之後，外掛和教練都拿掉，成功率還比外掛掛著時更高，每題用的 token 也少很多。但它搬得動的主要是做事流程，化學那種需要深厚知識和即時驗證工具的領域，蒸餾後還是輸給外掛還在的版本。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="同一個試算表任務：外掛拿掉後還會不會"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個試算表任務：外掛拿掉後還會不會</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本：好習慣住在外掛裡</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">你讓一個 9B 模型修改一份試算表</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">專用 harness 提醒它先檢查、再改、再驗證</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">還附上工具、技能說明和記憶</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 表現變好，但好習慣沒有進到模型裡</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 訓練時：教練在旁邊逐步改</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">學生每提出一步，教練先看過再執行</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">教練讀過專用 harness，改法寫成學生</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">在最簡單環境裡也做得到的動作</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 教的是學生自己走過的路，不是別人的路</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 上線時：教練和外掛都拿掉</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">學生只剩最簡單的環境和一個 Bash 工具</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">先檢查、 精準修改、存檔後驗證</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">這些習慣已經寫進模型權重裡</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 三個領域平均成功率 23.3% → 44.3%</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「流程習慣可以內化進權重」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「所有領域知識都搬得進去」。</text></svg><figcaption>核心圖是教學示意，用試算表任務貫穿三個階段：好習慣先住在專用 harness 裡，訓練時由教練逐步改對學生的動作，上線時只剩模型自己。圖中的成功率來自論文表 2 的三領域平均。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要把每個領域的好習慣永遠留在外掛裡；訓練時讓教練逐步把學生的動作改對，再把這些過程練進模型，上線時外掛和教練都可以拿掉。</p>
+<p>先把名詞講清楚。harness 是包在模型外面的那一層系統，它負責給工具、管上下文、放技能說明和記憶，也決定模型怎麼和環境互動。同一個模型換一套 harness，表現可以差很多，所以很多人會為每個領域調一套專用 harness。問題是，這套好習慣只住在外掛裡：上線時要嘛大家共用一套不夠專用的，要嘛維護很多套，再想辦法把每個請求送到對的那一套。</p>
+<p>Harness-Zero 想做的是「harness 蒸餾」。蒸餾在這裡的意思是，把專用 harness 帶出來的行為，轉成訓練資料，再用微調寫進模型權重。難點是專用 harness 和上線時那套最簡單的 harness，能用的工具和看得到的資訊都不一樣，所以在專用 harness 裡跑出來的過程，不能直接拿來教學生，因為學生上線時根本沒有那些工具可用。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：真正值得學的不是強模型或專用工具跑出來的漂亮軌跡，而是學生在自己上線環境裡、在自己會犯錯的狀態下，被逐步改對的過程。所以他們的做法是請一個夠強的「教練 agent」在訓練時站在旁邊。教練先讀過專用 harness 整理成的參考資料，學生每提出一步，教練先檢查；沒問題就放行，有問題就做最小但完整的修正，而且修正後的動作必須是學生在最簡單環境裡真的執行得出來的動作。教練看不到隱藏答案，它和學生的私下討論也不會進到訓練資料裡。</p>
+<p>如果作者相信的是對的，那麼直接拿強模型的軌跡來微調，效果應該遠不如這種逐步改對的資料，論文的對照實驗正是這樣。在化學逆合成任務上，直接用強模型軌跡訓練，學生成功率停在原本的 12.0%；讓教練只看答案、不看專用 harness，學生也只到 15.0%；而讀過專用 harness 的教練逐步改，學生可以到 30.0%。這說明有效的不是答案本身，而是可以重複使用的做事流程。</p>
+<p>如果作者相信錯了，或者你的任務靠的不是流程而是深厚的領域知識，這個方法就會打折。化學任務就是例子：專用 harness 還提供了反應先驗、候選生成邏輯和可以實際執行的分子驗證工具，這些東西很難只靠幾百條訓練過程搬進權重，所以蒸餾後的模型在那個領域還是輸給外掛還在的版本。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">23.3% → 44.3%<small> 三領域平均成功率</small></p><p>這是 Qwen3.5-9B 在試算表、AppWorld 工具使用和化學逆合成三個領域的平均，而且是把專用 harness、教練都拿掉之後的成績，甚至高於專用 harness 還掛著時的 41.7%。每題用掉的 token 也比掛著專用 harness 時少 27% 到 86%。這些是作者自己跑的實驗，不是第三方複現。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>代價付在訓練端。你需要一套已經調好的專用 harness、一個夠強的教練模型，還要讓教練檢查學生的每一步，收集資料的成本明顯變高，論文說化學任務收集時的平均延遲變成 2.4 倍。之後還要微調模型，所以你必須能改模型權重，只呼叫別人的 API 是做不到的。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你有一套自己調好的 agent harness，裡面大多是先檢查、再修改、最後驗證這類流程習慣。</li><li>你維護很多套領域 harness，路由和上下文成本已經變成負擔，想收斂成一個模型。</li><li>你能微調自己的模型，也付得起訓練時逐步請教練檢查的成本。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的 harness 主要價值是即時查資料、執行驗證或管理上下文，這些功能沒辦法只靠改學生的回覆就取代。</li><li>你沒有夠強的教練模型：論文說教練太弱時，檢查反而會幫倒忙。</li><li>你的任務需要深厚的領域知識，而不是可重複的做事流程。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的 harness 裡裝的主要是流程習慣、而且你能微調模型，這篇值得試；你的 harness 靠的是即時工具和領域知識，先把外掛留著，不要急著拆。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你不請教練逐步改，而是直接拿強模型在專用 harness 裡跑成功的完整過程，來微調同一個 9B 學生。上線時學生只剩最簡單的環境，你猜結果會如何？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">學生學得很好，因為那些過程本來就成功</button><button type="button" class="choice" aria-pressed="false" data-i="1">學生幾乎沒進步，甚至可能變差，因為它會想用上線時不存在的工具</button><button type="button" class="choice" aria-pressed="false" data-i="2">學生會變慢，但成功率一樣高</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文在化學任務上真的做了這個對照。強模型掛著專用 harness 時，收集資料的成功率有 62.0%，看起來是很好的教材；但拿這些過程微調出來的學生，成功率從原本的 12.0% 掉到 3.0%。原因是學生學會了去呼叫專用 harness 才有的工具，上線時那些工具不存在，它就一直試、一直失敗，最後用完步數。這正是作者要先把指導翻譯成學生做得到的動作，再拿來訓練的原因。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：流程習慣可以從外掛搬進權重，而且搬完之後不需要再付外掛的成本。下面每個數字都來自論文的表格，實驗是作者自己設計和執行的，沒有第三方複現，這一點要先講清楚。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">44.3%</td><td>蒸餾後、只剩最簡單環境時的三領域平均成功率</td><td>論文表 2；原本 23.3%，專用 harness 還掛著時 41.7%，學生是 Qwen3.5-9B</td></tr>
+<tr><td class="num">35.8%</td><td>三個領域的資料混在一起訓練一個模型時的平均</td><td>論文表 2；不用路由，但低於分領域訓練的 44.3%，試算表反而更高</td></tr>
+<tr><td class="num">81.1% 對 78.1%</td><td>強模型用教練逐步改，對上把專用 harness 直接掛上去</td><td>論文表 1，六種模型與任務組合的平均；兩邊用同一套專用 harness</td></tr>
+<tr><td class="num">82.3%</td><td>原本只有掛專用 harness 才出現的行為，蒸餾後重現的比例</td><td>論文表 5，三個領域共 28 種行為模式的平均</td></tr>
+<tr><td class="num">少 27%–86%</td><td>上線時每題 token 用量比掛著專用 harness 時少多少</td><td>論文表 3；輸入和輸出的減少幅度依領域不同，這是範圍不是單一數字</td></tr></table>
+<p>分領域看會更清楚這個方法的邊界。試算表從 31.0% 進步到 44.0%，AppWorld 從 26.8% 進步到 58.9%，這兩個領域都超過專用 harness 還掛著時的成績，因為它們的好習慣主要是流程。化學逆合成從 12.0% 進步到 30.0%，進步很大，但還是低於掛著專用 harness 的 38.0%。所以平均數 44.3% 背後，其實是兩個領域贏過外掛、一個領域還沒追上。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>訓練資料是怎麼收集的，規模有多大</summary><p>作者先在訓練題上演化出每個領域的專用 harness，再把它改寫成教練專用的參考資料。收集時學生在最簡單的環境裡作答，教練逐步檢查和修正，完整的過程被留下來當訓練資料。過濾之後，試算表有 487 條、AppWorld 有 282 條、化學有 500 條，總共 1,269 條，然後用 LoRA 微調 Qwen3.5-9B 兩個 epoch。教練用的是 GPT-5.6 Sol，演化 harness 用的是 Kimi K3，這些都是作者論文裡寫的設定，換成弱一點的教練效果會如何，論文只說太弱會幫倒忙，沒有給出完整的對照表。</p></details>
+<details><summary>版本和可信度提醒</summary><p>這是 arXiv 預印本，2026 年 9 月 21 日提交、11 月 18 日更新到第二版，我查不到它被會議錄取的可靠來源，所以不宣稱。實驗全部由作者自己執行，學生只有 Qwen3.5-9B 一個模型，強模型的部分也只用了兩個。論文有公開 GitHub repo，但這頁沒有實際去跑它，數字都以論文表格為準。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2609.24974">arXiv:2609.24974</a>（Ye 等人，2026，第二版）。本頁由 AI 整理自論文全文；所有數字都是作者自辦實驗的結果，沒有第三方複現，導入前請以原文和自己的任務實測為準。</footer>
+</div></body></html>

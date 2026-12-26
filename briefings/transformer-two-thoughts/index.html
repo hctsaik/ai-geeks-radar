@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把兩段文字混在一起餵給模型：它竟然還同時記得兩邊｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">ARXIV:2609.29845 · 2026-09-24 · 預印本（未確認同儕審查或會議錄取）</div>
+<h1>把兩段文字混在一起餵給模型：<br>它竟然還同時記得兩邊</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這篇值得做推論系統和模型內部機制的人認真看，但還不能拿來當產品方案。作者發現，把兩段不相干文字的向量逐位置平均、只跑一次，模型猜下一個詞時，兩段各自原本會猜的詞，有三到四成還留在前十名。輕量微調可以把這個現象變得更明顯，可是模型單獨處理一段文字的品質會跟著下降，而且把兩段穩定拆開生成，作者自己也說還沒有完全解決。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="兩段文字混在一起，模型還分得出來嗎"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">兩段文字混在一起，模型還分得出來嗎</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 兩段文字，各自先算一次</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">甲段在講天氣，乙段在講食譜</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">分開跑，模型各自猜下一個詞</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">甲段猜「雨」，乙段猜「鹽」</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#c9d9ea">這是拿來對照的標準答案</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 把兩段的向量逐位置平均</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">每個位置把甲、乙的向量加起來除以二</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">只跑一次，得到一份混合的猜測</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">「雨」和「鹽」都還留在前段名次</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 未改模型：原本會猜的詞約三到四成進前十名</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 輕量微調後，再把兩段拆開</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">用模型自己的答案當老師，教它混合</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">難猜的實詞，名次大幅往前</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">再用小模型引導，分別生成兩段</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6fb2">⚠ 但單段生成的品質會變差</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「混合後還留著兩邊的訊號」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「一次跑完就等於跑兩次」。</text></svg><figcaption>核心圖是教學示意，用「天氣段落」和「食譜段落」這組例子，呈現作者的實驗方式。圖中的比例來自論文報告的彙整結果，條件寫在下方數字段。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">Transformer 表面上到處都是非線性運算，骨子裡卻保留了一種線性：兩段文字在輸入端平均，輸出端也大致等於兩邊答案的平均。</p>
+<p>先講清楚實驗在做什麼。模型讀文字時，會先把每個詞換成一串數字，這串數字叫做向量。作者拿兩段不相干的文字，把同一個位置的兩個向量加起來除以二，得到一串「混合文字」的向量，再把這串向量送進完全沒有改過的模型。接著他們看模型猜下一個詞的名單：甲段單獨跑時最想猜的「雨」，和乙段單獨跑時最想猜的「鹽」，在混合名單裡排第幾名。</p>
+<p>直覺上，這件事應該會失敗。注意力機制和中間的運算層都是非線性的，兩段文字互相干擾之後，合理的預期是兩邊的訊號都被洗掉，剩下一份沒有意義的猜測。作者把他們的發現叫做「疊加線性假設」：混合輸入的輸出，大致等於兩邊單獨輸出的平均。這裡要強調「大致」，作者從來沒有宣稱兩邊完全相等。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：這種線性不是訓練學出來的本事，而是 Transformer 架構天生帶著的性質，預訓練反而會慢慢把它磨掉。他們追蹤 Pythia 模型從剛開始訓練到訓練完成的各個檢查點，發現混合前後的一致程度在最早的檢查點最好，之後隨著訓練進行一路變差。如果這個性質是學來的，方向應該剛好相反，所以這個結果支持「架構天生、訓練磨損」的說法。</p>
+<p>還有一個很容易想到的反駁：有些詞本來就很常見，例如「的」和標點符號，就算把上下文弄亂，模型也猜得到，這會不會讓數字看起來比實際更好？作者把位置分成兩類來檢查。好猜的位置大約占六成五，混合後正確詞的中位名次是第 6 名；真正帶資訊、難猜的實詞位置大約占三成五，中位名次掉到第 284 名。所以未改模型的混合訊號，確實有一部分是靠好猜的詞撐起來的，這一點作者沒有藏。</p>
+<p>如果作者相信的是對的，那麼只要用一點微調把被磨掉的線性補回來，一次運算同時處理兩段文字就有可能，理論上吞吐量可以接近兩倍，每段文字占用的快取記憶體也可以減半。如果相信錯了，或者補回來的代價太高，這條路就停在有趣的現象，變不成能用的系統。下面數字段會看到，代價確實存在。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">30–40%<small> 正確詞進前十名</small></p><p>在沒有改過的現成模型上，兩段文字混合之後，各自原本會猜的下一個詞有大約三到四成還留在前十名，進前一百名的比例大約是六到六成五。微調之後差距更明顯：Pythia-2.8B 的混合輸出和理想平均之間的距離，從 1.86 降到 0.27。這些都是作者自己做的實驗，條件寫在數字段。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>微調用的資料量不到原預訓練資料的 0.025%，聽起來很少，但實際跑一次 Pythia-2.8B 仍花了大約 114 小時、用兩張 A100 顯示卡。更重要的是品質代價：微調後模型單獨處理一段文字的表現變差，Pythia-2.8B 在 LAMBADA 測驗（猜句尾被遮住的詞）上從 0.544 掉到 0.357。也就是說，你為了讓模型能同時想兩件事，犧牲了它專心想一件事的品質。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做推論系統，正在找減少運算次數或快取記憶體的新方向。</li><li>你研究模型內部機制，想理解模型內部的線性結構。</li><li>你可以接受先做研究驗證，不要求馬上上線。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你需要現在就能用的兩倍吞吐量：拆開生成的品質還沒追上分開跑。</li><li>你的場景是長上下文或多語言：作者明說這些還沒測過。</li><li>你不能接受單段品質下降：微調的代價正好打在這裡。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你想探索「一次運算做兩份工」的新方向，這篇值得讀；你想找現成可上線的加速方法，先跳過，等拆開生成的問題被解決再回來看。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>回到天氣和食譜的例子。難猜的實詞位置在混合後，原本正確詞的中位名次是第 284 名。作者做完輕量微調之後，你猜這個名次會變成多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">進步到第 5 名左右</button><button type="button" class="choice" aria-pressed="false" data-i="1">停在第 284 名附近，幾乎沒變</button><button type="button" class="choice" aria-pressed="false" data-i="2">變得更差，掉到一千名以外</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>作者在 Qwen2.5-3B 上報告，微調後難猜實詞位置的中位名次從第 284 名進步到第 5 名，完全猜中第一名的比例也從 4.2% 升到 22.8%。好猜的位置幾乎沒變，因為它們本來就猜得到。換句話說，微調補回來的正是被預訓練磨掉的那部分，而且主要補在真正帶資訊的詞上。不過同一個微調也讓模型單獨處理一段文字的品質下降，所以這不是免費的進步。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：混合之後兩邊的訊號還在，而且微調能把訊號補回來。下面每個數字都標了出處和條件，全部來自作者自己的實驗，沒有第三方複現。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">30–40%</td><td>未改模型混合後，原本會猜的下一個詞留在前十名的比例</td><td>論文彙整，涵蓋 Pythia、Qwen、Llama 等家族，詞表至少五萬個詞</td></tr>
+<tr><td class="num">1.86 → 0.27</td><td>微調前後，混合輸出和理想平均之間的距離</td><td>論文數據，Pythia-2.8B、上下文長度 32，距離愈小愈接近理想平均</td></tr>
+<tr><td class="num">第 284 → 5 名</td><td>難猜實詞位置，正確詞的中位名次</td><td>論文數據，Qwen2.5-3B；好猜位置本來就在第 6 名附近，幾乎沒變</td></tr>
+<tr><td class="num">0.544 → 0.357</td><td>微調前後，模型單獨處理一段文字的測驗成績</td><td>論文數據，Pythia-2.8B 的 LAMBADA 成績；Qwen2.5-3B 也從 0.602 掉到 0.460</td></tr></table>
+<p>最後一列是這頁最重要的但書。微調確實把混合訊號補得很明顯，但它同時讓模型專心處理一段文字時變笨。如果你的服務大部分時間都是一段一段處理，這個交換不划算；只有當你真的能把兩段文字穩定拆開、而且大部分流量都能成對處理時，帳才算得過來，而作者報告的拆開生成品質還沒有追上分開跑的水準。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>怎麼把混合的兩段拆開生成</summary><p>作者的做法是再加一個小模型當引導：生成甲段時，把小模型對甲段的偏好加進去、把對乙段的偏好扣掉，反過來生成乙段。在 LAMBADA 測驗上，這個方法把混合生成的成績從未微調時的 0.06 到 0.18，提升到 0.11 到 0.43；其中 Llama-3.2-3B 達到 0.430，但分開跑的小模型基準是 0.540，還有一段差距。作者明說，完全克服這個拆解障礙仍是未解問題。</p></details>
+<details><summary>三段一起混會怎樣，長上下文呢</summary><p>作者試了三段文字一起混合，混合輸出和理想平均的距離只比兩段時多了一點，性質沒有質變；四段以上沒有報告。分析實驗的上下文長度大多在一百二十八個詞以內，最長延伸到五百一十二個詞，資料以單一語言為主。長上下文、多語言、以及文字混圖片的情況，作者都列為還沒測過的範圍，所以不要把這篇的結論直接套到那些場景。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2609.29845">arXiv:2609.29845</a>（Tikhonov 等人，2026 年 9 月 24 日提交的預印本，未確認同儕審查或會議錄取）。本頁由 AI 整理自論文摘要與公開的論文解析頁；所有數字都是作者自辦實驗的結果，沒有第三方複現，引用前請回原文核對條件。</footer>
+
+</div></body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>softmax 有兩個捨入 bug：正確答案的梯度被算成 0｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV:2610.31642 · X 貼文 2026-10 · 論文（未確認會議錄取）</div>
+<h1>softmax 有兩個捨入 bug：<br>模型太有把握時，正確答案的梯度被算成 0</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你自己寫訓練程式，或在做知識蒸餾，也就是讓小模型模仿大模型，這篇值得看。Google DeepMind 的 Jon Barron 等人指出，幾乎所有框架裡 softmax 和 cross-entropy 的標準寫法都有兩個數值 bug：模型對正確答案太有把握時，正確答案那一格的梯度會被捨入成剛好等於 0；學生模型和老師模型很接近時，梯度又會留下不該有的殘值。他們給了幾行就能換上的修正寫法。作者自己也提醒，這些極端狀況在一般大型訓練裡並不常見。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一組分數：標準寫法和修正寫法的差別"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一組分數：bug 在哪裡</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 模型很確定：分數是 [9, -9, -9]</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">正確答案是第一格，分數遠高於其他格</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">標準寫法算出的損失是剛好等於 0</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">正確答案那一格的梯度也變成 0</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 但其他格的梯度還在，總和不再是 0</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 問題出在「1 加上一個極小數」</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">標準寫法把極小的數加到 1 上面</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">浮點數的精度不夠，這個小數直接消失</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">消失的正是正確答案那一格的訊號</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 不是公式錯，是計算順序把小數弄丟了</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 修正寫法：不要把 1 加進去</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">改用不會弄丟小數的函數來計算</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">同一組分數，損失算出約 0.00000003</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">正確答案的梯度也回來了，總和回到 0</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 幾行程式就能換，不用提高精度硬算</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「標準寫法在極端時算錯」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「你現在的訓練一定被這個 bug 害了」。</text></svg><figcaption>核心圖是教學示意，用論文裡分數 [9, -9, -9] 這個例子，呈現標準寫法和修正寫法的差別。圖中的數值來自論文第 2 節的範例程式輸出。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">大家用了幾十年的 softmax 標準寫法，會在模型太有把握時把關鍵的小數捨入掉；換個計算順序，永遠不要把極小的數加到 1 上，問題就消失了。</p>
+<p>先講清楚幾個詞。模型回答分類問題時，會先給每個選項一個原始分數，這個分數叫做 logit。softmax 是把這些分數換算成機率的函數，分數愈高，機率愈大。cross-entropy 是訓練時用的損失函數，簡單說就是量「模型給正確答案的機率有多低」，機率愈低，損失愈大。梯度則是告訴每個分數該往哪個方向調整、調整多少的訊號，訓練就是靠它一步一步改進模型。</p>
+<p>標準寫法為了避免數字爆掉，會先把所有分數減去最大值再計算，這一步本身沒有問題。作者發現的是另外兩個問題。第一個叫做 Softmax Collapse：當正確答案的分數遠高於其他選項時，計算過程中會出現「1 加上一個極小的數」，浮點數精度不夠，這個極小的數被捨入掉，結果正確答案那一格的梯度變成剛好等於 0，但其他格的梯度還在，梯度總和不再是 0。第二個叫做 Softmax Cancellation，發生在知識蒸餾：學生和老師的分數很接近時，標準寫法先各自換算成機率再相減，兩個很接近的機率相減會丟失精度，結果學生明明和老師一模一樣，梯度卻不是 0，學生還會被推著亂走。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：這些訓練中的怪現象，根源不在模型或資料，而在最底層那幾行大家都沒懷疑過的計算。過去有人用替代的損失函數、把梯度強制拉回總和為 0、或乾脆用更高精度來算，來繞開這些問題。作者認為與其繞開，不如直接把 softmax、它的對數版本 log-softmax 和 cross-entropy 的寫法修好，讓小數從頭到尾不要被弄丟。</p>
+<p>修正的想法很直接。第一個 bug 的修法是永遠不要形成「1 加極小數」這個運算：計算時把正確答案那一格排除在加總之外，再用專門處理小數的函數 log1p 和 softplus 來組合。log1p 就是專門算「1 加小數再取對數」的函數，它不會把小數捨入掉。第二個 bug 的修法是不要先換算成機率再相減，而是直接從學生和老師的分數差距出發，在對數空間裡計算，這樣兩者相等時梯度就剛好等於 0。</p>
+<p>如果作者相信的是對的，你會預期一個過去被當成神秘現象的訓練行為會跟著消失，那就是 grokking 研究裡的「彈弓效應」：模型先背下訓練資料，損失降到接近 0，然後突然爆出一個尖峰，反覆發生。作者的解釋是，模型背熟之後對正確答案愈來愈有把握，分數差距跨過精度懸崖，正確答案的梯度突然被捨入成 0，最佳化器 Adam 的內部狀態跟著失衡，最後爆出尖峰。換上修正寫法之後，他們報告這些尖峰消失了。如果相信錯了，也就是你的訓練從來沒有走到分數差距那麼大的區域，那換不換寫法對你就沒有差別，作者自己也說這種極端狀況在一般大型訓練裡並不常見。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">94% → 100%<small> 測試準確率</small></p><p>在作者的模組加法實驗裡，標準寫法的測試準確率是 94% 上下五個百分點，修正寫法是 100%。在另一個沒有權重衰減，也就是沒有那種把權重慢慢往零拉的正則化手段的實驗裡，標準寫法在訓練中途準確率從 61% 崩到 23%，修正寫法平順地走到 85%。請注意這些都是作者自辦的小型實驗，任務是模組運算這類玩具問題，不是大型模型訓練。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>論文附了 JAX 版本的修正程式，每個函數幾行，作者說換上之後不會有明顯變慢。代價是你得自己維護這份實作，框架內建的版本還沒修；而且要注意邊界情況，論文的勘誤段落就提到早期版本的程式在遮罩情境下會產生 NaN，也就是「不是數字」的錯誤值，複製程式前請用最新版本並自己測過。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做知識蒸餾，學生和老師很接近，懷疑學生被莫名的梯度推著走。</li><li>你用低精度訓練，例如 bf16，精度懸崖來得特別早。</li><li>你研究 grokking 或訓練後期的損失尖峰，想排除數值問題這個變因。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的訓練一切正常，分數差距從來沒有大到跨過精度懸崖：換了也看不出差別。</li><li>你期待它提升一般大型訓練的最終品質：論文沒有在大規模設定上驗證這件事。</li><li>你不想維護自訂的損失函數實作：等框架官方修好再換也可以。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你做蒸餾、低精度訓練或在追訓練尖峰，這篇值得馬上試；你的訓練沒有這些症狀，先知道有這回事就好，不必急著換。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你用 bf16 低精度訓練，模型對正確答案的分數差距愈拉愈大。當差距跨過大約 5.5 之後，標準寫法會發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">沒事，bf16 只是比較不精確，不會算錯</button><button type="button" class="choice" aria-pressed="false" data-i="1">正確答案那一格的梯度被捨入成 0，其他格還在</button><button type="button" class="choice" aria-pressed="false" data-i="2">所有梯度一起變成 0，訓練完全停下來</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文把這個門檻叫做精度懸崖：bf16 大約在分數差距 5.5，fp32 大約在 16.6，fp64 大約在 36.7。跨過懸崖之後，正確答案那一格的梯度被捨入成剛好等於 0，但其他選項的梯度因為沒有經過「1 加小數」這一步，還保留著正確的小數值。梯度總和因此不再是 0，這正是彈弓效應尖峰的來源。精度愈低，懸崖來得愈早，所以 bf16 最容易中招。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：怪現象的根源是底層計算的捨入，修好寫法，現象就消失。下面每個數字都標了出處和條件，論文沒寫的，我也明說沒寫。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">5.5 / 16.6 / 36.7</td><td>精度懸崖的位置：分數差距跨過它，正確答案的梯度被捨入成 0</td><td>論文圖 1 與第 1 節；依序是 bf16、fp32、fp64 三種精度</td></tr>
+<tr><td class="num">94±5% → 100±0%</td><td>模組加法實驗的測試準確率，標準寫法對修正寫法</td><td>論文第 4 節，作者自辦，fp32，5 個隨機種子；任務是 a+b mod 31，也就是把兩個數相加再取除以 31 的餘數，這種玩具問題</td></tr>
+<tr><td class="num">61% → 23%</td><td>沒有權重衰減時，標準寫法在訓練中途的準確率崩落</td><td>論文圖 2，作者自辦；同一實驗修正寫法平順走到 85%</td></tr>
+<tr><td class="num">98.9% 以上</td><td>修正寫法在三種精度、三種最佳化器設定下的測試準確率下限</td><td>論文表 1，3 到 5 個種子；標準寫法在 bf16 只有約 93% 到 95%</td></tr></table>
+<p>蒸餾那一半的證據也值得看。作者把學生模型的權重直接設成和老師一模一樣，這時候正確的梯度應該是 0，學生不該移動。用標準寫法時，bf16 下殘留的梯度大約是千分之一的量級，足以把學生推離老師，準確率跟著下降；換上修正寫法，梯度剛好等於 0，學生在三種精度下都停在原地，維持 100% 準確率。這是作者自辦的實驗，任務一樣是模組加法，跑了 2,000 步。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>作者是誰，這篇的來歷</summary><p>第一作者 Jonathan T. Barron 是 Google DeepMind 的研究員，也是 NeRF 的共同作者之一，NeRF 是用神經網路表示三維場景、從照片合成新視角的方法。這篇論文的共同作者是 Dan Gnanapragasam 和 Michael Tschannen，同樣來自 Google DeepMind。論文在 2026 年 10 月 22 日上傳 arXiv，之後修訂到第三版；Barron 在 X 上發文介紹這篇論文，群組裡分享的是那則貼文。這篇是否被會議錄取，我查不到可靠來源，所以不宣稱。</p></details>
+<details><summary>勘誤和邊界情況，複製程式前先看</summary><p>論文最後有一個勘誤段落，值得先看再複製程式。早期版本的修正程式在「除了一個選項之外，其他分數都接近負無限大」的情境下會產生 NaN 梯度，這在注意力遮罩這類情境會發生。作者說這個 bug 不在他們內部的程式碼裡，是寫論文時整理程式不小心引入的，實驗結果不受影響，並感謝指出問題的人。結論段落也明說，他們實驗裡探測的極端分數差距和極小的師生差距，在一般大型訓練裡並不常見；修正寫法的好處是容易換上、不會明顯變慢，在模型高度自信或蒸餾接近的老師時可能有用。</p></details></section>
+<footer>來源：<a href="https://x.com/jon_barron/status/2113707875290042665">Jon Barron 的 X 貼文</a>（2026-10）；論文 <a href="https://arxiv.org/abs/2610.31642">arXiv:2610.31642</a> 與<a href="https://jonbarron.info/softmaxfix/">作者的論文網頁版</a>（Barron 等人，2026）。本頁由 AI 整理自論文原文；實驗為作者自辦的小型任務，導入前請以原文與自己的實測為準。</footer>
+</content>
+</atem:invoke>
+</atem:function_calls>
+</div></body></html>

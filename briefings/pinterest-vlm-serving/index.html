@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>250 張圖等得像 10 張：Pinterest 不再讓 VLM 重看像素｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">PINTEREST ENGINEERING · 2026-09-10 · 官方工程部落格（自測數據）</div>
+<h1>250 張圖等得像 10 張：<br>Pinterest 不再讓 VLM 重看像素</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做一次要看很多張圖的 VLM 服務，這篇值得看，但要看的是方法不是倍率。Pinterest 報告，改送早就算好的圖片向量之後，第一個字的等待平均快約 85 倍，帶 250 張圖的延遲大約和原本帶 10 張圖差不多。這些是官方自測、沒有公布完整設定，而且前提是你的圖片早就有一套向量可用。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 738" role="img" aria-label="同一個請求：看 250 張圖為什麼不用等"><rect width="390" height="738" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個請求：看 250 張圖為什麼不用等</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本：每張圖都從像素看起</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">你請 Pinterest Assistant 比較一整面圖釘</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">每張圖都要下載、解碼、縮放、正規化</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">再跑視覺編碼器，變成模型看得懂的向量</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 慢的不是打字，是開口前的準備</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 改法：圖早就被算成向量了</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">圖釘、看板、商品早就有 PinCLIP 向量</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">請求直接送這些算好的向量，不送像素</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">一個投影層把它們轉進 VLM 的視覺空間</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 平均第一個字快約 85 倍（官方自測）</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 背後：整條產線一起改</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">Dynamo 分工：編碼、預填、生成分開跑</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">KV 快取分層放 GPU、CPU 和磁碟</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">路由器看哪台機器已經有這段上下文</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 250 張圖的延遲約等於原本 10 張圖</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「已有向量就別重看像素」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「換任何 VLM 都自動快 85 倍」。</text></svg><figcaption>核心圖是教學示意，用同一個助理請求貫穿：原本每張圖都從像素看起，改送預算好的 PinCLIP 向量後跳過整段編碼，背後再靠 Dynamo 分工和快取路由。圖中的倍率來自官方部落格的自測。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">圖片如果早就被算成向量，就不要在每次請求時從像素重新看一遍；把省下來的時間拿去看更多圖，回答反而更快開始。</p>
+<p>先講清楚場景。Pinterest 是看圖找東西的平台，它的助理要一邊聊天、一邊看使用者收藏的圖釘、看板和商品，有時候一個請求會帶上非常多張圖。看圖的模型叫做 VLM，也就是能同時處理圖片和文字的模型。服務這種模型和服務純文字模型很不一樣：請求裡有圖要下載和前處理，圖片編碼很花計算，模型開口回答之前要先讀完的上下文也大得多。</p>
+<p>這篇文章是 Pinterest 工程團隊自己寫的系統介紹。他們把整套 VLM 服務架在 NVIDIA Blackwell B200 GPU 和 NVIDIA Dynamo 上。Dynamo 是 NVIDIA 的分散式推論調度框架，負責決定請求送到哪台機器、哪些工作分開跑、快取放在哪裡；真正跑模型的是 vLLM。這頁最值得看的不是品牌組合，而是一個具體決定：不要送原始像素，改送早就算好的圖片向量。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：VLM 服務慢，主要慢在開口之前，而不是生成文字的時候。模型回答之前要先讀完整段上下文，這一步叫做預填；圖愈多、對話愈長，預填就愈重，暫存上下文的 KV 快取也愈容易爆掉。所以他們的優化幾乎全部瞄準預填和快取：把編碼、預填、生成拆給不同的工作節點，KV 快取分層放到 GPU、CPU 記憶體和磁碟，路由器還會看哪台機器已經存著這段上下文的快取，優先把請求送過去，省下重算。</p>
+<p>其中最大的一刀，是改用預先算好的圖片向量。Pinterest 的圖釘本來就有 PinCLIP 算好的向量，用在推薦和搜尋上。助理的請求如果直接送這些向量，再用一個投影層把它們轉進 VLM 的視覺空間，就完全跳過下載圖片、解碼、前處理和跑視覺編碼器這整段工作。如果作者相信的是對的，效果應該主要出現在「等第一個字」的時間上，而生成每個字的速度只會小幅改善，他們報告的數字正是這個形狀。</p>
+<p>如果相信錯了，或者你的圖片沒有現成的向量、每次都要看新圖，這一刀就切不下去。投影層也要跟著模型一起訓練和打包，文章說他們為此改了 API 格式、模型打包方式、vLLM 的輸入路徑和 Dynamo 的路由，這不是換個設定就能得到的加速。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方自測</span></h3><p class="big">約 85 倍<small> 平均第一個字速度</small></p><p>和送原始像素相比，改送預算好的 PinCLIP 向量後，Pinterest 報告平均第一個字的等待快約 85 倍，整體延遲快約 7.3 倍，每個字的生成速度只快約 1.1 倍。帶 250 張圖的請求，延遲大約和原本帶 10 張圖差不多，等於能看的圖多了 25 倍。這些是 Pinterest 自己跑的 benchmark，不是第三方量測。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>門檻很高。他們用的是 B200 GPU、Dynamo 加 vLLM 的整套平台，還和 NVIDIA 團隊一起開發了多模態路由等功能。投影向量這條路要改 API、模型打包、推論引擎和路由器四個地方。文章沒有公布成本、GPU 數量或實際線上流量數字，所以你沒辦法從這篇估算自己導入要花多少錢。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的圖片或商品早就有一套向量在跑推薦或搜尋，而且 VLM 要看的正是同一批東西。</li><li>你的請求一次帶很多張圖，或是多輪對話反覆看同一批圖，預填是主要瓶頸。</li><li>你在規劃自己的 VLM 服務，想先看別人怎麼拆編碼、預填和生成。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的圖片都是使用者剛上傳的新圖，沒有現成向量，每次都得從像素看起。</li><li>你的流量不大，一台機器加現成框架就夠了，Dynamo 這套調度只會增加複雜度。</li><li>你需要的是可複現的公開 benchmark 來選型，這篇是廠商和客戶共同的案例文章。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的圖早就有向量、而且請求一次看很多張，這篇的方向值得學；你的圖都是新上傳的、或流量還小，先把簡單的服務跑穩，不要先上整套調度平台。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你的 VLM 服務改送預算好的圖片向量之後，第一個字的等待快了約 85 倍。你猜每個字的生成速度，大概會快多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">也快幾十倍，因為整體都變快了</button><button type="button" class="choice" aria-pressed="false" data-i="1">只快一點點，大約 1.1 倍</button><button type="button" class="choice" aria-pressed="false" data-i="2">反而變慢，因為向量比較大</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>Pinterest 報告的平均數字是每個字的生成速度快約 1.1 倍，遠小於第一個字的約 85 倍。原因正是作者相信的那件事：慢的是開口前的預填，也就是下載、解碼、編碼圖片和讀完整段上下文；改送向量省掉的是這一段。開始生成之後，每個字該算的還是要算，所以改善小得多。看這類加速數字時，先分清楚它快的是等待、整體，還是生成速度，三者的意思完全不同。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：瓶頸在預填和快取，不在生成。先講清楚但書，這是 Pinterest 工程部落格的自測結果，文章沒有公布完整的 benchmark 設定、模型大小、GPU 數量和流量規模，NVIDIA 也是合作方，所以數字適合拿來理解方向，不適合直接當成你導入後的預期值。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">約 85 倍</td><td>改送預算向量後，平均第一個字等待的加速</td><td>官方部落格自測，對照是同平台送原始像素；峰值約 369 倍</td></tr>
+<tr><td class="num">約 7.3 倍</td><td>整體延遲的平均加速</td><td>官方自測；峰值約 44 倍，生成速度平均只快約 1.1 倍</td></tr>
+<tr><td class="num">250 張對 10 張</td><td>向量版帶 250 張圖，延遲約等於像素版帶 10 張圖</td><td>官方自測；等於能看的視覺上下文多 25 倍</td></tr>
+<tr><td class="num">約 1.42 倍</td><td>多模態 KV 感知路由對第一個字尾端延遲的平均加速</td><td>官方自測，完整 benchmark 矩陣平均；最好的一組是 5.92 倍</td></tr>
+<tr><td class="num">超過 2 倍</td><td>B200 相比上一代 Hopper 的延遲改善幅度</td><td>官方初步 benchmark，文章明說是初步結果</td></tr></table>
+<p>值得注意的是數字的形狀，而不是單一倍率。第一個字快約 85 倍、整體快約 7.3 倍、生成只快約 1.1 倍，這個落差本身就是證據：被省掉的是開口前的準備工作。另外，路由那一列的平均是約 1.42 倍，最好的一組才有 5.92 倍，文章兩個數字都給了，這種寫法比只給最好看的那個數字可信一些，但仍然是自測。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>平台的零件各負責什麼</summary><p>請求先經過模型感知的閘道和 Envoy 路由，進到 Dynamo 調度的服務裡，推論引擎是 vLLM，模型管理用 Weights and Biases，底層是 AWS EKS 上的 Kubernetes 叢集。KV 快取用 LMCache 分層放到 GPU、CPU 記憶體和本機磁碟。量測用 NVIDIA 的 AIPerf，他們把助理的實際工作流程畫成一張有分支和匯合的圖來跑，而不是只測單一請求，還可以設定每秒請求數、多輪對話和圖片數量，讓量測比較接近真實流量。LoRA 熱載入讓團隊不用為每個 adapter 開一整套部署，就能載入多組權重來實驗。</p></details>
+<details><summary>這篇文章沒說的事</summary><p>這是 Pinterest 工程部落格 2026 年 9 月 10 日的文章，作者群是 Pinterest 的工程師，NVIDIA 是合作方並列在致謝裡。文章沒有公布成本、GPU 總量、實際線上延遲或錯誤率，也沒有和不用 Dynamo 的方案做對照。所以它能證明的是這套架構在 Pinterest 的規模下跑得起來、而且方向有效，不能證明它比其他架構便宜或更好。文章最後提到的 AI Configurator 和 Planner 是未來方向，不是已經上線的成果。</p></details></section>
+<footer>來源：<a href="https://medium.com/pinterest-engineering/building-pinterests-vlm-serving-stack-on-nvidia-dynamo-0dce6e93d0f3">Pinterest Engineering 部落格</a>（Pan 等人，2026 年 9 月 10 日）。本頁由 AI 整理自該文全文；所有效能數字都是 Pinterest 自測，文章未公布完整 benchmark 設定與成本，導入前請以原文和自己的量測為準。</footer>
+</div></body></html>

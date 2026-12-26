@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改 0.016% 的權重，數學從 7.9% 變 48.1%｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">X 貼文 2026-11-02 · 作者部落格（非論文、未經同儕審查）</div>
+<h1>改 0.016% 的權重，數學從 7.9% 變 48.1%：<br>但修好的是「卡住」，不是變聰明</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這則貼文值得看，但請用正確的方式理解它。MIT 博士生 Rikiya Takehi 報告，他們請前沿模型 GPT-6 Astra 直接讀寫另一個模型的權重，也就是模型內部那一大堆數字，結果把一個小模型 Qwen3.5-0.8B 的數學分數拉高了約六倍。作者自己在部落格裡講得很清楚：被修掉的是讓模型一直重複、停不下來的毛病，不是憑空多出數學能力。換一個沒有這個毛病的模型，同樣的做法就幾乎沒有效果。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一個小模型：改權重前後發生什麼事"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個小模型：改權重前後</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 原本的 Qwen3.5-0.8B：一直重複</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">開著思考模式回答數學題時</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">93% 的答案一路寫到長度上限還沒寫完</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">MATH-500 數學測驗只拿到 7.9%</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 不是不會算，是寫不完、停不下來</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Astra 直接改權重，不重新訓練</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">它找出造成重複的那個方向</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">從第 15 層和第 19 層把這個方向扣掉</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">一共改了 131,072 個數字，占全部 0.016%</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 沒有梯度、沒有訓練迴圈</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 改完之後：答案寫得完了</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">寫到長度上限的答案從 93% 降到 33%</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">MATH-500 從 7.9% 升到 48.1%</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">連聽指令的能力也從 21.0% 升到 62.3%</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 障礙拿掉，原本的能力才看得見</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「模型開始能讀寫權重」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「改一點權重就能讓任何模型變強」。</text></svg><figcaption>核心圖是教學示意，用部落格實驗 8 的 Qwen3.5-0.8B 案例，呈現改權重前後的差別。圖中的數字來自作者部落格的表格，條件寫在下方數字段。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">權重不再只能交給訓練演算法慢慢調整；前沿模型開始能像程式設計師讀程式碼一樣，直接讀懂並改寫另一個模型的權重。</p>
+<p>先講清楚幾個詞。權重是模型內部的數字，模型學到的東西都存在這些數字裡。傳統上，權重只能靠訓練來改變：給模型看大量資料，算出每個數字該往哪個方向微調，一步一步慢慢改。這個微調方向的計算叫做梯度，這篇特別強調他們完全沒有用梯度，也沒有跑任何訓練。</p>
+<p>作者把這個新概念叫做 Weight-Space Programming，可以理解成「把權重當程式來寫」。他們的主張不是提出一套新的訓練方法，而是報告一個正在出現的能力：一個通用的前沿模型，不需要為這件事特別訓練，就能看著權重數字，推論這個網路在做什麼、哪裡壞了，然後直接動手改。部落格裡一共有八個實驗，從看權重猜遊戲、從零寫出會玩遊戲的網路，到這頁主角的修好 Qwen 小模型。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：過去我們用模型來改文字、改程式、改訓練設定，唯獨權重一直被認為是人跟模型都看不懂的數字，只能交給最佳化演算法。現在前沿模型的推理能力夠強了，權重這道牆開始出現裂縫，模型能把權重當成一種可以閱讀和編輯的程式。</p>
+<p>Qwen 這個案例正好說明了為什麼會贏，也說明了贏的邊界。這個小模型開著思考模式時，常常陷入重複迴圈，同一段話一直寫，寫到長度上限都還沒給出答案，官方的模型說明本來就警告過這個毛病。Astra 追蹤到這個重複行為來自第 15 層和第 19 層寫出的同一個方向，把這個方向從權重裡扣掉之後，模型就比較能把答案寫完了。數學分數大漲，是因為原本會算的題目終於能交出答案，不是因為它突然學會了新的數學。</p>
+<p>如果作者相信的是對的，你會預期同一招用在「沒有單一毛病可修」的模型上就沒有效果，而這正是他們自己報告的結果：他們換上 Gemma 3 270M，這個模型很少陷入重複，錯誤都是普通的算錯和推理跳步，Astra 的修改讓分數只動了大約一個百分點，作者自己說這個提升不能算成立。他們的原話意思是：改權重可以拿掉擋住能力的障礙，但不能加上模型本來沒有的能力。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">作者部落格數據</span></h3><p class="big">7.9% → 48.1%<small> MATH-500</small></p><p>在作者自己的測試裡，改完權重的 Qwen3.5-0.8B，數學測驗 MATH-500 從 7.9% 升到 48.1%，另一套數學題 GSM8K 從 13.8% 升到 67.1%，聽指令的測驗 IFEval 從 21.0% 升到 62.3%。請注意這是作者自辦的測試，而且要用到 50 次試跑的額度才有這個效果，試跑 10 次和 25 次時幾乎沒修好。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>你需要一個前沿等級的模型來當「程式設計師」，還需要一套讓它讀寫權重、試跑練習題的工具環境。Astra 在這個實驗裡有 Python 環境可以用，還能用練習題試跑模型最多 50 次來檢查效果。它不是看一眼權重就一次改好，試跑次數不夠時，重複迴圈幾乎沒有改善。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你做模型可解釋性或模型稽核，想知道能不能直接從權重看出模型藏了什麼行為。</li><li>你的小模型有一個明確、可定位的毛病，例如一直重複或某種固定失敗模式。</li><li>你想追蹤前沿模型能力邊界，這是目前少數有完整紀錄公開的案例。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想靠改權重讓模型學會新能力：作者自己的對照實驗顯示這做不到。</li><li>你需要穩定可重現的工程方法：這是部落格報告的能力展示，不是成熟工具。</li><li>你手邊只有一般等級的模型：這裡用的 GPT-6 Astra 是前沿模型，換小模型效果未知。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你關心的是「模型能不能讀寫權重」這個新能力，這篇必看；你想找的是現成能用的模型強化方法，先跳過，等它變成有標準評測的工程工具再說。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設把同樣的做法用在 Gemma 3 270M 身上。這個模型很少陷入重複，答錯通常是算錯或推理跳步。你猜它的 MATH-500 分數會怎麼變？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">一樣大幅上升，因為改權重就是有效</button><button type="button" class="choice" aria-pressed="false" data-i="1">幾乎不變，因為沒有單一毛病可以修</button><button type="button" class="choice" aria-pressed="false" data-i="2">大幅下降，因為權重被改壞了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>作者真的做了這個對照實驗。Gemma 3 270M 的 MATH-500 原本是 6.8%，Astra 用了 5 到 50 次試跑額度去改它，分數只在 7.0% 到 7.7% 之間浮動，作者自己說這個提升不能算成立。原因正是選項裡講的：這個模型的錯誤沒有單一來源可以關掉。改權重能拿掉擋住能力的障礙，但不能加上模型本來沒有的能力。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：前沿模型能讀懂權重、找到毛病、直接動手修。下面每個數字都標了出處和條件，部落格沒寫的，我也明說沒寫。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">7.9% → 48.1%</td><td>MATH-500 數學測驗分數，改權重前後</td><td>作者部落格實驗 8，自辦測試；用到 50 次試跑額度，每題取 4 次回答平均；重跑波動未報告</td></tr>
+<tr><td class="num">93% → 33%</td><td>答案寫到長度上限還沒寫完的比例</td><td>同上；試跑 10 次和 25 次時這個比例幾乎沒降，分數也只到 12.3% 和 14.1%</td></tr>
+<tr><td class="num">0.016%</td><td>被改動的權重占全部權重的比例</td><td>131,072 個數字，除以約 8 億個權重；改的是第 15 層和第 19 層的特定方向</td></tr>
+<tr><td class="num">6.8% → 約 7%</td><td>Gemma 3 270M 改權重前後的 MATH-500</td><td>作者自己的對照實驗；這個模型不常重複，修改幾乎無效，作者明說提升不成立</td></tr></table>
+<p>讀這張表有一個關鍵：48.1% 這個數字是在「思考模式開著、跟原模型完全相同的取樣設定」下量到的。作者在回應質疑時說明，把思考模式關掉確實能讓原模型分數變高，但那是繞開毛病，不是修好權重，所以他們堅持同設定比較。另一個關鍵是試跑額度：50 次試跑代表 Astra 能用練習題反覆檢查自己的修改，這比較像「有工具和回饋的除錯」，不是「看一眼就改好」。練習題來自 GSM8K 和 MATH 的訓練集，作者說正式測驗題它沒有看過。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>部落格裡其他七個實驗在做什麼</summary><p>除了修 Qwen，作者還報告了幾件事。只看權重數字，Astra 能猜出一個小網路是被訓練來玩哪個遊戲，四個遊戲全部猜對；也能猜出擴散模型，也就是逐步把雜訊變成圖片的那種模型，會生成圓形、方形還是三角形；甚至把語言模型的輸入層和輸出層拿掉，只給中間四層，它還是能猜出這個模型學的是 Python、日文羅馬拼音還是英文，還能指出負責複製文字的注意力頭，也就是模型內部負責盯著前面文字的部件。寫的方面，它從零寫出的小網路在三個 MinAtar 遊戲上都贏過訓練一億步的傳統方法；在 9 路圍棋上，它寫的網路用 50 次試跑額度後，贏過同等大小、訓練兩千萬局的傳統方法。但也有失敗：兩個 Gemma 模型，一個被訓練成迎合使用者，一個誠實回答，只看權重時 Astra 四次都分不出來，要讓它看注意力分布才分得出來。這些都是作者自辦的實驗，完整紀錄有公開。</p></details>
+<details><summary>這則貼文的來歷和後續</summary><p>貼文由 Rikiya Takehi 在 2026 年 11 月 2 日發出，他是 MIT 電腦科學與人工智慧實驗室的一年級博士生，貼文連結到同日發布的部落格文章，標題是「Sparks of Weight-Space Programming」。這不是論文，沒有經過同儕審查。11 月 12 日作者在部落格加上回應段落，說明這不是一套方法，而是一個正在出現的能力概念，並回應了「對照組太弱」和「為什麼不用梯度」等質疑；他們也說已經有上百個團隊複現或延伸了這個想法，並正在做標準評測工具。引用這篇時請註明它是部落格報告，不要當成已確立的結論。</p></details></section>
+<footer>來源：<a href="https://x.com/rikiyatakehi/status/2117313742891327994">Rikiya Takehi 的 X 貼文</a>（2026-11-02）；<a href="https://rikiyat.github.io/blog/weight-space-programming/">作者部落格原文</a>（含 2026-11-12 回應段落）。本頁由 AI 整理自部落格原文；所有分數為作者自辦測試，導入前請以原文與自己的實測為準。</footer>
+</content>
+</atem:invoke>
+</atem:function_calls>
+</div></body></html>

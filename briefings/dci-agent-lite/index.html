@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不用向量索引，讓 agent 直接翻原始文件：小模型就很有競爭力｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">NEURIPS 2026 SPOTLIGHT（作者 repo 標示）· ARXIV:2605.05242 · GITHUB 431 STARS · MIT 授權</div>
+<h1>不用向量索引，讓 agent 直接翻原始文件：<br>小模型就很有競爭力</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做需要翻很多文件找答案的 agent，這篇值得認真看，甚至值得直接試它的開源實作。作者讓 agent 不透過向量檢索，而是直接用終端機指令搜尋原始文件，在 BrowseComp-Plus 測驗上，用小模型 GPT-5.4-nano 就拿到 62.9% 正確率，整個測驗的成本只要 93 美元。但它有一個明顯弱點：文件庫變大時，找第一份有用文件的成本漲得很快，正確率也會掉。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="不用向量索引，agent 直接翻原始文件"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">不用向量索引，agent 直接翻原始文件</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 傳統做法：先建索引，再查前幾名</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">十萬份文件先切塊、算向量、建索引</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">agent 每次只能拿到最像的前幾份</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">沒被撈進來的證據，後面再聰明也救不回</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#c9d9ea">⚠ 瓶頸在入口，不在推理</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② DCI：agent 直接用終端機翻文件</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">用搜尋指令找人名、年份、街道等線索</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">看到片段後，再縮小範圍核對上下文</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">不用先算向量、不用建索引</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 小模型就拿到 62.9% 正確率</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 但文件變多時，代價漲得很快</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">文件從十萬份加到四十萬份</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">工具呼叫次數大幅增加</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">正確率掉到 37.5%，有人用完預算</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6fb2">⚠ 找第一份有用文件的成本是弱點</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「入口介面決定 agent 能走多遠」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「向量檢索從此不用了」。</text></svg><figcaption>核心圖是教學示意，用「在十萬份文件裡找同時符合幾條線索的答案」這個情境，呈現傳統檢索和 DCI 的差別。圖中的數字來自論文，條件寫在下方數字段。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">檢索品質不只看模型多聰明，也看它碰文件的方式有多細；把原始文件直接交給 agent 翻，比先用相似度篩掉大部分內容，更能讓它找到證據。</p>
+<p>先講清楚傳統做法的問題。現在常見的檢索增強生成，會先把文件切成小塊、算成向量、建好索引；agent 提問時，系統只回傳最像的前幾塊。這個入口看起來有效率，但它把「哪些證據值得看」這個決定，提前交給了相似度計算。如果問題需要同時符合人名、年份和街道三條線索，或者證據藏在某一段的上下文裡，相似度篩選很容易在第一步就把關鍵文件丟掉，後面的模型再聰明也救不回來。</p>
+<p>DCI 的全名是「直接文件庫互動」。它不建索引，agent 直接用終端機工具搜尋原始檔案：用搜尋指令找關鍵字、把幾個條件串起來、打開片段核對上下文、發現新線索後再改搜尋策略。這就像讓研究員自己進檔案室翻，而不是只能向櫃台領取預先挑好的前幾份文件。作者的開源實作 DCI-Agent-Lite 只用了 bash 終端機工具和輕量的上下文管理，程式碼以 MIT 授權公開。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：當 agent 夠強時，瓶頸不再是它會不會推理，而是它碰文件的方式太粗。傳統檢索一次給它一整份文件或一整塊文字，它沒辦法自己決定要看哪一行、要把哪兩個條件疊在一起、要不要回頭核對某個片段。DCI 把這些決定還給 agent，讓它用很細的單位操作文件，作者把這叫做「檢索介面的解析度」。</p>
+<p>他們的證據也指向這個解釋。在一百題的子集分析裡，DCI 找到的正確文件其實比向量檢索少，平均覆蓋率是 28.0 對 56.7；但它定位證據片段的精準度高得多，是 48.4 對 21.7。換句話說，DCI 不是靠撈到更多文件贏的，而是只要摸到一份有用的文件，就能把裡面的證據挖得更深、核對得更準。這正是作者相信的那件事。</p>
+<p>如果作者相信的是對的，你的 agent 越需要多步驟找線索、核對精確條件，DCI 的優勢就越大。如果相信錯了，或者你的文件庫大到連第一份有用文件都找不到，成本就會失控。作者自己測了這個邊界：文件從十萬份加到四十萬份時，正確率掉到 37.5%，工具呼叫次數漲到平均每題 122.4 次，有些題目直接用完工具預算。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">62.9%<small> 小模型的正確率</small></p><p>DCI-Agent-Lite 用 GPT-5.4-nano 在 BrowseComp-Plus 拿到 62.9% 正確率，整個測驗的成本是 93 美元；論文說它勝過多個用更大模型加向量檢索的系統。換成 Claude Sonnet 4.6 時，正確率從向量檢索版的 69.0% 提升到 80.0%，成本還更低。這些都是作者自辦的測驗，條件在數字段。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>省下的是建索引的工，付出的是每題更多的工具呼叫和等待時間。在一百題子集裡，DCI 平均每題呼叫工具 35.35 次，大約是向量檢索版 17.55 次的兩倍，每題成本也大約是兩倍。安裝上需要自己準備模型 API 金鑰，並建置它依賴的 Pi 框架；文件放在本機搜尋，不必把文件送去託管的檢索服務，這是隱私上的好處。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的知識庫在本機或私有環境，文件經常更新，不想一直重建索引。</li><li>你的問題需要多步驟找線索、核對精確條件，而不是一次相似度查詢。</li><li>你想用小模型控制成本，又需要不錯的深度研究品質。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的文件庫非常大而且穩定：作者自己說這種情況向量檢索仍然有效率。</li><li>你需要低延遲的即時回答：多步驟翻文件天生比較慢。</li><li>你的文件不是純文字檔案，或不能讓 agent 執行終端機指令。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你的 agent 要在常更新的私有文件庫裡多步驟找證據，這篇值得馬上試；你的文件庫巨大穩定、又要求即時回答，先保留向量檢索，或把兩者混用。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>回到十萬份文件的例子。假設你把 agent 的工具砍到只剩「讀檔」和「關鍵字搜尋」，不准它用完整的終端機指令。你猜它還贏得過向量檢索版嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">還是贏，正確率 61% 對 45%</button><button type="button" class="choice" aria-pressed="false" data-i="1">打平，兩邊差不多</button><button type="button" class="choice" aria-pressed="false" data-i="2">輸了，沒有完整終端機就不行</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>作者在一百題子集上測過這個受限版本：只給讀檔和關鍵字搜尋，正確率是 61%，還是贏過向量檢索版的 45%，工具呼叫次數也差不多。開放完整終端機之後正確率再升到 73%，但工具呼叫和成本也跟著翻倍。這說明優勢主要來自「能直接碰原始文件」這件事本身，不需要一開始就給 agent 完整的終端機權限；權限給得越寬，收益和成本會一起漲，導入時要自己拿捏。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：換一個碰文件的方式，不換更大的模型，也能找到更多證據。下面每個數字都標了出處和條件，全部來自作者自己的測驗，沒有第三方複現；子集數字和全集數字我分開標，不要混著看。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">62.9% / 93 美元</td><td>DCI-Agent-Lite 的正確率和整個測驗成本</td><td>論文與 README，BrowseComp-Plus 全集 830 題，模型是 GPT-5.4-nano</td></tr>
+<tr><td class="num">69.0% → 80.0%</td><td>同一個大模型，換成 DCI 後的正確率變化</td><td>論文數據，Claude Sonnet 4.6，對手是 Qwen3-Embedding-8B 向量檢索，成本同時從 1,440 降到 1,016 美元</td></tr>
+<tr><td class="num">61% 對 45%</td><td>只給讀檔和關鍵字搜尋時，對向量檢索版的正確率</td><td>論文消融實驗，只有一百題子集，子集分數不能和全集 62.9% 直接比</td></tr>
+<tr><td class="num">37.5%</td><td>文件加到四十萬份時的正確率</td><td>論文擴展實驗，一百題子集加干擾文件；平均每題 122.4 次工具呼叫，20 題用完預算</td></tr></table>
+<p>最後一列是這頁最重要的但書。DCI 的強項是摸到文件之後挖得深，弱項是文件太多時連第一份有用的都找不到。作者在論文裡也明說，大型且穩定的文件庫，向量檢索仍然是有效率的選擇。所以合理的導入方式不是把索引全拆掉，而是先在你自己的文件規模上測：文件在十萬份上下、又常更新，DCI 很有機會贏；文件到幾十萬份以上，先考慮混用，讓檢索幫忙找入口、DCI 負責深挖。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>上下文管理為什麼重要</summary><p>agent 翻文件翻久了，讀過的片段會塞滿上下文。DCI-Agent-Lite 會截斷太大的回傳、把舊回傳換成占位符、必要時摘要舊歷史。作者在一百題子集上比較五個強度等級，發現中間強度正確率最高，壓太兇反而丟掉需要的線索。</p></details>
+<details><summary>其他測驗和開源狀態</summary><p>除了 BrowseComp-Plus，作者還報告了知識問答和文件排序的結果：DCI-Agent-Lite 在六個知識問答資料集平均 68.0%，文件排序平均 56.7，論文說都贏過最強的檢索基準；但要注意知識問答每個資料集只抽了五十題，樣本不大。開源 repo 在 2026 年 12 月 26 日查看時有 431 顆星、50 個 fork，MIT 授權；repo 標示這篇是 NeurIPS 2026 Spotlight，論文編號是 arXiv:2605.05242。</p></details></section>
+<footer>來源：<a href="https://github.com/DCI-Agent/DCI-Agent-Lite">DCI-Agent-Lite GitHub repo</a>（431 stars、MIT 授權，2026 年 12 月 26 日查看）；論文 Beyond Semantic Similarity: Rethinking Retrieval for Agentic Search via Direct Corpus Interaction（arXiv:2605.05242，repo 標示 NeurIPS 2026 Spotlight）。本頁由 AI 整理自 repo README 與論文；所有測驗數字都是作者自辦的結果，沒有第三方複現，成本為作者估計的 API 成本，導入前請在自己的文件庫上實測。</footer>
+
+</div></body></html>

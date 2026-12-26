@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 不用把每一步都寫成文字：HybridAgent 腦內想、對外說｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ARXIV:2610.18861 · 2026 · 論文＋開源專案（未確認會議錄取）</div>
+<h1>Agent 不用把每一步都寫成文字：<br>HybridAgent 腦內想、對外說</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做會查資料、會呼叫工具的 Agent，而且推理文字的長度已經變成速度和成本的瓶頸，這篇值得認真看。作者報告它在 11 個評測上表現提升 10.4%，同時少用 35.5% 到 54.7% 的 token，推論快 1.8 到 2.6 倍。但這些是作者自己跑的評測，而且它需要專門訓練過的模型，不是把現有 Agent 的提示詞改一改就能得到。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一道題：腦內想、對外說"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一道題：腦內想、對外說</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 一般文字 Agent：想也要寫出來</text><text x="195" y="136" text-anchor="middle" font-size="14.5" fill="#24313d">題目：聲音走 10 公里要幾秒？</text><text x="195" y="163" text-anchor="middle" font-size="14.5" fill="#24313d">每一步推理都寫成文字 token</text><text x="195" y="190" text-anchor="middle" font-size="14.5" fill="#24313d">查資料、算式、答案全混在文字裡</text><text x="195" y="217" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9a6a00">⚠ 文字越多，越慢也越貴</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② HybridAgent：先在腦內想</text><text x="195" y="328" text-anchor="middle" font-size="14.5" fill="#24313d">先用 42 步潛在思考，判斷要查音速</text><text x="195" y="355" text-anchor="middle" font-size="14.5" fill="#24313d">切回文字模式，真的發出搜尋工具呼叫</text><text x="195" y="382" text-anchor="middle" font-size="14.5" fill="#24313d">查到 343 公尺／秒，再回腦內規劃算式</text><text x="195" y="409" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0e7c6b">✓ 想歸想，行動還是用文字</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 腦內想法還能翻給人看</text><text x="195" y="520" text-anchor="middle" font-size="14.5" fill="#24313d">潛在思考可轉成可讀的「偽文字」</text><text x="195" y="547" text-anchor="middle" font-size="14.5" fill="#24313d">範例可讀性分數 0.84 到 0.96</text><text x="195" y="574" text-anchor="middle" font-size="14.5" fill="#24313d">最後用 Python 算出答案：29 秒</text><text x="195" y="601" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0e7c6b">✓ 不是完全黑箱，但也不是原文</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 證明的是「少寫很多文字也能做事」，</text><text x="195" y="708" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">不是「任何 Agent 換上就保證更快」。</text></svg><figcaption>核心圖是教學示意，案例直接用專案 README 的範例題目：聲音走 10 公里要幾秒。圖中的步數和可讀性分數來自 README 公布的執行紀錄。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">思考不一定要寫成文字，行動才需要；讓 Agent 在腦內用數字向量想事情，需要查資料或給答案時再切回文字，兩邊的好處就能同時拿到。</p>
+<p>先講清楚問題本身。現在的 LLM Agent（會自己查資料、呼叫工具的大型語言模型）幾乎全程用文字推理：它把每一步想法都寫成 token，也就是模型一次處理的一小段文字。好處是人看得懂、工具也接得上，壞處是寫得越多就越慢、越貴。另一條路線叫潛在推理，模型不寫字，直接把上一層算出的數字向量餵回自己繼續想，速度快，但它沒辦法自然地呼叫工具，人也看不懂它在想什麼。</p>
+<p>HybridAgent 把兩條路線接在同一次生成裡。它加了一個輕量的轉接器 HybridLink，把模型最後一層的數字向量轉回輸入端看得懂的形式，於是模型可以隨時切進「潛在模式」在腦內想，再切回「文字模式」發出搜尋、執行程式或給出答案。整段過程的文字、潛在思考和工具回傳結果，都放在它自己的工作記憶裡跨回合保留，不會切換一次就忘記前面發生什麼事。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：文字是很好的對外介面，但不是很好的思考介面。很多中間步驟，例如「我需要先確認音速是多少」，寫成完整句子並不會讓推理變得更正確，只是多花時間和 token。反過來，純潛在推理雖然快，卻失去了 Agent 最重要的兩件事，也就是呼叫工具的能力，和讓人檢查它在想什麼的能力。</p>
+<p>所以他們的設計重點不是把文字拿掉，而是讓模型自己學會切換時機。訓練分兩階段：HybridSFT 先教模型和轉接器配合，穩定地在兩種模式之間切換；HybridRL 再用強化學習讓它學會什麼時候該在腦內想、什麼時候該回到文字行動。README 的範例正好示範了這個節奏：先潛在思考 42 步判斷要查音速，切回文字發搜尋，查到每秒 343 公尺後再回腦內規劃算式，最後用 Python 算出 29 秒。</p>
+<p>如果作者相信的是對的，你會同時看到表現變好和成本變低，這正是他們報告的結果。如果相信錯了，也就是你的任務本來就靠長篇文字推理來保證正確性，或你用的模型沒有經過這套訓練，硬切進潛在模式只會讓想法變得不可檢查。還有一點要提醒：潛在思考轉出來的「偽文字」是事後翻譯給人看的近似版本，README 範例裡甚至出現重複的詞，它能幫助檢查方向，但不能當成模型腦內想法的逐字紀錄。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文摘要數據</span></h3><p class="big">快 1.8–2.6 倍<small> token 少 35.5–54.7%</small></p><p>作者在 3 種模型規模、11 個評測上測試，涵蓋數學、科學、醫學、搜尋和 Agent 推理，報告表現提升 10.4%，作者稱成本節省達 2.7 到 3.7 倍。請注意這是作者自辦評測的彙總數字，摘要沒有寫清楚 10.4% 是相對提升還是百分點，也沒有逐項列出每個評測的對手是誰。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>專案以 MIT 授權開源，釋出了 8B 和 14B 兩個以 Qwen3 為底的模型，可以直接下載試用。代價在訓練端：README 建議 HybridSFT 用 8 或 16 張 GPU，HybridRL 用 32 張 GPU。換句話說，別人訓練好的模型你能免費用，但想把這套方法搬到你自己的模型上，是一次完整的後訓練工程。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 Agent 要大量查資料和呼叫工具，推理文字的長度已經是成本瓶頸。</li><li>你願意用開源模型自己部署，想先拿釋出的 8B 或 14B 模型驗證效果。</li><li>你需要檢查 Agent 的思考方向，但可以接受偽文字這種近似的翻譯。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只能呼叫別人的 API，沒辦法換模型或加轉接器：這套方法需要改模型本身。</li><li>你的場景要求每一步推理都能逐字稽核：偽文字是近似翻譯，達不到這個標準。</li><li>你沒有 GPU 預算做後訓練，又不想用作者釋出的模型：那就先觀望。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你能自己部署開源模型、又被推理成本卡住，值得下載釋出模型實測；你只能用 API 或需要逐字稽核推理，先留在文字 Agent。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>回到音速那道題：Agent 在腦內想了 42 步之後，判斷自己需要查一下音速。這時候它下一步應該怎麼做？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">繼續在潛在模式裡想，工具會自己接上</button><button type="button" class="choice" aria-pressed="false" data-i="1">切回文字模式，用文字發出搜尋工具呼叫</button><button type="button" class="choice" aria-pressed="false" data-i="2">把潛在思考全部寫成文字，從頭重想一次</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<script>window.__ans=1;window.__exp='<p>README 的執行紀錄就是這樣走的：潛在思考之後切回文字模式發出搜尋，拿到每秒 343 公尺的結果，再回到潛在模式規劃算式。這正是這篇的核心分工，腦內負責想，文字負責對外行動，工具呼叫和最終答案都走文字，所以既省 token，又保留了可檢查的行動紀錄。</p>';</script>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===window.__ans;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3>'+window.__exp;});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：少寫文字，不但不犧牲表現，表現還更好。下面每個數字都標了出處，摘要沒寫的，我也明說沒寫。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">+10.4%</td><td>11 個評測上的表現提升</td><td>論文摘要，作者自辦評測；未說明是相對提升或百分點</td></tr>
+<tr><td class="num">−35.5% 至 −54.7%</td><td>token 用量減少的範圍</td><td>論文摘要；推論快 1.8–2.6 倍、成本節省 2.7–3.7 倍同出此處</td></tr>
+<tr><td class="num">42 步</td><td>音速範例第一段潛在思考的步數</td><td>README 執行紀錄；後續還有 22、21、10 步等段落</td></tr>
+<tr><td class="num">0.84–0.96</td><td>範例中偽文字的可讀性分數</td><td>README 執行紀錄；分數定義未在 README 說明</td></tr></table>
+<p>要特別提醒的是，README 本身沒有附評測表格，所有表現數字都只出現在論文摘要的彙總句裡。這不代表數字不可信，但代表你沒辦法只看專案頁就判斷它在你關心的那種任務上贏多少。比較穩妥的做法是先下載釋出的 8B 或 14B 模型，用你自己的題目和現在的文字 Agent 正面比一次，再決定要不要投入訓練。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>開源狀態：授權、模型和社群熱度</summary><p>專案在 GitHub 上以 MIT 授權釋出，2026 年 12 月 26 日查詢時有 531 顆星、67 個 fork。釋出的模型是 HybridAgent-8B-Agentic 和 HybridAgent-14B-Agentic，分別從 Qwen3-8B-Base 和 Qwen3-14B-Base 經過 HybridSFT 與 HybridRL 訓練而來，訓練資料也一併放在 Hugging Face 上。作者群來自 Stanford、Together AI、UIUC 和 Meta。論文是否被會議錄取，我查不到可靠來源，所以不宣稱。</p></details>
+<details><summary>偽文字到底是什麼，能信到什麼程度</summary><p>潛在模式裡流動的是數字向量，不是文字。專案附了一個檢查工具，把每段潛在思考翻譯成近似的「偽文字」，並附上可讀性分數，讓人能大致看出它在想什麼。README 範例裡的偽文字方向正確，但有重複詞和不通順的地方，所以它適合用來檢查思考方向有沒有走偏，不適合當成逐字稽核的證據。</p></details></section>
+<footer>來源：<a href="https://github.com/togethercomputer/HybridAgent">HybridAgent GitHub 專案</a>（MIT 授權，星數與 fork 數為 2026-12-26 查詢）；論文 <a href="https://arxiv.org/abs/2610.18861">arXiv:2610.18861</a>（Zou 等人，2026）。本頁由 AI 整理自專案 README 與論文摘要；表現數字為作者自辦評測，導入前請以原文與自己的任務實測為準。</footer>
+</div></body></html>

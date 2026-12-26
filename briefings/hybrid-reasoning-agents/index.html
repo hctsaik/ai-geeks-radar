@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 不必把每一步都打成字：HybridAgent 內心想、對外說｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">ARXIV:2610.18861V1 · 2026 · 論文預印本（未確認會議錄取）</div>
+<h1>Agent 不必把每一步都打成字：<br>HybridAgent 內心想、對外說</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你自己養開源模型做 agent，而且 token 成本和回應速度是你的痛點，這篇值得認真看。作者報告同樣大小的模型改成混合推理之後，平均表現提升約一成，用的文字 token 少了三成半到五成半，推論也快了約兩倍。但它不是換個提示詞就能用的技巧：你要重新訓練模型，還要改推論基礎設施，因為現成引擎不支援這種一半文字、一半內心戲的生成方式。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一個搜尋任務：為什麼不必每一步都打成字"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個搜尋任務：兩種想法的差別</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 現在的 agent：想什麼都要打出來</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">查資料前，先把推理一步步寫成文字</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">每寫一個 token，都要跑一次完整模型</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">好處是人看得懂，壞處是慢又貴</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 文字同時是思考工具，也是瓶頸</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② HybridAgent：內心想、對外說</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">內部推理在連續向量裡進行，不打成字</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">要呼叫搜尋工具時，才切回文字模式</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">什麼時候切換，由模型自己學會決定</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 文字 token 少三成半到五成半</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 但內心戲不能變成黑箱</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">作者說內部想法能讀成近似文字</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">露在外面的文字，關鍵步驟反而更密</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">代價是要重訓模型、改推論引擎</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 不是換提示詞就能用的技巧</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「同大小模型可以又準又省」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「已經全面贏過前沿大模型」。</text></svg><figcaption>核心圖是教學示意，用一個需要查資料的 agent 任務貫穿全頁：內部推理不必每一步都打成字，但呼叫工具和給人看的部分仍然保留文字。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">讓 agent 在心裡用連續向量快速想事情，只在需要呼叫工具或給人看的時候，才把話打成文字。</p>
+<p>先講清楚問題本身。現在的語言模型 agent，思考和行動都靠文字：它要先把推理一個 token 一個 token 打出來，才能呼叫搜尋工具、讀結果、再繼續想。文字的好處是人看得懂、工具接得上；壞處是每打一個 token 都要跑一次模型，推理愈長愈慢愈貴。另一條路線叫潛在推理，讓模型直接在內部連續向量裡想事情，速度快得多。可是內心戲接不上只認文字的工具，人也看不懂，難以監督和檢查。</p>
+<p>HybridAgent 的做法是在同一次生成裡讓兩種模式來回切換。它加了一個很輕量的轉接模組，把模型內部的想法轉回輸入端能接受的形式，讓內部推理可以一直接力下去；需要呼叫工具時，模型切回文字模式，用平常的方式發出工具呼叫，拿到結果後再切回去繼續想。什麼時候該想、什麼時候該說話，不是人事先寫死的規則，而是訓練出來的。作者還報告了一個意外收穫：這些內部想法可以被讀成近似文字的內容，所以內心戲不是完全的黑箱，而是可以直接檢查的。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是：文字和潛在推理各有一個天生的強項，過去被迫二選一是浪費。文字適合對外，因為工具和人都認它；連續向量適合對內，因為它不必把想法壓縮成一個個離散的詞，表達更密、步驟更少。如果能讓模型自己決定每一段推理用哪種模式，應該同時拿到兩邊的好處。關鍵難題是兩種模式的表示方式不一樣，直接把內部向量塞回輸入端會對不齊，所以他們設計了帶殘差連接的轉接模組，先保留想法的意思，只修正格式落差。</p>
+<p>光改架構還不夠，模型要學會怎麼用它。作者分兩段訓練：先用監督式微調教模型和轉接模組配合，而且要用模型自己產生的內部想法訓練，避免訓練和上線不一致；再用強化學習讓模型摸索什麼時候該想、什麼時候該說話。他們不獎勵「多用某種模式」，只獎勵答對、格式正確和善用工具，模型就自己學會把更多推理搬進內心。</p>
+<p>如果作者相信的是對的，同樣大小的模型應該同時變準、變快、變便宜，內心戲被動手腳時成績也會真的掉下來。論文大致支持這三點，但邊界要講清楚：它贏的是同大小、同訓練預算的對手和一些 agent 框架；和前沿大模型相比不是全面獲勝，例如人類最後考試前沿模型分數高得多。正確讀法是「讓中小模型更划算」，不是「小模型取代大模型」。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+10.4%<small> 平均表現，token 少 35.5–54.7%</small></p><p>作者在三種模型大小、十一個基準上評估，報告平均表現提升 10.4%，文字 token 減少 35.5% 到 54.7%，推論快 1.8 到 2.6 倍，估計成本便宜 2.7 到 3.7 倍。這是作者自辦評估，成本是依假設價格換算的估計值；比較對象是同大小、同訓練預算的文字和潛在推理方法。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>門檻不低。你要從基礎模型開始做兩段訓練，作者用了五萬四千條混合軌跡做第一段，再用一萬兩千道深度推理題和一千道搜尋題做第二段。推論端也要自己改：作者明說現成的推論引擎不支援這種多輪混合生成，他們是自己擴充了訓練和推論基礎設施。這不是呼叫 API 就能得到的功能。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你自己養開源模型做 agent，token 成本或回應速度已經是實際痛點。</li><li>你的任務需要反覆呼叫工具，推理又長，省下的文字量很可觀。</li><li>你有能力重訓模型，也願意維護一套非標準的推論引擎。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你只呼叫商業 API：這種改法需要動模型內部，API 使用者用不到。</li><li>你的場景要求完整推理過程對使用者或稽核者公開：內心戲預設不露在外面。</li><li>你的流量不大：省下的 token 錢，可能還不夠付重訓和維護的成本。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你自養模型、流量大、被 token 成本追著跑，這篇值得投入評估；你用 API 或需要完整公開推理，先把結論記下來就好。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你把模型內心戲的向量，偷偷換成另一道題目的內心戲，露在外面的文字完全不動。原本數學基準 88.2 分，你猜會變成多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">幾乎不變，因為文字推理還在</button><button type="button" class="choice" aria-pressed="false" data-i="1">小跌幾分，大約 82 分</button><button type="button" class="choice" aria-pressed="false" data-i="2">大幅崩落，大約掉到 49 分</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===2;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>作者真的做了這個實驗：把內部想法換成另一道題目的，14B 模型在 MATH500 從 88.2 分掉到 48.6 分；換成隨機向量的時候掉到 44.6 分。這證明內心戲不是裝飾，模型真的靠它的內容在推理。順帶一提，把內心戲完全封鎖、逼模型全部用文字想，分數是 78.8 分，也比混合模式低。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的那件事：同樣大小的模型，把推理分工給內心和文字之後，可以同時更準、更快、更便宜，而且露在外面的文字仍然夠人檢查。下面每個數字都標了出處和條件，全部來自作者自辦的評估。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">GAIA 52.4</td><td>14B 模型在 agent 任務基準的平均分</td><td>論文表 1；同大小最強的文字方法是 43.7，前沿大模型最高 41.7，但那是不同大小的比較</td></tr>
+<tr><td class="num">HLE 16.0</td><td>人類最後考試的平均分</td><td>論文表 1；同大小方法只有 10.0，但前沿大模型高達 31.4，這裡沒有贏</td></tr>
+<tr><td class="num">MATH500 88.2</td><td>14B 模型在數學基準的正確率</td><td>論文表 2；同大小最強文字方法是 87.4，差距不大，省 token 才是主要賣點</td></tr>
+<tr><td class="num">284 vs 497</td><td>每題露在外面的文字 token 數，混合模式對純文字</td><td>論文表 7，14B 模型；同時內心走了 183 步，外部檢查品質大致維持</td></tr>
+<tr><td class="num">470 → 176 美元</td><td>估計回答一百萬題的推論成本，14B 模型</td><td>論文表 9；依每小時 2.5 美元、利用率一成的假設換算，不含工具執行和輸入處理成本</td></tr></table>
+<p>合起來看，它在需要查資料、用工具的任務上贏得最多，純數學只贏一點點，最難的知識考試輸給前沿大模型。這正符合作者的說法：混合推理省的是「把想法打成字」的成本，任務愈需要來回行動和長推理省得愈多；但它不會變出模型本來沒有的知識。成本是假設價格的估計值，不要直接拿來做預算。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>訓練和評估的設定，細節是什麼</summary><p>作者用 Qwen3 基礎模型的 4B、8B、14B 實作，轉接模組在 4B 上約一千萬參數。第一段訓練用五萬四千條混合軌跡，第二段用一萬兩千道深度推理題和一千道搜尋題。評估涵蓋十一個基準，工具是沙箱 Python 和即時搜尋，每條軌跡最多呼叫十次。實驗在 H100 上跑五個種子，並報告標準差和信賴區間。</p></details>
+<details><summary>可檢查性是真的嗎，還有版本提醒</summary><p>作者測試露在外面的文字夠不夠檢查：觀察者只看文字步驟、工具呼叫和結果，判斷回答對不對、找出第一個錯誤。混合模式露出的文字少了四成多，每百個 token 的關鍵步驟反而多兩成多，檢查品質大致維持。不過檢查者本身也是語言模型，屬於作者自辦評估。論文也討論了一個雙面刃：內心戲只有握有轉接模組的服務提供者讀得到，使用者看不到，這對保護推理過程是好事，對使用者稽核就是限制。這頁依據 arXiv:2610.18861 第一版，作者來自史丹佛、伊利諾大學、Together AI 等單位；是否被會議錄取我查不到可靠來源，所以不宣稱。</p></details></section>
+<footer>來源：論文 <a href="https://arxiv.org/abs/2610.18861">arXiv:2610.18861v1</a>（Zou 等人，2026）。本頁由 AI 整理自論文原文；所有成績與成本均為作者自辦評估與估計，導入前請以原文與自己的實測為準。</footer>
+
+</div></body></html>

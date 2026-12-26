@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>感測器沒超標也可能出事：KUMO 先學正常長相，再看重建差多少｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">NVIDIA HUGGING FACE BLOG · 2026-10-21 · 官方部落格＋底層論文 ARXIV:2610.12754</div>
+<h1>感測器沒超標也可能出事：<br>KUMO 先學正常長相，再看重建差多少</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你監控的是很多條感測器一起變化的資料，例如半導體機台的壓力、氣體流量、射頻功率和震動，這篇值得拿來試。NVIDIA 把約 800 萬參數的模型權重和程式碼都公開了，授權是 Apache 2.0。但它不是裝上去就能取代現有警報的成品：官方定位是研究與開發用途，上線前要用自己的資料驗證。論文最關鍵的發現是，模型重建得好不好只是一半，另一半是「差多少才該報警」的門檻怎麼定。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 718" role="img" aria-label="同一台機台：為什麼固定門檻會漏掉異常"><rect width="390" height="718" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一台機台：為什麼固定門檻會漏</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，不是原文原圖、不是實測畫面</text><rect x="10" y="76" width="370" height="166" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 傳統做法：每條感測器各看各的</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">壓力、流量、功率各自設一條固定上限</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">每一條都沒超標，警報就不響</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">但三條之間的關係，已經和正常時不一樣</text><text x="195" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a00">⚠ 關係壞掉，固定門檻看不見</text><text x="195" y="262" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="268" width="370" height="166" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="298" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② KUMO：先學會「正常應該長怎樣」</text><text x="195" y="328" text-anchor="middle" font-size="15" fill="#24313d">訓練時把資料弄髒、遮住一部分</text><text x="195" y="355" text-anchor="middle" font-size="15" fill="#24313d">讓模型練習把原來的數值重建回來</text><text x="195" y="382" text-anchor="middle" font-size="15" fill="#24313d">上線時重建和實際差愈多，分數愈高</text><text x="195" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c6b">✓ 每一列都給異常分數，再給是否報警</text><text x="195" y="454" text-anchor="middle" font-size="20" fill="#2f6fb2">▼</text><rect x="10" y="460" width="370" height="166" rx="12" fill="#fff" stroke="#2f6fb2" stroke-width="2"/><text x="195" y="490" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 最難的其實是最後一步</text><text x="195" y="520" text-anchor="middle" font-size="15" fill="#24313d">分數高到多少，才值得把工程師叫起來？</text><text x="195" y="547" text-anchor="middle" font-size="15" fill="#24313d">機台狀態會漂移，門檻也要跟著調整</text><text x="195" y="574" text-anchor="middle" font-size="15" fill="#24313d">門檻太鬆誤報一堆，太緊又漏掉真故障</text><text x="195" y="601" text-anchor="middle" font-size="15" font-weight="700" fill="#c2412f">⚠ 論文說：這才是目前最大的瓶頸</text><rect x="10" y="652" width="370" height="70" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="682" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「重建差異能當異常訊號」，</text><text x="195" y="708" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「開箱就能取代你的警報系統」。</text></svg><figcaption>核心圖是教學示意，用官方部落格的半導體製造情境貫穿全頁：同一台機台的多條感測器一起看，異常常常出現在數值之間的關係，而不是某一條數值衝破上限。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要只盯著每一條感測器有沒有超標；先讓模型學會整台機台正常時應該長什麼樣子，再看它重建出來的樣子和實際差多少。</p>
+<p>先講清楚問題本身。這類資料叫多變量時間序列，意思就是很多條數值隨著時間一起變化，彼此之間有關聯。異常不一定是某個數值突然變得很大，它也可能是出現的時機不對、和別條數值的關係變了，或是整個系統的行為慢慢漂移了。官方舉的半導體製造就是例子：晶圓經過幾百道步驟，壓力、流量、功率、震動同時在變，固定門檻需要不斷重新校準，細微故障還是可能溜過去。</p>
+<p>KUMO Anomaly 的做法分成兩段。第一段，模型用擴散模型學正常長相：訓練時故意把乾淨資料加噪聲、遮住一部分，逼模型把原來的數值重建回來，學的其實是「這些感測器正常時彼此應該怎麼配合」。上線時它把每一列數值都重建一次，再量重建和實際之間的平均絕對誤差，這就是異常分數。第二段再用會自己調整的門檻，把分數換成「報警或不報警」。分數和決定都會回傳，你不會只拿到黑箱答案。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的第一件事是：重建難度應該排成由易到難的課表。難度有兩個方向，一是遮住多少資料，遮得愈多線索愈少；二是噪聲加多重，噪聲愈重要還原的東西愈模糊。底層論文把兩者同時由易到難排成三個階段，稱為雙軸課程學習。他們也不濾掉訓練資料裡的異常樣本，而是靠有結構的弄髒讓模型學出正常長相。</p>
+<p>作者相信的第二件事是：「有多不尋常」和「不尋常到該不該報警」是兩個不同的問題，應該分開處理。因為正常狀態會隨時間漂移，固定門檻可能太鬆或太緊，所以他們做了兩種會適應的門檻：一種把序列切成相對穩定的段落、每段用自己的基準；另一種同時看短、中、長三種時間尺度。官方說兩者都還在申請專利，不需要標籤，也不綁定特定模型。</p>
+<p>如果作者相信的是對的，加了課表後重建應該變準，換到沒看過的資料上分數也應該能挑出異常。論文大致支持前半段，後半段只支持一半：有些資料集挑得很準，另一些模型明明找到可疑區段，卻因門檻定不好而誤報一堆。瓶頸已從「模型學不好」移到「門檻定不好」，這比任何單一高分都值得記住。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">官方與論文數據</span></h3><p class="big">約 12.5 倍<small> 微調後的平均精確度（average precision）</small></p><p>官方部落格報告，用五萬筆正常觀測微調之後，平均精確度（average precision）從 0.016 提升到 0.201，這是三組配對種子、在一張 H100 上的結果。請注意兩件事：這是 NVIDIA 自己做的評估，而且起點 0.016 非常低，倍數看起來驚人，微調後的絕對值 0.201 仍然不算高。底層論文裡，加了課表的版本比沒加的版本 F1 高約 3.7 倍，但絕對值是從 0.0376 到 0.1404，同樣要連絕對值一起看。</p></div>
+<div class="card"><h3>② 代價／門檻 <span class="tag limit">限制</span></h3><p>模型本身不大，約 800 萬參數，程式碼和權重都公開，介面是餵表格、回傳分數和標籤，起步成本不高。真正的代價在後面：你要準備正常資料微調、試兩種門檻方法、驗證誤報率能不能接受。官方明說結果取決於門檻方法，等於承認它不是免調參的成品。</p></div>
+<div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的資料是多條數值型感測器一起變化，異常常常出現在關係而不是單點超標。</li><li>你拿得到一段乾淨的正常資料，可以微調，也願意花時間校準門檻。</li><li>你想先在既有警報旁邊多一層參考訊號，而不是立刻取代它。</li></ul></div>
+<div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的資料不是數值型的時間序列：官方明說資料必須是數值、帶時間的。</li><li>你期待開箱即用、不用驗證就上線：官方定位是研究與開發用途。</li><li>你的場景誤報代價極高又沒人能校準門檻：論文顯示這正是目前最弱的一環。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>你有多條感測器、拿得到正常資料、願意自己校準門檻，這篇值得馬上試；你想要免驗證的現成警報，先不要把生產線押在它身上。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>假設你的機台監控需要更快，你把推論換成論文裡的快速取樣方法，每個視窗從約 500 毫秒降到約 12 毫秒，但門檻完全沿用舊設定。你猜偵測品質會怎樣？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">品質不變，只是變快</button><button type="button" class="choice" aria-pressed="false" data-i="1">品質一定變差，因為算得比較粗</button><button type="button" class="choice" aria-pressed="false" data-i="2">可能變好也可能變差，門檻必須跟著重新驗證</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，答案的依據寫在下方數字段；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===2;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 再想想，答案不是這個')+'</h3><p>論文發現快速取樣會改變分數的分布，連帶改變門檻落在哪裡才合適，所以品質可能往兩個方向走。在他們的測試裡，有的資料集換了快速取樣後 F1 變低，有的反而變高。作者的結論是取樣方法和門檻必須一起驗證，不能分開調。這也是為什麼互動裡的舊門檻不能直接沿用。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>這些數字要驗證的是作者相信的兩件事：排課表讓重建變準，以及分數換到沒看過的資料上還能不能用。下面每個數字都標了出處和條件，官方部落格和底層論文是兩個不同來源，我分開標，不混在一起講。</p>
+<table><tr><th>數字</th><th>意思</th><th>出處與但書</th></tr>
+<tr class="hl"><td class="num">0.016 → 0.201</td><td>用五萬筆正常資料微調前後的平均精確度（average precision）</td><td>官方部落格，NVIDIA 自辦評估，三組配對種子、一張 H100；起點很低，絕對值仍不高</td></tr>
+<tr><td class="num">F1 0.0376 → 0.1404</td><td>加課表與沒加課表的偵測品質，約 3.7 倍</td><td>底層論文表 3，同一個骨幹、同一套評估；但作者承認課表效果和訓練推論一致性的效果難以完全分開</td></tr>
+<tr><td class="num">MSE 下降 56%</td><td>重建誤差從 3.66 降到 1.62</td><td>底層論文表 3，測試集五千列、異常比例約 1.18%</td></tr>
+<tr><td class="num">F1 0.984／0.948</td><td>沒看過的資料集上直接用的成績，NAB 與 NormA</td><td>底層論文表 4，十個資料集家族中最好的兩個，採區段寬鬆計分；最差的 WSD 只有 0.341</td></tr>
+<tr><td class="num">F1 約 0.16／0.12</td><td>兩種預設門檻方法在壓力測試上的成績</td><td>底層論文第 5.3 節；用答案偷看門檻的上限也只有約 0.244，而且那只是診斷用的，不是正式成績</td></tr></table>
+<p>最後一列最值得多看一眼。作者做了一個診斷用的上限：假設你事先知道答案、把門檻定在最好的位置，F1 也只有約 0.244，而預設門檻方法拿到約 0.16 和 0.12。這說明分數有訊號，但離「定好門檻就大功告成」還有一段距離。十個資料集家族的成績從 0.984 到 0.341 落差很大，而且用的是「區段裡抓到一點、整段都算抓到」的寬鬆計分，數字比逐點嚴格計分好看。引用時請連計分方式一起講。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>訓練資料和兩種門檻方法，細節是什麼</summary><p>官方說訓練資料主要是 TSB-AD-M，含 17 個公開資料集的 198 條序列，每個資料集八成訓練、兩成測試。底層論文把同一語料寫成 TSB-UAD-M，引用時請註明看的是哪一份。SCS 把序列切成相對穩定的段落、每段有自己的基準；MACS 同時看短、中、長三種尺度，用注意力決定哪個最重要。兩者都還在申請專利，授權狀態請另外確認。</p></details>
+<details><summary>速度、限制和版本提醒</summary><p>擴散模型推論慢是老問題：論文說標準做法每個視窗約 500 毫秒，換成快速取樣方法後約 12 毫秒，整個資料集層級快 3.5 到 5.7 倍，但分數分布會跟著變，門檻要重新驗證，這正是上方互動的依據。限制方面，官方部落格明說資料必須是數值型、帶時間的，資料量和特徵數沒有已知上限，最終結果取決於門檻方法。這頁的部落格數字來自 2026 年 10 月 21 日發布的官方文章，論文數字來自 arXiv:2610.12754 第一版；兩邊的評估設定不同，不要把部落格的微調倍數和論文的課表倍數相乘或混講。</p></details></section>
+<footer>來源：<a href="https://huggingface.co/blog/nvidia/kumo-anomaly">NVIDIA Hugging Face 部落格（2026-10-21）</a>；底層論文 <a href="https://arxiv.org/abs/2610.12754">arXiv:2610.12754</a>（Gautam 等人，NVIDIA，2026）。本頁由 AI 整理自官方部落格與論文；所有成績均為作者自辦評估，導入前請以原文與自己的資料實測為準。</footer>
+
+</div></body></html>
