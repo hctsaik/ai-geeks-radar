@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下載得到的世界模型：35B 版模擬七種 agent 環境｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Hugging Face 模型卡 · Qwen-AgentWorld-35B-A3B · 廠商自辦評測</div>
+<h1>下載得到的世界模型：<br>35B 版模擬七種 agent 環境</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想自己架一個「假環境」來訓練或測試 agent，這頁就是入口。Qwen-AgentWorld-35B-A3B 是可以下載的權重，總參數 350 億、每次啟用 30 億，它的工作不是回答問題，而是扮演環境：agent 下一個指令，它預測環境會回什麼。官方模型卡說它一個模型就能模擬七種環境，從終端機、搜尋、工具呼叫到手機和桌面介面。但先講邊界，模型卡上的分數是 Qwen 自己辦的評測、用模型當評審打的分，而且真正拿到最高分的是 397B 版，不是你下載得到的這個 35B 版。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="AgentWorldBench 總分對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個指令，誰來扮演環境</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，分數依模型卡表格，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 真環境：真的執行指令</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">慢、貴、有些情況還不能亂試</text><text x="195" y="163" text-anchor="middle" font-size="15"  fill="#24313d">例如在正式系統上刪檔案</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 世界模型：預測環境會回什麼</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">agent 下指令，模型用推理預測下一步畫面</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">35B 版總分 56.39（AgentWorldBench）</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 跟前沿模型比一比</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">GPT-5.4 是 58.25，397B 版是 58.71</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">35B 版接近，但不是最高分的那個</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「35B 版已經接近前沿模型」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「下載版就是排行榜第一名」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">分數是廠商自辦評測，評審是模型，見 03</text></svg><figcaption>核心圖是教學示意，分數依模型卡的 AgentWorldBench 表格重畫：可下載的 35B 版總分 56.39，接近 GPT-5.4 的 58.25；最高分 58.71 是 397B 版，模型卡沒有提供它的下載。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">訓練 agent 不一定要有真環境；先讓一個模型學會「環境會怎麼回應」，就能在想像出來的世界裡練習。</p>
+<p>先把名詞講清楚。世界模型指的是預測環境下一步會發生什麼的模型：給它過去的互動紀錄和 agent 剛下的動作，它推測環境會回傳什麼。Qwen-AgentWorld 是用語言模型做的世界模型，官方強調它是「原生」的，意思是從持續預訓練階段開始，訓練目標就是預測環境狀態，而不是先訓練一個通用聊天模型、事後再教它扮演環境。</p><p>用一個貫穿全頁的例子來看。假設你的 agent 在終端機裡下了一個列出檔案的指令，真環境會回傳檔案清單；世界模型不真的執行，而是根據它學過的終端機行為，推理出「這個目錄底下應該有什麼、格式長什麼樣」，然後生成那段輸出。agent 就能接著下一步，整個練習過程不用真的開一台機器。這篇的精神就是這個差別：它提供的不是更聰明的 agent，而是可以大量複製、隨意調整的練習場。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，agent 訓練的瓶頸常常不在模型，而在環境：真環境架設慢、執行貴、有些危險操作還不能亂試，而且想製造特殊情況（例如工具故意回傳壞掉的結果）很難。如果有一個模型能可信地扮演七種環境，訓練就能放大規模，還能主動控制難度。他們的做法是三階段訓練：先用持續預訓練把環境知識灌進去，再用監督微調啟動「預測下一步」的推理方式，最後用強化學習把模擬的逼真程度磨細。</p><p>為什麼一個模型能同時扮演七種環境，作者的說法是這些環境的共通點都是「動作進去、觀察出來」，差別只在格式，所以知識可以跨領域轉移，終端機學到的狀態推理對軟體工程環境也有幫助。但模型卡的表格也露出弱點：搜尋領域所有模型分數都低，35B 版只有 36.69 分，連最高的 397B 版也只有 37.82 分，大約是其他領域的一半。如果作者相信錯了，也就是模擬的錯誤會在長任務裡累積放大，那麼在假環境裡練得很好的 agent，回到真環境可能反而學了一堆假規矩。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">作者數據</span></h3><p><span class="big">56.39<small> 分（35B 版，AgentWorldBench 總分）</small></span>。對照組裡它的基底模型 Qwen3.5-35B-A3B 是 47.73 分，世界模型訓練帶來約 8.7 分的提升；GPT-5.4 是 58.25 分，397B 版是 58.71 分。這是 Qwen 自己辦的評測，分數由模型評審依五個面向打分，模型卡沒有報告重跑一次會差多少，別把小數點後的差距當定論。</p></div><div class="card"><h3>② 代價 <span class="tag paper">作者數據</span></h3><p>部署代價不低。官方範例的張量平行設定為 4，上下文預設 262,144 個 token，官方建議至少保留 128K，輸出長度建議開到 32,768 個 token，因為它要用長推理預測下一步。換句話說，每模擬一步都要跑一次不便宜的推理，省下的是真環境的架設和風險，不是運算本身。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你想大量產生 agent 練習環境，又不想逐一架設真系統。</li><li>你需要可控的特殊情況，例如工具回傳異常、搜尋結果被動手腳。</li><li>你想在終端機、搜尋、工具呼叫等文字型環境先做訓練或評估。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你以為下載版就是最高分的那個，最高分是 397B 版，模型卡只提供 35B 版權重。</li><li>你的環境是搜尋或圖形介面，這兩類在官方表格裡分數明顯偏低。</li><li>你需要模擬結果保證正確，它是預測不是執行，錯誤會累積。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想架假環境練 agent，35B 版可以下載來試；但先用你的真環境抽查模擬品質，別直接全量信任。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是終端機列檔案的例子。假設 agent 連續下了二十個指令，世界模型每一步的預測都有一點小錯。你猜最先出問題的是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">agent 學到不存在的檔案和路徑，後面全跟著錯</button><button type="button" class="choice" aria-pressed="false" data-i="1">模型會自動發現錯誤並回到真環境校正</button><button type="button" class="choice" aria-pressed="false" data-i="2">完全沒影響，因為每一步都是獨立預測</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>世界模型是根據互動歷史預測下一步，歷史裡只要混進假的檔案清單，後面的預測就會建立在假歷史上，錯誤會一路累積。這正是官方要用強化學習磨「一致性」和「逼真程度」的原因，也是為什麼模擬訓練之後仍要用真環境驗證。要提醒你，模型卡沒有公布長任務下錯誤累積的量測數字，這是依機制推演的教學示意。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：專門訓練過的世界模型，扮演環境的能力可以接近甚至超過通用前沿模型。AgentWorldBench 是官方自製的評測，把每個預測的環境回應依格式、事實正確性、一致性、逼真程度和品質五個面向打分，再換算成 0 到 100 分。35B 版總分 56.39，高於基底模型的 47.73，也高於 DeepSeek-V4-Pro 的 52.97 和 GLM-5.1 的 51.31。</p><table><tr><th class="">模型</th><th class="num">總分</th><th class="num">搜尋</th><th class="num">工具呼叫</th></tr><tr class="hl"><td class="">Qwen-AgentWorld-35B-A3B</td><td class="num">56.39</td><td class="num">36.69</td><td class="num">64.79</td></tr><tr><td class="">Qwen3.5-35B-A3B（基底）</td><td class="num">47.73</td><td class="num">25.98</td><td class="num">57.87</td></tr><tr><td class="">GPT-5.4</td><td class="num">58.25</td><td class="num">37.26</td><td class="num">70.10</td></tr><tr><td class="">Qwen-AgentWorld-397B-A17B</td><td class="num">58.71</td><td class="num">37.82</td><td class="num">68.24</td></tr></table><p>讀這張表要注意兩件事。第一，35B 版不是每個領域都贏：工具呼叫領域 GPT-5.4 的 70.10 分明顯高於它的 64.79 分，桌面介面領域 Claude Opus 4.6 的 70.20 分也高於它的 65.92 分。第二，評審是模型、考題是官方出的，這種自辦評測的分數適合看相對位置，不適合當成模擬正確率的保證。</p><p>七種環境的格式差很多，這也是它想證明跨領域轉移的原因。工具呼叫回傳的是結構化的工具結果，搜尋回傳的是搜尋結果列表，終端機回傳的是文字輸出，軟體工程回傳的是程式執行結果，Android、網頁和桌面作業系統回傳的則是介面狀態。官方在 GitHub 提供了七種領域各自的系統提示和評審提示，實際使用時要照領域換提示，取樣溫度建議 0.6，輸出長度建議 32,768 個 token，因為它需要先用長推理想清楚環境狀態，才生成預測的回應。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>部署前要知道的細節</summary><p>模型卡寫的規格：基底是 Qwen3.5-35B-A3B-Base，總參數 350 億、啟用 30 億，40 層，上下文 262,144 個 token。官方建議取樣溫度 0.6、輸出長度 32,768 個 token，並使用官方在 GitHub 提供的七種領域專屬系統提示。用 vLLM 部署時要加 language-model-only 旗標，因為權重只含語言模型部分，不加會初始化失敗。官方也聲明訓練流程沒有使用外部 API 服務的輸出。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Hugging Face 上的 Qwen 官方模型卡，2026 年 12 月 22 日的抓取版本，這是廠商的模型發表頁，不是同儕審查論文，分數是廠商自辦評測。模型卡沒有公布的包括：397B 版是否會釋出權重、長任務下模擬錯誤累積的量測、授權條款的細節。這頁沒有查核權重授權，商用前請自己確認。導入前請以模型卡和自己的實測為準。</p></details></section>
+<footer>來源：Qwen 團隊 <a href="https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B">Qwen-AgentWorld-35B-A3B 模型卡</a>（2026-12-26 查閱）。本頁由 AI 整理自模型卡；分數為廠商自辦評測，導入前請以模型卡和自己的實測為準。</footer>
+</div></body></html>

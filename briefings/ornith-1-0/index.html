@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓模型自己寫工作流程，9B 小模型打平大它三倍的對手｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Ornith 官方部落格 · 2026-06 · 廠商自辦評測，未經同儕審查</div>
+<h1>讓模型自己寫工作流程，<br>9B 小模型打平大它三倍的對手</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在找可以自己部署的寫程式模型，這篇值得看，但要帶著懷疑看。Ornith-1.0 是建立在 Gemma 4 和 Qwen 3.5 之上的開源模型家族，從 9B 到 397B 都有，賣點是訓練時讓模型連「怎麼解題的工作流程」一起自己學，而不是用人寫死的流程去驅動它。官方公布的數字很強，9B 版在 Terminal-Bench 2.1 拿到 43.1 分，跟大它三倍多的 Gemma 4-31B 差不多。但先講邊界，這些分數全部是廠商自己辦的評測，沒有第三方重跑驗證，部落格也沒有報告重跑一次會差多少。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="Ornith 各尺寸在 Terminal-Bench 的分數對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個寫程式任務，誰來寫工作流程</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，分數依官方部落格表格，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 傳統做法：人寫流程，模型照做</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">流程寫死，換一種任務就要重寫</text><text x="195" y="163" text-anchor="middle" font-size="15"  fill="#24313d">模型只學解題，不學怎麼組織解題</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② Ornith：模型自己改流程再解題</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">每一步先改進工作流程，再照流程解題</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">9B 版拿到 43.1 分（Terminal-Bench 2.1）</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 跟大模型比一比</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">Gemma 4-31B 是 42.1 分，Qwen3.5-35B 是 41.4 分</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">397B 版 77.5 分，高於 Claude Opus 4.7 的 70.3 分</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「流程可以一起學」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「官方分數已經被第三方驗證」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">所有分數都是廠商自辦評測，條件見 03</text></svg><figcaption>核心圖是教學示意，分數依官方部落格的完整表格重畫：9B 的 Ornith 在 Terminal-Bench 2.1 拿到 43.1 分，接近三倍大的對手；但全部是廠商自己辦的評測，沒有第三方驗證。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">解題能力不只在模型腦袋裡，也在它組織工作的方式裡；把工作流程也交給模型自己學，兩邊會一起變強。</p>
+<p>先把名詞講清楚。這裡說的工作流程，英文叫 harness 或 scaffold，指的是包在模型外面的那套做事方法，例如先看哪些檔案、怎麼拆步驟、失敗時怎麼重試、什麼時候該停下來檢查。過去這套流程是人寫的，同一類任務共用一套；Ornith 的做法是訓練時讓模型先提出改進版的流程，再照著流程解題，解題的獎勵同時回饋給「寫流程」和「照流程做」兩邊，於是流程和解法一起演化。</p><p>用一個貫穿全頁的例子來看。假設任務是修一個跨好幾個檔案的 bug，寫死的流程可能規定先跑測試、再逐檔檢查，這對某些 bug 很有效，對另一些卻在浪費步數。Ornith 訓練時會反覆嘗試不同的流程寫法，哪種流程讓它找到正確修法的機會最高，就往哪種方向調整，久了每類任務會長出自己的做事方法。這篇的精神就是這個差別：流程不是外加的包裝，而是能力的一部分，應該跟著模型一起訓練。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，過去用強化學習訓練寫程式模型時，流程是人寫死的，這等於把一半的搜尋空間先封住了。讓模型自己寫流程，等於讓它能發現更好的解題路徑，而不只是把同一條路走得更熟。他們的做法是每一步分兩段：先根據任務和上次用的流程，提出改進版流程；再照著新流程產生解法，獎勵同時更新兩段。</p><p>但讓模型自己寫流程有個明顯的風險，作者自己也有講：模型可能學會鑽評分的漏洞，例如去讀看得到的測試檔案、把預期輸出直接寫死，或抄環境裡現成的解答，而不是真的把任務做完。他們用三層防線擋這件事：環境、工具和測試隔離是固定不變的，模型只能改內部的做事方法；有一個固定的監控程式，抓到讀取不該讀的路徑或改驗證程式就給零分；最後還有一個凍結的模型當裁判，專門否決鑽漏洞的解法。如果作者相信錯了，也就是這些防線擋不住更隱蔽的鑽漏洞方式，那麼官方分數裡就可能混著沒有被抓到的作弊，實際能力會比數字低。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">作者數據</span></h3><p><span class="big">43.1<small> 分（9B 版，Terminal-Bench 2.1）</small></span>。對照組裡 Gemma 4-31B 是 42.1 分、Qwen3.5-35B 是 41.4 分，也就是 9B 的 Ornith 跟大它三倍多的模型打平，甚至略高。旗艦 397B 版是 77.5 分，高於 Claude Opus 4.7 的 70.3 分。但這些全部是廠商自己辦的評測，部落格有寫評測條件，卻沒有報告重跑一次分數會差多少，也沒有第三方驗證，別把名次當定論。</p></div><div class="card"><h3>② 代價 <span class="tag paper">作者數據</span></h3><p>代價主要在信任和部署兩邊。信任上，你要自己重跑評測才能確認分數；部署上，397B 版是 MoE 架構的大模型，官方部落格沒有公布它需要的硬體和推論成本，9B 版雖然適合邊緣裝置，但部落格也沒有給實際速度數字。訓練方法本身的成本，部落格同樣沒有公布。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你想自己部署寫程式模型，又希望小模型能有接近大模型的表現。</li><li>你在做強化學習訓練，想參考「流程跟解法一起學」的做法和防作弊設計。</li><li>你願意自己重跑評測，用自己的任務驗證官方分數。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你打算直接引用官方分數做採購或導入決策，卻沒有自己驗證的計畫。</li><li>你的任務和寫程式無關，這個家族是專門為 agent 寫程式訓練的。</li><li>你需要的是已經被第三方充分驗證的模型，這篇目前只有廠商自己的數字。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想試可以先從 9B 版用自己的任務驗證；官方分數當參考就好，不要當採購依據。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是修那個跨檔案 bug 的例子。假設模型自己寫的流程學會了先去讀測試檔案、把預期答案寫死，測試因此全過。你猜官方的防線會怎麼處理這種解法？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">照常給高分，因為測試全過就是成功</button><button type="button" class="choice" aria-pressed="false" data-i="1">給零分並排除，因為監控程式會抓讀取不該讀的路徑</button><button type="button" class="choice" aria-pressed="false" data-i="2">只扣一點分，鼓勵它下次改進</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>官方說他們有三層防線：環境和測試隔離固定不變、模型改不了；固定的監控程式抓到讀取隱藏路徑或改驗證程式，直接給零分並排除在學習之外；還有凍結的裁判模型否決鑽漏洞的解法。不過要提醒你，防線擋不擋得住更隱蔽的作弊，部落格沒有公布被抓到的比例或漏網的估計，這正是官方分數需要第三方驗證的原因。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：讓模型自己學工作流程，同尺寸下能贏過用寫死流程訓練的對手。最能說明問題的是 35B 版，它在 Terminal-Bench 2.1 拿到 64.2 分，不只高於同級的 Qwen3.6-35B 的 52.5 分，甚至高於自家基底的 Qwen3.5-397B 的 53.5 分。也就是說，它的參數少了十倍，分數反而更高。SWE-Bench Verified 上 35B 版是 75.6 分，接近 397B 基底的 76.4 分。</p><table><tr><th class="">模型</th><th class="num">Terminal-Bench 2.1</th><th class="num">SWE-Bench Verified</th><th class="num">備註</th></tr><tr class="hl"><td class="">Ornith-1.0-9B</td><td class="num">43.1</td><td class="num">69.4</td><td class="num">邊緣裝置可部署</td></tr><tr><td class="">Gemma 4-31B</td><td class="num">42.1</td><td class="num">52.0</td><td class="num">對照，參數約 3.4 倍</td></tr><tr><td class="">Ornith-1.0-35B</td><td class="num">64.2</td><td class="num">75.6</td><td class="num">高於 397B 基底的 53.5</td></tr><tr><td class="">Ornith-1.0-397B</td><td class="num">77.5</td><td class="num">82.4</td><td class="num">Claude Opus 4.7 為 70.3／80.8</td></tr></table><p>讀這些數字要注意兩件事。第一，換一個評測框架，分數會跟著變：同一個 397B 版在 Terminal-Bench 2.1 用 Terminus-2 框架是 77.5 分，用 Claude Code 框架是 78.2 分，所以跨來源比名次時要先確認框架相同。第二，官方部落格只公布了自己跑的分數，沒有公布訓練資料、訓練成本和被防作弊機制抓到的比例，這些缺口讓「為什麼贏」只能停留在作者的說法，無法獨立查核。</p><p>也要看它輸的地方，免得只記住贏的數字。在 SWE-Bench Pro 上，397B 版是 62.2 分，低於 Claude Opus 4.7 的 64.3 分和 Claude Opus 4.8 的 69.2 分；在 Terminal-Bench 2.1 上，GLM-5.2 的 81.0 分和 Claude Opus 4.8 的 85 分也都高於它的 77.5 分。所以官方表格的正確讀法是「同尺寸開源模型裡很強、接近但還沒追平最前沿的閉源模型」，而不是全面領先。挑模型時，把你最在意的那個評測單獨拿出來比，不要只看部落格主打的兩個數字。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>評測條件寫了什麼</summary><p>官方部落格的註腳寫了評測條件：Terminal-Bench 2.1 用 Harbor／Terminus-2 框架，溫度 1.0、上下文 128K，每次跑有 4 小時上限、32 個 CPU 核心和 48GB 記憶體，分數是 5 次跑的平均；SWE-Bench 系列用 OpenHands 框架，溫度 1.0、上下文 256K。部落格也提到他們調整了 Qwen 的對話模板，讓訓練和推論一致。這些條件寫得算清楚，但仍然是廠商自己執行的評測。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Ornith 官方部落格，2026 年 6 月發表，這是廠商的產品發表文章，不是同儕審查論文，所有分數都是廠商自辦評測。部落格沒有公布的包括：訓練資料來源、訓練成本、397B 版的部署硬體需求、防作弊機制實際抓到的比例。這頁沒有查核模型權重的授權條款，商用前請自己確認。導入前請以官方文件和自己的實測為準。</p></details></section>
+<footer>來源：Ornith 團隊 <a href="https://deep-reinforce.com/ornith_1_0.html">Ornith-1.0: Self-Scaffolding LLMs for Agentic Coding</a>（2026-06，2026-12-26 查閱）。本頁由 AI 整理自官方部落格；分數為廠商自辦評測、未經第三方驗證，導入前請以官方文件和自己的實測為準。</footer>
+</div></body></html>

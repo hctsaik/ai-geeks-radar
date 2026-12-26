@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拿掉主 agent，四個 agent 反而更快也更準｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">DeLM 專案網站 · arXiv:2606.10662v3（2026-10-04 修訂）· 預印本，未經同儕審查</div>
+<h1>拿掉主 agent，<br>四個 agent 反而更快也更準</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做多 agent 寫程式的系統，而且發現 agent 大半時間在等別人或重做別人的工作，這篇值得看。作者把負責派工和傳話的主 agent 拿掉，改成所有 agent 共用一份共享紀錄和一個任務清單，誰有空誰就自己領工作、做完立刻把發現寫上去。在作者挑的長任務上，這個做法比 Codex、Claude Code 和它們內建的子 agent 都更快也更準。但先講邊界，長任務那兩組各只有 10 題，而且是作者自己挑、自己辦的實驗，倍率不要直接搬到你的系統上。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="中央派工與共享任務清單的等待時間對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一件修 bug 的工作，兩種派工方式</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依專案網站表格，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 中央派工：主 agent 派工傳話</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">retro-console-soc 任務，4 個 agent</text><text x="195" y="163" text-anchor="middle" font-size="15"  fill="#24313d">總共花 162.7 分鐘，44% 時間在等待</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 共享清單：誰有空誰領工作</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">同一件任務，DeLM 4 個 agent</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">只花 29.3 分鐘，2% 時間在等待</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 換到其他長任務也成立嗎</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">Terminal-Bench 與 DeepSWE 各 10 題</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">準確率最高多 17.5 分、速度最高 2.49 倍</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「等待是被派工方式製造的」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「agent 越多越好」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">等待比例與倍率出自作者自辦實驗，條件見 03</text></svg><figcaption>核心圖是教學示意，數字依專案網站重畫：同一件任務用中央派工時，近半的 agent 時間花在等待；改成共享任務清單後，等待只剩 2%，總時間從 162.7 分鐘降到 29.3 分鐘。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">多 agent 慢，常常不是模型不夠聰明，而是大家在等派工和傳話；把協調交給共享紀錄，人就不用站在中間了。</p>
+<p>先把名詞講清楚。作者把 agent 沒有在推進解法的時間叫做「泡泡」，包括等別人做完、和重做別人已經做過的事。現在常見的三種多 agent 設計各有各的泡泡：各做各的 agent 互不分享，每個人都要重新踩一次別人踩過的坑。分輪次同步的 agent，每一輪都要等最慢的那個。由主 agent 派工的系統裡，主 agent 在子 agent 工作時只能等，子 agent 之間的進展也要等主 agent 傳話才能互相利用。</p><p>用一個貫穿全頁的例子來看。假設四個 agent 要一起修一個很難的 bug，中央派工的做法是主 agent 先拆工作、逐一交代，某個 agent 發現了關鍵線索，也要等主 agent 有空轉告其他人，這段時間其他人可能還在走已經被證明走不通的路。DeLM 的做法是把線索直接寫進所有人都能看的共享紀錄，任務清單上也看得到誰在做什麼、哪條路已經失敗，誰先做完手邊的事就自己領下一件。這篇的精神就是這個差別：協調靠共享狀態，不靠一個人站在中間傳話。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，多 agent 的價值不在於多呼叫幾次模型，而在於把額外的運算變成真正平行的進展。所以他們沒有去改模型，而是把主 agent 整個拿掉，換成兩個共享結構：一份所有人都能讀寫的共享紀錄，agent 一有可用發現就壓縮成摘要寫上去；一張任務清單，任何 agent 都可以新增任務或領取沒人做的任務，先領先贏，清單上也看得到每件工作是誰在做、做到哪裡。</p><p>為什麼這樣會同時更快又更準，原因其實是同一件事。等待消失了，總時間自然變短；別人的發現和失敗紀錄即時可見，agent 不用重踩坑，也能站在別人的進展上繼續，準確率就跟著上去。作者在 retro-console-soc 這個任務上量到，中央派工時主 agent 有 73% 的時間在等，所有 agent 合計 44% 的時間在等待；DeLM 只剩 2%。如果作者相信錯了，也就是你的任務沒辦法拆成能平行領取的小件，或者共享紀錄的內容品質很差、錯誤訊息會互相污染，那麼拿掉主 agent 就可能失去把關，反而更亂。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p><span class="big">+17.5<small> 分（DeepSWE，DeLM 4 agent 對最強對照）</small></span>。這是作者自己辦的實驗：DeepSWE 挑了 10 件長任務，用 Claude Opus 5.5 時 DeLM 拿到 90.83%，最強對照是 73.33%，同時速度是 Claude Code 的 1.57 倍。Terminal-Bench 那組也是 10 題。題目少、又是作者挑的，論文有給誤差範圍，但沒有報告換一批題目結果會差多少，別把 17.5 當定論。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>DeLM 不是免費的，它同時跑多個 agent，每件任務的總花費通常比單一 agent 高。例如 Terminal-Bench 用 Claude Opus 5.5 時，4 個 agent 的 DeLM 每題花約 29.98 美元，Claude Code 是約 20.31 美元；它省的是時間和每份提交的成本，不是總帳單。導入前要先想清楚你買的是速度還是省錢。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 任務一跑就是十幾分鐘到一小時，而且可以拆成能平行進行的小件。</li><li>你已經在用 Codex 或 Claude Code 的子 agent，卻發現大家常在等或重做。</li><li>你的任務需要共享中途發現，例如除錯時別人找到的線索對所有人都有用。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務很短、幾分鐘就結束，協調的開銷可能比收益還大，作者測的都是長任務。</li><li>你的工作需要嚴格把關和單一責任人，拿掉主 agent 等於拿掉那個把關角色。</li><li>你想直接引用 2.49 倍的速度，那是特定模型和題目下的最高值，不是平均。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>任務長、能拆、需要共享中途發現，先試共享清單；任務短或需要有人把關，保留主 agent。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是四個 agent 修同一個 bug 的例子。假設其中一個 agent 剛證明某條路走不通，但其他三個還在那條路上花時間。你猜哪一種設計能最快讓其他人停下來？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">中央派工，因為主 agent 會統一通知大家</button><button type="button" class="choice" aria-pressed="false" data-i="1">共享紀錄，因為失敗紀錄一寫上去所有人都看得到</button><button type="button" class="choice" aria-pressed="false" data-i="2">各做各的，因為每個人自己判斷最快</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這正是 DeLM 想解決的傳話等待：中央派工時，發現要先回報主 agent、再由主 agent 轉告，中間其他人還在走死路；共享紀錄把失敗寫上去的當下，所有 agent 下一步就能看到。作者量到的等待比例從 44% 降到 2%，主要就是消掉這類等待。要提醒你，這是作者自己辦的實驗、每組長任務只有 10 題，換到你的任務上效果可能不同。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：拿掉主 agent、改用共享狀態協調，等待會消失，速度和準確率會一起上升。長任務那兩組各挑 10 題，挑選標準是 Codex 跑起來要花 15 分鐘到 1 小時的任務。另外，作者還在 SWE-bench Verified 上用比較輕量的 Gemini 3 Flash 測了一組，DeLM 4 個 agent 拿到 66.08%，比最強對照高 10.8 分，速度是 Claude Code 的 2.12 倍。</p><table><tr><th class="">設定</th><th class="num">DeLM 結果</th><th class="num">對照</th><th class="num">條件</th></tr><tr class="hl"><td class="">DeepSWE 長任務</td><td class="num">90.83%，1.57 倍快</td><td class="num">最強對照 73.33%</td><td class="num">10 題，Claude Opus 5.5，4 agent</td></tr><tr><td class="">Terminal-Bench 長任務</td><td class="num">93.33%，2.02 倍快</td><td class="num">Claude Code 81.67%</td><td class="num">10 題，Claude Opus 5.5，2 agent</td></tr><tr><td class="">SWE-bench Verified</td><td class="num">66.08%，2.12 倍快</td><td class="num">最強對照 55.26%</td><td class="num">Gemini 3 Flash，4 agent</td></tr></table><p>讀這些數字要注意兩件事。第一，長任務每組只有 10 題，誤差範圍很大，例如 Terminal-Bench 用 GPT-6-Astra 時 DeLM 的準確率是 85.00%，誤差範圍有正負 13.23 分，名次的差距沒有表面上那麼確定。第二，2 個 agent 有時比 4 個 agent 更準，4 個 agent 主要贏在速度，所以「agent 越多越好」不是這篇的結論，怎麼配要看你買的是準確率還是時間。</p><p>成本的讀法也要分清。DeLM 同時跑多個 agent，每件任務的總花費通常比較高，但因為它交出的每一份解法品質較好，作者另外算了「每份提交的成本」，這個數字反而比較低。例如 Terminal-Bench 用 Claude Opus 5.5 時，4 個 agent 的 DeLM 每份提交約 7.50 美元，Claude Code 約 20.31 美元。換句話說，它買到的是用更多平行運算換時間和成功率，帳要看你用哪個單位算，導入前先把自己的計價方式定清楚。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>DeLM 實際怎麼運作</summary><p>每個 agent 有自己持續的對話和工作區，同時共用一份共享紀錄和一張任務清單。agent 從清單上領取可以開始的任務，在本地實作，做完一段就把更新壓縮成摘要，附加到共享紀錄上讓所有人看見；需要更多工作時就往清單上加任務，最後每個 agent 各自交出完整的解法。整個過程是非同步的，沒有人要等某一輪結束。作者也提到在 ProgramBench 上，從零重建整個程式時，DeLM 在 120 分鐘預算結束時的測試通過率最高比 Claude Code 高 19.9 分。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 DeLM 專案網站，背後論文是 arXiv:2606.10662，2026 年 6 月 9 日首投、10 月 4 日修訂到第三版，這是預印本，還沒有經過同儕審查。所有數字都是作者自己辦的實驗，長任務每組只有 10 題，而且是依執行時間挑選的；論文摘要沒有列出共享紀錄失效或被錯誤訊息污染的失敗案例，這頁也沒有查核到這部分。導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Mao 等人 <a href="https://yuzhenmao.github.io/DeLM/">DeLM 專案網站</a>（arXiv:2606.10662v3，2026-10-04 修訂，2026-12-26 查閱）。本頁由 AI 整理自專案網站與論文摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把 agent 的記憶剪短，它反而把帳報得更完整｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2606.10209v1 · 2026-06-08 首投 · cs.AI 預印本，未經同儕審查</div>
+<h1>把 agent 的記憶剪短，<br>它反而把帳報得更完整</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的 agent 要跑很長的工具流程，而且工具回傳的內容又臭又長，這篇的建議很直接：不要把全部歷史都塞給它。作者在企業報帳系統裡實測，只保留最近 5 次工具往來、再把更早的內容壓成摘要，完成率從 71.0% 升到 91.6%，token 用量還少了六成以上。先講邊界，這是單一企業流程、50 件飯店報帳任務的結果，而且是作者自己辦的實驗，「保留 5 次」這個數字不要直接搬到你的系統，要搬的是做法。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="三種上下文管理方式的完成率對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一張飯店帳單，三種記憶方式</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要與內文，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 全部記住：完整歷史都留著</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">完成率 71.0%，每輪測驗用 148 萬 token</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">常拿舊表單狀態做決定而出錯</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 只記最近：保留最後 5 次往來</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">完成率 79.0%，token 降到 53.5 萬</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">但容易忘記整件工作還沒做完</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 最近加摘要：舊的壓成一段話</text><text x="195" y="384" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">完成率 91.6%，token 55.3 萬</text><text x="195" y="411" text-anchor="middle" font-size="15"  fill="#24313d">金額被填入的比例平均 99.64%</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「舊資訊會主動害人」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「記得越少越好」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">數字出自作者自辦實驗，條件見 03</text></svg><figcaption>核心圖是教學示意，數字依論文重畫：完整保留歷史時完成率 71.0%，只保留最近 5 次往來升到 79.0%，再加上摘要壓縮舊內容，升到 91.6%，token 用量同時少了六成以上。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">上下文不是倉庫而是工作桌；桌上堆滿舊文件，agent 就會拿舊版本做決定，定期清桌子反而做得更好。</p>
+<p>先把名詞講清楚。上下文指的是 agent 每一步能看到的全部內容，包括過去的對話和每一次工具回傳的結果。企業系統的工具回傳常常非常冗長，一次查詢就回傳整張表單的狀態，跑幾十步之後，上下文裡就堆了好幾份不同時間點的表單快照。作者研究的問題是：這些舊快照留著，到底是幫助還是傷害？</p><p>用一個貫穿全頁的例子來看。假設 agent 要把一張飯店帳單拆成房費、停車費、餐費等項目，逐項填進報帳系統，每填一項系統就回傳一次最新狀態。留著全部歷史時，agent 眼前同時有好幾份狀態，某一刻它可能引用了早先那份「還剩 420 元」的快照，重複填了已經填過的房費，金額就爆了。只保留最近 5 次往來，舊快照被清掉，這種錯大幅減少；再把清掉的內容壓成一段摘要，告訴它已經填了什麼、還剩什麼、要注意什麼，它就不會忘記整件工作。這篇的精神就是這個差別：要管理的是資訊的新舊，不是資訊的多少。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，長流程 agent 的失敗常常不是推理不夠，而是被過時資訊誤導，所以解法是主動遺忘。他們在 Microsoft Dynamics 365 的報帳流程裡，用 GPT-5 跑 50 件飯店報帳任務，每種設定跑 5 次，比較四種記憶方式。結果完整保留歷史完成率 71.0%，只保留最近 5 次往來升到 79.0%，再加摘要升到 91.6%，而且 token 從約 148 萬降到約 55 萬，時間從 14.56 小時降到 5.79 小時。</p><p>為什麼剪短反而更準，失敗分類講得很清楚。完整保留歷史時，73 次失敗裡有 34 次是拿過時狀態做決定；只保留最近 5 次，這類失敗降到 6 次，但另一種失敗變多了：agent 忘記整件工作還沒完成、提早停下來，從 9 次升到 18 次。加上摘要之後，兩種失敗同時被壓下去，總失敗降到 21 次。如果作者相信錯了，也就是你的流程需要頻繁回頭引用很早以前的細節，那麼剪短記憶就會剪掉真正需要的資訊，摘要壓得再好也救不回來。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p><span class="big">71.0% → 91.6%<small> 完整填寫率（完整歷史對剪短加摘要）</small></span>。這是作者自己辦的實驗，50 件飯店報帳任務、每種設定跑 5 次。要注意中間那一步「只剪短不摘要」的 79.0% 不確定性比較大，信心區間和完整歷史重疊；加上摘要之後區間才分開。所以證據最強的是「剪短加摘要」，不是「剪短就好」。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>代價比想像中小。加上摘要的設定用約 55.3 萬 token，比只剪短的約 53.5 萬略多，但比完整歷史的約 148 萬少了六成以上，時間也從 14.56 小時降到 5.79 小時。真正的代價是工程：你要決定保留幾次、摘要要寫什麼，而且每個流程的最佳數字可能不同，需要自己量。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 流程很長，工具回傳又冗長，上下文成本和錯誤都在上升。</li><li>你的工具會回傳整份狀態快照，舊快照和新快照長得很像、容易混淆。</li><li>你想先用便宜的方法提升可靠性，而不是換更大的模型或更長的上下文。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的流程需要精確引用很早以前的細節，摘要壓縮會遺失這些資訊。</li><li>你想直接抄「保留 5 次」這個數字，它是在單一報帳流程裡量出來的。</li><li>你的任務很短、工具回傳很精簡，上下文根本還沒堆起來，剪短沒有收益。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>工具回傳冗長又跑長流程，先試「保留最近幾次加摘要」；但保留幾次要自己量，不要抄 5 這個數字。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那張飯店帳單的例子。假設 agent 已經填了房費，系統回傳「還剩 240 元」，但這句話在幾步之後被剪出記憶，摘要裡也沒寫。你猜最可能發生什麼事？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它以為已經填完了，提早停下來</button><button type="button" class="choice" aria-pressed="false" data-i="1">它會自動重新查詢最新狀態</button><button type="button" class="choice" aria-pressed="false" data-i="2">它會把房費再填一次</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這正是論文裡「提早停下來」那類失敗的成因：只剪短不摘要時，這類失敗從 9 次升到 18 次，因為 agent 看不到還剩多少，就以為工作完成了。摘要的作用就是把「填了什麼、還剩什麼」這類進度資訊留下來，讓剪短不會剪掉方向感。要提醒你，這是單一報帳流程的結果，你的流程裡哪種失敗占多數，要自己分類才知道。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：舊資訊會主動造成錯誤，管理記憶能同時提升可靠性和效率。四種設定裡，沒有使用者模型的那組完成率只有 8.0%，但作者指出那是 GPT-5 在無人回應的環境裡停下來問問題造成的，換成 Claude Sonnet 4.5 同一組有 88.0%。所以 8.0% 不能拿來證明上下文管理的重要，真正的比較是後面三組。</p><table><tr><th class="">記憶方式</th><th class="num">完成率</th><th class="num">Token 用量</th><th class="num">時間</th></tr><tr><td class="">完整歷史</td><td class="num">71.0%</td><td class="num">1,480,996</td><td class="num">14.56 小時</td></tr><tr><td class="">只保留最近 5 次</td><td class="num">79.0%</td><td class="num">535,274</td><td class="num">5.39 小時</td></tr><tr class="hl"><td class="">最近 5 次加摘要</td><td class="num">91.6%</td><td class="num">553,374</td><td class="num">5.79 小時</td></tr></table><p>跨模型的證據方向一致：Claude Sonnet 4.5 從只剪短的 92% 升到加摘要的 94.5%。作者也把範圍擴到五種費用類型、共 112 件任務，差旅費用完成率 95%、餐費和禮品 96.1%。但範圍始終是同一個企業報帳系統，換到其他工具和流程，效果大小需要重新量。</p><p>還有一個成本細節能解釋為什麼剪短這麼有效。作者量到輸入 token 占總用量的 99.75% 到 99.87%，意思是錢幾乎全花在每一步反覆讀歷史，而不是生成答案。歷史越長，每一步要重讀的東西越多，成本和被舊資訊誤導的機會同時上升。剪短加摘要同時打中這兩個問題，這也是為什麼它能同時變快、變便宜又變準。反過來說，如果你的工具回傳本來就很精簡，輸入占比不高，這個方法的收益就會小很多。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>實驗細節和失敗分類</summary><p>任務是把飯店費用逐項填進 Microsoft Dynamics 365，透過 MCP 工具操作，完成的標準很嚴格：未分配金額必須剛好歸零，差一分錢都算失敗。輸入 token 占總用量的 99.75% 到 99.87%，所以成本幾乎全花在反覆讀歷史上。失敗分成六類，完整歷史時以過時狀態錯誤為主，只剪短時以提早停下來為主，加摘要後兩者都大幅減少，總失敗從 73 次降到 21 次。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2606.10209v1，2026 年 6 月 8 日首投，作者來自 Microsoft，這是預印本，還沒有經過同儕審查。實驗在單一企業報帳流程、50 件飯店任務上進行，收據是合成或去識別化的資料。論文有做保留次數和摘要範圍的敏感度分析，這頁沒有逐項查核那些數字；最佳設定請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Lodha 等人 <a href="https://arxiv.org/abs/2606.10209">Less Context, Better Agents</a>（arXiv:2606.10209v1，2026-06-08，2026-12-26 查閱）。本頁由 AI 整理自論文；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

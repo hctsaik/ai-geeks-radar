@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen 把假環境做成產品：七種環境、一個模型｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Qwen 官方部落格 · 2026-06-23 發布 · 原連結查閱時 404，內容經搜尋索引鏡像查核</div>
+<h1>Qwen 把假環境做成產品：<br>七種環境、一個模型</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：這篇是 Qwen 發表 AgentWorld 的官方部落格，重點不是單一分數，而是他們打算如何使用世界模型：一個模型模擬七種 agent 環境，既可以當獨立的假環境讓 agent 在裡面用強化學習練習，也可以先把世界模型訓練當作 agent 的暖身。部落格宣稱 397B 版在自家評測 AgentWorldBench 拿到最高分，贏過 GPT-5.4 和 Claude Opus 4.8。先講一個查核上的邊界：部落格原連結在 2026 年 12 月 26 日查閱時回傳 404，這頁的內容是經搜尋索引保存的鏡像文字查核的，細節請以論文和模型卡為準。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="世界模型的兩種用法對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一條 agent 練習流程，兩種用法</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依部落格鏡像與模型卡，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 用法一：當獨立的假環境</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">agent 在模擬環境裡練習，難度可以控制</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">虛構搜尋世界訓練贏過真搜尋訓練</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 用法二：當 agent 的暖身訓練</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">先學會預測環境，再學怎麼做事</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">七個評測都有提升，三個是沒見過的領域</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 部落格的主打分數</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">397B 版總分 58.71，GPT-5.4 是 58.25</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">差距只有 0.46 分，而且是自家評測</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「假環境可以拿來訓練」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「0.46 分的差距證明全面領先」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">分數是廠商自辦評測，條件見 03</text></svg><figcaption>核心圖是教學示意，數字依部落格鏡像文字與模型卡表格重畫：世界模型有兩種用法，主打分數 58.71 對 58.25 只差 0.46 分，而且評測是 Qwen 自己辦的。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">環境本身可以變成一個可下載、可控制的模型；agent 的練習場不必再逐一架設真系統。</p>
+<p>先把名詞講清楚。世界模型是預測環境下一步會回什麼的模型，Qwen-AgentWorld 用語言模型來做這件事，一個模型涵蓋七種 agent 環境：工具呼叫、搜尋、終端機、軟體工程、Android、網頁和桌面作業系統。官方強調它是「原生」世界模型，從持續預訓練開始就以模擬環境為訓練目標，經過監督微調和強化學習三個階段，而不是拿通用模型事後改造。</p><p>用一個貫穿全頁的例子來看。假設你要訓練一個會上網查資料的 agent，傳統做法是讓它真的去搜尋，貴、慢，而且它可能靠背下來的知識蒙混過關，根本沒學會怎麼查。部落格介紹的做法是讓世界模型虛構一個完全不存在的搜尋世界，裡面的人物、公司和事件都是編的，agent 背的知識派不上用場，只能真的學會下查詢、翻結果、交叉確認。這篇的精神就是這個差別：假環境不只是便宜的替代品，它還能設計出真環境給不了的練習條件。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，世界模型有兩條路可以讓 agent 變強，而且兩條都值得走。第一條是把世界模型當獨立的模擬器，agent 在假環境裡用強化學習練習，環境的規模和難度都可以控制，例如故意讓工具回傳變差的結果，逼 agent 學會應付異常。第二條是把世界模型訓練直接放進 agent 自己的訓練流程當暖身，讓它先學會環境怎麼運作，再學怎麼做事，部落格說這樣在七個評測上都有提升，其中三個是訓練時完全沒見過的領域。</p><p>為什麼虛構世界反而有效，部落格的解釋是關鍵不在事實正確，而在前後一致：只要假世界的規則自洽，agent 學到的搜尋策略就能搬回真世界，而且因為答案不可能從記憶裡撈，它被迫真的學會查證。部落格說在虛構搜尋世界訓練的 agent，表現贏過在真搜尋環境訓練的 agent。如果作者相信錯了，也就是模擬的規律和真環境差太多，那麼在假世界練出的策略回到真世界就會失靈，這也是為什麼這類宣稱需要獨立重跑驗證。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">作者數據</span></h3><p><span class="big">58.71<small> 分（397B 版，AgentWorldBench 總分）</small></span>。對照的 GPT-5.4 是 58.25 分，差距只有 0.46 分；Claude Opus 4.8 是 56.59 分。這是 Qwen 自己辦的評測、考題和評審都是自家的，部落格沒有報告重跑一次會差多少。0.46 分的差距在沒有誤差範圍的情況下，正確讀法是「接近」，不是「證明領先」。</p></div><div class="card"><h3>② 代價 <span class="tag paper">作者數據</span></h3><p>代價在訓練和信任兩邊。訓練用了超過 1,000 萬條真實環境互動軌跡，三階段訓練的成本部落格沒有公布；可下載的是 35B 版，拿到最高分的 397B 版，部落格並未承諾釋出它。另外原部落格連結查閱時已經 404，文件維護的穩定性本身就是導入時要考慮的成本。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在規劃 agent 訓練，想評估「模擬環境」這條路線值不值得投入。</li><li>你的 agent 需要應付異常情況，真環境很難安全地製造這些情況。</li><li>你想先下載 35B 版，用自己的任務驗證模擬品質再決定。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你打算引用「贏過 GPT-5.4」做決策，差距只有 0.46 分且是自家評測。</li><li>你需要 397B 版的權重，部落格只釋出了 35B 版。</li><li>你的環境不在七種領域之內，跨領域泛化的證據目前只有官方說法。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>把這篇當路線圖看：假環境訓練值得試，但分數差距小到不能當領先證明，先自己驗證再投入。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是訓練搜尋 agent 的例子。假設你在虛構世界裡訓練，裡面的公司和事件全是編的。你猜為什麼這樣訓練出來的 agent，回到真搜尋反而可能更強？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">因為虛構世界的資料量比較大</button><button type="button" class="choice" aria-pressed="false" data-i="1">因為答案背不起來，它被迫真的學會查詢和查證</button><button type="button" class="choice" aria-pressed="false" data-i="2">因為虛構世界比較簡單，agent 比較有信心</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>部落格的解釋是第二種：虛構世界把「靠記憶蒙混」這條路堵死了，agent 只能學會下查詢、翻結果、交叉確認這些真正的搜尋策略，而只要假世界前後一致，這些策略就能搬回真世界。部落格宣稱這樣訓練的表現贏過真搜尋環境訓練。不過要提醒你，這是廠商自己辦的實驗，沒有第三方重跑，效果大小要打折看。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：世界模型不只能模擬，還能反過來讓 agent 變強。部落格給的證據分兩組。模擬品質這一組，397B 版在 AgentWorldBench 總分 58.71，略高於 GPT-5.4 的 58.25；訓練效果這一組，部落格宣稱在虛構搜尋世界和可控擾動的模擬環境裡訓練，效果贏過只用真環境訓練，暖身訓練則讓七個評測都有提升。</p><table><tr><th class="">宣稱</th><th class="num">部落格說法</th><th class="num">查核狀態</th></tr><tr class="hl"><td class="">模擬品質最高</td><td class="num">397B 版 58.71，GPT-5.4 58.25</td><td class="num">模型卡表格可查核</td></tr><tr><td class="">虛構世界訓練</td><td class="num">贏過真搜尋環境訓練</td><td class="num">幅度未在鏡像中查核</td></tr><tr><td class="">暖身訓練</td><td class="num">七個評測提升，三個未見領域</td><td class="num">幅度未在鏡像中查核</td></tr></table><p>讀這些宣稱要注意，部落格是發表文章，數字挑的是最好看的，完整的對照表和失敗案例要去論文裡看。而且模擬品質的差距只有 0.46 分、沒有誤差範圍，訓練效果的提升幅度部落格鏡像文字裡也沒有給完整數字，這頁因此只引用方向、不引用幅度，幅度請以論文為準。</p><p>部落格也把評測一起釋出，這一點值得肯定。AgentWorldBench 附有真環境的對照答案，讓別人能用同一把尺量自己的世界模型，而不是只能引用 Qwen 的數字。不過評審本身是模型，五個面向的打分標準由官方訂定，別人重跑時如果換了評審模型，分數就可能不同。看這篇部落格時，比較穩妥的讀法是把 58.71 當成「在官方尺規下的相對位置」，把訓練效果的方向當成值得自己驗證的假設，而不是已經定案的結論。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>部落格還說了什麼</summary><p>部落格的路線圖是這樣寫的：先做模擬環境的基礎模型，再探索兩種用法，一種是當獨立模擬器做可擴展、可控制的強化學習訓練，另一種是當 agent 的基礎模型做暖身。35B 版已經開源在 Hugging Face 和 ModelScope，總參數 350 億、啟用 30 億，支援 256K 上下文。AgentWorldBench 也一併釋出，附有真環境的對照答案。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Qwen 官方部落格，2026 年 6 月 23 日發布；原連結 https://qwenlm.github.io/blog/qwen-agentworld/ 在 2026 年 12 月 26 日查閱時回傳 404，這頁經搜尋索引保存的鏡像文字查核內容，分數再用模型卡表格交叉確認。部落格沒有公布的包括三階段訓練成本、397B 版釋出計畫。這是廠商發表文章，不是同儕審查論文；細節請以論文 arXiv:2606.24597 和模型卡為準。</p></details></section>
+<footer>來源：Qwen 團隊官方部落格（2026-06-23 發布，原連結 2026-12-26 查閱時 404，經搜尋索引鏡像查核）與 <a href="https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B">35B 版模型卡</a>。本頁由 AI 整理；分數為廠商自辦評測，導入前請以論文、模型卡和自己的實測為準。</footer>
+</div></body></html>

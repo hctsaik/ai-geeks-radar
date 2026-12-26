@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最強的 agent 也做不完一半的真實專業工作｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Agents' Last Exam 官方網站 · Berkeley RDI 主導 · 評測專案網站</div>
+<h1>最強的 agent 也做不完一半的真實專業工作</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想知道 agent 離「能獨立完成專業工作」還有多遠，這個評測給的答案很直接：還很遠。Agents' Last Exam 由 Berkeley RDI 和 300 多位業界專家建立，收集了 1,500 多件真實專業工作任務，涵蓋 55 個子產業，目標是 5,000 件。先講查核上的邊界：官方首頁本身不公布分數，這頁引用的成績來自第三方整理和發表時的報導，而且不同版本、不同計分方式的數字不能混比，這正是這個評測最容易被誤引的地方。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="ALE 規模與通過率對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一件專業工作，交給 agent 從頭做完</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依官網與第三方整理，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 任務長什麼樣</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">真實專業交付物，例如 3D 建模、特效合成</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">1,500 多件任務、55 個子產業、300 多位專家</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 發表時的最強成績</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">通過率最高 24.0%（Codex 加 GPT-5.5）</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">多數組合通過率是 0%</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 後來的版本</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">v1.1 共 122 件任務，領先者通過率約 47.5%</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">不同版本和計分方式不能直接比</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「真實專業工作還做不完」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「某個模型已經解決了這件事」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">分數來自第三方整理，版本要分清，見 03</text></svg><figcaption>核心圖是教學示意，數字依官方網站與第三方整理重畫：1,500 多件真實專業任務，發表時最強組合通過率只有 24.0%；後來 v1.1 的 122 件任務領先者約 47.5%，兩個數字版本不同不能直接比。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">考 agent 不該考選擇題，要考它能不能把一件真實的專業工作從頭做到尾、交出能驗收的成品。</p>
+<p>先把名詞講清楚。Agents' Last Exam，簡稱 ALE，是一個 agent 評測，由 Berkeley RDI 主導、300 多位業界專家參與。每件任務都來自專家真的做過、曾經實際交付並獲得報酬的專業工作。agent 拿到指令和起始檔案，要在裝有專業軟體的真實作業系統環境裡操作，把成品做出來，例如在 Siemens NX 裡建 3D 模型、在 Unreal Engine 裡搭場景、在 After Effects 裡做特效合成。評分是拿成品跟隱藏的參考答案比對，用容差和幾何檢查這類確定性方法，不靠人或模型主觀打分。</p><p>用一個貫穿全頁的例子來看。假設任務是照圖紙在 CAD 軟體裡建一個零件模型，選擇題式的評測只會問 agent「下一步該點哪裡」，答對不代表做得出來。ALE 的做法是讓它真的開軟體、真的建模，最後量成品的尺寸和形狀對不對。這篇的精神就是這個差別：它考的不是知識，而是把長流程工作做完並交出可驗收成品的能力，這正是現在 agent 最弱的地方。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，現有評測太容易、太不像真實工作，agent 在選擇題和短任務上拿高分，不代表它能完成專業交付。所以他們用美國職業分類的 55 個子產業為地圖，請專家把真實工作流程轉成可驗證的任務，目標收集 5,000 件，目前 1,500 多件。任務分三個難度層級，最難的那層在論文裡平均通過率不到 1%。為了防作弊和背題，只公開約一成的任務，其餘保密，並定期輪換。</p><p>為什麼通過率這麼低，因為真實專業工作是長流程：要操作專業軟體、處理檔案、做幾十個互相依賴的步驟，任何一步出錯成品就驗收不過。發表時最強的組合通過率 24.0%，第二名 23.0%，Claude Code 加 Claude Fable 5 是 22.0%，多數組合是 0%。如果作者相信錯了，也就是這些任務的難度或評分嚴格程度不代表真實工作的價值，那麼低通過率就只是考試太難，不代表 agent 沒用；但任務來自真實交付工作這一點，讓這個質疑比較站不住腳。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 證據有多強 <span class="tag paper">作者數據</span></h3><p><span class="big">24.0%<small> 發表時最高通過率（Codex 加 GPT-5.5）</small></span>。證據強在任務真實、評分確定性、專家把關；弱在分數的取得方式：官方首頁不公布成績，這頁的數字來自發表時報導和第三方整理，不同整理者給的版本和數字還不一致。引用任何 ALE 分數前，先確認版本、任務集和計分方式。</p></div><div class="card"><h3>② 照結論做要付出什麼 <span class="tag judge">我的判斷</span></h3><p>照結論做，意思是不要把無人監督的專業交付押在現在的 agent 上，預算要留給人類審查和接手。想用 ALE 評估自己的 agent，成本也不低：任務要在裝有專業軟體的環境裡跑，公開的只有約一成任務，完整評測要透過官方管道。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在評估 agent 能否獨立完成專業交付，想找一個不灌水的參照。</li><li>你在做 agent 產品，想知道長流程真實任務的失敗率大概在哪裡。</li><li>你引用排行榜數字前，想先搞清楚版本和計分方式的差別。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想拿 ALE 分數直接比較兩個模型，卻沒確認版本、任務集和執行框架是否相同。</li><li>你的工作是短任務或問答，這個評測考的是長流程專業交付，不代表你的場景。</li><li>你以為通過率低代表 agent 沒用，它考的是最難的那種完整交付，部分完成也有分數。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>把 ALE 當「離獨立交付還多遠」的溫度計，不要當模型排行榜；引用分數先寫明版本和計分方式。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 CAD 建模的例子。假設某個 agent 在 ALE 的部分分數很高，但完整通過率很低。你猜這代表什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它每件工作都做對了大半，但很少做到能驗收的程度</button><button type="button" class="choice" aria-pressed="false" data-i="1">評分方式有問題，部分分數不該比通過率</button><button type="button" class="choice" aria-pressed="false" data-i="2">它只在簡單任務上得分，難的都放棄了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>ALE 有兩個分數：部分分數給做到一半的進度，完整通過率只算做到能驗收的成品。兩者差距大，代表 agent 普遍能推進工作、但很少收尾到可交付的程度，這正是長流程任務的典型失敗方式。第三方整理也提醒，同一版本裡部分分數通常比通過率高很多，引用時不要把兩者混為一談。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：用真實專業工作來考，agent 離獨立交付還很遠。發表時的前五名通過率是 24.0%、23.0%、22.0%、21.1% 和 20.4%，部分分數則在 38.5% 到 45.8% 之間，代表大家都做得到一半左右，但很少做完。後來的 v1.1 版本有 122 件任務，第三方整理說領先者完整通過率約 47.5%、部分分數約 75.8%。</p><table><tr><th class="">時期與版本</th><th class="num">最高完整通過率</th><th class="num">任務數</th><th class="num">來源</th></tr><tr class="hl"><td class="">發表時（2026-06）</td><td class="num">24.0%</td><td class="num">1,490 件任務池</td><td class="num">發表報導</td></tr><tr><td class="">v1.1（2026-12 整理）</td><td class="num">約 47.5%</td><td class="num">122 件</td><td class="num">第三方整理</td></tr><tr><td class="">最難層級</td><td class="num">平均不到 1%</td><td class="num">論文所述</td><td class="num">第三方轉述論文</td></tr></table><p>這兩個時期的數字不能直接比，原因有三個。第一，任務集不同，發表時是 1,490 件任務的完整池，v1.1 是 122 件的公開子集。第二，計分有兩種，完整通過率和部分分數是不同的指標，廠商引用時常挑好看的那個。第三，每列成績是模型加執行框架的組合，不同框架跑出來的分數不完全可比。第三方整理之間數字也不一致，這頁因此把分數都標明來源和版本。</p><p>官網列出的任務例子能幫助理解難度。首頁展示的領域包括動態特效、3D 建模、遊戲開發、模具流動分析、建築建模和腦部影像，這些都是要操作專業軟體、流程很長的工作，跟一般問答評測完全不同。任務依難度分三層，最難的那層平均通過率不到 1%。所以引用 ALE 時要講清楚你引的是哪一層、哪個版本、哪種計分，否則同一個評測可以被講出從不到 1% 到約 47.5% 的完全不同故事。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>評測是怎麼防作弊的</summary><p>任務只公開約一成，約 150 件放在 GitHub 和 Hugging Face，其餘 1,300 多件保密；公開子集約每半年輪換一次，保密任務也會進出，目的是降低背題和資料污染。評分用確定性檢查，例如精確比對、容差檢查和幾何檢查，參考答案在 agent 交件後才出現。每件任務的成績同時是模型和執行框架的組合，換框架分數就會變，排行榜因此要連框架一起看。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Agents' Last Exam 官方網站 agents-last-exam.org，2026 年 12 月 26 日查閱，官網說明規模為 55 個子產業、1,500 多件任務、300 多位專家、目標 5,000 件。官網首頁不公布分數，成績數字來自發表時報導與第三方整理，不同整理者的數字有出入，這頁已逐項標明來源。論文是 arXiv:2606.05405，這頁沒有逐段查核論文全文；引用分數前請以官方排行榜為準。</p></details></section>
+<footer>來源：Berkeley RDI <a href="https://agents-last-exam.org/">Agents' Last Exam 官方網站</a>（2026-12-26 查閱），分數經發表報導與第三方整理交叉查核。本頁由 AI 整理；引用分數請以官方排行榜並寫明版本與計分方式為準。</footer>
+</div></body></html>

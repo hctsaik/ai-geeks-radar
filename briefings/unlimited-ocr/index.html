@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幾十頁文件一次讀完，關鍵是只記住最近寫的幾行｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">GitHub baidu/Unlimited-OCR · 2026-06-22 首發，10-27 發布第 2 代 · MIT 授權</div>
+<h1>幾十頁文件一次讀完，<br>關鍵是只記住最近寫的幾行</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你要把長文件整份轉成文字，又不想一頁一頁切開再拼回去，這個專案值得試。百度在 DeepSeek-OCR 的基礎上改了注意力機制，讓模型寫出來的文字只回頭看最近 128 個 token，但文件圖片本身永遠看得到，於是幾十頁可以在一次推論裡讀完。先講兩個邊界：第一，倉庫現在的主角已經是 2026 年 10 月發布的第 2 代，跟 6 月首發的第 1 代不是同一個版本，引用數字要分清楚；第二，分數是作者自己辦的評測，長文件那組還是自製的內部測試集。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="逐頁切開與一次讀完的對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一本幾十頁的報告，兩種讀法</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文與倉庫說明，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 逐頁切開：每頁分開辨識再拼</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">跨頁的表格和段落容易在接縫處斷掉</text><text x="195" y="163" text-anchor="middle" font-size="15"  fill="#24313d">寫得越長，記憶體占用越大</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 一次讀完：圖片全程可見</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">只回頭看最近寫的 128 個 token</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">幾十頁在 32K 長度內一次轉完</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 分數怎麼樣</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">OmniDocBench v1.5 拿到 93.23 分</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">比基底 DeepSeek-OCR 高 6.22 分</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「長文件不必切頁」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「第 1 代和第 2 代是同一個東西」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">分數是作者自辦評測，版本要分清，見 03</text></svg><figcaption>核心圖是教學示意，數字依第 1 代論文重畫：改了注意力機制後，幾十頁文件可以一次讀完，OmniDocBench v1.5 分數 93.23，比基底高 6.22 分；倉庫現在主推的是第 2 代。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">人抄書的時候，眼睛盯著原稿，手邊只記得剛寫完的幾行；把這個工作記憶方式搬進模型，長文件就不用切頁了。</p>
+<p>先把名詞講清楚。一般的語言模型每寫一個字，都要回頭看前面寫過的所有字，寫得越長，每一步要看的東西越多，記憶體占用跟著無上限成長，這是長文件辨識卡關的主因。百度提出的做法叫「參考滑動視窗注意力」，英文縮寫 R-SWA：文件圖片和指令永遠完整可見，但自己寫出來的文字只回頭看最近 128 個 token。因為要回頭看的範圍固定，記憶體占用就固定，不隨文件變長而成長。</p><p>用一個貫穿全頁的例子來看。假設你要把一本幾十頁的報告轉成文字，裡面有跨頁的表格。逐頁切開辨識時，表格在頁面接縫處被切成兩半，拼回去常常對不齊。一次讀完的做法是把所有頁面圖片一起給模型，它邊看原稿邊寫，寫到表格後半段時還看得到前半段的原稿，不必靠記憶硬撐。這篇的精神就是這個差別：原稿永遠在眼前，所以不必把寫過的全部文字都背著。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，辨識這類「照著原稿抄」的工作，工作記憶的形狀跟一般聊天完全不同：原稿是參考，永遠要看得到；自己寫的東西只是進度，只需要知道剛寫到哪裡。把注意力改成這個形狀，長度就不再是瓶頸。他們保留了 DeepSeek-OCR 的影像編碼器，它把一頁圖片壓縮成很少的 token，再把解碼器每一層注意力都換成 R-SWA，於是幾十頁能在標準的 32K 長度內一次轉完。</p><p>為什麼分數也跟著變好，要小心歸因。OmniDocBench v1.5 上它拿到 93.23 分，比基底的 87.01 分高 6.22 分，表格辨識也從 84.97 升到 90.93。但模型同時還用 200 萬份文件資料繼續訓練過，所以這 6.22 分有多少來自新注意力機制、多少來自更多訓練資料，論文沒有拆乾淨。如果作者相信錯了，也就是你的文件需要頻繁引用很前面寫過的內容來決定後面怎麼寫，那麼只看最近 128 個 token 就會出錯。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">作者數據</span></h3><p><span class="big">93.23<small> 分（OmniDocBench v1.5 總分）</small></span>。對照的基底 DeepSeek-OCR 是 87.01 分，差距 6.22 分；v1.6 版測驗拿到 93.92 分。這是作者自己辦的評測，而且模型額外訓練過，差距不能全部歸功於新機制。長文件那組用的是自製內部測試集，20 頁時編輯距離 0.0572，40 頁以上升到 0.1069，越長還是越容易出錯。</p></div><div class="card"><h3>② 代價 <span class="tag paper">作者數據</span></h3><p>代價在部署和版本兩邊。官方測試環境是 NVIDIA A800 80GB 顯示卡，服務化要用他們客製的 SGLang 版本，參數設定不少；多頁模式每頁用的是全域檢視，小字比較容易辨識錯誤，作者自己也提到重複錯誤多半來自小字。另外倉庫已經換成第 2 代，文件和模型都跟第 1 代不同，照舊教學操作會對不上。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你要整份轉換幾十頁的報告、論文或書籍，不想處理切頁拼接。</li><li>你的文件有跨頁表格和段落，逐頁辨識常在接縫處出錯。</li><li>你想研究注意力機制的變體，作者宣稱這套機制也能用在語音辨識和翻譯。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的文件小字很多，多頁模式的全域檢視會讓小字更容易出錯。</li><li>你打算引用 93.23 分做採購依據，卻沒分清那是第 1 代的數字。</li><li>你需要保證不漏字，40 頁以上的錯誤率明顯上升，仍需人工抽查。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>長文件整份轉換值得試第 2 代；但引用分數先分清代別，上線前用自己的文件抽查小字和跨頁表格。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那本幾十頁報告的例子。假設報告越寫越長，從 20 頁變成 60 頁。你猜這個模型的記憶體占用和錯誤率會怎麼變？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">記憶體幾乎不變，但錯誤率會上升</button><button type="button" class="choice" aria-pressed="false" data-i="1">記憶體跟著翻三倍，錯誤率不變</button><button type="button" class="choice" aria-pressed="false" data-i="2">兩者都不變，這正是「無限」的賣點</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===0;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這正是要分清的地方：R-SWA 讓要回頭看的範圍固定，所以記憶體占用幾乎不隨長度成長；但錯誤率不是固定的，作者的內部測試裡 20 頁編輯距離 0.0572，40 頁以上升到 0.1069，接近翻倍。「無限」指的是長度不卡關，不代表品質不下降。要提醒你，長文件那組是自製測試集，你的文件會差多少要自己量。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：把注意力改成「原稿全程可見、只記最近幾行」，長文件能一次讀完，品質還不降反升。單頁和一般文件這一組，OmniDocBench v1.5 總分 93.23、文字編輯距離從基底的 0.073 降到 0.038、表格分數從 84.97 升到 90.93，九種文件類型在文字和閱讀順序上都比基底好。</p><table><tr><th class="">量到的事</th><th class="num">結果</th><th class="num">對照或條件</th></tr><tr class="hl"><td class="">OmniDocBench v1.5</td><td class="num">93.23 分</td><td class="num">基底 87.01 分，作者自辦</td></tr><tr><td class="">表格辨識 TEDS</td><td class="num">90.93</td><td class="num">基底 84.97</td></tr><tr><td class="">20 頁文件編輯距離</td><td class="num">0.0572</td><td class="num">自製內部測試集</td></tr><tr><td class="">40 頁以上編輯距離</td><td class="num">0.1069</td><td class="num">自製內部測試集</td></tr></table><p>長文件這一組要打折看：用的是作者自製的內部測試集，包含小說、文件和論文，20 頁時編輯距離 0.0572、文字不重複程度 99.89%，40 頁以上編輯距離 0.1069、不重複程度 96.90%。方向是「能讀完且大致可用」，但測試集沒有公開，無法獨立驗證。第 2 代宣稱在幾十頁和上百頁的測驗上都是最佳，倉庫說明裡沒有給這頁能查核的完整數字表。</p><p>影像那一端也有功勞，不能只看注意力機制。它保留的 DeepEncoder 把一頁 1024 乘 1024 的圖片壓縮成 256 個視覺 token，壓縮率很高，幾十頁的圖片才塞得進 32K 長度。換句話說，這個系統是「影像壓得夠小」加上「文字只記最近幾行」兩個設計一起成立的，少了任何一個，長文件都讀不完。代價是壓縮越狠，小字越容易糊掉，這跟作者提到小字重複錯誤是同一件事的兩面，導入時要拿自己最密的文件來測。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>第 1 代和第 2 代差在哪</summary><p>第 1 代在 2026 年 6 月 22 日發布，論文是 arXiv:2606.23050，機制是 R-SWA，幾十頁在 32K 長度內一次讀完。第 2 代在 2026 年 10 月 27 日發布，機制升級為 SR-SWA，把文字和影像的注意力互動壓縮成固定大小的工作參考，官方宣稱每一步的延遲和記憶體幾乎不隨文件長度改變，並在幾十頁與上百頁的測驗上拿到最佳成績。倉庫現在的文件、模型名稱和範例都是第 2 代的，查第 1 代數字要回論文。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 GitHub 上的百度官方倉庫 baidu/Unlimited-OCR，MIT 授權，2026 年 12 月 26 日查閱；第 1 代分數經論文 arXiv:2606.23050 的搜尋索引內容查核。這是廠商的開源專案和技術報告，不是同儕審查論文，分數是作者自辦評測，長文件測試集未公開。這頁沒有實際下載模型跑過，也沒有查核第 2 代的完整分數表；導入前請以倉庫文件和自己的實測為準。</p></details></section>
+<footer>來源：百度 <a href="https://github.com/baidu/Unlimited-OCR">Unlimited-OCR 官方倉庫</a>（2026-12-26 查閱）與第 1 代論文 arXiv:2606.23050。本頁由 AI 整理；分數為作者自辦評測，導入前請以倉庫文件和自己的實測為準。</footer>
+</div></body></html>

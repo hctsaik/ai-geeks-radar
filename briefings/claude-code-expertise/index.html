@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>會不會寫程式不重要，懂不懂你的領域才重要｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Anthropic 研究報告 · 2026-06-16 · 廠商自有使用數據，非同儕審查</div>
+<h1>會不會寫程式不重要，<br>懂不懂你的領域才重要</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在想該不該讓非工程師同事用 Claude Code 這類 agent 工具，這篇給的答案是應該，而且關鍵不在他們會不會寫程式。Anthropic 分析了約 40 萬個真實使用階段，發現決定成敗的是使用者懂不懂自己要解決的問題：被評為新手使用者的階段，只有 15% 達到最嚴格的成功標準；中階以上則有 28% 到 33%。先講邊界，這是 Anthropic 自己產品的使用數據、由模型分類打分，而且是相關性不是因果，成功與否也只是從對話紀錄判斷，沒有追蹤成果最後有沒有真的被採用。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 568" role="img" aria-label="專長程度與成功率對照"><rect width="390" height="568" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個對帳腳本，兩種人來下指令</text><text x="195" y="57" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依 Anthropic 報告，不是原圖</text><rect x="10" y="76" width="370" height="108" rx="12" fill="#fdeeea" stroke="#e5a294" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 新手下指令：幫我寫個對帳程式</text><text x="195" y="136" text-anchor="middle" font-size="15"  fill="#24313d">每句指令觸發約 5 個動作、600 字輸出</text><text x="195" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">嚴格成功率 15%</text><rect x="10" y="200" width="370" height="108" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 領域專家下指令：講清規則和例外</text><text x="195" y="260" text-anchor="middle" font-size="15"  fill="#24313d">每句指令觸發約 12 個動作、3,200 字輸出</text><text x="195" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">嚴格成功率 28% 到 33%（中階以上）</text><rect x="10" y="324" width="370" height="108" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 換成職業來看</text><text x="195" y="384" text-anchor="middle" font-size="15"  fill="#24313d">軟體相關職業嚴格成功率約 30%</text><text x="195" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#24313d">其他職業約 26%，差距比專長差距小得多</text><rect x="10" y="448" width="370" height="104" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="484" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">💡 證明的是「懂問題的人用得更好」，</text><text x="195" y="511" text-anchor="middle" font-size="16" font-weight="800" fill="#173A5E">不是「寫程式技能從此沒用」。</text><text x="195" y="536" text-anchor="middle" font-size="13.5" fill="#5b6b7a">數字是廠商自有數據、模型分類，見 03</text></svg><figcaption>核心圖是教學示意，數字依 Anthropic 報告重畫：專長差距帶來的成功率差異（15% 對 28% 到 33%），比職業差距（約 30% 對約 26%）大得多。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">人決定做什麼，agent 決定怎麼做；所以人的價值從寫程式，移到了把問題講清楚、把關結果對不對。</p>
+<p>先把名詞講清楚。這篇說的專長不是職稱，也不是會不會寫程式，而是「對眼前這件任務的理解程度」，由模型看對話紀錄評分，看三件事：指令講得精不精確、要求驗證什麼、是使用者在糾正 agent 還是 agent 在糾正使用者。報告舉的例子很傳神：一個沒用過 Python 的會計，如果能精確講出對帳規則、還能抓出月底結帳的例外情況，他在這件任務上就是專家；反過來，資深工程師第一次問 Rust 問題，他在那件任務上就是新手。</p><p>用一個貫穿全頁的例子來看。假設會計要 agent 寫一個每月對帳的腳本，新手式的指令是「幫我寫個對帳程式」，agent 只能猜規則，猜錯了也沒人看得出來。專家式的指令會講清哪些科目要怎麼勾稽、月底跨期怎麼處理、做完要拿哪個數字來驗證，agent 因此敢一次做更多事，做錯也更容易被抓出來。這篇的精神就是這個差別：agent 放大的不是寫程式的手，而是理解問題的腦。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2>
+<p>作者相信的是，要理解 agent 對工作的影響，不能只看能力測驗，要看真實使用中誰在做決定、誰成功了。所以他們用保護隱私的方式分析了 2025 年 10 月到 2026 年 4 月、約 23.5 萬人、約 40 萬個 Claude Code 使用階段，把每個階段的工作類型、決策歸屬、使用者專長和成功與否都分類出來。結果分工很清楚：人做大約 70% 的規劃決策，只做大約 20% 的執行決策，也就是人決定做什麼，agent 決定怎麼做。</p><p>為什麼懂領域的人成功率更高，機制在指令的資訊量：專家的一句指令平均觸發約 12 個 agent 動作和 3,200 字輸出，新手只有約 5 個動作和 600 字，等於專家一句話能讓 agent 做兩倍以上的事。遇到麻煩時差距更大，專家的階段最後嚴格成功的比例是 15%，新手只有 4%。如果作者相信錯了，也就是分類模型把「講話像專家」誤當成「真的懂」，或者成功的人本來就挑了比較簡單的任務，那麼專長和成功的關係就會被高估，這也是這類觀察研究天生的限制。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 證據有多強 <span class="tag paper">作者數據</span></h3><p><span class="big">15% → 28–33%<small> 嚴格成功率（新手對中階以上）</small></span>。嚴格成功指的是對話紀錄裡有可驗證的證據，例如測試通過、程式被提交。樣本約 40 萬個階段，規模很大；但專長、職業、成功全是模型分類的結果，而且是相關性研究，Anthropic 也沒有追蹤成果最後有沒有被真的採用。證據強在規模，弱在量測方式。</p></div><div class="card"><h3>② 照結論做要付出什麼 <span class="tag judge">我的判斷</span></h3><p>照結論做，成本不在工具授權，而在訓練和把關。你要教同事把問題講清楚、訂驗證標準，並且在成果上線前有人審查，因為嚴格成功率就算在專家身上也只有約三成。把 agent 當成放大器而不是替代品，預算要花在領域知識的整理和驗證流程上。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在推動非工程師同事使用 agent 工具，想知道該先投資什麼能力。</li><li>你在設計團隊分工，想知道人的把關應該放在規劃還是執行。</li><li>你在評估 agent 導入成效，想找一個真實使用數據的參照。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想引用這篇證明寫程式技能不重要，報告說的是領域理解更關鍵，兩者不是一回事。</li><li>你的場景不在 Claude Code 這類工具上，數據只來自單一產品的使用者。</li><li>你需要因果證據，這是觀察研究，專長和成功誰造成誰沒有被證明。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>先投資同事對自己領域的理解和驗證習慣，再談工具；會下精確指令的人，比會寫程式的人更能用好 agent。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是會計對帳腳本的例子。假設兩個人用同一個 agent：一位是懂對帳規則但不會寫程式的會計，一位是會寫程式但不懂會計的工程師。你猜誰的階段比較可能嚴格成功？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">工程師，因為他看得懂程式碼</button><button type="button" class="choice" aria-pressed="false" data-i="1">會計，因為他講得清規則、抓得到例外</button><button type="button" class="choice" aria-pressed="false" data-i="2">一樣，因為 agent 會自己補齊兩邊的知識</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>報告的數據支持第二種：在寫程式的任務上，各主要職業的嚴格成功率跟軟體工程師接近，軟體相關職業約 30%、其他職業約 26%，差距遠小於專長差距。原因是分工已經變了，人做七成規劃決策、agent 做八成執行決策，講得清規則的人能讓 agent 一次做更多、也更容易抓錯。要提醒你，這是 Anthropic 自有數據的相關性結果，不是隨機實驗。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2>
+<p>下面的數字驗證的是作者相信的那件事：成敗跟著領域理解走，不跟著職業走。新手階段嚴格成功率 15%、至少部分成功 77%；中階以上嚴格成功率 28% 到 33%、至少部分成功 91% 到 92%。值得注意的是，提升主要發生在從新手到中階這一段，中階到專家的差距不大，意思是「夠懂」就已經能用得很好，不必是頂尖專家。</p><table><tr><th class="">分組</th><th class="num">嚴格成功率</th><th class="num">至少部分成功</th><th class="num">備註</th></tr><tr class="hl"><td class="">新手階段</td><td class="num">15%</td><td class="num">77%</td><td class="num">專長由模型看對話評分</td></tr><tr><td class="">中階以上階段</td><td class="num">28–33%</td><td class="num">91–92%</td><td class="num">提升主要在新手到中階</td></tr><tr><td class="">軟體相關職業</td><td class="num">約 30%</td><td class="num">—</td><td class="num">寫程式任務上約 34%</td></tr><tr><td class="">其他職業</td><td class="num">約 26%</td><td class="num">—</td><td class="num">寫程式任務上約 29%</td></tr></table><p>另外兩個趨勢也值得記住。七個月裡，修壞掉程式的階段占比從 33% 降到 19%，部署和營運、寫文件和做分析的占比上升，任務的估計價值平均上升約 25%。但價值是用自由接案平台的行情估的，作者自己說這是粗估，適合看趨勢、不適合當金額引用。</p><p>工作內容的變化也值得單獨看。所有階段裡，約 56% 是寫、修、測程式，17% 是部署和營運軟體，14% 是規劃和探索，13% 是分析資料或寫文件。七個月裡修壞掉程式的占比從 33% 降到 19%，營運從 14% 升到 21%，寫作和資料分析從約 10% 升到 20%。這表示使用者越來越把 agent 當成能完成整件工作的工具，而不只是修 bug 的助手；但這也可能是使用者組成改變造成的，報告沒有把兩種解釋完全拆開。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2>
+<details><summary>成功和專長是怎麼量的</summary><p>成功分兩層：先由分類模型讀完整對話，判斷使用者有沒有達成目標；嚴格成功還要求有可驗證證據，例如測試通過、程式被提交或建立拉取請求、使用者明確肯定。約 7.7% 的階段看不出明確目標，被排除在成功分析之外。職業是從對話線索推測的，約七成階段推測得出來，分類時特別指示不能因為使用者在寫程式就把他歸類為軟體職業。工作類型分類和系統紀錄的吻合度超過九成。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Anthropic 官方研究報告，2026 年 6 月 16 日發表，數據是 2025 年 10 月到 2026 年 4 月約 40 萬個 Claude Code 階段、約 23.5 萬名使用者。這是廠商用自有產品數據做的研究，不是同儕審查論文；所有標籤都由模型分類，成果的真實採用情況沒有被追蹤。報告後段的部分數字這頁經搜尋索引的摘錄交叉查核，引用精確數字前請回原文確認。</p></details></section>
+<footer>來源：Anthropic <a href="https://www.anthropic.com/research/claude-code-expertise">How Claude Code is used in practice</a>（2026-06-16，2026-12-26 查閱）。本頁由 AI 整理自官方報告；這是廠商自有使用數據的相關性研究，引用前請以原文為準。</footer>
+</div></body></html>
