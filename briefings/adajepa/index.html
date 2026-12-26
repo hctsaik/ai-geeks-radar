@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界模型不要凍結，邊做邊用剛發生的事修正自己｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2606.32026v1 · 2026-06-30 首投 · cs.LG 預印本，未經同儕審查</div>
+<h1>世界模型不要凍結，<br>邊做邊用剛發生的事修正自己</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做機器人或模擬環境裡的規劃，這篇的想法值得看：讓世界模型在部署後繼續學習，每做一步，就用剛觀察到的結果修正自己的預測，再重新規劃。作者說這樣只要每輪更新一步，規劃成功率就大幅改善，尤其在環境跟訓練時不一樣的時候。先講邊界：本頁查到的是專案頁和論文摘要，專案頁的圖表沒有給出可讀的絕對成功率數字，所以本頁只能報告方向和倍數，沒辦法告訴你實際成功率是多少。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="推一個沒見過形狀的物體到目標"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">推一個沒見過形狀的物體到目標</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，依專案頁敘述，不是論文原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 凍結的世界模型</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">訓練完就不再學習</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">遇到沒見過的形狀，預測失準</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 它在想像的未來裡規劃，現實不配合</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 邊做邊修正</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">先規劃，做第一步</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">看實際發生什麼，修正模型</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 再用修正過的模型重新規劃</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 更新非常輕</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">每輪只更新一步</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">只記最近五次經驗</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 只動編碼器和預測器的最後幾層</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「部署後繼續學」有用，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「任何環境都學得回來」。</text></svg><figcaption>核心圖是教學示意，依專案頁敘述重畫：同樣是推沒見過的物體，凍結的模型用錯的預測規劃，邊做邊修正的模型每一步都把預測拉回現實。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">世界模型訓練完不要凍結；每做一步，就用剛發生的事當教材，修正自己再規劃下一步。</p><p>先把名詞講清楚。世界模型是讓 AI 在腦中預演未來的模型：給它現在的畫面和一個動作，它預測下一步會變成什麼樣子。JEPA 是這類模型的一種做法，不預測每個像素，而是把畫面壓縮成精簡的表示，在那個精簡空間裡預測。MPC 是規劃的方法：在腦中試很多種動作序列，挑最接近目標的那串，先做第一步，然後重新規劃。</p>
+<p>用一個貫穿全頁的例子來看。假設機器手臂要把一個物體推到目標位置，但這個物體的形狀在訓練時沒見過，推下去它滑動的方式跟模型預測的不一樣。凍結的模型會一直用錯的預測規劃，越推越偏。這篇的做法是：做完第一步推之後，看看物體實際滑到哪裡，跟預測差多少，用這個差距修正模型，再規劃下一步。教材就是剛發生的事，不需要額外的專家示範。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，世界模型規劃失敗的主因，是部署後環境變了、模型卻被凍結。訓練時的物體形狀、光線、物理參數，跟部署時不完全一樣，預測一失準，規劃就在想像的錯誤未來裡找最佳動作。他們的解法 AdaJEPA 把學習塞進規劃迴圈裡：規劃、執行第一步、用觀察到的變化當自我監督的教材更新模型、再重新規劃，如此循環。</p>
+<p>為什麼這麼輕的更新就夠，作者的設計是刻意克制的：預設每輪只做一步梯度更新，只保留最近五次經驗，只更新視覺編碼器和預測器的最後幾層。這樣模型被拉回現實，又不至於把訓練學到的東西沖掉。如果作者相信錯了，也就是環境變化大到一步更新追不上，或者觀察本身太吵，那邊做邊學可能反而把模型帶偏，這正是這類方法要小心的地方，專案頁沒有討論這種失敗情境。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">專案頁敘述</span></h3><p class="big">超過 2 倍<small>（低資料時，對凍結模型）</small></p><p>專案頁給的是方向和一個倍數，沒有給絕對成功率。在訓練資料很少、物體形狀是見過的情況下，AdaJEPA 的成功率是凍結模型的兩倍以上，甚至超過用多得多資料訓練的凍結模型。在形狀、視覺、物理和地圖佈局這四種變化下，專案頁都說有改善；在凍結模型本來就很強的環境裡，它能保住成績。這些是作者自己辦的實驗，專案頁沒有報告絕對數字和重跑波動，所以別把「兩倍」換算成你環境的成功率。</p></div><div class="card "><h3>② 代價 <span class="tag paper">專案頁敘述</span></h3><p>代價是部署時要能做梯度更新：每輪規劃多一步更新，保留最近五次經驗的緩衝區，只動最後幾層，所以計算量不大，但你的系統必須允許模型在執行中被改寫，這在需要認證或行為可預測的場景是額外的審查負擔。更新的學習率和步數要調，專案頁說論文有做消融比較，但本頁沒有查到那些數字。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的規劃環境跟訓練環境有落差，例如物體、光線或物理參數會變。</li><li>你的離線訓練資料不多，部署時又拿不到新的專家示範。</li><li>你用的是預測式規劃，模型預測失準是主要失敗原因。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的系統不允許部署後改模型，例如需要凍結版本做認證。</li><li>你的環境變化快過一步更新能追的速度，或觀察噪音很大。</li><li>你需要絕對成功率才能決策，專案頁沒有給，要讀論文全文。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>環境會變、資料又少，就讓模型邊做邊學；環境穩定或不准改模型，凍結就好。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是推沒見過形狀物體的例子。假設訓練資料非常多、環境跟訓練時一模一樣，凍結模型已經接近完美，你猜邊做邊修正還能帶來大改善嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">能，學習永遠有幫助</button><button type="button" class="choice" aria-pressed="false" data-i="1">不能那麼明顯，專案頁說這種情況主要是保住成績</button><button type="button" class="choice" aria-pressed="false" data-i="2">會變差，更新一定會破壞模型</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>專案頁的說法是，在分布內的環境裡，凍結模型不夠好時 AdaJEPA 能改善，凍結模型已經接近最佳時，它主要是保住強勁的基準成績，不會再大幅跳升。換句話說，這個方法的價值集中在環境有落差、或資料不夠的時候。要提醒你，這是依專案頁敘述推演的教學示意，本頁沒有查到各環境的絕對成功率。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的敘述驗證的是作者相信的那件事：部署後繼續學，能把預測拉回現實。專案頁報告了四種變化：PushObj 換物體形狀，包括沒見過的形狀；PushT 加上模糊、噪點、暗光和顏色變化；PointMaze 改物理參數；還有沒見過的迷宮佈局。四種情況下作者都說適應帶來改善，迷宮裡的路徑還更接近最短路徑。資料量實驗則顯示，離線資料越少，部署時適應的價值越大。</p>
+<p>證據的缺口要講清楚。專案頁的結果圖在本頁查閱時讀不到絕對數值，摘要也只說「大幅改善」，所以本頁沒辦法告訴你每個環境的成功率從多少變多少，也不知道跑了幾次、波動多大。作者還指出一個有趣的細節：PointMaze 裡凍結模型本來就強，可能是因為它看三幀歷史，已經能在上下文裡適應物理變化；AdaJEPA 還是在這之上再改善。這種誠實的歸因讓結論比較可信，但絕對數字還是要讀全文。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>方法細節</summary><p>AdaJEPA 從預訓練好的 JEPA 世界模型出發，包含感測編碼器、動作編碼器和精簡空間預測器。規劃時在精簡空間裡展開預測，找最接近目標表示的動作序列。執行第一步之後，把觀察到的變化存進小緩衝區，用預測誤差更新模型。預設設定是每輪一步梯度更新、緩衝區保留五次最近經驗、只更新視覺編碼器和預測器的最後幾層。作者是 Ying Wang、Oumayma Bounou、Yann LeCun 和 Mengye Ren，來自紐約大學和 AMI Labs。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是專案頁 agenticlearning.ai/adajepa 和 arXiv:2606.32026，2026-06-30 首投，預印本，未經同儕審查。本頁沒有讀論文全文，專案頁圖表的絕對數值讀不到，所以成功率、實驗次數和消融數字都標為缺口。這頁由 AI 整理自專案頁與摘要，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Wang 等人 <a href="https://agenticlearning.ai/adajepa/">AdaJEPA: An Adaptive Latent World Model</a>（arXiv:2606.32026v1，2026-06-30 首投，2026-12-26 查閱）。本頁由 AI 整理自專案頁與摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

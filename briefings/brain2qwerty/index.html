@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不開刀讀腦打字，詞彙正確率從 8% 跳到 61%｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Meta AI 官方部落格 · 公司自述研究 · 2026-12-26 查閱</div>
+<h1>不開刀讀腦打字，<br>詞彙正確率從 8% 跳到 61%</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你關心腦機介面能不能不用手術，這篇進展值得看。Meta 的 Brain2Qwerty v2 讓受試者戴著量測腦磁波的設備打字，AI 直接從原始腦訊號解碼出句子，詞彙正確率做到 61%，而其他非侵入式方法只有 8%；表現最好的受試者到 78%，超過一半的句子最多只錯一個詞。先講邊界：這是 Meta 自己的部落格公布的結果，受試者是九位自願者、每人錄了十小時，設備是實驗室等級的腦磁波儀，不是能帶回家的裝置，離真正幫助病人溝通還有一段路。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="戴著腦磁波設備，心裡打一句話"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">戴著腦磁波設備，心裡打一句話</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依 Meta 部落格，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 以前的非侵入式方法</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">不用開刀，但訊號很吵</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">解出來的詞大多是錯的</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 詞彙正確率只有 8%</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Brain2Qwerty v2</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">九位自願者，每人錄十小時</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">約兩萬兩千句打字資料訓練</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 詞彙正確率 61%，最佳者 78%</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 為什麼能跳這麼多</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">直接從原始腦訊號端到端學習</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">再用語言模型補上語意脈絡</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 吵雜訊號被整理成通順句子</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「非侵入式能大幅進步」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「病人現在就能用了」。</text></svg><figcaption>核心圖是教學示意，數字依 Meta 部落格重畫：同樣是不開刀讀腦打字，舊方法的詞彙正確率是 8%，新方法做到 61%，最佳受試者 78%。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不用開刀，也能把腦訊號解成句子；關鍵是讓 AI 直接從原始訊號學，再用語言的脈絡把吵雜補成通順的話。</p><p>先把名詞講清楚。腦機介面是讓大腦訊號直接變成文字或指令的技術。侵入式做法要開刀把電極放進腦部，訊號清楚但難以普及；非侵入式不用手術，訊號卻吵得多。這篇用的是腦磁波儀，英文縮寫 MEG，量測大腦活動產生的微弱磁場，受試者戴著它實際打字，系統學著從腦訊號猜他打了什麼。</p>
+<p>用一個貫穿全頁的例子來看。假設一位受試者在心裡打一句話，手指也在鍵盤上動，腦磁波設備同時錄下他的腦活動。舊方法解出來的詞十個有九個是錯的，根本讀不懂。新方法能把整句話大致還原，平均十個詞對六個，表現最好的受試者十個詞對將近八個，超過一半的句子最多只錯一個詞。這對因腦傷無法溝通的人來說，是從不能用變成勉強能用的差距。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>Meta 相信的是，非侵入式解碼卡住不是因為訊號裡沒有資訊，而是以前的方法把資訊弄丟了。他們的做法有兩步：第一，不用人工設計的流程去偵測神經事件，而是端到端深度學習，直接從原始腦訊號解碼；第二，把大型語言模型用神經資料微調，讓系統能用語意脈絡橋接吵雜的腦訊號和通順的語言。他們還派了 AI agent 去探索解碼流程的優化，最後由工程師人工挑選訓練設定。</p>
+<p>另一個重要發現是規模效應：解碼正確率隨資料量以對數線性方式提升，Meta 認為這表示跟手術方法的差距，光靠擴大資料就可能繼續縮小。如果這個相信錯了，也就是資料再多正確率也會撞牆，那非侵入式就只能停在輔助等級。另外要提醒，訓練資料是九位自願者每人十小時的錄製，換一個人、換一台設備還能不能用，部落格沒有寫。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">官方部落格</span></h3><p class="big">8% → 61%<small>（詞彙正確率）</small></p><p>Meta 公布的數字是，Brain2Qwerty v2 的詞彙正確率 61%，其他非侵入式方法是 8%；表現最好的受試者 78%，超過一半的句子最多錯一個詞。訓練資料約兩萬兩千句，來自九位自願者，每人戴腦磁波設備打字錄了十小時。這是 Meta 自己辦的研究、自己公布的數字，部落格沒有寫詞彙正確率的精確定義，也沒有報告換受試者或重跑的波動，所以 61% 要讀成他們實驗條件下的結果。</p></div><div class="card "><h3>② 代價 <span class="tag paper">官方部落格</span></h3><p>代價在設備和資料。腦磁波儀是實驗室等級的大型設備，不是穿戴裝置；每位受試者要錄十小時打字資料來訓練，換人可能要重錄。Meta 把 v1 和 v2 的完整訓練程式碼開源，合作夥伴 BCBL 釋出 v1 資料集，還有五百萬美元的基金推動開放資料集，這些是他們降低別人重現門檻的做法。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做神經科學或腦機介面研究，想用開源程式碼和資料集重現或延伸。</li><li>你關心非侵入式溝通輔具的進展，想知道離可用還差多遠。</li><li>你在評估端到端學習加語言模型這條路線值不值得投入。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你期待的是能買回家用的產品，這還是實驗室設備加十小時個人化訓練。</li><li>你的對象是腦傷病人，受試者是自願者，病人身上的表現部落格沒寫。</li><li>你需要獨立驗證，這是公司部落格，論文細節要另外查。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>研究者可以跟進開源成果；期待產品的人，先把時間表放長。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是心裡打一句話的例子。假設把訓練資料從兩萬兩千句擴大到十倍，你猜 Meta 預期正確率會怎麼變？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">完全不變，訊號品質是硬上限</button><button type="button" class="choice" aria-pressed="false" data-i="1">繼續提升，因為他們發現正確率隨資料量穩定成長</button><button type="button" class="choice" aria-pressed="false" data-i="2">變差，資料越多越吵</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>Meta 發現解碼正確率隨資料量以對數線性方式提升，也就是資料每擴大一個倍數，正確率就穩定往上爬一段。他們據此認為，跟手術方法的差距可能光靠擴大資料就繼續縮小。要提醒你，這是他們在現有資料範圍內觀察到的趨勢，外推到十倍資料還成不成立，部落格沒有保證，這是教學示意不是預測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是 Meta 相信的那件事：非侵入式解碼的資訊其實夠，缺的是對的方法。詞彙正確率從其他非侵入式方法的 8% 跳到 61%，最佳受試者 78%，而且超過一半的句子最多錯一個詞，這說明解出來的已經是能讀的句子，不再是隨機的詞。資料規模效應則支持第二個相信：差距可以靠更多資料繼續縮小。</p>
+<p>證據的邊界也要講。九位自願者是很小的樣本，每人十小時的錄製是很大的個人化成本，腦磁波設備也不是日常能用的形式。部落格說這是目前效能最高的即時句子解碼非侵入式流程，接近以前只有手術方法能到的正確率，但沒有給手術方法的對照數字，你無從判斷還差多少。這些不減損進展的意義，但決定了它現在的位置：研究突破，不是產品。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>方法和開放資源</summary><p>訓練資料約兩萬兩千句，九位自願者每人戴腦磁波設備實際打字錄製十小時。方法上不用人工設計的神經事件偵測流程，改用端到端深度學習直接從原始腦訊號解碼，再用神經資料微調大型語言模型，借語意脈絡補齊吵雜訊號。Meta 還用 AI agent 探索解碼流程的優化，訓練設定最後由工程師人工選定。開放資源包括 v1 和 v2 的完整訓練程式碼、BCBL 釋出的 v1 資料集，以及五百萬美元的開放資料集基金。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Meta AI 官方部落格，介紹 Brain2Qwerty v2，文中連結了論文、程式碼和資料。本頁沒有讀論文全文，詞彙正確率的定義、手術方法的對照數字、跨受試者泛化和即時解碼的延遲都標為缺口。這頁由 AI 整理自官方部落格，引用前請以原文為準。</p></details></section>
+<footer>來源：Meta AI <a href="https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/">From Brain Waves to Words: Brain2Qwerty Offers a New Path to Communication Without Surgery</a>（2026-12-26 查閱）。本頁由 AI 整理自官方部落格；這是公司自述研究，引用前請以原文為準。</footer>
+</div></body></html>

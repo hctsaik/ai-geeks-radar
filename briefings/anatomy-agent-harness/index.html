@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agent 做不好，先別怪模型，問題多半出在包住它的那層系統｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Daily Dose of DS 電子報綜述 · 2026-04-06 發表 · 不是論文</div>
+<h1>agent 做不好，先別怪模型，<br>問題多半出在包住它的那層系統</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你做的 agent 在示範時很聰明，一碰到十步以上的真任務就忘事、工具悄悄失敗、上下文塞滿垃圾，這篇綜述值得看。它把包住模型的那整層軟體叫 harness，包含執行迴圈、工具、記憶、上下文管理、錯誤處理和安全護欄，並主張這層才是產品好壞的關鍵。先講邊界：這是電子報作者綜合各家說法的整理，裡面的數字都是轉述別人的結果，本頁沒有逐一查核原始出處，所以適合拿來建立檢查清單，不適合拿數字去做採購決定。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="同一個模型，換一層包法，排名大跳"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個模型，換一層包法，排名大跳</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依電子報轉述，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 只改包住模型的那層</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">模型和權重完全沒換</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">LangChain 改了基礎設施</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ TerminalBench 2.0 從 30 名外跳到第 5</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 任務一長就出事</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">十步以上開始忘記做過什麼</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">工具失敗沒人發現</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 上下文被垃圾塞滿</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 每一步都在漏成功率</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">假設每步成功率 99%</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">十步串起來只剩約 90.4%</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#9a6a00" font-weight="700">⚠ 這是電子報的算術示意</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「包法影響很大」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「照抄十一件套就有效」。</text></svg><figcaption>核心圖是教學示意，數字依電子報轉述重畫：同一個模型只換包住它的基礎設施，排行榜名次就大幅跳動；任務步驟一多，成功率還會一步步漏掉。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">模型只是處理器，包住它的那層系統才是作業系統；agent 的好壞，多半在那一層決定。</p><p>先把名詞講清楚。Harness 指的是包住語言模型的那整套軟體：驅動它一步步做事的迴圈、它能用的工具、它記得什麼、上下文怎麼整理、狀態怎麼保存、錯誤怎麼處理、安全邊界怎麼守。電子報引了一句 LangChain 的話來定義它：如果你不是模型，你就是 harness。換句話說，你說你做了一個 agent，其實你做的是 harness，然後把它指向一個模型。</p>
+<p>用一個貫穿全頁的例子來看。假設你叫 coding agent 重構一個模組，要讀十幾個檔案、改程式、跑測試、修失敗、再改。第三步它忘了第一步看過的介面定義，第五步工具呼叫失敗卻沒人發現，第八步上下文塞滿舊的工具輸出，關鍵指示被埋在中間。這些都不是模型變笨，而是包住它的系統沒有把記憶、上下文和錯誤處理做好。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，工程的重心已經從寫提示詞，移到設計包住模型的系統。他把這件事分成三層：提示工程管你送什麼話，上下文工程管模型每一步看到什麼，harness 工程把前兩者都包含進去，再加上工具調度、狀態保存、錯誤恢復、驗證迴圈和安全執行。證據是 LangChain 只改基礎設施、模型和權重都沒換，就在 TerminalBench 2.0 從 30 名外跳到第 5 名；另一個研究專案讓模型自己優化這層基礎設施，做到 76.4% 通過率，超過人工設計的系統。</p>
+<p>為什麼包法這麼重要，因為長任務的失敗是複利的。電子報算了一筆帳：每步成功率就算有 99%，十步串起來也只剩約 90.4%。上下文還有一個問題叫上下文腐爛，關鍵內容落在視窗中間時，模型表現會掉 30% 以上。反過來說，如果作者相信錯了，也就是你的任務本來就只有一兩步，那這整套十一件套就是過度工程，一個迴圈加幾個工具和一份寫好的系統提示詞就夠了。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">電子報轉述</span></h3><p class="big">30 名外 → 第 5 名<small>（只改基礎設施）</small></p><p>電子報轉述兩個結果。第一，LangChain 只改包住模型的基礎設施，模型和權重沒換，在 TerminalBench 2.0 從 30 名外跳到第 5 名。第二，另一個研究專案讓模型優化基礎設施本身，通過率做到 76.4%，超過人工設計的系統。要注意，這兩個數字是電子報轉述的，本頁沒有查核原始報告，也不知道實驗條件和重跑波動，所以它們能證明「包法影響很大」，不能證明「你照做也會跳二十幾名」。</p></div><div class="card "><h3>② 代價 <span class="tag judge">我的判斷</span></h3><p>代價是你要自己維護一整層系統：迴圈、工具、記憶、上下文、狀態、錯誤、安全、驗證、子 agent 調度，電子報數了十一個組件。而且這層會隨模型變強而需要變薄，電子報舉例 Manus 在六個月內重寫了五次，每次都在刪複雜度。換句話說，你今天寫的 harness，有一部分注定要被下一代模型淘汰，預算要把重寫算進去。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 任務超過十步，而且失敗方式是忘事、工具悄悄壞、上下文塞爆。</li><li>你在選框架，想先搞懂各家到底在賣哪一層。</li><li>你想把「模型不行」和「包法不行」分開診斷。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務一兩步就結束，套十一個組件只會增加維護成本。</li><li>你需要可查核的實驗數據，這篇是綜述，數字要回原始出處確認。</li><li>你打算照抄某家的設計，模型和 harness 是共同訓練的，換一家可能反而變差。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>長任務先查包法，短任務別過度工程；要引用數字，先回原始出處。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是重構模組那個例子。假設你的 agent 每一步的成功率都有 99%，任務要連續做十步，你猜整件事一次做對的機率大概是多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">還是約 99%，因為每步都很可靠</button><button type="button" class="choice" aria-pressed="false" data-i="1">約 90%，失敗機率會一步步累積</button><button type="button" class="choice" aria-pressed="false" data-i="2">約 50%，長任務本來就靠運氣</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>電子報的算術是 0.99 的十次方，約等於 90.4%。重點不在精確數字，而在機制：長任務的成功率是每一步相乘，所以錯誤處理和驗證迴圈不是裝飾，它們是在阻止小失敗複利成整場失敗。要提醒你，這是假設每步獨立的教學示意，真實系統裡步驟之間會互相影響，數字不會剛好是 90.4%。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是作者相信的那件事：包法本身能造成大幅差距。除了排名跳動和 76.4% 之外，電子報還轉述了幾組數字。Claude Code 的作者 Boris Cherny 說，給模型驗證自己工作的方法，品質能提升 2 到 3 倍。Vercel 把 v0 的工具拿掉 80%，結果反而更好。ACON 研究顯示，優先保留推理軌跡、丟掉原始工具輸出，可以省下 26% 到 54% 的 token，同時保住 95% 以上的準確率。</p>
+<p>讀這些數字要記得它們的等級：全部是電子報轉述，來自不同公司、不同任務、不同量法，不能互相比較，也不能加總。它們共同支持的只有一個結論，就是包法這一層值得認真設計。電子報最後給了一個檢驗標準我覺得實用：如果換上更強的模型、不加複雜度，表現就跟著變好，這個 harness 設計就是健康的；如果每次換模型都要加更多補丁，問題可能在設計本身。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>十一個組件分別管什麼</summary><p>電子報綜合 Anthropic、OpenAI、LangChain 和實務社群，數出十一個組件：執行迴圈、工具、記憶、上下文管理、提示組裝、輸出解析、狀態管理、錯誤處理、安全護欄、驗證迴圈、子 agent 調度。幾個具體例子：Claude Code 的記憶分三層，輕量索引永遠載入、主題檔案需要時才讀、原始逐字稿只用搜尋；OpenAI 的 Codex 用嚴格的優先順序組裝提示；Stripe 的生產 harness 把重試上限設為兩次。文末還有七個設計抉擇，例如單 agent 還是多 agent、工具要給多少、harness 要多厚。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Daily Dose of DS 電子報 2026-04-06 的綜述文章，作者綜合各家公開說法寫成，不是同儕審查論文。本頁沒有逐一查核文中轉述的數字，包括 LangChain 的排名、76.4% 的研究、2 到 3 倍和 80% 等說法，引用前請回原始出處。這頁由 AI 整理自電子報原文，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Daily Dose of DS <a href="https://www.dailydoseofds.com/p/the-anatomy-of-an-agent-harness/">The Anatomy of an Agent Harness</a>（2026-04-06 發表，2026-12-26 查閱）。本頁由 AI 整理自電子報綜述；文中數字為轉述，引用前請回原始出處。</footer>
+</div></body></html>

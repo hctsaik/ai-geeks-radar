@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 AI 一篇論文和好的回饋，它把整顆混合訊號晶片版圖做完了｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Si-Hive 實驗報告 · 公司自述，未經獨立驗證 · 2026-12-26 查閱</div>
+<h1>給 AI 一篇論文和好的回饋，<br>它把整顆混合訊號晶片版圖做完了</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在想 AI 能不能碰晶片設計，這個實驗的答案是「能走完整條流程，但關鍵不在模型多聰明，而在你給它的回饋有多好」。一家公司給 AI 一篇 2004 年的 PLL 論文，讓它自己理解電路、模擬、畫版圖、清掉所有檢查錯誤，最後組出一顆 1.90 × 1.90 mm 的混合訊號晶片版圖，工程師只監督，約花兩週。先講邊界：這是公司自己公布的實驗報告，沒有獨立驗證，版圖也沒有真的送去製造量測，所以它證明的是流程走得通，不是晶片做得出來。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="從一篇 PLL 論文到一顆晶片版圖"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">從一篇 PLL 論文到一顆晶片版圖</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依 Si-Hive 報告，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 輸入只有一篇論文</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">2004 年 IEEE 的 PLL 論文</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">目標改到開源 sky130 製程</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#24313d">AI 自己驅動模擬和版圖工具</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 卡住的是畫版圖</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">直接叫 AI 畫圖形會短路、違規</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">改成讓 AI 寫程式來產生版圖</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 版圖天生合法，不太會重疊</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 成品檢查全過</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">三種製程條件都鎖定 270 MHz</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">時間抖動都小於 5 皮秒</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ DRC 和 LVS 檢查都乾淨</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「流程走得通」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「晶片已經量產可用」。</text></svg><figcaption>核心圖是教學示意，數字依 Si-Hive 報告重畫：輸入是一篇論文，卡點在版圖，解法是讓 AI 寫產生器程式加給它看得懂的回饋，最後版圖檢查全過。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">AI 設計晶片的瓶頸不是想不出電路，而是畫不出合法版圖，也不知道自己做得好不好；把這兩件事補上，它就能自己走完整條流程。</p><p>先把名詞講清楚。PLL 是鎖相迴路，一種把時脈頻率鎖定到目標值的電路，幾乎每顆晶片都有。sky130 是 SkyWater 開放出來的免費製程規則，讓任何人都能設計晶片版圖。DRC 是檢查版圖有沒有違反製造規則，LVS 是檢查版圖和電路圖是不是同一個電路，兩個都過，才叫版圖乾淨。</p>
+<p>用這顆晶片當貫穿全頁的例子。工程師只給 AI 一篇 2004 年的 PLL 論文，AI 自己讀懂電路、決定每個電晶體的尺寸、跑模擬驗證，再把版圖畫出來，最後連數位控制電路、晶片外圍的接腳環和金屬填充都組好，組出 1.90 × 1.90 mm 的整顆晶片。整個過程約兩週，一位工程師監督，後段的擺放、繞線和清錯誤，報告說完全沒有人介入。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，AI 做不好版圖不是因為它笨，而是因為你叫它做它最不擅長的事：直接吐出幾何圖形。文字訓練出來的模型對空間最弱，畫出來的圖形會短路、違反間距、偏離格線。解法是繞一層：AI 不直接畫，它寫一支 Python 程式來產生版圖，用它擅長的程式邏輯表達「把這一排鏡像放好、這條線走這一層」，程式底下還有一個會避開碰撞的擺放繞線引擎，所以產生的版圖天生合法，重疊這類錯誤大多根本不會發生。</p>
+<p>第二個相信更重要：AI 需要知道自己做得好不好。報告說，只把 DRC 和 LVS 的原始錯誤報告丟給 AI，它會亂試，因為報告只說哪裡錯，不說為什麼、該改什麼。給它三樣東西之後就不一樣了：版圖的渲染圖片讓它用看的、分類整理過的錯誤說明讓它知道症狀、一個數字化的品質分數讓它知道變好還是變壞。如果作者相信錯了，也就是你的工具鏈給不出這種回饋，那同一個模型大概還是會卡在版圖那一段。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">報告數據</span></h3><p class="big">270 MHz<small>（三種製程條件都鎖定）</small></p><p>最終版圖後模擬的結果是，三種製程條件（典型、慢、快）都鎖定在 270 MHz，時間抖動分別是 1.96、0.60 和 2.30 皮秒，都小於 5 皮秒，DRC 和 LVS 檢查都乾淨。跟原論文比，原本的調頻範圍是 100 到 500 MHz，這次做到 100 到 300 MHz，沒有做頻段切換，所以不是全面追平原作。這些是公司自己辦的實驗、自己公布的數字，沒有獨立驗證，也沒有報告重跑一次會差多少，所以別把「兩週做完」當成你的案子也會兩週。</p></div><div class="card "><h3>② 代價 <span class="tag paper">報告數據</span></h3><p>代價是約兩週加一位監督工程師，而且背後有一套他們自己做的版圖產生工具。設計成果用 MIT 授權開源，包含版圖檔、模型、電路圖和檢查報告；但產生版圖的核心引擎沒有開源，他們明說保留了。報告還說同一套流程換到另一個開源製程約需一天，主要是換規則和模型，不是重做設計。模型呼叫花了多少錢，報告沒有寫。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在評估 AI 能不能進晶片設計流程，想看一個走完整條鏈的公開例子。</li><li>你做的是開源製程或教學用途，可以直接拿開源成果來學和改。</li><li>你的工具鏈能給 AI 圖片、分類錯誤和品質分數這三種回饋。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你要的是量產保證，這顆晶片沒有送去製造，也沒有量測數據。</li><li>你用的是商業製程，報告說那要另外談合作，流程還沒在那上面驗證。</li><li>你以為買個模型就能畫版圖，沒有產生器和回饋設計，報告的結論是不行。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>想試 AI 設計晶片，先投資回饋和產生器，再談模型；只換更強的模型，版圖那關還是過不了。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是這顆 PLL 晶片的例子。假設你把 AI 換成更強的新模型，但回饋只剩 DRC 和 LVS 的原始錯誤報告，不給圖片、不給分類說明、不給品質分數，你猜後段還能無人介入做完嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">能，模型變強就不需要好回饋了</button><button type="button" class="choice" aria-pressed="false" data-i="1">不能，報告說原始錯誤報告只會讓它亂試</button><button type="button" class="choice" aria-pressed="false" data-i="2">能，因為 DRC 和 LVS 本來就寫得很清楚</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>報告把這件事講得很直白：原始違規報告只說什麼錯了，不說為什麼、該改什麼，AI 拿到只會亂試；給它版圖圖片、分類過的症狀說明和數字分數之後，後段才做到無人介入。換句話說，這次的功勞有很大一部分在回饋設計，不全在模型。要提醒你，這是依報告機制推演的教學示意，報告沒有公布「拿掉回饋」的對照實驗數字。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是作者相信的那件事：給對回饋和產生器，今天的模型能把一顆真實電路從論文做到乾淨版圖。證據有三層。第一層是電氣結果：三種製程條件都鎖定 270 MHz，抖動小於 5 皮秒。第二層是版圖合法性：DRC 乾淨、LVS 對得上。第三層是流程廣度：不只類比核心，數位控制電路的合成、時序分析、時脈樹、晶片組裝、寄生參數萃取和後模擬都走完了。</p>
+<p>但也要看沒做到的地方。調頻範圍 100 到 300 MHz，小於原論文的 100 到 500 MHz，而且沒有頻段切換。更重要的是，整份報告沒有提到把晶片送去製造和量測，所以「版圖乾淨」和「晶片能用」之間還隔著一整段。作者自己也說這是實驗不是產品，還把這顆晶片比喻成早期 AI 影片那種粗糙但看得出方向的時刻，這個自我定位是誠實的。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>AI 實際做了哪些事</summary><p>前段它自己建電晶體層級的電路連接、調整尺寸、跑 ngspice 模擬、寫文件，報告說這部分像一個又快又不知疲倦的初階設計師。版圖段它寫 Python 產生器，底下是會避開碰撞的擺放繞線引擎，AI 還改進了這套產生工具本身。周邊流程包括數位控制電路的合成、多條件時序分析、時脈樹合成、掃描測試插入、接腳環、電源環、金屬填充、寄生參數萃取、版圖後模擬，以及讓工程師能讀的電路圖和符號。規格不達標時，AI 自己改尺寸或偏壓再重跑。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Si-Hive 官網的實驗報告，輸入論文是 Williams 等人 2004 年 IEEE CICC 的環形振盪器 PLL，目標製程是開源 sky130，成果開源在 GitHub 的 Paper-to-Chip 儲存庫，MIT 授權，但版圖引擎未開源。本頁沒有查核開源儲存庫的內容，也沒有獨立驗證模擬數字；模型名稱、呼叫成本和失敗次數報告都沒有寫。這頁由 AI 整理自公司報告，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Si-Hive <a href="https://si-hive.com/paper-to-chip">Can today's AI design a whole mixed-signal chip?</a>（2026-12-26 查閱）。本頁由 AI 整理自公司實驗報告；這是未經獨立驗證的自述，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

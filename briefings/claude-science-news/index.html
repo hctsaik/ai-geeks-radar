@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Science 把科學家的工具收進一個可稽核的工作台｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Anthropic 官方公告 · 2026-06-30 發表，2026-12-03 更新 · 產品 beta</div>
+<h1>Claude Science 把科學家的工具收進<br>一個可稽核的工作台</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你是生命科學研究者，每天在幾十個資料庫、Jupyter、R 和叢集終端之間跳來跳去，這個產品公告值得看。Anthropic 推出的 Claude Science 把這些工具收進同一個研究環境，產出的圖表和稿件都附上可稽核的製作紀錄，還有一個審查 agent 檢查引用和計算。先講邊界：這是廠商自己的公告，裡面的成效故事是挑選過的客戶案例，沒有獨立基準測試；產品還在 beta，開放給 Pro 以上方案。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="一張要投稿的圖，怎麼證明它可信"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">一張要投稿的圖，怎麼證明它可信</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，依官方公告敘述，不是產品截圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 以前的做法</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">資料在幾十個資料庫，各有格式</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">圖在 Jupyter 做，稿在別處寫</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 幾個月後沒人說得清圖怎麼來的</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② Claude Science 的做法</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">工具和資料庫收進同一環境</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">圖附上產生它的程式碼和環境</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 每個結果都能追溯和重現</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 還有審查者把關</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">審查 agent 檢查引用和計算</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">標出查不到出處的數字</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#9a6a00" font-weight="700">⚠ 但成效證據是廠商挑的案例</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 賣點是「可稽核」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「AI 幫你做完研究」。</text></svg><figcaption>核心圖是教學示意，依官方公告敘述重畫：同樣是一張投稿用的圖，以前說不清怎麼來的，現在附上程式碼和環境，還有審查 agent 把關。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">科學研究最痛的不是做不出結果，而是說不清結果怎麼來的；把工具、計算和出處收進同一個可稽核的環境。</p><p>先把名詞講清楚。Claude Science 是 Anthropic 為科學家做的 AI 工作台，不是新模型，而是把研究常用的工具、套件、資料庫和計算資源整合進 Claude 的環境。它有一個統籌的通用 agent，生命科學外掛包含基因體學、單細胞、蛋白質體學、結構生物學和化學資訊學等領域的技能和工具，還能叫出使用者自己建的專家 agent。</p>
+<p>用一個貫穿全頁的例子來看。假設你要做一張投稿用的圖：資料在某個資料庫，分析在 Jupyter，圖改了幾版，稿子在別的地方寫。幾個月後審稿人問這張圖怎麼來的，你得翻紀錄拼湊。在 Claude Science 裡，圖和產生它的程式碼、執行環境綁在一起，你可以直接跟 agent 說把格線拿掉、把軸改成對數尺度，它改自己的程式碼重新產生，整個過程留有紀錄。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>Anthropic 相信的是，研究工作的摩擦主要來自工具碎片化，而不是模型不夠聰明。研究者要在幾十個各有格式的資料庫之間移動，處理需要專用流程的檔案格式，在 PubMed、Jupyter、R 和叢集終端之間切換。所以他們把文獻分析、多步驟研究、圖表稿件製作和計算管理收進同一環境，計算可以跑在本機、Anthropic 雲端、實驗室的 Linux 機器或自己的叢集上，送出工作前會先問過你。</p>
+<p>第二個相信是可稽核性是科學場景的入場券。每個產出都帶著製作紀錄，審查 agent 檢查引用和計算，標出查不到出處的數字和跟程式碼對不上的圖。如果這個相信錯了，也就是你的瓶頸其實是實驗本身做不出來、或資料不在它支援的領域，那工作台再整合也幫不上忙。公告也明說產品還在 beta，會依回饋繼續修改。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">官方公告</span></h3><p class="big">約 1/10 時間<small>（客戶自述案例）</small></p><p>公告給的是三個挑選過的案例，沒有基準測試。加州大學舊金山分校的 Stephen Francis 說，膠質瘤基因體分析現在約用以前十分之一的時間完成，而且他們獨立驗證過結果。Allen Institute 的 Jérôme Lecoq 用約二十個自訂技能組了多 agent 寫作流程，讀幾千篇論文，產出約十篇、很多超過一百頁的綜述，引用經審查 agent 檢查；以前這類綜述最長要寫兩年。Manifold Bio 用它挑選藥物標的。這些是廠商挑選的案例，效果不能直接搬到你的實驗室。</p></div><div class="card "><h3>② 代價 <span class="tag paper">官方公告</span></h3><p>代價是方案門檻和 beta 狀態。Claude Science 在 beta 階段開放給 Pro、Max、Ultra、Team 和 Enterprise 方案，Team 和 Enterprise 需要管理員先啟用；學術和非營利實驗室有折扣的 Team 方案。你的資料和對話依 Claude 帳號的資料政策存放。公告沒有寫各方案的價格，也沒有寫用量上限。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你是生命科學研究者，工作在多個資料庫和工具之間切換。</li><li>你的產出需要可重現和可稽核，例如要投稿或要給團隊審查。</li><li>你有自己的叢集或管線，想把它們接進同一個環境。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的領域不在生命科學，公告的領域技能以生醫為主。</li><li>你需要穩定版產品和明確價格，beta 階段這些都還沒定。</li><li>你期待獨立評測證據，公告只有廠商挑選的案例。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>生醫研究者且重視可稽核，值得試 beta；其他領域先觀望。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那張投稿圖的例子。假設三個月後審稿人質疑圖裡的數字，你猜 Claude Science 幫得上忙的關鍵是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">它能重新生成一張更漂亮的圖</button><button type="button" class="choice" aria-pressed="false" data-i="1">圖附著產生它的程式碼和環境，可以追溯和重現</button><button type="button" class="choice" aria-pressed="false" data-i="2">它會自動寫信回覆審稿人</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>公告的核心主張就是可稽核：圖表附上確切的程式碼和執行環境，讓你幾個月後還能理解輸入、驗證和重現結果；審查 agent 還會標出查不到出處的數字。漂亮不是重點，說得清怎麼來的才是。要提醒你，這是依公告敘述推演的教學示意，實際追溯體驗如何，要自己試 beta 才知道。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節通常放數字，但公告給的證據是案例不是量測，這本身要講清楚。三個案例分別驗證三件事：Manifold Bio 驗證端到端挑標的，Lecoq 驗證大規模文獻綜述的產能，Francis 驗證分析速度和獨立驗證。公告沒有給任何基準測試分數，也沒有給失敗案例或使用人數。</p>
+<p>讀這種公告的方法是把主張和證據分開。主張是工具整合加可稽核，證據是三個具名機構的自述。具名比匿名可信，但挑選偏差還在：用得不好的實驗室不會出現在公告裡。產品還在 beta，公告在 2026-12-03 更新過，說明存取方式從獨立應用程式併入 Claude，這種變動在 beta 期間還會發生，導入時要預留調整成本。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>功能細節</summary><p>產出方面，它原生渲染三維蛋白質結構、基因體瀏覽器軌道和化學結構，圖表和稿件可以就地標註跟 agent 討論。計算方面，它會先擬計畫、接觸新資源前先問、送出工作前讓你審查或撤銷，工作階段把上下文留在記憶體裡，大型資料集只需載入一次，工作階段可以隨時分岔比較兩種做法。領域方面，生物資料散在 UniProt、PDB、Ensembl、Reactome、ClinVar、ChEMBL、GEO 等來源，專家 agent 會跨來源查詢和彙整；你自己的管線可以存成可重用技能，之後的工作階段自動繼承。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Anthropic 官方公告，2026-06-30 發表，2026-12-03 編輯更新，說明 Claude Science 已併入 Claude。公告沒有寫價格、用量上限、支援的完整領域清單和獨立評測，本頁也沒有實際試用產品。這頁由 AI 整理自官方公告，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Anthropic <a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science, an AI workbench for scientists</a>（2026-06-30 發表，2026-12-03 更新，2026-12-26 查閱）。本頁由 AI 整理自官方公告；成效案例為廠商挑選，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

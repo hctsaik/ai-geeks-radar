@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只優化記憶、不動做事能力，agent 表現變成兩到四倍｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2607.01224v1 · 2026-07-01 首投 · cs.AI 預印本，未經同儕審查</div>
+<h1>只優化記憶、不動做事能力，<br>agent 表現變成兩到四倍</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你做的 agent 要跑幾千步的長任務，而且常常不是不會做事、而是忘了之前發現的東西，這篇值得看。作者把「記什麼、何時想起來、怎麼整理」當成一種可以訓練的技能，只優化記憶這一塊、完全不改模型做事的行為，在三個長任務遊戲裡就讓表現變成約兩到四倍。先講邊界：本頁只查到摘要，絕對分數、訓練成本和遊戲之外的表現都沒有寫，所以這是方向性的證據，不是導入保證。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="在 NetHack 裡活幾千步，靠的是記性"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">在 NetHack 裡活幾千步，靠的是記性</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要，不是論文原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 長任務的真問題</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">一局要走幾千步</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">早期犯的記憶錯誤，很久後才爆發</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 人根本沒辦法逐段檢查整場紀錄</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 把記憶當技能訓練</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">檔案操作變成正式的記憶動作</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">模型自己決定記什麼、何時查</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 只優化記憶，做事行為不動</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 結果</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">三個長任務遊戲都大幅進步</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">表現變成約 2 到 4 倍</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 32B 開源模型追上前沿系統</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「記憶是獨立技能」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「遊戲成績等於真實工作」。</text></svg><figcaption>核心圖是教學示意，數字依論文摘要重畫：長任務裡記憶錯誤藏得很深，只把記憶當技能訓練、不動做事能力，表現就變成約兩到四倍。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">記憶不是倉庫，是一種技能：知道記什麼、何時想起來、怎麼整理，而且這種技能可以被訓練。</p><p>先把名詞講清楚。認知科學裡有個概念叫後設記憶，指的是人對自己記憶的管理能力：什麼值得記、什麼時候該回想、知識怎麼組織才找得回來。這篇的主張是，語言模型也需要這種能力，而且它不是天生的，是可以訓練的。他們的做法是把檔案操作提升為正式的記憶動作，跟做事的動作並列，讓模型自己決定怎麼管理它的記憶檔案。</p>
+<p>用一個貫穿全頁的例子來看。NetHack 是一個要走幾千步的長任務遊戲，你在早期樓層發現一把好武器放在某處、某種怪物怕什麼、哪條路是死路，幾百步之後才用得上。如果 agent 當時沒記下來，或記了但整理得亂、需要時查不到，它就會在後期付出代價，而且你事後看紀錄，很難找出是哪一步的記憶出了錯。作者說，這正是人工優化記憶做不下去的原因：一局幾千步，單一記憶錯誤可以藏很久才浮現，人沒辦法檢查完整軌跡。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，記憶技能有兩個面向，而且兩個都不適合人工慢慢調。第一個面向是支撐記憶的結構：提示詞、檔案格式、記憶動作的種類。第二個面向是模型使用這套結構的熟練度。他們的框架 AutoMem 用兩個迴圈自動優化這兩件事：第一個迴圈讓一個強模型檢視完整的 agent 軌跡，反覆修改記憶結構；第二個迴圈從很多局裡找出 agent 自己做對的記憶決策，拿來當訓練訊號，直接磨利模型的記憶熟練度。</p>
+<p>為什麼這樣會贏，關鍵在歸因乾淨：他們只優化記憶，完全不改模型的做事行為，表現卻變成約兩到四倍。這表示在長任務裡，瓶頸常常不在做事能力，而在記性和整理能力；把這一塊單獨拿出來訓練，槓桿很大。如果作者相信錯了，也就是你的任務短到不需要跨步記憶，或失敗主因是做事能力本身，那優化記憶就不會有這種倍數效果。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">約 2–4 倍<small>（只優化記憶）</small></p><p>摘要報告，在 Crafter、MiniHack 和 NetHack 三個程序生成的長任務遊戲裡，只優化記憶、不改模型的做事行為，就讓基礎 agent 的表現變成約兩到四倍，讓一個 32B 的開源權重模型追上 Claude Opus 4.5 和 Gemini 3.1 Pro Thinking 這類前沿系統。這些是作者自己辦的實驗，摘要沒有寫每個遊戲的絕對分數，也沒有報告重跑波動，所以「追上前沿」要讀成在這三個遊戲裡追上，不是全面追上。</p></div><div class="card "><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>代價是兩個自動化迴圈都要花算力：一個強模型要檢視完整軌跡並反覆修改記憶結構，還要從很多局裡蒐集好的記憶決策來訓練模型。摘要沒有寫這些迴圈跑了多久、花多少錢，也沒有寫記憶檔案本身占多少上下文。你的任務如果沒有大量可重跑的局數來蒐集訓練訊號，這套方法可能根本啟動不了。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 任務有幾百到幾千步，失敗常來自忘記或查不到之前的事。</li><li>你能大量重跑任務，蒐集軌跡來自動優化記憶。</li><li>你用的是中小型開源模型，想靠記憶設計追上更大的模型。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務短、上下文裝得下，記憶不是瓶頸。</li><li>你沒辦法重跑很多局，蒐集不到訓練訊號。</li><li>你的場景跟遊戲差很遠，摘要沒有提供遊戲之外的證據。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>長任務先懷疑記憶，短任務先懷疑能力；能重跑蒐集軌跡，才談自動優化。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 NetHack 那個例子。假設你的 agent 做事能力很強，但常常忘記早期發現的東西，你猜只訓練它的記憶、不動做事能力，表現會明顯變好嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">不會，做事能力才是唯一瓶頸</button><button type="button" class="choice" aria-pressed="false" data-i="1">會，這篇的證據就是只動記憶也有兩到四倍</button><button type="button" class="choice" aria-pressed="false" data-i="2">不會，記憶是固定的，訓練不了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>這篇的核心證據正是如此：三個長任務遊戲裡，只優化記憶、完全不改做事行為，表現變成約兩到四倍。機制上，長任務的失敗常常不是不會做，而是記錯、沒記、或需要時查不到，修好這一塊，整場的成功率就被拉起來。要提醒你，這是遊戲環境的結果，摘要沒有提供真實工作場景的對照，搬過去之前要自己驗證。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是作者相信的那件事：記憶管理是獨立可學的技能，而且槓桿很大。證據的強處在控制變因：做事行為完全不動，只動記憶，表現就變成約兩到四倍，所以進步只能歸因於記憶這一塊。再加上 32B 開源模型追上前沿系統，說明在長任務裡，記憶設計可以抵銷一部分模型規模差距。</p>
+<p>證據的弱處也要講。場域是三個程序生成的遊戲，不是真實工作；摘要沒有給絕對分數，你不知道是從很低變成中等，還是從中等變成很高；訓練成本和重跑波動都沒寫。作者的結論下得很明確，記憶是高槓桿目標，這個方向我認為可信，但倍數不要直接搬到你的系統上。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>兩個迴圈怎麼運作</summary><p>第一個迴圈優化結構：一個強語言模型檢視完整的 agent 軌跡，反覆修改記憶結構，也就是提示詞、檔案格式和記憶動作的種類，決定 agent 怎麼跟它的記憶檔案互動。第二個迴圈優化熟練度：從很多局裡辨識 agent 自己做對的記憶決策，拿來當訓練訊號，直接提升模型的記憶能力。底層設計是把檔案操作提升為正式的記憶動作，跟任務動作並列，讓模型自己決定怎麼管理記憶。作者是 Shengguang Wu、Hao Zhu、Yuhui Zhang、Xiaohan Wang 和 Serena Yeung-Levy。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2607.01224，2026-07-01 首投，第一版，預印本，未經同儕審查。本頁只查到摘要，沒有讀全文，所以絕對分數、訓練成本、記憶檔案大小和失敗案例都標為缺口。這頁由 AI 整理自論文摘要，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Wu 等人 <a href="https://arxiv.org/abs/2607.01224">AutoMem: Automated Learning of Memory as a Cognitive Skill</a>（arXiv:2607.01224v1，2026-07-01 首投，2026-12-26 查閱）。本頁由 AI 整理自論文摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

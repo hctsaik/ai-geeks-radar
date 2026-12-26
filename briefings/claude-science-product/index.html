@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Science 不是新模型，是給科學家的工作台，買之前先看這頁｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Claude 產品頁 · beta · 2026-12-26 查閱</div>
+<h1>Claude Science 不是新模型，<br>是給科學家的工作台</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在考慮要不要用 Claude Science，這頁產品頁回答的是採購問題：它不是新模型，而是跑在你方案既有 Claude 模型上的科學工作台，加上科學技能、工具和資料庫連接；目前是公開 beta，開放給 Pro、Max、Ultra、Team 和 Enterprise 方案，Team 和 Enterprise 需要管理員先啟用。先講邊界：產品頁沒有寫價格，頁面上的好評是挑選過的客戶引言，適不適合你的實驗室，還是要看你的領域、資料政策和既有管線能不能接上。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="買之前先確認三件事"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">買之前先確認三件事</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，依產品頁敘述，不是產品截圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 它到底是什麼</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">不是新模型，跑在既有 Claude 上</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">加上科學技能、工具和資料庫連接</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 每個結果附出處紀錄</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 你能不能用</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">beta 開放 Pro 以上方案</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">Team 和 Enterprise 要管理員啟用</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#9a6a00" font-weight="700">⚠ 產品頁沒有寫價格</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 你的東西接不接得上</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">既有 Python、R、shell 管線可接</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">工具用連接器和外掛接入</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 不必砍掉重練</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 先確認方案、領域、資料政策，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">再談它有多厲害。</text></svg><figcaption>核心圖是教學示意，依產品頁敘述重畫：採購前先確認它是什麼、你的方案能不能用、你既有的管線接不接得上。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">它賣的不是更聰明的模型，而是讓科學工作的每一步都跑得起來、查得回去。</p><p>先把名詞講清楚。產品頁最重要的一句話是：Claude Science 不是新模型。它在公開 beta 階段，跑的是你方案裡既有的 Claude 模型，額外加上科學技能和工具，連接資料庫和計算資源，讓你能跑完整分析。出處紀錄，英文叫 provenance，指的是結果怎麼做出來的紀錄：產出附上確切的程式碼和執行環境，讓團隊幾個月後還能重現。</p>
+<p>用一個貫穿全頁的例子來看。假設你是實驗室主持人，在評估要不要讓團隊用它。你要確認的不是它多聰明，而是三件事：你的方案包不包含它、你的領域是不是它預先設定好的生命科學、你的既有管線和資料政策能不能接上。產品頁的問答部分，基本上就是在逐一回答這三類問題。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>產品頁的論證方式是跟一般 AI 助理對比：一般助理能討論和寫科學主題，但通常不能跑管線、操作科學資料庫、調度叢集工作，也記不住上一個工作階段發生什麼事。Claude Science 主張補上這四塊：管理計算環境、產生互動式產出、每個結果保存出處紀錄、原生連接幾十個科學資料庫和領域開放模型。生命科學外掛包含基因體學、單細胞、蛋白質體學、結構生物學和化學資訊學。</p>
+<p>第二個論證是降低切換成本。它明說不取代專業工具，而是讓專業工具一起工作的工作台；你既有的工具、電子實驗紀錄和內部系統可以用連接器、技能和外掛接上，既有的 Python、R 和 shell 管線它能讀、能跑、能接著改，不必從零重建。如果這個相信錯了，也就是你的領域不在生命科學、或你的工具接不上，那它對你就只是一個貴一點的聊天介面。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">產品頁引言</span></h3><p class="big">沒有數字<small>（只有客戶引言）</small></p><p>產品頁沒有給任何量化成效，只有挑選過的客戶引言。例如 Manifold Bio 說能從原始資料到投稿等級圖表在同一個工作階段完成，Whitehead 的研究者說它讓非計算生物學家能做以前做不到的分析，UCSF 的引言說它立刻找出困擾實驗室大半年的污染。這些引言具名但經過挑選，沒有對照組，也沒有失敗案例，所以這一格沒有贏多少可填。</p></div><div class="card "><h3>② 代價 <span class="tag paper">產品頁敘述</span></h3><p>代價先看方案：beta 開放給 Pro、Max、Ultra、Team 和 Enterprise，Team 和 Enterprise 需要管理員啟用，Enterprise 支援 SSO 和管理控制。學術和非營利機構有折扣的 Team 方案，資格由計畫主持人驗證；營利公司和委託研究機構走一般 Team 和 Enterprise。產品頁沒有寫任何價格數字，也沒有寫用量上限，這是採購前必須另外查的缺口。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你是生命科學實驗室，已經在用或願意用 Claude 的付費方案。</li><li>你有既有管線和工具，想接上而不是重建。</li><li>你重視結果可追溯，團隊需要重現彼此的分析。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的領域不在生命科學，預先設定的技能用不上。</li><li>你需要明確價格和用量上限才能編預算，產品頁沒寫。</li><li>你用的是舊的獨立桌面應用程式，要先處理搬移，見下方說明。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>方案、領域、資料政策三關都過，再試 beta；價格先另外查清楚。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是實驗室主持人評估的例子。假設你的團隊用 Team 方案，你猜開通 Claude Science 的第一步是什麼？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">每個人自己去設定裡打開</button><button type="button" class="choice" aria-pressed="false" data-i="1">請管理員先啟用</button><button type="button" class="choice" aria-pressed="false" data-i="2">另外買一個科學專用方案</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>產品頁明說，Team 和 Enterprise 方案需要管理員先啟用 Claude Science，Enterprise 管理員還可以控制連接器、技能、遠端計算等功能的存取。這表示導入不是個人決定，而是組織決定，資料政策和權限要先談好。要提醒你，這是依產品頁敘述推演的教學示意，實際啟用流程以文件為準。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節通常放數字，但產品頁的證據形式是問答和引言，所以這一節改放採購要查核的事。資料政策方面，產品頁說對話和檔案依 Claude 帳號的資料政策存放，Team 和 Enterprise 預設不用你的輸入輸出訓練模型，其他方案要看隱私設定。安全方面，產品頁說同樣的防護適用，某些敏感的生命科學請求可能改用不同的 Claude 模型，研究機構可以申請擴大存取。</p>
+<p>還有一個搬移問題要注意。Claude Science 正在從獨立桌面應用程式併入 Claude，舊應用程式的工作還存在你原本的電腦或伺服器上，要從同一台裝置把選定的工作加入 Claude，加入會上傳一份副本，原件保留。計算執行可以設定在本機、Anthropic 雲端、實驗室 Linux 機器、HPC 登入節點或自己的叢集。這些細節決定導入成本，比引言裡的讚美更值得先讀。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>問答重點整理</summary><p>是不是新模型：不是，跑在方案既有模型上。跟一般助理差在哪：能跑管線、操作資料庫、調度叢集、記住工作階段。既有管線：能讀、能跑、能接著改。會不會取代專業工具：不會，它是工作台，工具用外掛接入。資料隱私：依帳號資料政策，Team 和 Enterprise 預設不用於訓練。出處紀錄：產出附程式碼和環境，背景審查者會標出查不到證據的主張。能不能用：beta 開放 Pro 以上，Team 和 Enterprise 要管理員啟用。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Claude 產品頁，2026-12-26 查閱，產品在公開 beta。本頁沒有查核價格、用量上限、文件內容和實際試用體驗，客戶引言為廠商挑選。這頁由 AI 整理自產品頁，採購前請以原文、文件和自己的實測為準。</p></details></section>
+<footer>來源：Claude <a href="https://claude.com/product/claude-science">Claude Science (beta)</a> 產品頁（2026-12-26 查閱）。本頁由 AI 整理自產品頁；價格未在頁面公布，採購前請以原文和文件為準。</footer>
+</div></body></html>

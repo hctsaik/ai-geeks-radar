@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agent 迴圈人人一樣，差別在你給它什麼煞車和什麼驗收｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Daily Dose of DS 電子報 · 2026-06-26 發表 · 不是論文</div>
+<h1>agent 迴圈人人一樣，<br>差別在你給它什麼煞車和什麼驗收</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你已經有一個能跑的 agent，這篇談的是下一步：不要再逐句指揮它，而是設計那個讓它自己跑的系統。作者的主張很簡單，所有 agent 底層都是同一個迴圈，把上下文送給模型、模型要求用工具就執行、把結果塞回去再送，直到模型不再要求工具為止；真正的工程在迴圈外面，也就是什麼時候停、上下文留什麼、工具給哪些、結果誰來驗。先講邊界：這是電子報的實務整理，幾乎沒有量化證據，適合當設計檢查清單，不適合當成效保證。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="同一個修 bug 任務，兩種停法"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">同一個修 bug 任務，兩種停法</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意，依電子報主張重畫，不是實測</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 讓模型自己決定做完</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">agent 改完程式，寫了自信的總結</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">它沒有再要求工具，迴圈就停了</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 但測試根本沒跑，或跑了是紅的</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 把完成定義成可檢查的條件</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">完成等於測試通過，不是它說完成</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">另外加次數、預算、時間上限</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 停下來的理由是證據，不是感覺</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 再加一個能說不的檢查者</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">做的人和驗的人分開</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">可以是測試，也可以是另一個模型</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 你才敢真的放手讓它跑</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 這篇講的是設計紀律，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是量測出來的成效數字。</text></svg><figcaption>核心圖是教學示意，依電子報主張重畫：同一個修 bug 任務，讓模型自己宣布完成，和把完成定義成測試通過，是兩種完全不同的可靠性。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要逐句指揮 agent，要設計那個系統：目標寫成可檢查的條件，迴圈裝上煞車，完成由證據證明。</p><p>先把名詞講清楚。這篇說的 loop engineering，指的是設計包住 agent 的那個外層循環：決定 agent 做什麼、什麼時候算做完。它和前幾層的關係是這樣：提示工程管你送什麼話，上下文工程管模型每一步看到什麼，harness 工程管工具、狀態和錯誤恢復，loop engineering 則是再外一層，決定整個工作怎麼推進和收尾。每一層包住前一層，所以你的提示詞只是這個大系統的一個輸入。</p>
+<p>用一個貫穿全頁的例子來看。假設你叫 coding agent 修一個 bug。它改了程式，寫了一段很有自信的總結，沒有再要求使用工具，迴圈就停了。問題是它可能根本沒跑測試，或者跑了是失敗的，只是沒講。回合結束了，但工作沒有做完。這就是這篇說的第一個毛病：迴圈唯一的停止條件，是模型自己決定停，等於讓模型自己評斷自己做完了沒。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，你不能信任模型自己的停止訊號，所以要加上它控制不了的條件。煞車有四種：最多跑幾輪的硬上限、token 和金錢和時間的預算上限、偵測它是不是在重複同一個呼叫的無進展偵測，還有最重要的真完成檢查，也就是一個能證明工作做完的自動條件。作者的說法是，「做完」應該代表測試通過，而不是模型回報它做完了；Claude Code 的 /goal 指令就是這樣運作，讓迴圈跑到可驗證的條件成立，再用另一個模型確認。</p>
+<p>第二個相信是上下文要當預算管，不要當桶子裝。迴圈跑越久，上下文越塞滿舊工具輸出和走錯的路，模型品質跟著掉，掉下去的決策又製造更多噪音，作者把這個螺旋叫 doom loop。解法是壓縮歷史、把大輸出卸到檔案只留需要的部分、把雜亂的子任務交給子 agent 只拿回乾淨結果。如果作者相信錯了，也就是你的任務短、上下文不會爆、完成與否一眼就看得出來，那這套煞車和驗收就是多餘的儀式。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">電子報主張</span></h3><p class="big">沒有數字<small>（這篇不給量化證據）</small></p><p>先老實講，這篇幾乎沒有量化證據。它只轉述了一句 Vercel 的發現：減少 agent 能用的工具，成功率反而上升，但沒有給數字。作者的主張是定性的：完成檢查把模型的自我評斷換成客觀訊號，檢查者跟製作者分開，你才敢放手讓迴圈自己跑。這些是實務經驗整理，不是實驗結果，所以這一格沒有贏多少可填，填了就是編造。</p></div><div class="card "><h3>② 代價 <span class="tag judge">我的判斷</span></h3><p>代價是你要在開工前先把「做完」寫成機器能檢查的條件，這比事後看感覺麻煩得多。工具也要重新審：數量要少、功能不重疊，寫入操作要能安全重複執行，因為迴圈會重試，錯誤訊息要告訴 agent 下一步怎麼做，而不只是說哪裡錯了。檢查者如果用另一個模型，還要多付一份模型呼叫的錢和時間。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 會自己宣布完成，但你事後發現它沒驗證。</li><li>你想讓 agent 跑更久、更少盯，但怕它失控燒錢或原地打轉。</li><li>你的任務有明確的自動檢查，例如測試、型別檢查或分數門檻。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的任務好壞沒辦法自動檢查，硬套完成條件只會得到假的安心。</li><li>你只需要一次性問答，沒有迴圈要設計。</li><li>你需要成效證據才肯投入，這篇給的是紀律不是數據。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>先定義什麼叫做完，再放手；定義不出來，就先別放手。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是修 bug 那個例子。假設你給 agent 一百個功能重疊的工具，讓它自己挑，你猜成功率會變高還是變低？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">變高，工具越多，能做的事越多</button><button type="button" class="choice" aria-pressed="false" data-i="1">變低，工具重疊會讓它挑錯</button><button type="button" class="choice" aria-pressed="false" data-i="2">不變，模型自己會選對</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>電子報的主張是變低：工具加得越多，挑選越難，一百個重疊的工具會讓 agent 搞不清楚該用哪個，少量、專注、不重疊的工具反而更好。它引了 Anthropic 的經驗法則：如果人類工程師都說不準該用哪個工具，agent 也說不準；也轉述 Vercel 減少工具後成功率上升的發現，但沒有給數字。要提醒你，這是依電子報主張推演的教學示意，不是量測結果。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這一節通常放數字，但這篇沒有數字可放，這本身就是要告訴你的事。作者的論證方式是機制加例子：迴圈的停止條件只有一個，所以完成判斷落在模型自己身上；上下文只進不出，所以品質會螺旋下降；工具重疊，所以挑選會出錯；製作者兼檢查者，所以檢查會放水。每一個主張的邏輯都成立，但都沒有附上「加了煞車之後成功率提升多少」的量測。</p>
+<p>作者最後給了一個五步的漸進做法，我覺得是這篇最實用的部分：先給基本迴圈加上次數上限、逾時和成本上限；開工前先把完成定義成自動檢查；保護上下文；審工具；最後才放進批評者，等你信任那個能說不的東西，再完全放手。順序本身就是主張：不要第一天就做整夜自主運行的 agent。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>四個難題和對應做法</summary><p>第一，回合結束不等於工作做完，解法是模型控制不了的煞車和真完成檢查。第二，上下文腐爛會變成 doom loop，解法是壓縮、卸載到檔案、子 agent 隔離。第三，工具在迴圈裡的設計跟單次呼叫不同，要少而專注、寫入可安全重複、錯誤訊息要能指導下一步。第四，要放一個能說不的東西進迴圈，製作者和檢查者分開。作者引 Karpathy 的話作結：不要告訴它怎麼做，給它成功條件，然後看著它跑；他的 AutoResearch 專案就是這樣安排一次、讓它自己跑。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 Daily Dose of DS 電子報 2026-06-26 的文章，是實務整理，不是同儕審查論文，也沒有附實驗數據。本頁沒有查核文中提到的 /goal 行為、Vercel 發現和 AutoResearch 細節，引用前請回原始出處。這頁由 AI 整理自電子報原文，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Daily Dose of DS <a href="https://www.dailydoseofds.com/p/loop-engineering-clearly-explained/">Loop Engineering, Clearly Explained!</a>（2026-06-26 發表，2026-12-26 查閱）。本頁由 AI 整理自電子報；這篇沒有量化證據，請當設計檢查清單使用。</footer>
+</div></body></html>

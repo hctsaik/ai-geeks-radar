@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓 agent 的執行過程可以倒帶和分岔，管理其他 agent 才做得動｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">arXiv:2605.10913v4 · 2026-12-21 修訂 · cs.AI 預印本，未經同儕審查</div>
+<h1>讓 agent 的執行過程可以倒帶和分岔，<br>管理其他 agent 才做得動</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你正在做「管 agent 的 agent」，例如同時派好幾個 coding agent 改同一個專案、想在它做危險動作前攔下來，或想修好一次失敗的執行，這篇值得看。作者把每一次模型動作、工具呼叫和環境變化都記成一條可以倒帶、可以分岔的紀錄，管理者因此能直接操作執行狀態，而不是事後讀逐字稿猜發生了什麼。先講邊界：本頁只查到論文摘要，三個示範的絕對分數、用的模型和重跑波動，摘要都沒有寫，所以下面的數字只能當方向，不能當你系統上的預期值。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="兩個 coding agent 同時改同一個專案"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">兩個 coding agent 同時改同一個專案</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依論文摘要，不是論文原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 沒有人管的時候</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">兩個 agent 各改各的檔案</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">改到同一處就互相衝突</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#c2412f" font-weight="700">✕ 合作寫程式通過率只有 28.8%</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 加上一個監督者 agent</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">監督者看得到兩邊的執行紀錄</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">衝突發生前先協調、攔下來</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 通過率升到 54.7%（CooperBench）</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 關鍵在紀錄本身</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">每一步都記成結構化事件</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">任何過去狀態都能倒回去再分岔</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 倒帶比 docker commit 加 fork 快 5 倍</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「執行紀錄可操作」有用，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「任何監督者都會管得好」。</text></svg><figcaption>核心圖是教學示意，數字依論文摘要重畫：同樣是兩個 coding agent 合作寫程式，有沒有一個看得到執行紀錄的監督者，通過率從 28.8% 變成 54.7%。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要只留逐字稿給管理者猜，要把 agent 的執行過程本身做成可以檢查、倒帶和分岔的物件。</p><p>先把名詞講清楚。這篇說的 meta-agent，指的是「管理其他 agent 的 agent」，例如派工和協調的監督者、在危險動作執行前先攔下來的守門者，或是事後修好一次失敗執行的維修者。作者指出，現有的 agent 執行環境通常只交出兩樣東西：對話逐字稿，和環境的快照。管理者想知道「它三步之前到底改了什麼、能不能退回去重來」，只能自己拼湊工具去重建狀態。</p>
+<p>用一個貫穿全頁的例子來看。假設你同時派兩個 coding agent 改同一個專案，一個修登入頁面，另一個改共用的工具函式，兩邊都動到同一個檔案，最後合併時衝突，測試也壞了。有了這篇的做法，兩個 agent 的每一步都記在同一種結構化紀錄裡，監督者可以即時看見「它正要改這個檔案」，在衝突發生前先協調；真的改壞了，也可以把執行倒回出事前一步，換一種做法分岔重跑，而不是整場重來。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，meta-agent 做不好的原因不在模型不夠聰明，而在底層沒有把執行狀態交出來。他們做的 Shepherd 是一個 Python 執行環境，借用函數式程式設計的想法，把每一次模型動作、工具呼叫和環境變化都記成結構化事件，串成一條像 Git 一樣的紀錄：任何過去的狀態都可以倒回去，也可以從那一點分岔出另一條執行路線。摘要說，這種倒帶比用 docker commit 加 fork 快 5 倍。</p>
+<p>為什麼這樣會贏，邏輯是把「管理」從讀文字變成操作狀態。監督者不必等兩個 agent 撞在一起才讀逐字稿善後，它可以在動作執行前就看見並攔下；維修者不必整場重跑，它可以提出修改、從行為改變的那一步開始重播，只付後半段的成本；訓練的時候，管理者可以挑選在哪些點分岔，讓長任務裡「哪一步該記功、哪一步該記過」分得更清楚。如果作者相信錯了，也就是你的 agent 任務根本不需要倒帶、分岔或即時攔截，那這套紀錄就只是額外的工程負擔，逐字稿加快照可能就夠用了。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">28.8% → 54.7%<small>（合作寫程式通過率）</small></p><p>摘要報告三個示範。第一，監督者協調平行 coding agent，在 CooperBench 上把合作通過率從 28.8% 拉到 54.7%。第二，維修型 meta-agent 提出修改、從改變的那一步重播，在 Terminal-Bench 2.0 上比對手 MetaHarness 高 12.8%，花的時間還少 58%。第三，訓練時挑分岔點，讓 GRPO（一種強化學習訓練法）在 Terminal-Bench 2.0 上的提升幅度變成兩倍。這些是作者自己辦的實驗，摘要沒有寫絕對分數、用的模型，也沒有報告重跑一次會差多少，所以別把這些百分比當成定論。</p></div><div class="card "><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>代價是你要把 agent 跑在他們的執行環境裡：Shepherd 是 Python 底層，已經開源，但你的工具、環境和既有框架要配合它的紀錄方式。倒帶本身比 docker commit 加 fork 快 5 倍，這是摘要給的速度數字；至於紀錄要占多少儲存、監督者本身要花多少模型呼叫，摘要沒有寫，本頁也查不到，導入前要自己量。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你同時跑多個 agent，而且它們會互相踩到，需要即時協調而不是事後善後。</li><li>你想修好失敗的執行，又不想每次都從頭重跑整場任務。</li><li>你在做長任務的強化學習訓練，需要更細的功過分配。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的 agent 是單隻、短任務，逐字稿加快照已經夠你除錯。</li><li>你不能換執行環境，或你的工具沒辦法被記成結構化事件。</li><li>你需要的是現成保證，摘要層級的證據還不足以支撐採購決定。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>需要倒帶、分岔或即時攔截，就值得試這套紀錄；只需要事後讀逐字稿，先別換底層。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是兩個 coding agent 改同一個專案的例子。假設任務改成兩個 agent 完全不碰同一批檔案、各做各的獨立工作，你猜加上監督者和可倒帶紀錄，通過率還會像 28.8% 到 54.7% 那樣大幅上升嗎？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">會，監督者本來就能讓每個 agent 變聰明</button><button type="button" class="choice" aria-pressed="false" data-i="1">不會那麼明顯，因為那次提升主要來自避免衝突</button><button type="button" class="choice" aria-pressed="false" data-i="2">會更差，因為倒帶一定會拖慢執行</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>那次提升的機制是協調衝突：監督者看得到兩邊的執行紀錄，才能在撞在一起之前攔下來。如果兩個 agent 本來就不互相干擾，就沒有衝突可避免，監督者能幫的忙自然小得多，剩下的價值在事後修復和訓練分岔。要提醒你，這是依論文機制推演的教學示意，摘要沒有公布「無衝突情境」的對照數字。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是作者相信的那件事：執行紀錄一旦可以操作，管理其他 agent 的三種工作都做得動。合作寫程式的通過率從 28.8% 到 54.7%，驗證的是即時協調；比 MetaHarness 高 12.8%、時間少 58%，驗證的是從改變點重播比整場重跑便宜；GRPO 的提升幅度變兩倍，驗證的是挑分岔點對長任務訓練有用。三個示範剛好對應三種管理者，這是作者刻意安排的說服方式。</p>
+<p>讀這些數字要注意證據的等級。本頁查到的是 arXiv 摘要，摘要沒有給 Terminal-Bench 2.0 的絕對分數，沒有寫用的模型，也沒有寫每個實驗跑了幾次、波動多大。「高 12.8%」是相對百分比還是百分點，摘要的寫法也看不出來。這些缺口不代表結果是假的，但代表你不能拿它去估自己的系統會進步多少，要估就得讀全文或自己跑開源版本。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>三個示範各自在做什麼</summary><p>第一個是監督者：協調平行的 coding agent，避免它們互相衝突，在 CooperBench 上通過率從 28.8% 升到 54.7%。第二個是反事實優化：meta-agent 提出對工作流程的修改，從行為改變的那一點重播執行，在 Terminal-Bench 2.0 上比 MetaHarness 高 12.8%，牆鐘時間少 58%。第三個是訓練：在 rollout 過程中挑分岔點，改善長任務強化學習的功過分配，讓 GRPO 的提升幅度變成兩倍。底層做法是把模型動作、工具呼叫和環境變化都記成結構化事件，組成可倒帶的紀錄，倒帶比 docker commit 加 fork 快 5 倍。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是 arXiv:2605.10913，2026-05-11 首投、2026-12-21 修訂到第四版，作者包括 Simon Yu、Christopher D Manning、Weiyan Shi 等人，這是預印本，還沒有經過同儕審查。本頁只查到摘要，沒有讀全文，所以絕對分數、模型、實驗次數、儲存成本和失敗案例都標為缺口，沒有用猜測補上。這頁由 AI 整理自論文摘要，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Yu 等人 <a href="https://arxiv.org/abs/2605.10913">Shepherd: Enabling Programmable Meta-Agents via Reversible Agentic Execution Traces</a>（arXiv:2605.10913v4，2026-12-21 修訂，2026-12-26 查閱）。本頁由 AI 整理自論文摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

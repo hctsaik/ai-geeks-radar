@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>筆電上的本地模型，能答對近九成日常問題｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">Stanford Scaling Intelligence Lab 研究頁 · 2025-11-11 發表</div>
+<h1>筆電上的本地模型，<br>能答對近九成日常問題</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在想哪些 AI 查詢可以搬回使用者自己的筆電跑，這篇給了一個量測框架和一組數字。史丹佛團隊提出「每瓦智慧」這個指標，也就是答對率除以功率，並用一百萬個真實的單輪聊天和推理問題測試二十多個本地模型。結果是本地模型能正確回答 88.7% 的這類問題，而且效率在 2023 到 2025 年間提升了 5.3 倍。先講邊界：這是單輪問題的結果，多輪對話、寫程式、agent 任務不在範圍內；本頁只查到研究頁的摘要，答對的判定方法沒有寫。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 595" role="img" aria-label="一個日常問題，在筆電上答還是在雲端答"><rect width="390" height="595" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#173A5E">一個日常問題，在筆電上答還是在雲端答</text><text x="195" y="58" text-anchor="middle" font-size="13.5" fill="#5b6b7a">教學示意重畫，數字依研究頁摘要，不是原圖</text><rect x="10" y="76" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">① 本地模型現在多能幹</text><text x="195" y="136" text-anchor="middle" font-size="15" fill="#24313d">二十多個模型、八種加速器</text><text x="195" y="163" text-anchor="middle" font-size="15" fill="#24313d">一百萬個真實單輪問題實測</text><text x="195" y="190" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 正確回答 88.7%</text><rect x="10" y="217" width="370" height="125" rx="12" fill="#fff" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="247" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">② 進步有多快</text><text x="195" y="277" text-anchor="middle" font-size="15" fill="#24313d">2023 到 2025 年效率提升 5.3 倍</text><text x="195" y="304" text-anchor="middle" font-size="15" fill="#24313d">本地能涵蓋的問題比例</text><text x="195" y="331" text-anchor="middle" font-size="15" fill="#0e7c6b" font-weight="700">✓ 從 23.2% 升到 71.3%</text><rect x="10" y="358" width="370" height="125" rx="12" fill="#fdf3d7" stroke="#ecd9a0" stroke-width="2"/><text x="195" y="388" text-anchor="middle" font-size="17.5" font-weight="800" fill="#173A5E">③ 但還輸雲端一截</text><text x="195" y="418" text-anchor="middle" font-size="15" fill="#24313d">同一個模型放雲端跑</text><text x="195" y="445" text-anchor="middle" font-size="15" fill="#24313d">每瓦智慧至少高 1.4 倍</text><text x="195" y="472" text-anchor="middle" font-size="15" fill="#9a6a00" font-weight="700">⚠ 本地硬體還有很大的優化空間</text><rect x="10" y="499" width="370" height="82" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="533" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">💡 證明的是「本地能分擔需求」，</text><text x="195" y="559" text-anchor="middle" font-size="16.5" font-weight="800" fill="#173A5E">不是「雲端可以退場」。</text></svg><figcaption>核心圖是教學示意，數字依研究頁摘要重畫：本地模型能答對近九成單輪日常問題，效率兩年提升 5.3 倍，但同模型在雲端跑還是更省電。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">不要只問模型多聰明，要問每一瓦電換到多少正確答案；用這個尺量，本地推理已經能分擔雲端的需求。</p><p>先把名詞講清楚。這篇提出的新指標叫 intelligence per watt，中文可以叫每瓦智慧，算法是任務答對率除以功率，用來比較不同模型和硬體組合的效率。本地模型指的是能在筆電這類裝置上跑的模型，作者把範圍定在主動參數不超過兩百億的模型；本地加速器指的是筆電裡的晶片，例如 Apple M4 Max。</p>
+<p>用一個貫穿全頁的例子來看。假設使用者問一個日常問題，例如解釋一個概念或做一段推理。以前這種問題幾乎都送到雲端的前沿模型，雲端需求成長快到供應商追不上。作者問的是：這個問題能不能改在使用者自己的筆電上答，答得夠對、又夠省電？他們拿一百萬個真實的單輪聊天和推理問題，逐題量答對率、耗電、延遲和功率，來回答這個問題。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，本地推理能不能分擔雲端，缺的不是意見而是量測。兩個變化讓這個問題變得值得問：小型模型在很多任務上已經追近前沿模型，本地晶片跑這些模型也快到可以互動使用。所以他們先定義每瓦智慧這個尺，再做大規模實測，涵蓋二十多個本地模型、八種加速器和一百萬個真實問題的代表性抽樣。</p>
+<p>結果支持他們的相信，但留了一個尾巴。本地模型能正確回答 88.7% 的單輪問題，答對率依領域而異；2023 到 2025 年，每瓦智慧提升 5.3 倍，本地能涵蓋的問題比例從 23.2% 升到 71.3%。尾巴是，同一個模型放在雲端加速器跑，每瓦智慧至少比本地高 1.4 倍，表示本地硬體和軟體還有很大的優化空間。如果作者相信錯了，也就是你的查詢主要是多輪、長上下文或 agent 任務，那 88.7% 這個數字跟你無關。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card "><h3>① 贏多少 <span class="tag paper">研究頁摘要</span></h3><p class="big">88.7%<small>（單輪問題答對率）</small></p><p>摘要報告三個發現。第一，本地模型能正確回答 88.7% 的單輪聊天和推理問題，答對率依領域而異。第二，2023 到 2025 年，每瓦智慧提升 5.3 倍，本地查詢涵蓋率從 23.2% 升到 71.3%。第三，本地加速器的每瓦智慧至少比跑同模型的雲端加速器低 1.4 倍。這是作者團隊自己辦的實測，摘要沒有寫答對的判定方法，也沒有寫各領域的細分數字，所以 88.7% 要讀成這批問題、這種量法下的結果。</p></div><div class="card "><h3>② 代價 <span class="tag judge">我的判斷</span></h3><p>代價是本地硬體的效率還輸雲端一截，同模型至少差 1.4 倍的每瓦智慧，筆電的電池和散熱就是上限。而且本地能答的是單輪問題，剩下一成多答不對的問題、以及多輪和長任務，還是要送雲端，所以你要做的是分流系統，不是把雲端關掉。分流判錯的成本，也就是把難題留在本地答錯，摘要沒有量。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在做裝置端 AI，想知道哪些查詢可以留在本地。</li><li>你在評估雲端成本，想用效率指標規劃分流策略。</li><li>你做硬體或推理優化，需要一個跨模型跨晶片的比較尺。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的查詢以多輪對話、寫程式或 agent 任務為主，不在這篇的量測範圍。</li><li>你需要各領域的細分答對率，摘要只說依領域而異。</li><li>你想直接引用 88.7% 做產品承諾，判定方法沒寫之前不要。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>單輪日常問題先考慮本地，難題和長任務留給雲端；分流的尺用每瓦智慧。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那個日常問題的例子。假設同一個模型，放在雲端加速器跑比放在筆電跑更省電，你猜差距大概是多少？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">差不多，硬體不影響效率</button><button type="button" class="choice" aria-pressed="false" data-i="1">雲端每瓦智慧至少高 1.4 倍</button><button type="button" class="choice" aria-pressed="false" data-i="2">雲端省電十倍以上</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>摘要的第三個發現是，本地加速器的每瓦智慧至少比跑同模型的雲端加速器低 1.4 倍。作者把這讀成好消息：表示本地這一側還有很大的優化空間，差距不是物理定律，而是工程還沒做完。要提醒你，這是教學示意，1.4 倍是摘要給的下限，實際差距依模型和硬體組合而異，本頁沒有查到細分數字。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>下面的數字驗證的是作者相信的那件事：本地推理已經能有意義地分擔雲端需求。88.7% 的答對率說明能力夠用，涵蓋率從 23.2% 升到 71.3% 說明能搬回本地的問題比例在快速擴大，每瓦智慧提升 5.3 倍說明效率進步的速度。作者也釋出了量測工具，讓別人能用同一把尺繼續追蹤這個轉移。</p>
+<p>證據的邊界在範圍。量測的是一百萬個真實問題的代表性抽樣，但只限單輪聊天和推理；答對的判定方法摘要沒寫，你不知道是人工判斷、模型判斷還是跟前沿模型比對；各領域的答對率也沒給，而摘要明說答對率依領域而異。換句話說，88.7% 是平均，落在你領域的那個數字可能高也可能低，要讀全文才知道。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>研究設計</summary><p>作者提出每瓦智慧，定義為任務答對率除以功率，用來評估本地推理在不同模型和加速器組合下的能力與效率。實測涵蓋二十多個主流本地模型、八種加速器，以及一百萬個真實單輪聊天和推理問題的代表性抽樣，逐題量測答對率、耗電、延遲和功率。本地模型的範圍是主動參數不超過兩百億，本地加速器的例子是 Apple M4 Max。團隊釋出了量測工具，供系統性的每瓦智慧基準測試。</p></details><details><summary>出處、場域和這頁沒查核的事</summary><p>來源是史丹佛 Scaling Intelligence Lab 的研究頁，2025-11-11 發表。本頁只查到研究頁摘要，沒有讀論文全文，所以答對判定方法、各領域細分、延遲數字和模型清單都標為缺口。這頁由 AI 整理自研究頁摘要，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：Stanford Scaling Intelligence Lab <a href="https://scalingintelligence.stanford.edu/pubs/ipw/">Intelligence Per Watt: A Study of Local Intelligence Efficiency</a>（2025-11-11 發表，2026-12-26 查閱）。本頁由 AI 整理自研究頁摘要，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>
