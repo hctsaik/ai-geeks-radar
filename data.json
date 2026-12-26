@@ -12,7 +12,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "GR00T 2 Lightning把影片擴散模型改成能生成全身動作的世界動作模型，避開逐token生成的速度瓶頸。"
  },
  {
   "n": 2,
@@ -27,7 +28,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這段部署說明列出控制器套件支援的作業系統與CPU架構，提醒它和操作CLI的發行矩陣要分開看。"
  },
  {
   "n": 3,
@@ -42,7 +44,8 @@
   "venue_label": "NVIDIA 文件 2026",
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這是NVIDIA NOCA的官方總覽文件，適合先確認這套Agent工具的定位、功能範圍與上手方式。"
  },
  {
   "n": 4,
@@ -57,7 +60,8 @@
   "venue_label": "GitHub 2026",
   "importance": 22.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA在GitHub公開NOCA專案原始碼，可直接查看Agent工程實作、安裝方式與更新狀態。"
  },
  {
   "n": 5,
@@ -72,7 +76,8 @@
   "venue_label": "專案頁 2026",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "NVIDIA實驗室的SuperSONIC專案頁集中展示成果與資料，是快速判斷這項研究做什麼的入口。"
  },
  {
   "n": 6,
@@ -87,7 +92,8 @@
   "venue_label": "技術報告 2026",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "SuperSONIC技術報告的PDF全文，可查方法、實驗設定與結果細節，補足專案頁沒寫的證據。"
  },
  {
   "n": 7,
@@ -102,7 +108,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "在Isaac Lab用256張GPU跑逾52萬個平行環境的訓練規模紀錄，顯示模擬經驗累積速度能到什麼程度。"
  },
  {
   "n": 8,
@@ -117,7 +124,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "分享者實測Skydive能反應靈敏地接管MacBook，用口說互動找商品下單，關鍵字搜尋找不到時特別有用。"
  },
  {
   "n": 9,
@@ -132,7 +140,8 @@
   "venue_label": "YouTube 2026",
   "importance": 29.1,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube播放清單觀看138,084；以同主分類中位數 27.8 為基準，社群熱度分量 11.3/20 調整"
+  "importance_note": "實查指標：YouTube播放清單觀看138,084；以同主分類中位數 27.8 為基準，社群熱度分量 11.3/20 調整",
+  "one_liner": "這是群組分享的YouTube播放清單，標題未留下主題資訊，點開前只能先從清單內容判斷是否相關。"
  },
  {
   "n": 10,
@@ -147,7 +156,8 @@
   "venue_label": "YouTube 2026",
   "importance": 29.6,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube觀看約23.8萬；以同主分類中位數 27.8 為基準，社群熱度分量 11.8/20 調整"
+  "importance_note": "實查指標：YouTube觀看約23.8萬；以同主分類中位數 27.8 為基準，社群熱度分量 11.8/20 調整",
+  "one_liner": "這是群組分享的YouTube影片，標題未留下主題資訊，內容價值需點開影片本身才能判斷。"
  },
  {
   "n": 11,
@@ -162,7 +172,8 @@
   "venue_label": "Berkeley News 2026",
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Berkeley News談近期AI進展如何改變機器人研究典範，適合看世界模型路線對實體AI的影響。"
  },
  {
   "n": 12,
@@ -177,7 +188,8 @@
   "venue_label": "arXiv 2026-12",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Crossbow論文的專案頁彙整研究內容與成果入口，可先看它主張解決什麼問題再決定是否讀全文。"
  },
  {
   "n": 13,
@@ -192,7 +204,8 @@
   "venue_label": "NeurIPS 2026 Workshop",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是NeurIPS 2026 Workshop的CWM專案頁，收錄該工作坊論文的說明與相關資料連結。"
  },
  {
   "n": 14,
@@ -207,7 +220,8 @@
   "venue_label": "arXiv 2026-12",
   "importance": 21.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Qwen團隊公開Qwen-SVG專案，聚焦用模型生成SVG向量圖形，對圖示與介面素材自動化有參考價值。"
  },
  {
   "n": 15,
@@ -222,7 +236,8 @@
   "venue_label": "NVIDIA SRL 綜述 2026-12",
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA SRL整理視覺語言動作模型的研究綜述，適合快速掌握VLA在機器人控制上的路線與進展。"
  },
  {
   "n": 16,
@@ -237,7 +252,8 @@
   "venue_label": "NVIDIA Newsroom 2026-11-23",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "NVIDIA董事會恢復黃仁勳總裁、執行長與董事身分的新聞稿，是追蹤公司治理變動的一手來源。"
  },
  {
   "n": 17,
@@ -252,7 +268,8 @@
   "venue_label": "YouTube 2026",
   "importance": 34.0,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube觀看約40.3萬；以同主分類中位數 31.7 為基準，社群熱度分量 12.3/20 調整"
+  "importance_note": "實查指標：YouTube觀看約40.3萬；以同主分類中位數 31.7 為基準，社群熱度分量 12.3/20 調整",
+  "one_liner": "影片拆解李飛飛世界模型Atlas的核心創新，從預測下一幀走向預測多模態視角，並延伸到機器人模擬。"
  },
  {
   "n": 18,
@@ -267,7 +284,8 @@
   "venue_label": "The Batch 2026",
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "The Batch介紹AMD的世界模型登場，適合對照各家如何把世界模型做成產品與研究路線。"
  },
  {
   "n": 19,
@@ -282,7 +300,8 @@
   "venue_label": "arXiv 2026-11",
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這項研究主張讓經典K-means分群快十倍，若屬實可直接降低大規模資料前處理與檢索的等待時間。"
  },
  {
   "n": 20,
@@ -297,7 +316,8 @@
   "venue_label": "GitHub 2026",
   "importance": 25.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA的auto-ontology專案聚焦自動建立本體知識結構，可參考它如何整理RAG背後的概念關係。"
  },
  {
   "n": 21,
@@ -312,7 +332,8 @@
   "venue_label": "LinkedIn 2026",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則LinkedIn貼文是請大家協助分享推廣的產業訊息，原文主題未留在標題裡，需點開確認內容。"
  },
  {
   "n": 22,
@@ -327,7 +348,8 @@
   "venue_label": "Hugging Face 2026",
   "importance": 19.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Hugging Face上的Qwen3.5-0.8B權重空間程式設計模型，探索直接在權重層面寫入行為的可能性。"
  },
  {
   "n": 23,
@@ -342,7 +364,8 @@
   "venue_label": "Thinking Machines Lab 模型卡 2026-11-05",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Inkling 2 Small的官方模型卡，群組關心NVIDIA實驗室之後是否會託管這個模型。"
  },
  {
   "n": 24,
@@ -357,7 +380,8 @@
   "venue_label": "Thinking Machines Lab 新聞稿 2026-11-05",
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Thinking Machines Lab發布Inkling 2 Small官方新聞稿，可查模型定位與發布重點。"
  },
  {
   "n": 25,
@@ -372,7 +396,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是rikiyatakehi在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
  },
  {
   "n": 26,
@@ -387,7 +412,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是jon_barron在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
  },
  {
   "n": 27,
@@ -402,7 +428,8 @@
   "venue_label": null,
   "importance": 29.2,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 8；以同主分類中位數 34.9 為基準，社群熱度分量 4.3/20 調整"
+  "importance_note": "實查指標：HF upvotes 8；以同主分類中位數 34.9 為基準，社群熱度分量 4.3/20 調整",
+  "one_liner": "NVIDIA在Hugging Face介紹Kumo異常偵測方案，可看它如何把異常判斷做成可部署的模型流程。"
  },
  {
   "n": 28,
@@ -417,7 +444,8 @@
   "venue_label": "arXiv 2026-10",
   "importance": 17.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "HybridAgents在潛在推理與文字工具互動之間動態切換，試圖同時保住速度、工具能力與思考品質。"
  },
  {
   "n": 29,
@@ -432,7 +460,8 @@
   "venue_label": null,
   "importance": 16.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Together公開HybridAgent程式碼，是把混合推理Agent想法落到可跑實作的對照材料。"
  },
  {
   "n": 30,
@@ -447,7 +476,8 @@
   "venue_label": "arXiv 2026-10",
   "importance": 40.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "首次多項式改進 3SUM 與 APSP 經典演算法並推翻多個假設，屬演算法理論突破而非直接工程工具。"
  },
  {
   "n": 31,
@@ -462,7 +492,8 @@
   "venue_label": "arXiv 2026-09",
   "importance": 8.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇論文提出證據，顯示Transformer能同時線性疊加兩個想法，挑戰模型一次只想一件事的直覺。"
  },
  {
   "n": 32,
@@ -477,7 +508,8 @@
   "venue_label": null,
   "importance": 15.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DCI-Agent-Lite是輕量版Agent專案原始碼，適合看別人如何把Agent做小、做得容易部署。"
  },
  {
   "n": 33,
@@ -492,7 +524,8 @@
   "venue_label": "arXiv 2026-09",
   "importance": 32.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Harness-Zero 把最佳化 harness 的行為蒸餾進模型權重，讓增益在單一固定 harness 下仍能保留。"
  },
  {
   "n": 34,
@@ -507,7 +540,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Pinterest工程團隊分享如何用NVIDIA Dynamo搭建VLM服務堆疊，是大規模視覺模型上線的實戰紀錄。"
  },
  {
   "n": 35,
@@ -522,7 +556,8 @@
   "venue_label": "arXiv 2026-08",
   "importance": 23.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究記錄Gemini在真實科學研究中的加速作用，重點是AI助手能否真的縮短研究循環。"
  },
  {
   "n": 36,
@@ -537,7 +572,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Google分享Retrieve-for-Train如何繞過推論瓶頸、加速複雜AI搜尋，訓練與檢索的分工值得借鏡。"
  },
  {
   "n": 37,
@@ -552,7 +588,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則LinkedIn貼文在推廣台積電AI工程技術主管職缺，分享者請群組協助轉發擴散。"
  },
  {
   "n": 38,
@@ -567,7 +604,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是Uber工程團隊在X上的貼文，標題未保留內容摘要，技術重點需點開原文才能判斷。"
  },
  {
   "n": 39,
@@ -582,7 +620,8 @@
   "venue_label": "arXiv 2026-09",
   "importance": 24.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DeepMind這篇主張語言模型能控制自己的注意力，若成立會改變我們理解與調控模型內部運作的方式。"
  },
  {
   "n": 40,
@@ -597,7 +636,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 20.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇不用新標籤，改用手邊已有的詮釋資料適應視覺基礎模型，直接回應標註成本太高的痛點。"
  },
  {
   "n": 41,
@@ -612,7 +652,8 @@
   "venue_label": "arXiv 2026-08",
   "importance": 31.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇借統計力學預測多個AI Agent的集體行為，試圖在部署前先算出群體層級的失控風險。"
  },
  {
   "n": 42,
@@ -627,7 +668,8 @@
   "venue_label": "arXiv 2026-08",
   "importance": 30.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究AI研究偏好模型，探討如何讓系統學會判斷哪種研究方向更值得投入。"
  },
  {
   "n": 43,
@@ -642,7 +684,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "洞見指出真正的贏點是在燒算力前先篩掉不值得的實驗，更聰明的選擇能讓研究循環大幅變便宜。"
  },
  {
   "n": 44,
@@ -657,7 +700,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DeepSeek公開deepseek-harness專案原始碼，可看大廠如何設計Agent的執行外殼與工具介面。"
  },
  {
   "n": 45,
@@ -672,7 +716,8 @@
   "venue_label": null,
   "importance": 13.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是SAM3-I的社群實作倉庫，可對照論文把指令式分割跑起來的程式與設定。"
  },
  {
   "n": 46,
@@ -687,7 +732,8 @@
   "venue_label": "ACL 2026",
   "importance": 45.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SAM3-I讓分割模型聽懂含屬性與關係的複雜指令，不再只認短名詞，語言定位缺陷時更精準。"
  },
  {
   "n": 47,
@@ -702,7 +748,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Meta開發者站的Muse Glimmer模型頁，彙整這款模型的定位、能力與開發者使用資訊。"
  },
  {
   "n": 48,
@@ -717,7 +764,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 26.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MemHarness 不逐字重播舊經驗，而是依當前狀態重構記憶再行動，避免負遷移並勝過靜態記憶方法。"
  },
  {
   "n": 49,
@@ -732,7 +780,8 @@
   "venue_label": null,
   "importance": 26.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Firecrawl的anydoc專案聚焦文件處理，可看它如何把各種文件格式轉成程式好用的內容。"
  },
  {
   "n": 50,
@@ -747,7 +796,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Google幕後分享如何建置、測試與擴展自家Agent技能，是技能工程規模化的第一手經驗。"
  },
  {
   "n": 51,
@@ -762,7 +812,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 20.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這項擴展研究發現老牌BM25檢索在大規模RAG下依然勝出，提醒向量檢索不是預設答案。"
  },
  {
   "n": 52,
@@ -777,7 +828,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 30.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Skill Self-Play用不斷長大的技能庫當課程引擎，讓模型自產訓練任務時不至於只出簡單或不可靠的題目。"
  },
  {
   "n": 53,
@@ -792,7 +844,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "OpenAI分享只改兩個harness設定就讓ARC-AGI-3分數變三倍，證明外殼設計能左右Agent表現。"
  },
  {
   "n": 54,
@@ -807,7 +860,8 @@
   "venue_label": null,
   "importance": 29.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Moonshot AI在Hugging Face發布Kimi K3模型，是追蹤這款新模型權重與規格的官方入口。"
  },
  {
   "n": 55,
@@ -822,7 +876,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "分享者稱這是他聽過最好的RAG演講，適合想補齊檢索增強生成全貌的人點開看原帖。"
  },
  {
   "n": 56,
@@ -837,7 +892,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。"
  },
  {
   "n": 57,
@@ -852,7 +908,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Anthropic資深工程師的圖工程文件主張用知識圖譜保存Agent記憶，解決記憶隨上下文視窗消失的問題。"
  },
  {
   "n": 58,
@@ -867,7 +924,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。"
  },
  {
   "n": 59,
@@ -882,7 +940,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 39.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LLM-as-a-Verifier用評分token機率算連續分把關Agent，Terminal-Bench達86.5%。"
  },
  {
   "n": 60,
@@ -897,7 +956,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 33.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "RESOURCE2SKILL把教學影片與文章蒸餾成可執行技能，七個領域平均比無技能高11.9個百分點。"
  },
  {
   "n": 61,
@@ -912,7 +972,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "微軟的Resource2Skill專案頁彙整論文成果與展示，是快速看懂技能蒸餾做法的入口。"
  },
  {
   "n": 62,
@@ -927,7 +988,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenAI官方服務狀態頁，API或產品異常時先來這裡確認是官方故障還是自己的問題。"
  },
  {
   "n": 63,
@@ -942,7 +1004,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 34.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇綜述把自我改進Agent拆成模型、提示、記憶、工具與控制邏輯，適合當落地治理的檢查地圖。"
  },
  {
   "n": 64,
@@ -957,7 +1020,8 @@
   "venue_label": null,
   "importance": 15.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "antins-labs公開SearchOS原始碼，屬於Agent工程專案，實作細節需從倉庫文件確認。"
  },
  {
   "n": 65,
@@ -972,7 +1036,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這套搜尋架構把狀態放在harness並記錄失敗記憶，特別適合缺陷根因分析與跨廠知識調查。"
  },
  {
   "n": 66,
@@ -987,7 +1052,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Cerebras分享自家知識庫的建置經驗，分享者覺得深受啟發，對企業RAG落地有實作參考。"
  },
  {
   "n": 67,
@@ -1002,7 +1068,8 @@
   "venue_label": null,
   "importance": 17.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Google Gemma團隊公開gemma-skills，可看官方如何為Gemma包裝可重用的Agent技能。"
  },
  {
   "n": 68,
@@ -1017,7 +1084,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Kimi官方部落格介紹Kimi K3發布重點，是了解這款模型能力主張與定位的一手來源。"
  },
  {
   "n": 69,
@@ -1032,7 +1100,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這段筆記說明用Gemma 4各尺寸模型做視覺監督微調的做法，關鍵在自訂視覺資料整理器。"
  },
  {
   "n": 70,
@@ -1047,7 +1116,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "報導介紹Kimi K3是2.8兆參數開放MoE模型，採用Kimi Delta Attention與百萬上下文。"
  },
  {
   "n": 71,
@@ -1062,7 +1132,8 @@
   "venue_label": null,
   "importance": 25.8,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 59；以同主分類中位數 27.8 為基準，社群熱度分量 8.0/20 調整"
+  "importance_note": "實查指標：HF upvotes 59；以同主分類中位數 27.8 為基準，社群熱度分量 8.0/20 調整",
+  "one_liner": "NVIDIA部落格宣布Nemotron-3-Embed在RTEB檢索評測勝出，可看其嵌入模型的主張與證據。"
  },
  {
   "n": 72,
@@ -1077,7 +1148,8 @@
   "venue_label": null,
   "importance": 20.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Sahir619的fable-method是Agent工程開源專案，具體方法需從倉庫說明確認是否適用。"
  },
  {
   "n": 73,
@@ -1092,7 +1164,8 @@
   "venue_label": null,
   "importance": 28.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "JustVugg的colibri是推論部署方向的開源專案，可查看它如何處理模型執行效率問題。"
  },
  {
   "n": 74,
@@ -1107,7 +1180,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Open Interpreter官方部落格文章，介紹這款Agent工具的最新進展與使用方式。"
  },
  {
   "n": 75,
@@ -1122,7 +1196,8 @@
   "venue_label": null,
   "importance": 26.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Open Interpreter的開源倉庫，可直接查看這款Agent工具的實作、安裝方式與社群更新。"
  },
  {
   "n": 76,
@@ -1137,7 +1212,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "有人用純C、零依賴把744B參數的GLM-5.2跑在約25GB記憶體的消費級機器上，靠從磁碟串流專家權重。"
  },
  {
   "n": 77,
@@ -1152,7 +1228,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 19.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究編碼Agent能否複現科學機器學習論文，直接檢驗AI做研究複現的可信程度。"
  },
  {
   "n": 78,
@@ -1167,7 +1244,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 19.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "只換harness就讓成本降41%、token降38%，顯示編排設計決定了企業Agent的token經濟學。"
  },
  {
   "n": 79,
@@ -1182,7 +1260,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Paper-replication把論文每個主張變成有證據紀錄的查核目標，並做成編碼Agent可用的技能。"
  },
  {
   "n": 80,
@@ -1197,7 +1276,8 @@
   "venue_label": "PAAMS 2026",
   "importance": 14.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究用機載視覺語言模型做多Agent機器人控制，探討不靠雲端時機器人如何協調行動。"
  },
  {
   "n": 81,
@@ -1212,7 +1292,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "洞見指出驗證正成為新的擴展軸，這款免訓練驗證器直接從評分logits讀出連續校準分數。"
  },
  {
   "n": 82,
@@ -1227,7 +1308,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "實測顯示編排層對每任務成本的影響大過模型選單的全部差距，harness效率會乘到每個模型上。"
  },
  {
   "n": 83,
@@ -1242,7 +1324,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這是LLM-as-a-Verifier的專案網站，分享者推薦給群組成員當Agent驗證做法的參考資料。"
  },
  {
   "n": 84,
@@ -1257,7 +1340,8 @@
   "venue_label": null,
   "importance": 28.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Understand-Anything被推薦用來建知識圖譜，是把程式或文件轉成可理解結構的Coding Agent工具。"
  },
  {
   "n": 85,
@@ -1272,7 +1356,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是omarsar0在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
  },
  {
   "n": 86,
@@ -1287,7 +1372,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "NVIDIA TAO 7 正式版加入 agent skills，可用自然語言指揮 coding agent 微調視覺模型，適合想把訓練流程自動化的人。"
  },
  {
   "n": 87,
@@ -1302,7 +1388,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 53.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Gemma 4 技術報告介紹 2.3B 到 31B 的開放多模態模型，小尺寸版本可先拿來評估邊緣與 Agent 部署。"
  },
  {
   "n": 88,
@@ -1317,7 +1404,8 @@
   "venue_label": null,
   "importance": 12.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA TAO 的 skill bank 倉庫收錄給 coding agent 用的視覺模型微調技能，想自動化 TAO 流程可從這裡找範本。"
  },
  {
   "n": 89,
@@ -1332,7 +1420,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenAI 介紹 ChatGPT 面向高難度工作的定位，適合想了解它如何切入專業工作流的人快速看官方說法。"
  },
  {
   "n": 90,
@@ -1347,7 +1436,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "群組建議把多層記憶檢索用在缺陷根因分析 agent，先找回對的歷史紀錄再下判斷，工業異常偵測可借鏡。"
  },
  {
   "n": 91,
@@ -1362,7 +1452,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 24.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇把 Agent 記憶從被動檢索改成可主動導航的結構化行動空間，適合做長任務記憶設計的人參考。"
  },
  {
   "n": 92,
@@ -1377,7 +1468,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Google 說明開放知識格式如何改善資料分享，重點在讓不同系統與 Agent 能共用同一份知識表示。"
  },
  {
   "n": 93,
@@ -1392,7 +1484,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "有測量估計 GPT 式模型容量約每參數 3.6 bits，給估算模型能記多少資訊提供一個具體尺度。"
  },
  {
   "n": 94,
@@ -1407,7 +1500,8 @@
   "venue_label": null,
   "importance": 17.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇追問語言模型到底能背下多少東西，適合用來理解參數規模與記憶容量之間的關係。"
  },
  {
   "n": 95,
@@ -1422,7 +1516,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Anthropic 談模型內部的 global workspace 想法，適合想理解模型如何整合資訊與形成表徵的人。"
  },
  {
   "n": 96,
@@ -1437,7 +1532,8 @@
   "venue_label": "arXiv 2026-05",
   "importance": 27.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Shepherd 讓 meta-agent 可透過程式控制、可逆的執行軌跡來管理其他 Agent，適合做 Agent 編排與除錯。"
  },
  {
   "n": 97,
@@ -1452,7 +1548,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "paper-to-chip 網站把論文往晶片實現的方向整理，適合關注模型部署與硬體落地的人看它如何串接。"
  },
  {
   "n": 98,
@@ -1467,7 +1564,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這篇拆解 Agent harness 的組成，適合想搞懂工具呼叫、迴圈與上下文管理如何組裝成完整系統的人。"
  },
  {
   "n": 99,
@@ -1482,7 +1580,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這篇用白話講 loop engineering，適合想把 Agent 從單次提示升級成持續迭代迴圈的人入門。"
  },
  {
   "n": 100,
@@ -1497,7 +1596,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "AdaJEPA 是世界模型相關專案頁，適合關注模型如何學習環境動態、預測下一步狀態的人追蹤。"
  },
  {
   "n": 101,
@@ -1512,7 +1612,8 @@
   "venue_label": "arXiv 2026-07",
   "importance": 27.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "AutoMem 把記憶當成可自動學習的認知技能，適合做 Agent 記憶寫入與檢索策略的人參考。"
  },
  {
   "n": 102,
@@ -1527,7 +1628,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Meta 介紹 Brain2Qwerty 腦機溝通研究，目標是把腦訊號轉成文字輸入，適合關注人機介面新方向的人。"
  },
  {
   "n": 103,
@@ -1542,7 +1644,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "大規模實測發現本地模型能正確回答 88.7% 的單輪聊天與推理問題，給邊緣部署與省成本提供依據。"
  },
  {
   "n": 104,
@@ -1557,7 +1660,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Stanford Scaling Intelligence 的 IPW 專案頁屬於訓練方法主題，適合想追蹤該團隊最新做法的人。"
  },
  {
   "n": 105,
@@ -1572,7 +1676,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 發表 Claude Science 工作台，把 Claude 帶進科學研究流程，適合看 AI 如何切入實驗與分析工作。"
  },
  {
   "n": 106,
@@ -1587,7 +1692,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Claude Science 產品頁介紹其科學工作台定位，想評估它能否支援研究團隊日常分析可先看功能範圍。"
  },
  {
   "n": 107,
@@ -1602,7 +1708,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Stanford Hazy Research 用部落格說明 IPW，適合想用較好懂的方式理解這項訓練方法研究的人。"
  },
  {
   "n": 108,
@@ -1617,7 +1724,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "DeLM 專案頁屬於模型相關發布，適合關注新語言模型設計與其應用定位的人點開確認細節。"
  },
  {
   "n": 109,
@@ -1632,7 +1740,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Ornith 1.0 是 Deep Reinforce 的模型發布頁，適合關注強化學習訓練模型進展的人看官方說明。"
  },
  {
   "n": 110,
@@ -1647,7 +1756,8 @@
   "venue_label": null,
   "importance": 23.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Qwen-AgentWorld-35B-A3B 是可在 Hugging Face 取得的 Agent 世界模型，適合想實測環境模擬的人下載評估。"
  },
  {
   "n": 111,
@@ -1662,7 +1772,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Qwen 官方部落格介紹 AgentWorld，說明如何用世界模型讓 Agent 先推演後果，減少真實試錯成本。"
  },
  {
   "n": 112,
@@ -1677,7 +1788,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Anthropic 研究 Claude Code 使用者的專業程度如何影響成效，適合團隊導入 coding agent 時參考分工方式。"
  },
  {
   "n": 113,
@@ -1692,7 +1804,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 24.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "企業 agent 剪枝並摘要 context 後完成率達 91.6% 且 token 大減，少 context 反而更好"
  },
  {
   "n": 114,
@@ -1707,7 +1820,8 @@
   "venue_label": null,
   "importance": 26.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "百度開源 Unlimited-OCR，適合需要處理長文件辨識的人實測它在版面與文字擷取上的表現。"
  },
  {
   "n": 115,
@@ -1722,7 +1836,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 35.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Qwen-AgentWorld 用上千萬條軌跡訓練世界模型，讓 Agent 先在模擬環境練，摘要稱收益甚至超過真實環境。"
  },
  {
   "n": 116,
@@ -1737,7 +1852,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Agents' Last Exam 是給 Agent 的評測網站，適合想比較不同模型與 harness 在真實任務表現的人。"
  },
  {
   "n": 117,
@@ -1752,7 +1868,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "實測顯示在 ALE 上換模型影響分數達 18 個百分點，遠大於換 harness，選型時應先把模型挑對。"
  },
  {
   "n": 118,
@@ -1767,7 +1884,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Sakana AI 發表 Fugu 模型，適合關注其獨特模型設計路線的人看官方如何定位這次發布。"
  },
  {
   "n": 119,
@@ -1782,7 +1900,8 @@
   "venue_label": null,
   "importance": 12.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "VisualAD 是視覺異常偵測的開源專案，適合做工業缺陷檢測的人拿來比較方法與實作。"
  },
  {
   "n": 120,
@@ -1797,7 +1916,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Copaper 是論文相關工具的登陸頁，適合常讀論文、想找 AI 輔助閱讀流程的人確認它解決哪一段。"
  },
  {
   "n": 121,
@@ -1812,7 +1932,8 @@
   "venue_label": null,
   "importance": 12.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "mstar 開源專案與世界模型主題相關，適合想看 Stanford 相關研究如何落成可跑程式碼的人。"
  },
  {
   "n": 122,
@@ -1827,7 +1948,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Stanford 的 mstar 專案網站，適合關注世界模型研究方向與其應用場景的人追蹤更新。"
  },
  {
   "n": 123,
@@ -1842,7 +1964,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 的 Project Fetch 第二階段研究，適合關注模型在真實任務中自主工作的能力邊界。"
  },
  {
   "n": 124,
@@ -1857,7 +1980,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 24.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SAG 把 SQL 檢索與查詢時動態超邊結合進 RAG，適合知識庫需要結構化查詢與關聯推理的場景。"
  },
  {
   "n": 125,
@@ -1872,7 +1996,8 @@
   "venue_label": null,
   "importance": 6.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "GraphAgents 是 MIT 相關的多 Agent 開源專案，適合想看圖結構如何組織 Agent 協作的人參考實作。"
  },
  {
   "n": 126,
@@ -1887,7 +2012,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "SpatialClaw 專案頁屬於 Agent 工程主題，適合關注 Agent 如何處理空間相關任務的人進一步確認。"
  },
  {
   "n": 127,
@@ -1902,7 +2028,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ponytail 分享一組號稱能砍掉九成以上程式碼的設定，適合想簡化 Agent 工作流與程式產出的人試。"
  },
  {
   "n": 128,
@@ -1917,7 +2044,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "NVIDIA 研究頁被分享者戲稱「多買卡、多燒 token」，適合看大廠如何用算力硬推 Agent 能力。"
  },
  {
   "n": 129,
@@ -1932,7 +2060,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Z.ai 發表 GLM-5.2，適合關注開放模型進展的人看官方公布的能力定位與使用方式。"
  },
  {
   "n": 130,
@@ -1947,7 +2076,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "GLM-5.2 的 Hugging Face 模型頁，適合想直接下載權重、確認授權與部署需求的人。"
  },
  {
   "n": 131,
@@ -1962,7 +2092,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這篇用圖解方式講 Gemma 4 12B 的架構，適合想快速理解它免編碼器設計的人看視覺化說明。"
  },
  {
   "n": 132,
@@ -1977,7 +2108,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Loop engineering 被定位在 harness 之上一層：系統自己找工作、派子 Agent、驗收並迭代到目標達成。"
  },
  {
   "n": 133,
@@ -1992,7 +2124,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Addy Osmani 談 loop engineering，適合工程師從實務角度理解如何設計 Agent 的持續迭代迴圈。"
  },
  {
   "n": 134,
@@ -2007,7 +2140,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這篇 Medium 文章整理 loop engineering 概念，適合想補齊 Agent 迴圈設計不同觀點的人。"
  },
  {
   "n": 135,
@@ -2022,7 +2156,8 @@
   "venue_label": null,
   "importance": 11.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "the-llm-council 是多 Agent 開源專案，讓多個模型像議會般討論，適合探索集體決策式推理的人。"
  },
  {
   "n": 136,
@@ -2037,7 +2172,8 @@
   "venue_label": null,
   "importance": 11.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA TAO 的 PyTorch 版開源倉庫，適合要微調視覺模型又想掌握訓練程式碼的人使用。"
  },
  {
   "n": 137,
@@ -2052,7 +2188,8 @@
   "venue_label": null,
   "importance": 12.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA TAO skills bank 收錄給 Agent 用的技能，適合想用自然語言驅動 TAO 微調流程的人。"
  },
  {
   "n": 138,
@@ -2067,7 +2204,8 @@
   "venue_label": null,
   "importance": 26.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA 的 SkillSpector 屬於 Agent 技能工具，適合關注如何檢查與管理 Agent skills 品質的人。"
  },
  {
   "n": 139,
@@ -2082,7 +2220,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Recursive 談邁向自動化 AI 研究的第一步，適合關注 Agent 能否自己做實驗與改進模型的人。"
  },
  {
   "n": 140,
@@ -2097,7 +2236,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 發表 Claude Fable 5 與 Mythos 5，適合追蹤前沿模型能力與產品定位變化的人。"
  },
  {
   "n": 141,
@@ -2112,7 +2252,8 @@
   "venue_label": "arXiv 2022-01",
   "importance": 46.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Grokking 現象顯示網路先背誦、很久後才突然泛化，提醒不要用早期表現判定模型學不會。"
  },
  {
   "n": 142,
@@ -2127,7 +2268,8 @@
   "venue_label": "arXiv 2026-06",
   "importance": 8.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇讓視覺語言模型自我改進小物件定位，適合做細粒度偵測、常漏掉小目標的場景參考。"
  },
  {
   "n": 143,
@@ -2142,7 +2284,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則 X 貼文屬於產業動態分享，內容需點開確認，適合追蹤社群即時討論的人自行判斷價值。"
  },
  {
   "n": 144,
@@ -2157,7 +2300,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "Ideogram 4.0 是影像生成模型發布頁，適合需要產圖的人確認它這次主打的能力與使用方式。"
  },
  {
   "n": 145,
@@ -2172,7 +2316,8 @@
   "venue_label": "CVPR 2026",
   "importance": 66.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SAM 3D 能從單張圖片重建物體形狀、紋理與位置，人評至少以 5 比 1 勝過近期方法。"
  },
  {
   "n": 146,
@@ -2187,7 +2332,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA Cosmos 3 是世界模型研究頁，適合關注物理世界模擬與機器人訓練資料生成的人。"
  },
  {
   "n": 147,
@@ -2202,7 +2348,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Google 介紹 Gemma 4 12B，適合想評估這個尺寸開放模型能否進產品的人看官方定位。"
  },
  {
   "n": 148,
@@ -2217,7 +2364,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這則分享把 Qwen 與 LocateEverything 並列談物件定位，適合做視覺定位的人點開看實際效果。"
  },
  {
   "n": 149,
@@ -2232,7 +2380,8 @@
   "venue_label": "arXiv 2026-05",
   "importance": 22.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "把 agentic workflow 編譯進小模型權重而非外部 orchestrator，宣稱近 frontier 品質"
  },
  {
   "n": 150,
@@ -2247,7 +2396,8 @@
   "venue_label": null,
   "importance": 18.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "pi-dynamic-workflows 是動態工作流開源專案，適合想讓 Agent 流程能依任務調整的人參考實作。"
  },
  {
   "n": 151,
@@ -2262,7 +2412,8 @@
   "venue_label": null,
   "importance": 21.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA 開源 skills 集合，分享者建議看看有沒有能用在日常任務的技能，適合快速掃一遍挑工具。"
  },
  {
   "n": 152,
@@ -2277,7 +2428,8 @@
   "venue_label": null,
   "importance": 19.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVlabs Eagle 的 Embodied 分支屬於視覺語言模型主題，適合關注具身智慧與多模態理解的人。"
  },
  {
   "n": 153,
@@ -2292,7 +2444,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "NVIDIA Locate Anything 研究頁談任意物件定位，適合做開放詞彙偵測與視覺搜尋的人追蹤。"
  },
  {
   "n": 154,
@@ -2307,7 +2460,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 發表 Claude Opus 4.8，分享者反應強烈，適合追蹤前沿模型更新的人看官方說明。"
  },
  {
   "n": 155,
@@ -2322,7 +2476,8 @@
   "venue_label": "arXiv 2026-05",
   "importance": 47.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SkillOpt 把 Agent skill 當參數來優化，只接受驗證變好的版本，在多個環境帶來兩位數提升。"
  },
  {
   "n": 156,
@@ -2337,7 +2492,8 @@
   "venue_label": null,
   "importance": 25.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Microsoft 開源 SkillOpt，適合想把 skill 自我進化方法拿來治理自家 Agent 技能的人實作。"
  },
  {
   "n": 157,
@@ -2352,7 +2508,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Google 把 AI Studio 做成手機 App，用說的就能生成應用，適合想快速驗證點子的人試玩。"
  },
  {
   "n": 158,
@@ -2367,7 +2524,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "AI Studio 手機版入口頁，適合想直接在手機上描述想法、生成並預覽 App 的人使用。"
  },
  {
   "n": 159,
@@ -2382,7 +2540,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "TabPFN 是 Prior Labs 的表格資料模型頁，適合關注表格資料建模工具的人看它如何定位與使用。"
  },
  {
   "n": 160,
@@ -2397,7 +2556,8 @@
   "venue_label": null,
   "importance": 11.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "graphglyph 是文件與 OCR 相關開源專案，適合處理圖表或文件結構擷取的人點開確認用途。"
  },
  {
   "n": 161,
@@ -2412,7 +2572,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "GPT-Image-2 會對純點陣圖幻覺出不存在的隱藏文字且每次不同，提醒影像模型解讀不可全信。"
  },
  {
   "n": 162,
@@ -2427,7 +2588,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這篇從 AM radio 講到 C-RADIOv4，屬於視覺基礎模型主題，適合想理解其演進脈絡的人。"
  },
  {
   "n": 163,
@@ -2442,7 +2604,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Qwen 發表 3.7 版模型，適合關注開放模型能力進展與部署選項的人看官方說明。"
  },
  {
   "n": 164,
@@ -2457,7 +2620,8 @@
   "venue_label": null,
   "importance": 23.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Anthropic 開源 claude-for-legal，分享者認為可借鏡來做領域專用 Agent 系統，適合看其結構設計。"
  },
  {
   "n": 165,
@@ -2472,7 +2636,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NousResearch 開源 hermes-agent，適合想參考社群 Agent 框架設計與工具整合方式的人。"
  },
  {
   "n": 166,
@@ -2487,7 +2652,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是半導體 AI 職缺的招募貼文，分享者請大家幫忙轉發給適合的朋友參考。"
  },
  {
   "n": 167,
@@ -2502,7 +2668,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Karpathy 的一則 X 貼文被轉進群組，內容需點開確認，適合追蹤其觀點的人自行判斷。"
  },
  {
   "n": 168,
@@ -2517,7 +2684,8 @@
   "venue_label": "arXiv 2026-05",
   "importance": 23.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇用簡單統一的 scaling 方法衝奧林匹亞推理金牌水準，適合關注推理能力如何隨規模成長的人。"
  },
  {
   "n": 169,
@@ -2532,7 +2700,8 @@
   "venue_label": null,
   "importance": 24.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "turbovec 是記憶與 RAG 相關開源專案，適合做向量檢索、想找輕量實作的人點開評估。"
  },
  {
   "n": 170,
@@ -2547,7 +2716,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "NVIDIA 部落格分享用生成式 AI 輔助寫程式贏 Kaggle 競賽的經驗，適合參賽者借鏡工作流。"
  },
  {
   "n": 171,
@@ -2562,7 +2732,8 @@
   "venue_label": "arXiv 2026-05",
   "importance": 26.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "讓 LLM 自行探索如何擴大測試時運算的 Agent 研究，探討模型能否找到比人工設計更有效的推理擴展策略。"
  },
  {
   "n": 172,
@@ -2577,7 +2748,8 @@
   "venue_label": null,
   "importance": 29.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "JuliusBrussee 的 caveman 歸在 Coding Agent 類，適合想找新寫程式助手做法的人看其設計與用法。"
  },
  {
   "n": 173,
@@ -2592,7 +2764,8 @@
   "venue_label": "IEEE GEM 2026",
   "importance": 32.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "在工具呼叫執行前加審查 Agent 即時糾錯，並量化幫助與傷害，BFCL 與 Tau2-Bench 都測到明顯提升。"
  },
  {
   "n": 174,
@@ -2607,7 +2780,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 宣布提高使用上限並談與 SpaceX 的合作，關係到 Claude 額度與算力供應，常用者應確認新限制。"
  },
  {
   "n": 175,
@@ -2622,7 +2796,8 @@
   "venue_label": null,
   "importance": 22.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "z-lab 開源的 DFlash 專案聚焦推論部署，適合正在壓低模型生成延遲的人評估它的做法與整合成本。"
  },
  {
   "n": 176,
@@ -2637,7 +2812,8 @@
   "venue_label": null,
   "importance": 29.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "msitarzewski 的 agency-agents 整理 Agent 相關資源，適合想快速盤點可用範本與工作流的人參考。"
  },
  {
   "n": 177,
@@ -2652,7 +2828,8 @@
   "venue_label": "ICSE 2026",
   "importance": 40.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "量測 GitHub 上約六百萬顆疑似假星，發現多用來推廣短命惡意庫，提醒選開源工具不能只看星數。"
  },
  {
   "n": 178,
@@ -2667,7 +2844,8 @@
   "venue_label": "COLM 2026",
   "importance": 45.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "PivotRL 只在關鍵回合做局部強化學習 rollout，域外表現提升一成，程式任務用四分之一成本逼近端到端 RL。"
  },
  {
   "n": 179,
@@ -2682,7 +2860,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 13.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "TEMPO 研究如何擴大大型推理模型的測試時訓練，讓模型在答題當下學習，藉此換取更強的推理表現。"
  },
  {
   "n": 180,
@@ -2697,7 +2876,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 20.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "把遺忘當成推理的一部分：這篇研究模型如何在邊推理邊丟棄無用資訊，避免上下文被雜訊拖垮。"
  },
  {
   "n": 181,
@@ -2712,7 +2892,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Google 與 Kaggle 合辦的五天 AI Agent 課程，主打 vibecoding 快速做 Agent，適合短期補齊實作經驗的人。"
  },
  {
   "n": 182,
@@ -2727,7 +2908,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenAI 發布 GPT-5.5 的官方介紹，選模型或評估升級成本前，先看它的能力定位與適用場景說明。"
  },
  {
   "n": 183,
@@ -2742,7 +2924,8 @@
   "venue_label": null,
   "importance": 23.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Hugging Face 的 ml-intern 開源專案把機器學習工作交給 Agent 協助，適合想試自動化實驗流程的人看其設計。"
  },
  {
   "n": 184,
@@ -2757,7 +2940,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 22.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Skill-RAG 先偵測 Agent 正處於哪種失敗狀態，再路由到對應技能做檢索增強，目標是少犯重複的錯。"
  },
  {
   "n": 185,
@@ -2772,7 +2956,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "AI Dynamo 的 AITune 文件總覽，說明這套推論調校工具的用途與上手方式，部署前可先用來判斷是否合用。"
  },
  {
   "n": 186,
@@ -2787,7 +2972,8 @@
   "venue_label": null,
   "importance": 14.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ai-dynamo 的 AITune 開源專案聚焦推論部署調校，適合想自動化找模型部署設定的人評估其功能與成熟度。"
  },
  {
   "n": 187,
@@ -2802,7 +2988,8 @@
   "venue_label": null,
   "importance": 7.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Intel Labs 發布的 FloorSet 資料集屬硬體設計資源，做晶片佈局研究的人可看其內容與格式。"
  },
  {
   "n": 188,
@@ -2817,7 +3004,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "一份 Google 簡報連結，歸在產業新聞類，原始標題未留下主題，點開前只能先確認它與近期產業動態有關。"
  },
  {
   "n": 189,
@@ -2832,7 +3020,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "ICCAD 競賽的題目頁面，列出晶片設計相關挑戰，想參賽或找硬體設計題材的人可從這裡看題目範圍。"
  },
  {
   "n": 190,
@@ -2847,7 +3036,8 @@
   "venue_label": null,
   "importance": 11.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "IntelLabs FloorSet 的 ICCAD 2026 競賽分支，提供參賽程式與資料，適合做晶片佈局題目的人取用。"
  },
  {
   "n": 191,
@@ -2862,7 +3052,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Kaggle Playground 第六季第三場冠軍解法，示範如何用 GPT、Gemini 與 Claude 等模型組隊打競賽。"
  },
  {
   "n": 192,
@@ -2877,7 +3068,8 @@
   "venue_label": null,
   "importance": 27.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "multica-ai 的 multica 歸在 Coding Agent 類，適合比較不同寫程式 Agent 工具的人看其定位與用法。"
  },
  {
   "n": 193,
@@ -2892,7 +3084,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這則討論說明某競賽開放全球多人隊伍參加，但獎金只發給學生，業界工程師組隊參賽拿不到獎金。"
  },
  {
   "n": 194,
@@ -2907,7 +3100,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Focus Taiwan 的一則商業新聞連結，原始標題未留下主題，適合想追台灣產業動態的人點開確認內容。"
  },
  {
   "n": 195,
@@ -2922,7 +3116,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 13.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "只用 130 萬參數的小模型即時玩 DOOM，並與大型語言模型對照，探討專用小模型在即時控制上的勝算。"
  },
  {
   "n": 196,
@@ -2937,7 +3132,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "TIME 2026 百大影響力人物中 C. C. Wei 的專頁，記錄他入選的理由，適合追產業人物動態的人閱讀。"
  },
  {
   "n": 197,
@@ -2952,7 +3148,8 @@
   "venue_label": null,
   "importance": 8.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "VAGOsolutions 開源的 SauerkrautLM-Doom-MultiVec，是小模型玩 DOOM 的程式碼，方便複現實驗。"
  },
  {
   "n": 198,
@@ -2967,7 +3164,8 @@
   "venue_label": null,
   "importance": 9.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Hugging Face 上的 SauerkrautLM-Doom-MultiVec-1.3M 模型頁，提供 130 萬參數 DOOM 模型的權重。"
  },
  {
   "n": 199,
@@ -2982,7 +3180,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "一則 Nature 期刊文章連結，分享者只留了貓頭鷹表情、未說明主題，點開前無法判斷內容，宜先確認標題。"
  },
  {
   "n": 200,
@@ -2997,7 +3196,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "DeepLearning.AI 課程教先寫規格、再讓 Coding Agent 依規格開發，適合想減少 Agent 亂改程式的人。"
  },
  {
   "n": 201,
@@ -3012,7 +3212,8 @@
   "venue_label": null,
   "importance": 29.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "safishamsi 的 graphify 歸在 Coding Agent 類，主打把資訊圖形化整理，適合評估能否幫 Agent 理解專案。"
  },
  {
   "n": 202,
@@ -3027,7 +3228,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 40.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SkillX 自動把 Agent 的執行軌跡蒸餾成三層技能庫並持續修訂，讓弱模型也能靠累積經驗提升長任務成功率。"
  },
  {
   "n": 203,
@@ -3042,7 +3244,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "liranringel 的 ddtree 專案頁面，原始標題未留下主題說明，歸在產業與工具類，點開後需先確認它解決什麼問題。"
  },
  {
   "n": 204,
@@ -3057,7 +3260,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "forrestchang 整理的 andrej-karpathy-skills，把 Karpathy 的做法做成 Agent 技能，適合借用現成工作流的人。"
  },
  {
   "n": 205,
@@ -3072,7 +3276,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 28.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Efficient Universal Perception Encoder 以多教師蒸餾出小而通用的視覺編碼器，瞄準邊緣裝置部署。"
  },
  {
   "n": 206,
@@ -3087,7 +3292,8 @@
   "venue_label": null,
   "importance": 16.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Meta 研究團隊開源的 EUPE 程式碼，是通用感知編碼器工作的官方實作，適合想在邊緣裝置跑視覺模型的人取用。"
  },
  {
   "n": 207,
@@ -3102,7 +3308,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "Google DeepMind 的 TIPS 專案頁面，介紹其視覺基礎模型工作，想了解模型能力與範例的人可從這裡看起。"
  },
  {
   "n": 208,
@@ -3117,7 +3324,8 @@
   "venue_label": null,
   "importance": 15.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "google-deepmind 開源的 TIPS 程式碼，屬視覺語言模型類專案，適合想實測或延伸其多模態能力的人取用。"
  },
  {
   "n": 209,
@@ -3132,7 +3340,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 36.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "在相同思考 token 預算下，單一 Agent 做多跳推理一致持平或勝過多 Agent 系統，提醒別把算力誤認成架構優勢。"
  },
  {
   "n": 210,
@@ -3147,7 +3356,8 @@
   "venue_label": "COLM 2026",
   "importance": 42.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "OpenVLThinkerV2 用 G²RPO 正規化各任務獎勵尺度，訓練跨領域多模態推理模型，18 個基準勝過強開源與商用模型。"
  },
  {
   "n": 211,
@@ -3162,7 +3372,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 8.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Neural Computers 探討把神經網路當成電腦來組織的架構想法，適合關注模型架構新方向的人看它的定義與主張。"
  },
  {
   "n": 212,
@@ -3177,7 +3388,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "StarVector 的專案頁面，屬生成影像類工作，想了解它如何生成向量圖形與實際範例的人可從這裡看起。"
  },
  {
   "n": 213,
@@ -3192,7 +3404,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "GenAI Academy 的 Claude Code 精通課程大綱，列出教學章節，適合想系統化學 Claude Code 的人先評估內容深淺。"
  },
  {
   "n": 214,
@@ -3207,7 +3420,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 的 Glasswing 頁面，屬產業新聞類，原始標題未留下主題，關注 Anthropic 新計畫的人可點開確認內容。"
  },
  {
   "n": 215,
@@ -3222,7 +3436,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 13.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LightThinker++ 用 explicit memory 管理壓縮長推理，峰值 token 降約七成且準確率反升"
  },
  {
   "n": 216,
@@ -3237,7 +3452,8 @@
   "venue_label": null,
   "importance": 27.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "HKUDS 開源的 DeepTutor 主打讓知識自由取得，屬課程與教學工具類，適合想用 AI 輔助學習的人評估其功能。"
  },
  {
   "n": 217,
@@ -3252,7 +3468,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "karpathy 的 KarpathyTalk 開源專案，歸在課程類資源，適合想看 Karpathy 如何談 AI 主題的人找原始材料。"
  },
  {
   "n": 218,
@@ -3267,7 +3484,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 34.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "不用教師、驗證器或 RL，只把模型自己採樣的解法餵回去微調，Qwen3-30B 的程式解題率就從 42.4% 升到 55.3%。"
  },
  {
   "n": 219,
@@ -3282,7 +3500,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Sebastian Raschka 拆解 Coding Agent 的組成元件，適合想自己打造或評估寫程式 Agent 架構的人對照閱讀。"
  },
  {
   "n": 220,
@@ -3297,7 +3516,8 @@
   "venue_label": "CVPR 2026",
   "importance": 31.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "以低秩壓縮 VLM decoding 的 KV 矩陣，記憶體效率提升達 8 倍，支援更大 batch 與更長上下文推理。"
  },
  {
   "n": 221,
@@ -3312,7 +3532,8 @@
   "venue_label": "arXiv 2026-04",
   "importance": 17.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "為應用數學家寫的 Transformer 與注意力機制入門，分享者評價不錯，適合想補齊架構數學基礎的人閱讀。"
  },
  {
   "n": 222,
@@ -3327,7 +3548,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "affaan-m 的 everything-claude-code 整理 Claude Code 相關資源與用法，適合重度使用者盤點可借用的設定。"
  },
  {
   "n": 223,
@@ -3342,7 +3564,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 34.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LongCat-Next 把文字、影像與聲音全轉成離散 token 放進同一空間，單一模型就能看、能畫、能說且已開源。"
  },
  {
   "n": 224,
@@ -3357,7 +3580,8 @@
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "instructkr 的 claude-code 歸在 Coding Agent 類，適合比較 Claude Code 相關工具與資源的人查看。"
  },
  {
   "n": 225,
@@ -3372,7 +3596,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Qwen 官方部落格介紹 Qwen3.5-Omni 模型發布，評估多模態模型選型前可先看它的能力定位與使用方式。"
  },
  {
   "n": 226,
@@ -3387,7 +3612,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 29.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Claudini 用自動研究的方式讓 Agent 自行發現對 LLM 的對抗攻擊演算法，並宣稱達到目前最佳水準，攻防兩方都該看。"
  },
  {
   "n": 227,
@@ -3402,7 +3628,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Goedel Code Prover 的專案頁面，主題是讓模型證明程式正確性，關注形式驗證與程式推理的人可看其範例與方法。"
  },
  {
   "n": 228,
@@ -3417,7 +3644,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "LeCun 團隊的 LeWorldModel 只用兩個損失項就從原始像素穩定訓練 JEPA，1500 萬參數、單張 GPU 幾小時可訓。"
  },
  {
   "n": 229,
@@ -3432,7 +3660,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Google 介紹 TurboQuant，以極端壓縮重新定義 AI 效率，關注推論成本與量化部署的人應看它壓的是什麼、代價為何。"
  },
  {
   "n": 230,
@@ -3447,7 +3676,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 52.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LeWorldModel 只用兩個損失項就從原始像素端到端穩定訓練世界模型，約 1500 萬參數，規劃速度快至多 48 倍。"
  },
  {
   "n": 231,
@@ -3462,7 +3692,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 38.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Memento-Skills 把技能存成 Markdown 記憶檔，靠反思自我改進、不動模型參數，兩基準提升 26% 與 116%。"
  },
  {
   "n": 232,
@@ -3477,7 +3708,8 @@
   "venue_label": "ICLR 2026",
   "importance": 48.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SSD 在驗證進行時就預測結果、預備下一輪草稿，消除投機解碼的等待，實作 Saguaro 比最佳化投機解碼再快 30%。"
  },
  {
   "n": 233,
@@ -3492,7 +3724,8 @@
   "venue_label": null,
   "importance": 14.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "CLendering 開源的 SubspaceAD 程式碼，是 CVPR 2026 免訓練少樣本異常偵測方法，分享者稱其刷新最佳成績。"
  },
  {
   "n": 234,
@@ -3507,7 +3740,8 @@
   "venue_label": "CVPR 2026",
   "importance": 49.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "免訓練 few-shot 異常偵測：DINOv2 加 PCA 子空間殘差即達 SOTA，質疑複雜設計必要性。"
  },
  {
   "n": 235,
@@ -3522,7 +3756,8 @@
   "venue_label": "CVPR 2026",
   "importance": 44.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "TerraScope 把地球觀測的空間推理落到像素層級，融合光學、SAR 與多時相變化，並給出帶遮罩的視覺證據。"
  },
  {
   "n": 236,
@@ -3537,7 +3772,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這則討論介紹 TerraScope：能做像素級地理空間推理的統一視覺語言模型，並附新基準與詳細視覺推理輸出。"
  },
  {
   "n": 237,
@@ -3552,7 +3788,8 @@
   "venue_label": null,
   "importance": 21.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Gen-Verse 開源的 OpenClaw-RL 程式碼，是讓 Agent 邊互動邊學習的實作，適合複現線上學習流程的人取用。"
  },
  {
   "n": 238,
@@ -3567,7 +3804,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 39.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "OpenClaw-RL 把每次互動的下一狀態訊號變成線上 RL 訓練資料，邊用邊學且不阻塞推論，讓個人 Agent 越用越懂你。"
  },
  {
   "n": 239,
@@ -3582,7 +3820,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 26.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "借電腦架構的視角談多 Agent 記憶，提出三層階層並點名一致性是最迫切的開放問題，適合設計共享記憶的人。"
  },
  {
   "n": 240,
@@ -3597,7 +3836,8 @@
   "venue_label": null,
   "importance": 16.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "svg-project 開源的 flash-kmeans 歸在生成影像類，主打快速 k-means 運算，適合需要加速聚類的人評估。"
  },
  {
   "n": 241,
@@ -3612,7 +3852,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Hugging Face 的 papers-for-agents 整理給 Agent 讀的論文資源，適合想讓 Agent 自動追論文的人看其格式。"
  },
  {
   "n": 242,
@@ -3627,7 +3868,8 @@
   "venue_label": null,
   "importance": 24.1,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 45；以同主分類中位數 26.6 為基準，社群熱度分量 7.5/20 調整"
+  "importance_note": "實查指標：HF upvotes 45；以同主分類中位數 26.6 為基準，社群熱度分量 7.5/20 調整",
+  "one_liner": "NVIDIA 部落格介紹 NeMo Retriever 的 Agent 式檢索，適合做 RAG 的人看檢索如何配合 Agent 流程。"
  },
  {
   "n": 243,
@@ -3642,7 +3884,8 @@
   "venue_label": null,
   "importance": 24.7,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 34；以同主分類中位數 27.8 為基準，社群熱度分量 6.9/20 調整"
+  "importance_note": "實查指標：HF upvotes 34；以同主分類中位數 27.8 為基準，社群熱度分量 6.9/20 調整",
+  "one_liner": "NVIDIA 部落格復盤如何贏下 DeepResearch Bench，適合做深度研究 Agent 的人看其系統設計與取捨。"
  },
  {
   "n": 244,
@@ -3657,7 +3900,8 @@
   "venue_label": null,
   "importance": 20.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "EverMind-AI 的 MSA 主打一億 token 上下文長度，屬 Agent 記憶類，適合被長上下文成本卡住的人評估。"
  },
  {
   "n": 245,
@@ -3672,7 +3916,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Unsloth Studio 的官方文件，說明這套工具的介面與用法，微調或部署模型前可先確認它支援的工作流。"
  },
  {
   "n": 246,
@@ -3687,7 +3932,8 @@
   "venue_label": null,
   "importance": 25.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA 開源的 NemoClaw 主打比 Claw 更安全的 Agent 運行方式，適合在意 Agent 權限與隔離的人看其設計。"
  },
  {
   "n": 247,
@@ -3702,7 +3948,8 @@
   "venue_label": "ACL 2026",
   "importance": 42.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "同條件實證比較 Agentic RAG 與加模組的 Enhanced RAG，幫你判斷讓 LLM 自行編排檢索到底值不值得那個成本。"
  },
  {
   "n": 248,
@@ -3717,7 +3964,8 @@
   "venue_label": null,
   "importance": 24.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "aiming-lab 的 AutoResearchClaw 歸在 Coding Agent 類，主打自動研究，適合想讓 Agent 自行跑實驗的人評估。"
  },
  {
   "n": 249,
@@ -3732,7 +3980,8 @@
   "venue_label": null,
   "importance": 20.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MoonshotAI 開源的 Attention-Residuals 探討注意力與殘差連接的架構設計，關注架構改良的人可看其做法。"
  },
  {
   "n": 250,
@@ -3747,7 +3996,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "史丹佛 Scaling Intelligence 部落格介紹 OpenJarvis，歸在訓練方法類，適合關注開放模型與訓練工具的人閱讀。"
  },
  {
   "n": 251,
@@ -3762,7 +4012,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA 發布 Nemotron 3 Super，混合 Mamba、Transformer 與 MoE，主打 Agent 推理，選型前可看其定位。"
  },
  {
   "n": 252,
@@ -3777,7 +4028,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 31.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MM-Zero 讓多個視覺語言模型在零資料下自我演化，探討不靠人工標註也能提升多模態能力的路徑。"
  },
  {
   "n": 253,
@@ -3792,7 +4044,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 34.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SWE-CI 用持續整合迴圈評估 Agent 長期維護程式庫的能力，100 個真實專案平均橫跨 233 天，跳脫一次性修 bug。"
  },
  {
   "n": 254,
@@ -3807,7 +4060,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "報導 Karpathy 開源 autoresearch：630 行 Python 讓 AI Agent 在單張 GPU 上自主跑機器學習實驗。"
  },
  {
   "n": 255,
@@ -3822,7 +4076,8 @@
   "venue_label": "arXiv 2026-03",
   "importance": 43.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "FlashAttention-4 為 Blackwell 重設計管線，B200 上 BF16 比 cuDNN 快 1.3 倍、Triton 快 2.7 倍。"
  },
  {
   "n": 256,
@@ -3837,7 +4092,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "群組實務經驗指出，ADC專案很需要能自動訓練、重訓並跑CAT/UAT驗收的客製AI Agent。"
  },
  {
   "n": 257,
@@ -3852,7 +4108,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "OpenAI開源Symphony框架，用結構化、可擴展的執行流程來協調多個自主AI Agent。"
  },
  {
   "n": 258,
@@ -3867,7 +4124,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "橫評六大自架AI助理框架的安全、效能與硬體需求，並用決策樹幫你依情境選型。"
  },
  {
   "n": 259,
@@ -3882,7 +4140,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的cnyes產業新聞未附標題摘要，點開前無法判斷主題，適合先確認是否相關。"
  },
  {
   "n": 260,
@@ -3897,7 +4156,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenAI發布GPT-5.4的官方介紹頁，可直接看新模型定位、能力變化與適用情境。"
  },
  {
   "n": 261,
@@ -3912,7 +4172,8 @@
   "venue_label": null,
   "importance": 29.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Paperclip是群組分享的Agent工程開源專案，原始訊息未附說明，需進repo確認用途。"
  },
  {
   "n": 262,
@@ -3927,7 +4188,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則德文分享介紹monday.com合作夥伴如何協助企業做工作管理、CRM與自動化轉型。"
  },
  {
   "n": 263,
@@ -3942,7 +4204,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "NullClaw用Zig寫成僅678KB的Agent框架，主打1MB記憶體可跑、兩毫秒開機的極輕量。"
  },
  {
   "n": 264,
@@ -3957,7 +4220,8 @@
   "venue_label": null,
   "importance": 22.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是NullClaw的GitHub專案頁，想評估極輕量自架Agent的實作與安裝方式可從這裡看。"
  },
  {
   "n": 265,
@@ -3972,7 +4236,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "分享者介紹CUDA Agent以大規模Agentic RL優化CUDA kernel，宣稱達到目前最佳表現。"
  },
  {
   "n": 266,
@@ -3987,7 +4252,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 39.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "CUDA Agent以Agentic RL學寫kernel，KernelBench多數案例快過torch.compile。"
  },
  {
   "n": 267,
@@ -4002,7 +4268,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "CoPaw是AgentScope團隊的個人Agent工作站專案，適合看其多通道工作流與記憶設計。"
  },
  {
   "n": 268,
@@ -4017,7 +4284,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "阿里團隊開源CoPaw個人Agent工作站，主打高效能、多通道AI工作流與記憶擴展。"
  },
  {
   "n": 269,
@@ -4032,7 +4300,8 @@
   "venue_label": null,
   "importance": 19.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Dataclaw記錄真實世界中人與AI協作寫程式的過程，可用來研究Coding Agent的實際互動。"
  },
  {
   "n": 270,
@@ -4047,7 +4316,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "分享者認為LLM的GPU需求正從訓練轉向推論，若模型夠強，客製推論晶片將變得很有利可圖。"
  },
  {
   "n": 271,
@@ -4062,7 +4332,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的一則產業新聞連結未附標題與摘要，需點開才能判斷內容是否與你相關。"
  },
  {
   "n": 272,
@@ -4077,7 +4348,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是另一則未附說明的產業新聞分享，原始訊息沒有摘要，點開前無法判斷具體主題。"
  },
  {
   "n": 273,
@@ -4092,7 +4364,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Imbue介紹Darwinian Evolver，探索用演化式方法改進模型或程式，適合看其訓練思路。"
  },
  {
   "n": 274,
@@ -4107,7 +4380,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 31.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DualPath用雙路徑載入KV cache突破Agent推論的儲存頻寬瓶頸，離線吞吐最高提升1.87倍。"
  },
  {
   "n": 275,
@@ -4122,7 +4396,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 38.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Doc-to-LoRA把長文件一次轉成LoRA權重，之後查詢免重讀原文，能大幅降低延遲與記憶成本。"
  },
  {
   "n": 276,
@@ -4137,7 +4412,8 @@
   "venue_label": null,
   "importance": 31.3,
   "importance_estimated": false,
-  "importance_note": "實查指標：GitHub stars 約7.6K；以同主分類中位數 26.6 為基準，社群熱度分量 14.7/20 調整"
+  "importance_note": "實查指標：GitHub stars 約7.6K；以同主分類中位數 26.6 為基準，社群熱度分量 14.7/20 調整",
+  "one_liner": "這份中文整理的Agentic設計模式附可直接套用的範本，想替Agent選架構時可當對照清單。"
  },
  {
   "n": 277,
@@ -4152,7 +4428,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 18.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究用大型語言模型來自動發現多Agent學習演算法，探索讓AI設計協作學習規則。"
  },
  {
   "n": 278,
@@ -4167,7 +4444,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "研究發現MoE路由流量分布極不均，固定緩衝造成高達88%填充浪費，兩階段策略可降分派延遲。"
  },
  {
   "n": 279,
@@ -4182,7 +4460,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "GitLab上的cap-and-spill專案處理MoE分派與CUDA Graph，適合看路由溢出的實作細節。"
  },
  {
   "n": 280,
@@ -4197,7 +4476,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的一則X貼文未附文字摘要，屬於產業動態，點開才能確認談的是哪件事。"
  },
  {
   "n": 281,
@@ -4212,7 +4492,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則Instagram短影音分享未附說明，歸在產業新聞，內容重點需點開影片才能判斷。"
  },
  {
   "n": 282,
@@ -4227,7 +4508,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic官方X帳號的一則貼文被分享進群組，原始訊息未附摘要，適合追蹤其最新宣布。"
  },
  {
   "n": 283,
@@ -4242,7 +4524,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則Google分享連結未附標題與摘要，歸類為產業新聞，需點開才能知道具體內容。"
  },
  {
   "n": 284,
@@ -4257,7 +4540,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 37.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Attention Matching直接壓縮KV快取並保留注意力輸出，部分資料集數秒內可達50倍壓縮。"
  },
  {
   "n": 285,
@@ -4272,7 +4556,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "分享者吐槽多數Agent示範都從新repo開始，真正難的是把Agent整合進既有系統。"
  },
  {
   "n": 286,
@@ -4287,7 +4572,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "Thoughtworks的軟體開發未來報告重點整理，歸在文件類分享，適合看AI時代開發流程的變化。"
  },
  {
   "n": 287,
@@ -4302,7 +4588,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "討論直指新手若不親手寫程式與修bug，將缺乏監督AI所需的直覺，點出Coding Agent的教育難題。"
  },
  {
   "n": 288,
@@ -4317,7 +4604,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "OpenAI談Harness Engineering，說明如何替Agent搭建可靠的執行環境與工程護欄。"
  },
  {
   "n": 289,
@@ -4332,7 +4620,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的KOC產業文章未附標題摘要，原始訊息無法判斷主題，需點開確認內容。"
  },
  {
   "n": 290,
@@ -4347,7 +4636,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這是OpenReview上的一篇模型架構論文討論頁，分享未附標題，適合進去看審稿意見與方法細節。"
  },
  {
   "n": 291,
@@ -4362,7 +4652,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "LFQUIAD只用少量正常影像、不用真實異常資料，就能做工業異常偵測與分割，適合缺料場景。"
  },
  {
   "n": 292,
@@ -4377,7 +4668,8 @@
   "venue_label": "ICCV 2025 Workshop",
   "importance": 22.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "UniLEAD是ICCV 2025工作坊的輕量統一異常偵測模型，主打用單一模型處理多類別缺陷。"
  },
  {
   "n": 293,
@@ -4392,7 +4684,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "UniLEAD想用一個參數效率高的模型取代逐類別訓練與笨重重建網路，簡化工業異常偵測部署。"
  },
  {
   "n": 294,
@@ -4407,7 +4700,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Kaggle上的數學謎題排行榜可用來比較模型解題表現，適合當Agent推理能力的參考基準。"
  },
  {
   "n": 295,
@@ -4422,7 +4716,8 @@
   "venue_label": null,
   "importance": 26.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ZeroClaw是自架AI助理框架之一，這是其GitHub專案頁，可看安裝方式與安全設計。"
  },
  {
   "n": 296,
@@ -4437,7 +4732,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 27.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DyTopo讓多Agent依語意動態決定誰跟誰溝通，擺脫全連接、鏈狀等僵硬的協作拓撲。"
  },
  {
   "n": 297,
@@ -4452,7 +4748,8 @@
   "venue_label": null,
   "importance": 0.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "分享者用Claude Code把NanoClaw改寫成Kimi原生版，宣稱成本降到原本的九分之一。"
  },
  {
   "n": 298,
@@ -4467,7 +4764,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "DeepInv示範如何把視覺基礎模型用在影像逆問題上，適合看現成函式庫的實際用法。"
  },
  {
   "n": 299,
@@ -4482,7 +4780,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 31.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Intelligent AI Delegation探討如何把任務智慧地委派給AI，關心分工、監督與責任歸屬。"
  },
  {
   "n": 300,
@@ -4497,7 +4796,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的個人頁面連結未附說明，歸在產業新聞，點開前無法判斷具體主題與重點。"
  },
  {
   "n": 301,
@@ -4512,7 +4812,8 @@
   "venue_label": null,
   "importance": 26.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NanoClaw是自架AI助理框架之一，這是其GitHub專案頁，可評估功能、安全性與部署方式。"
  },
  {
   "n": 302,
@@ -4527,7 +4828,8 @@
   "venue_label": null,
   "importance": 26.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "PicoClaw同屬輕量自架AI助理框架，這是Sipeed的GitHub專案，適合比較硬體需求與功能。"
  },
  {
   "n": 303,
@@ -4542,7 +4844,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Unsloth的Qwen3.5文件整理模型部署與微調用法，想在本機跑或訓練該模型可先看這頁。"
  },
  {
   "n": 304,
@@ -4557,7 +4860,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "作者只給一句白話指令、沒手動調參，就讓AI Agent隔夜自我優化，宣稱成本砍了98%。"
  },
  {
   "n": 305,
@@ -4572,7 +4876,8 @@
   "venue_label": "COLM 2026",
   "importance": 39.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "RL-VLA³把模擬、推論與訓練全非同步串接，讓VLA的RL訓練吞吐最高提升85.2%。"
  },
  {
   "n": 306,
@@ -4587,7 +4892,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "分享者對這篇OpenReview論文不滿意，認為它沒有真正繞過或解決原本的方法障礙。"
  },
  {
   "n": 307,
@@ -4602,7 +4908,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 33.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Step 3.5 Flash以11B啟用參數逼近前沿模型表現，主打Agent多輪任務的低延遲與成本。"
  },
  {
   "n": 308,
@@ -4617,7 +4924,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是GLM-5的官方發布部落格，適合直接看新模型的能力定位、特色與發布重點。"
  },
  {
   "n": 309,
@@ -4632,7 +4940,8 @@
   "venue_label": "ICML 2026",
   "importance": 41.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "研究指出LLM多數層功能相似、加深近似集成平均，提醒選模型別只看層數多寡。"
  },
  {
   "n": 310,
@@ -4647,7 +4956,8 @@
   "venue_label": "ICML 2026",
   "importance": 65.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DFlash用區塊擴散平行產生推測解碼草稿，帶來逾6倍無損加速，勝過EAGLE-3。"
  },
  {
   "n": 311,
@@ -4662,7 +4972,8 @@
   "venue_label": "ICLR 2026",
   "importance": 32.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇教VLM聽懂「不要找什麼」的否定指令，減少把不該框的物件誤報出來的問題。"
  },
  {
   "n": 312,
@@ -4677,7 +4988,8 @@
   "venue_label": "arXiv 2026-02",
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是ERNIE 5.0的技術報告，屬於模型發布類論文，適合看其架構、訓練與能力定位。"
  },
  {
   "n": 313,
@@ -4692,7 +5004,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Qwen團隊發布Qwen3-Coder-Next開放權重模型，專為Coding Agent與本機開發設計。"
  },
  {
   "n": 314,
@@ -4707,7 +5020,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 35.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "PaperBanana用多Agent自動畫學術示意圖並自我批評迭代，在NeurIPS圖表基準勝領先方法。"
  },
  {
   "n": 315,
@@ -4722,7 +5036,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "GLM-OCR以0.9B小模型處理表格、公式與密集版面，在OmniDocBench V1.5排名第一。"
  },
  {
   "n": 316,
@@ -4737,7 +5052,8 @@
   "venue_label": null,
   "importance": 26.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是GLM-OCR在Hugging Face的模型頁，想試用文件辨識模型可從這裡下載與看說明。"
  },
  {
   "n": 317,
@@ -4752,7 +5068,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Moltbook是群組分享的Agent相關網站，原始訊息未附說明，需點開確認其服務與玩法。"
  },
  {
   "n": 318,
@@ -4767,7 +5084,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "群組分享的一則X貼文未附文字，歸在產業新聞，具體內容需點開連結才能判斷。"
  },
  {
   "n": 319,
@@ -4782,7 +5100,8 @@
   "venue_label": "ICML 2026",
   "importance": 31.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Med-Scout用幾何感知RL後訓練，改善多模態模型在醫療影像上的空間感知盲點。"
  },
  {
   "n": 320,
@@ -4797,7 +5116,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 32.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "C-RADIOv4把多個視覺教師蒸餾成單一骨幹，兼顧特徵、分割與定位，方便部署選型。"
  },
  {
   "n": 321,
@@ -4812,7 +5132,8 @@
   "venue_label": "EMNLP 2026",
   "importance": 47.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "HALO 把 Transformer 蒸餾成 hybrid 架構，HypeNet 改善長上下文泛化，免從頭預訓練。"
  },
  {
   "n": 322,
@@ -4827,7 +5148,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Qwen3-Max-Thinking是Qwen官方部落格介紹的思考型模型，適合看其推理能力定位。"
  },
  {
   "n": 323,
@@ -4842,7 +5164,8 @@
   "venue_label": "AAAI 2026",
   "importance": 22.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MHA2MLA-VLM把DeepSeek省記憶體的MLA注意力搬到視覺語言模型，降低KV快取成本。"
  },
  {
   "n": 324,
@@ -4857,7 +5180,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這是Test-Time Training的專案頁，探索模型在推論當下再適應新資料的訓練方法。"
  },
  {
   "n": 325,
@@ -4872,7 +5196,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic官方Claude Code實作課程，適合想系統學會用它寫程式與自動化的人。"
  },
  {
   "n": 326,
@@ -4887,7 +5212,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 32.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇綜述把Agent推理分成規劃工具、自我演化與多Agent協作三層，可當架構地圖對照。"
  },
  {
   "n": 327,
@@ -4902,7 +5228,8 @@
   "venue_label": "ACL 2026",
   "importance": 42.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Thinking with Map讓Agent邊查地圖邊推理定位圖片，500公尺內命中率勝Gemini-3-Pro。"
  },
  {
   "n": 328,
@@ -4917,7 +5244,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 32.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "STEP3-VL-10B以10B規模媲美大10到20倍的多模態模型，適合評估邊緣視覺部署。"
  },
  {
   "n": 329,
@@ -4932,7 +5260,8 @@
   "venue_label": null,
   "importance": 21.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Engram是DeepSeek開源的記憶相關專案，歸在記憶與RAG，適合看其設計與實作方式。"
  },
  {
   "n": 330,
@@ -4947,7 +5276,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 33.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "譜球優化器同時約束權重與更新量，預訓練表現勝AdamW與Muon，瞄準又快又穩的訓練。"
  },
  {
   "n": 331,
@@ -4962,7 +5292,8 @@
   "venue_label": "ICLR 2026",
   "importance": 43.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MHLA沿token維切多頭修復線性注意力的表徵塌陷，維持線性複雜度又提升多項任務。"
  },
  {
   "n": 332,
@@ -4977,7 +5308,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Anthropic工程團隊談如何替AI Agent做評測，適合建立可靠的eval流程時參考。"
  },
  {
   "n": 333,
@@ -4992,7 +5324,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 8.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇研究大規模預訓練的批次大小該怎麼設定，屬於訓練超參數的實務指引論文。"
  },
  {
   "n": 334,
@@ -5007,7 +5340,8 @@
   "venue_label": null,
   "importance": 16.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ToolOrchestra是NVlabs開源的Agent工具編排專案，這是其GitHub頁，可看實作方式。"
  },
  {
   "n": 335,
@@ -5022,7 +5356,8 @@
   "venue_label": null,
   "importance": 26.0,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 65；以同主分類中位數 27.8 為基準，社群熱度分量 8.2/20 調整"
+  "importance_note": "實查指標：HF upvotes 65；以同主分類中位數 27.8 為基準，社群熱度分量 8.2/20 調整",
+  "one_liner": "NVIDIA在Hugging Face介紹Cosmos Reason 2，主打更進階的推理能力，適合看發布重點。"
  },
  {
   "n": 336,
@@ -5037,7 +5372,8 @@
   "venue_label": "EMNLP 2026",
   "importance": 47.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "EAFT用token熵分辨微調時的自信衝突，減少學新領域時遺忘原本的通用能力。"
  },
  {
   "n": 337,
@@ -5052,7 +5388,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "GDPO是NVlabs的訓練方法專案頁，分享未附摘要，適合進去看方法與實驗結果。"
  },
  {
   "n": 338,
@@ -5067,7 +5404,8 @@
   "venue_label": "WACV 2026",
   "importance": 38.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "AnyAnomaly 用 LVLM 做 zero-shot 自訂文字定義的影片異常偵測，換場景免重訓。"
  },
  {
   "n": 339,
@@ -5082,7 +5420,8 @@
   "venue_label": null,
   "importance": 10.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是AnyAnomaly的GitHub專案，用文字定義異常就能零樣本偵測不同場景的影片異常。"
  },
  {
   "n": 340,
@@ -5097,7 +5436,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Deep Delta Learning是群組分享的訓練方法專案頁，未附摘要，需點開看方法與結果。"
  },
  {
   "n": 341,
@@ -5112,7 +5452,8 @@
   "venue_label": "arXiv 2026-01",
   "importance": 28.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇探討以快速權重結合 product key 記憶，讓模型能存取大量知識，屬於 Agent 長期記憶與檢索方向的研究。"
  },
  {
   "n": 342,
@@ -5127,7 +5468,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是 Reddit 上 ClaudeAI 社群的分享，原始資料未附摘要，想追蹤 Claude 實務討論可點開確認。"
  },
  {
   "n": 343,
@@ -5142,7 +5484,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 30.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DiffThinker 嘗試用擴散模型來做多模態推理，讓模型不只逐字寫答案，也能以生成的方式逐步推敲圖文問題。"
  },
  {
   "n": 344,
@@ -5157,7 +5500,8 @@
   "venue_label": "ECCV 2026",
   "importance": 24.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ParVTS 免訓練平行排程 visual tokens，剪除非主體路徑省算力，MLLM 推論更快且幾乎不掉準確率。"
  },
  {
   "n": 345,
@@ -5172,7 +5516,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 33.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ROME 把後訓練、沙盒與 CLI 整合成開源生態，用逾百萬條操作軌跡訓練 Agent，是長程任務落地的工程藍圖。"
  },
  {
   "n": 346,
@@ -5187,7 +5532,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 33.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 ROME 論文在 Emergent Mind 的轉載頁，內容與原論文相同，看過原篇可跳過，想快速抓重點則可從這裡讀。"
  },
  {
   "n": 347,
@@ -5202,7 +5548,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 41.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "RLM 不硬塞長文件進上下文，而是讓模型寫程式拆解並遞迴呼叫自己，可處理達窗口百倍的輸入，適合讀長 log。"
  },
  {
   "n": 348,
@@ -5217,7 +5564,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 19.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇用非監督方法挖掘模型推理過程中的行為模式，幫助理解模型到底怎麼想，而不只是看它最後答對沒有。"
  },
  {
   "n": 349,
@@ -5232,7 +5580,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 53.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "mHC 修復 Hyper-Connections 破壞恆等映射的問題，讓加寬殘差流的架構能穩定擴展，是下一代底座的底層改進。"
  },
  {
   "n": 350,
@@ -5247,7 +5596,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Sebastian Raschka 回顧 2025 年 LLM 發展狀態，忙碌工程師可用一篇文章對齊今年的模型變化。"
  },
  {
   "n": 351,
@@ -5262,7 +5612,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "DeepLearning.AI 與 NVIDIA 合開的課程，主題是讓 Agent 更可靠，適合想補 Agent 工程實務的人。"
  },
  {
   "n": 352,
@@ -5277,7 +5628,8 @@
   "venue_label": "AAAI 2026",
   "importance": 42.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "作者發現 ViT 的注意力近似循環結構，改用循環注意力把成本降到 O(N log N)，高解析影像部署因此更可行。"
  },
  {
   "n": 353,
@@ -5292,7 +5644,8 @@
   "venue_label": "CVPR 2026",
   "importance": 36.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "BiPS 用保留與遮掉證據的雙向一致性訓練 VLM，逼它看對圖表細節而非靠文字瞎猜，八個基準平均提升 8.2%。"
  },
  {
   "n": 354,
@@ -5307,7 +5660,8 @@
   "venue_label": "CVPR 2026",
   "importance": 46.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LIVR 讓模型自己學潛在視覺 token 來推理，免去人工框選與思維鏈標註，效果能與顯式中間步驟競爭。"
  },
  {
   "n": 355,
@@ -5322,7 +5676,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenRouter 發布的 AI 狀態報告頁，彙整其平台上的模型使用趨勢，可用來觀察開發者實際在用哪些模型。"
  },
  {
   "n": 356,
@@ -5337,7 +5692,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是 Sakana AI 的 CTM 專案頁，介紹其連續思考模型方向，適合關注非 Transformer 架構探索的人查看。"
  },
  {
   "n": 357,
@@ -5352,7 +5708,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 35.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Nemotron-Cascade 依領域依序做強化學習避免互相干擾，14B 模型在程式競賽基準上甚至勝過其教師模型。"
  },
  {
   "n": 358,
@@ -5367,7 +5724,8 @@
   "venue_label": null,
   "importance": 20.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA 官方的 Model-Optimizer 工具庫，協助模型量化與最佳化，部署前想壓低推論成本與延遲可直接試用。"
  },
  {
   "n": 359,
@@ -5382,7 +5740,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA 介紹 NVFP4 低精度推論格式，主打在幾乎不掉準確率下提升速度，部署新一代 GPU 時值得評估。"
  },
  {
   "n": 360,
@@ -5397,7 +5756,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA 說明訓練後量化如何兼顧 LLM 效能與準確率，是把大模型壓進有限顯卡預算的實務入門文章。"
  },
  {
   "n": 361,
@@ -5412,7 +5772,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA 整理五種模型最佳化技巧來加速推論，適合部署前快速檢查自己還漏了哪些現成的降本手段。"
  },
  {
   "n": 362,
@@ -5427,7 +5788,8 @@
   "venue_label": "COLM 2026",
   "importance": 32.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "研究發現 LLM 持續吃網路垃圾文字會推理退化且難以完全補救，提醒持續訓練一定要做資料治理與定期健檢。"
  },
  {
   "n": 363,
@@ -5442,7 +5804,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "智譜發布 GLM-4.7 的官方部落格文章，介紹新一代模型的更新內容，選型時可與其他開放模型一併比較。"
  },
  {
   "n": 364,
@@ -5457,7 +5820,8 @@
   "venue_label": null,
   "importance": 28.7,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube觀看約8.7萬；以同主分類中位數 27.8 為基準，社群熱度分量 10.9/20 調整"
+  "importance_note": "實查指標：YouTube觀看約8.7萬；以同主分類中位數 27.8 為基準，社群熱度分量 10.9/20 調整",
+  "one_liner": "這是一支被分享的 YouTube 影片，原始資料未附標題與摘要，需要點開才能確認主題是否符合你的興趣。"
  },
  {
   "n": 365,
@@ -5472,7 +5836,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 32.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NEPA 只預測下一個 patch 嵌入就學好視覺表示，不需像素重建，ImageNet 上 ViT-L 達 85.3%。"
  },
  {
   "n": 366,
@@ -5487,7 +5852,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "分享者指出 DEIMv2 結合 DINOv3 後成為 DETR 家族的最強偵測器，想換偵測骨幹的人可先看它的專案頁。"
  },
  {
   "n": 367,
@@ -5502,7 +5868,8 @@
   "venue_label": "CVPR 2026",
   "importance": 43.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Pixio 證明像素級自監督還沒被淘汰，強化遮罩自編碼器後在深度、分割與機器人任務上追平同規模 DINOv3。"
  },
  {
   "n": 368,
@@ -5517,7 +5884,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "討論指出 DiffusionVL 能把強大的自迴歸多模態模型轉成擴散式 VLM，只靠簡單微調就完成範式轉換。"
  },
  {
   "n": 369,
@@ -5532,7 +5900,8 @@
   "venue_label": "ECCV 2026",
   "importance": 50.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DiffusionVL 不重訓底座就把自迴歸 VLM 轉成擴散解碼，用不到 5% 資料量換得推論快兩倍且分數大漲。"
  },
  {
   "n": 370,
@@ -5547,7 +5916,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論引述 VL-JEPA 在八個影片分類與檢索資料集勝過 CLIP 等模型，1.6B 參數的問答表現已媲美傳統 VLM。"
  },
  {
   "n": 371,
@@ -5562,7 +5932,8 @@
   "venue_label": "ICLR 2026",
   "importance": 55.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "VL-JEPA 不逐字生成而是預測語意嵌入，需要時才轉回文字，解碼次數降 2.85 倍，適合分類與檢索型視覺任務。"
  },
  {
   "n": 372,
@@ -5577,7 +5948,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論介紹 HyperVL，針對多模態模型太耗算力與記憶體、難以部署到邊緣裝置的問題，提出裝置端推論方案。"
  },
  {
   "n": 373,
@@ -5592,7 +5964,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 24.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "HyperVL 針對 edge 裝置壓縮 ViT 視覺編碼成本並動態切換解析度，讓 MLLM 能在裝置端即時推論。"
  },
  {
   "n": 374,
@@ -5607,7 +5980,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "NVIDIA 發布 Nemotron 3 開放模型家族的新聞稿，介紹新一代開放權重模型，部署選型時可列入候選清單。"
  },
  {
   "n": 375,
@@ -5622,7 +5996,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 27.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "CUDA-L2 用 LLM 加強化學習自動優化矩陣乘法核心，效能超越 cuBLAS，展示 AI 寫高效 CUDA 的潛力。"
  },
  {
   "n": 376,
@@ -5637,7 +6012,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 25.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DeepCode 是開放的 agentic coding 框架，目標是讓 AI 更可靠地把研究論文或需求轉成可運作的程式碼專案。"
  },
  {
   "n": 377,
@@ -5652,7 +6028,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "討論指出最佳 coding agent 複現論文只得 42 分、遠低於博士專家的 72 分，瓶頸可能在資訊管理而非模型能力。"
  },
  {
   "n": 378,
@@ -5667,7 +6044,8 @@
   "venue_label": "CVPR 2026",
   "importance": 46.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Derf 用簡單的 erf 函數取代正規化層，在視覺、語音與 DNA 任務勝過 LayerNorm，挑戰基本假設。"
  },
  {
   "n": 379,
@@ -5682,7 +6060,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 16.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇主張讓 LLM 先驗證再作答幾乎是免費午餐，探討用低成本的檢查步驟提升回答可靠性的方法。"
  },
  {
   "n": 380,
@@ -5697,7 +6076,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這則分享感嘆人們真誠合作解決大問題並回饋人類的價值，並以 DeepMind 的蛋白質摺疊突破為例。"
  },
  {
   "n": 381,
@@ -5712,7 +6092,8 @@
   "venue_label": null,
   "importance": 36.8,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube觀看約4.43億；以同主分類中位數 27.8 為基準，社群熱度分量 19.0/20 調整"
+  "importance_note": "實查指標：YouTube觀看約4.43億；以同主分類中位數 27.8 為基準，社群熱度分量 19.0/20 調整",
+  "one_liner": "這是一支觀看次數極高的 YouTube 影片，原始資料未附標題與摘要，需要點開確認主題與內容。"
  },
  {
   "n": 382,
@@ -5727,7 +6108,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 43.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇用 260 種配置量化多 Agent 何時有效，結果從大勝到大輸都有，提醒落地前先判斷任務能否拆解與驗證。"
  },
  {
   "n": 383,
@@ -5742,7 +6124,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 12.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "FlashMHF 是新的多頭前饋網路設計，分享者指出它勝過常用的 SwiGLU FFN，屬於架構層面的效率改進。"
  },
  {
   "n": 384,
@@ -5757,7 +6140,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Google 研究部落格介紹 Titans 與 MIRAS，探討如何讓 AI 擁有長期記憶，是 Agent 記憶方向的重要參考。"
  },
  {
   "n": 385,
@@ -5772,7 +6156,8 @@
   "venue_label": null,
   "importance": 34.3,
   "importance_estimated": false,
-  "importance_note": "實查指標：HF upvotes 636；以同主分類中位數 31.7 為基準，社群熱度分量 12.6/20 調整"
+  "importance_note": "實查指標：HF upvotes 636；以同主分類中位數 31.7 為基準，社群熱度分量 12.6/20 調整",
+  "one_liner": "Hugging Face 的部落格文章談技能訓練，社群反應熱烈，適合想了解開放社群如何訓練模型特定技能的人。"
  },
  {
   "n": 386,
@@ -5787,7 +6172,8 @@
   "venue_label": "NeurIPS 2025 (Spotlight)",
   "importance": 43.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "ADU 讓 VLM 遺忘無關領域知識，避免把廣告插畫車當真車，可用來壓低特定場景的誤報與混淆。"
  },
  {
   "n": 387,
@@ -5802,7 +6188,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "Google 開發者部落格介紹 Gemini 3 Pro 的視覺能力，適合評估其影像理解是否能用在自己的產品流程。"
  },
  {
   "n": 388,
@@ -5817,7 +6204,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 48.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Z-Image 用 6B 模型挑戰大模型生圖品質，Turbo 版能在 16GB 以下顯卡跑，消費級硬體也能自架生圖服務。"
  },
  {
   "n": 389,
@@ -5832,7 +6220,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Google Cloud 的多 Agent 系統架構文件，整理官方建議的設計方式，規劃 Agent 系統時可當架構參考。"
  },
  {
   "n": 390,
@@ -5847,7 +6236,8 @@
   "venue_label": "NeurIPS 2025 (Best Paper)",
   "importance": 30.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 NeurIPS 2025 最佳論文的 OpenReview 頁面，原始資料未附標題，想看今年頂會代表作可點開確認。"
  },
  {
   "n": 391,
@@ -5862,7 +6252,8 @@
   "venue_label": null,
   "importance": 23.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 Z-Image 的 GitHub 倉庫，分享者稱其生圖品質媲美現有最強文字生圖模型，想自架可先看程式碼與權重。"
  },
  {
   "n": 392,
@@ -5877,7 +6268,8 @@
   "venue_label": "ECCV 2026",
   "importance": 35.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Glance 只用一個樣本、單卡一小時就把擴散模型加速約五倍且畫質相近，大幅降低蒸餾加速的門檻。"
  },
  {
   "n": 393,
@@ -5892,7 +6284,8 @@
   "venue_label": "arXiv 2025-12",
   "importance": 34.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇把 LLM 強化學習不穩定的原因講成可驗證的原則，並給出 30B 模型實測的穩定訓練配方清單。"
  },
  {
   "n": 394,
@@ -5907,7 +6300,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論引述實驗結論：穩定的訓練方法比起始點更重要，控制好穩定性後不論如何初始化都能達到高表現。"
  },
  {
   "n": 395,
@@ -5922,7 +6316,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NVIDIA 發布 Orchestrator-8B，用強化學習訓練的控制器來挑工具與模型，目標是讓 Agent 呼叫更省成本。"
  },
  {
   "n": 396,
@@ -5937,7 +6332,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是一個專案展示網站，原始資料未附標題與摘要，需要點開才能確認它介紹的方法與主題。"
  },
  {
   "n": 397,
@@ -5952,7 +6348,8 @@
   "venue_label": "COLM 2026",
   "importance": 43.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "CLaRa 把文件壓成潛在向量並端到端訓練檢索與生成，壓縮率 16 仍達最佳，適合降低 Agent 知識庫成本。"
  },
  {
   "n": 398,
@@ -5967,7 +6364,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 27.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SAM3-Adapter 用輕量 adapter 補強 SAM3 在偽裝、陰影與醫療分割的弱點，低成本刷新多項任務表現。"
  },
  {
   "n": 399,
@@ -5982,7 +6380,8 @@
   "venue_label": null,
   "importance": 17.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LatentMAS 是多 Agent 協作的開源專案，名稱指向在潛在空間傳遞訊息，適合關注低成本 Agent 通訊的人。"
  },
  {
   "n": 400,
@@ -5997,7 +6396,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 58.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Qwen3-VL 技術報告主打 256K 交錯上下文與多種尺寸，是能吃長文件與長影片的強 VLM 底座候選。"
  },
  {
   "n": 401,
@@ -6012,7 +6412,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "李飛飛的萬字訪談主張未來五年 Transformer 可能被淘汰，適合想聽視覺與世界模型方向判斷的人。"
  },
  {
   "n": 402,
@@ -6027,7 +6428,8 @@
   "venue_label": null,
   "importance": 18.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 PrimeIntellect 發布的 INTELLECT-3 模型頁，屬於開放模型發布，選型時可查看其規格與授權。"
  },
  {
   "n": 403,
@@ -6042,7 +6444,8 @@
   "venue_label": "COLM 2026",
   "importance": 54.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Agent0 讓同一個模型分飾出題者與解題者互相演化，零外部資料就把數學推理提升 18%、通用推理提升 24%。"
  },
  {
   "n": 404,
@@ -6057,7 +6460,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "council-llm.com 是多 Agent 主題的網站，原始資料未附說明，需要點開確認它提供的工具或概念。"
  },
  {
   "n": 405,
@@ -6072,7 +6476,8 @@
   "venue_label": null,
   "importance": 25.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 Karpathy 的 llm-council 開源專案，讓多個 LLM 組成議會互相評議，適合想試多模型決策流程的人。"
  },
  {
   "n": 406,
@@ -6087,7 +6492,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "NewtWM 是世界模型方向的專案頁，原始資料未附摘要，適合關注世界模型進展的人點開查看方法。"
  },
  {
   "n": 407,
@@ -6102,7 +6508,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "討論介紹 VisPlay，讓 VLM 分飾出題者與解題者，用無標籤圖片自我演化來提升視覺推理能力。"
  },
  {
   "n": 408,
@@ -6117,7 +6524,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 43.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "VisPlay 用無標籤圖片讓模型自己出題自己解，改善推理與幻覺問題，缺標籤時是值得借鏡的訓練迴路。"
  },
  {
   "n": 409,
@@ -6132,7 +6540,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Sebastian Raschka 大篇幅比較各家 LLM 架構差異，適合想一次搞懂主流模型設計取捨的工程師。"
  },
  {
   "n": 410,
@@ -6147,7 +6556,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Perplexity 發布 TransferEngine 與 pplx-garden，主打在既有 GPU 叢集跑兆級參數模型。"
  },
  {
   "n": 411,
@@ -6162,7 +6572,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 23.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Nemotron Elastic 在母模型內嵌多個子模型，部署時可直接抽取合適大小，省去為每個規格各訓一個模型。"
  },
  {
   "n": 412,
@@ -6177,7 +6588,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這是 Ultralytics 的 SAM 3 模型文件，整理如何在其工具鏈中使用 SAM 3 做分割，實作時可直接查閱。"
  },
  {
   "n": 413,
@@ -6192,7 +6604,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "這是 Meta 官方的 SAM 3 介紹頁，說明新一代分割模型的能力，想評估影像分割方案可先看官方說法。"
  },
  {
   "n": 414,
@@ -6207,7 +6620,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 50.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "JiT 回到基本功，直接在像素上預測乾淨圖片而非噪聲，不用 tokenizer 也能打，提醒選對預測目標很重要。"
  },
  {
   "n": 415,
@@ -6222,7 +6636,8 @@
   "venue_label": null,
   "importance": 23.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這是 Meta 官方 SAM 3 的 GitHub 倉庫，提供程式碼與模型，想實作影像分割可從這裡取得資源。"
  },
  {
   "n": 416,
@@ -6237,7 +6652,8 @@
   "venue_label": "ICLR 2026",
   "importance": 44.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MMaDA-Parallel 讓文字與影像在生成全程雙向對齊，避免先推理再畫圖的錯誤傳播，輸出一致性提升 6.9%。"
  },
  {
   "n": 417,
@@ -6252,7 +6668,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論介紹 Meta 的 Souper-Model，用簡單的權重平均算術提升 LLM 表現，免去昂貴的重新訓練。"
  },
  {
   "n": 418,
@@ -6267,7 +6684,8 @@
   "venue_label": "EMNLP 2025",
   "importance": 43.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Souper-Model 依任務類別找專家模型做非均勻權重平均，在函數呼叫排行榜達最佳，是低成本的模型融合手法。"
  },
  {
   "n": 419,
@@ -6282,7 +6700,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 12.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "PC-Diffusion 用偏好分類器引導擴散模型對齊人類喜好，且不需要微調模型本身，導入成本相對低。"
  },
  {
   "n": 420,
@@ -6297,7 +6716,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論介紹 TiDAR，在單次前向中結合擴散草擬與自迴歸取樣，兼顧生成品質與平行生成的吞吐量。"
  },
  {
   "n": 421,
@@ -6312,7 +6732,8 @@
   "venue_label": "arXiv 2025-06",
   "importance": 44.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "HRM 用高階慢規劃加低階快計算的遞迴架構，27M 參數、千個樣本就在數獨與迷宮近乎完美解題。"
  },
  {
   "n": 422,
@@ -6327,7 +6748,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 35.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "TiDAR 先用擴散平行草擬再用自迴歸取樣，速度達 4.71 到 5.91 倍，品質逼近純自迴歸模型。"
  },
  {
   "n": 423,
@@ -6342,7 +6764,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 22.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Virtual Width Networks 是架構方向的論文，探討虛擬寬度的網路設計，原始資料未附摘要可點開確認。"
  },
  {
   "n": 424,
@@ -6357,7 +6780,8 @@
   "venue_label": "NeurIPS 2025",
   "importance": 50.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "FlyLoRA 仿果蠅嗅覺迴路做專家啟動，減少 LoRA 多任務合併時的參數干擾，又不增加額外參數。"
  },
  {
   "n": 425,
@@ -6372,7 +6796,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "DeepMind 部落格談教 AI 更像人類一樣看世界，屬於視覺基礎模型方向，適合關注其研究路線的人。"
  },
  {
   "n": 426,
@@ -6387,7 +6812,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Google 發表 Code Wiki，目標是加速開發者理解陌生程式碼庫，適合評估它能否縮短新人上手與跨專案閱讀的時間。"
  },
  {
   "n": 427,
@@ -6402,7 +6828,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "OpenAI 發表 GPT-5.1 的官方介紹，選型前可先看它主打的改進方向，再決定是否值得做自家任務的對照測試。"
  },
  {
   "n": 428,
@@ -6417,7 +6844,8 @@
   "venue_label": "ICLR 2026",
   "importance": 55.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "SVG 拿掉 VAE、直接在凍結的 DINO 特徵空間做擴散生成，語意結構更清楚，也讓訓練與少步取樣更有機會加速。"
  },
  {
   "n": 429,
@@ -6432,7 +6860,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "DeepMind 的 SIMA 2 能在虛擬 3D 世界遊玩、推理並與人一起學習，展示具身 Agent 的新路線。"
  },
  {
   "n": 430,
@@ -6447,7 +6876,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Anthropic 說明它如何阻斷一起 AI 間諜活動，適合了解前沿模型被濫用時，廠商實際能偵測與攔截到什麼程度。"
  },
  {
   "n": 431,
@@ -6462,7 +6892,8 @@
   "venue_label": null,
   "importance": 14.7,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "TTM 的開源專案提出一個新穎的圖生影片生成任務，想做運動控制生成的人可先從程式碼與範例看它怎麼定義問題。"
  },
  {
   "n": 432,
@@ -6477,7 +6908,8 @@
   "venue_label": "ICLR 2026",
   "importance": 47.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Time-to-Move 不需訓練就能精準控制影片運動，用粗參考動畫引導指定區域，效果追平需要微調的方法。"
  },
  {
   "n": 433,
@@ -6492,7 +6924,8 @@
   "venue_label": "arXiv 2025-11",
   "importance": 50.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LeJEPA 證明自監督表徵應服從等向高斯分布，只靠一個正則項就能穩定訓練，少掉一堆脆弱的經驗技巧。"
  },
  {
   "n": 434,
@@ -6507,7 +6940,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Google 這份微調方法詳盡研究，適合在選微調作法前對照下游任務與模型規模，避免憑感覺決定訓練路線。"
  },
  {
   "n": 435,
@@ -6522,7 +6956,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 25.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇比較資料稀缺時 SFT、LoRA 與上下文學習三種 LLM 適應方式，幫你在標註有限時先選對投入方向。"
  },
  {
   "n": 436,
@@ -6537,7 +6972,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是 CMU 一門課程的主頁，分享者收進清單供查課程內容與材料，想系統補課的人可先看它涵蓋的主題。"
  },
  {
   "n": 437,
@@ -6552,7 +6988,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這頁是同一門 CMU 課程的課表，可快速看每週主題與進度安排，適合判斷這門課值不值得跟著讀完。"
  },
  {
   "n": 438,
@@ -6567,7 +7004,8 @@
   "venue_label": "EMNLP 2025",
   "importance": 24.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇 EMNLP 2025 主會論文被分享者評為簡單但有效，適合想找不靠複雜架構也能解決問題的作法的人細看。"
  },
  {
   "n": 439,
@@ -6582,7 +7020,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Meta 發表 Omnilingual ASR，主打多語言語音辨識，做跨語言轉錄或語音介面的人可評估它的語言覆蓋。"
  },
  {
   "n": 440,
@@ -6597,7 +7036,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Google ADK 文件說明如何定義與組裝 LLM Agent，做 Agent 工程時可當官方實作的參考起點。"
  },
  {
   "n": 441,
@@ -6612,7 +7052,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Kaggle 的 Agent 架構實作範例來自五天 AI 課程，適合想快速看懂常見 Agent 組織方式並動手改的人。"
  },
  {
   "n": 442,
@@ -6627,7 +7068,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這是 AI Agents Intensive 2025 活動頁，收錄課程與報名資訊，想系統學 Agent 開發可查內容。"
  },
  {
   "n": 443,
@@ -6642,7 +7084,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "分享者指出 ADK 似乎只支援 Gemini API，但其 Web UI 對離線開發 Agent 工作流仍很有用。"
  },
  {
   "n": 444,
@@ -6657,7 +7100,8 @@
   "venue_label": null,
   "importance": 30.4,
   "importance_estimated": false,
-  "importance_note": "實查指標：YouTube觀看約53.7萬；以同主分類中位數 27.8 為基準，社群熱度分量 12.6/20 調整"
+  "importance_note": "實查指標：YouTube觀看約53.7萬；以同主分類中位數 27.8 為基準，社群熱度分量 12.6/20 調整",
+  "one_liner": "這支被分享的產業影片觀看數約 53.7 萬，熱度不低，適合想快速跟上群組正在討論的話題時點開看。"
  },
  {
   "n": 445,
@@ -6672,7 +7116,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "討論指出一兆參數模型即使量化仍很吃硬體，1.8-bit 版勉強塞進 24GB 顯卡，本地部署前務必先算記憶體。"
  },
  {
   "n": 446,
@@ -6687,7 +7132,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Unsloth 文件說明如何在本地跑 Kimi K2 與 Thinking 版，想試大模型本地推論可照著評估硬體。"
  },
  {
   "n": 447,
@@ -6702,7 +7148,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Google 提出 Nested Learning，把它定位為持續學習的新範式，關心模型如何邊用邊學而不遺忘的人可追蹤。"
  },
  {
   "n": 448,
@@ -6717,7 +7164,8 @@
   "venue_label": null,
   "importance": 25.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Moonshot 釋出 Kimi K2 Thinking 權重，想本地部署或微調推理模型的人多了一個可下載選項。"
  },
  {
   "n": 449,
@@ -6732,7 +7180,8 @@
   "venue_label": null,
   "importance": 13.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "UniVAD 的開源專案提供免訓練的少樣本異常偵測模型，一套就能跨領域使用，適合拿自家缺陷資料快速試。"
  },
  {
   "n": 450,
@@ -6747,7 +7196,8 @@
   "venue_label": "CVPR 2025",
   "importance": 50.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "UniVAD 以 training-free 統一模型做 few-shot 異常偵測，跨工業、邏輯、醫療免逐類訓練。"
  },
  {
   "n": 451,
@@ -6762,7 +7212,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "MiniMax 發表 M2 的官方消息，評估新一代模型選型時可先看它主打的能力與定位，再決定是否納入對照。"
  },
  {
   "n": 452,
@@ -6777,7 +7228,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Edison Scientific 宣布推出 Kosmos，分享者反應強烈，關心 AI 科研工具的人可看它解決什麼問題。"
  },
  {
   "n": 453,
@@ -6792,7 +7244,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 42.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Emu3.5 用原生多模態預測同時理解與生成影文，單圖推論約快 20 倍，展示世界模型走向實用的速度。"
  },
  {
   "n": 454,
@@ -6807,7 +7260,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "討論提到用 ABCD 四級分類評分能讓評測更平衡穩定，做 Agent 評估時可參考這種離散分級的取捨。"
  },
  {
   "n": 455,
@@ -6822,7 +7276,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "Arize 實測二元判定與分數制兩種 LLM 評測方式在最新模型上的差異，幫你決定評分設計該用哪一種。"
  },
  {
   "n": 456,
@@ -6837,7 +7292,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 28.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇提出連續自迴歸語言模型，挑戰逐 token 生成的既有假設，關心語言模型架構新方向的人可看其設計。"
  },
  {
   "n": 457,
@@ -6852,7 +7308,8 @@
   "venue_label": "NeurIPS 2025 (Oral)",
   "importance": 74.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇 NeurIPS 口頭報告發現，強化學習多半只是挑出基底模型本來會的答案，提醒你別把 RL 當推理萬靈丹。"
  },
  {
   "n": 458,
@@ -6867,7 +7324,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這則貼文在宣傳 NeurIPS 2025 期間的活動，邀請在美就讀的台灣學生參加，適合轉給可能有興趣的人。"
  },
  {
   "n": 459,
@@ -6882,7 +7340,8 @@
   "venue_label": null,
   "importance": 21.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Chandra 是 Hugging Face 上的文件處理模型，歸在 OCR 類，做文件解析可先看其輸入與輸出。"
  },
  {
   "n": 460,
@@ -6897,7 +7356,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 47.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Kimi Linear 用線性注意力把 KV 快取最多減少 75%，百萬上下文吞吐最高快 6 倍，長文部署成本大降。"
  },
  {
   "n": 461,
@@ -6912,7 +7372,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "分享者在 M4 Max 實測 GPT-OSS 120B 對兩款 70B 模型，MoE 加量化讓本地解碼明顯占優。"
  },
  {
   "n": 462,
@@ -6927,7 +7388,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Milvus 比較 GPT-OSS 與 o4-mini，結論偏向邊緣部署可用、表現持平但不驚艷，適合本地選型時參考。"
  },
  {
   "n": 463,
@@ -6942,7 +7404,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "分享者實測發現 gpt-oss-20b 明顯比 gemma3-16b-it 快，本地跑中小模型時速度差距值得親自驗證。"
  },
  {
   "n": 464,
@@ -6957,7 +7420,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 38.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這本擴散模型原理教材用變分、分數與流三個視角統一講解，想補生成模型基礎的人不用再拼湊多套公式。"
  },
  {
   "n": 465,
@@ -6972,7 +7436,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 12.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "GLYPH-SR 想同時做好影像超解析與文字還原，用視覺語言模型引導擴散生成，適合文件影像增強場景。"
  },
  {
   "n": 466,
@@ -6987,7 +7452,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 16.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇把自適應森林用在分類上，分享者笑稱經典永不褪色，提醒你樹模型在表格任務仍有競爭力。"
  },
  {
   "n": 467,
@@ -7002,7 +7468,8 @@
   "venue_label": "ICLR 2026",
   "importance": 64.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "RAE 用 DINO 等強表徵編碼器取代老舊的 VAE，讓擴散生成品質與收斂速度同時提升，FID 低至 1.13。"
  },
  {
   "n": 468,
@@ -7017,7 +7484,8 @@
   "venue_label": null,
   "importance": 19.6,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "MiniMax-M2 採 MoE 架構，分享者稱表現與 Claude Sonnet 4.5、GPT-5 等封閉模型相當。"
  },
  {
   "n": 469,
@@ -7032,7 +7500,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 35.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "RT-DETRv4 把視覺基礎模型的語意蒸餾進輕量偵測器，部署不增負擔，COCO 精度與速度同時拉高。"
  },
  {
   "n": 470,
@@ -7047,7 +7516,8 @@
   "venue_label": "ICLR 2026",
   "importance": 61.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "LightMem 仿人類三階段記憶整理 LLM 的長期記憶，準確率提升的同時，token 用量最多降到三十八分之一。"
  },
  {
   "n": 471,
@@ -7062,7 +7532,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Thinking Machines 寫了 on-policy 蒸餾作法，作者來自 OpenAI 高層，關心蒸餾實務可看。"
  },
  {
   "n": 472,
@@ -7077,7 +7548,8 @@
   "venue_label": "NeurIPS 2025",
   "importance": 34.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇讓隨機森林也能像自編碼器一樣壓縮與還原資料，表格異常偵測可借它做嵌入、去噪與定位。"
  },
  {
   "n": 473,
@@ -7092,7 +7564,8 @@
   "venue_label": "ICLR 2026",
   "importance": 45.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Loopholing 替離散擴散開一條保留分布資訊的通路，生成困惑度最高降 61%，開始追上自迴歸模型。"
  },
  {
   "n": 474,
@@ -7107,7 +7580,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 44.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "DeepSeek-OCR 把文字壓成影像 token，壓縮十倍內仍有 97% 精度，單張 A100 一天能處理二十萬頁。"
  },
  {
   "n": 475,
@@ -7122,7 +7596,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "討論指出這套光學壓縮 OCR 用不到 800 個視覺 token，於 OmniDocBench 勝過 MinerU 2.0。"
  },
  {
   "n": 476,
@@ -7137,7 +7612,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 33.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇借人類認知理論給 AGI 下可測量的定義，發現模型知識強但長期記憶明顯落後，GPT-5 得分 57%。"
  },
  {
   "n": 477,
@@ -7152,7 +7628,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是 TrajICL 的專案頁，收錄該方法的說明與成果，想了解這條研究路線的人可從這裡快速入門。"
  },
  {
   "n": 478,
@@ -7167,7 +7644,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這是 Stanford CS372 的課程大綱，可看主題安排與閱讀材料，適合想系統補齊相關基礎的人參考。"
  },
  {
   "n": 479,
@@ -7182,7 +7660,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 36.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "BAPO 用自適應裁剪穩定離策略強化學習，32B 在 AIME 勝過 o3-mini，重用舊軌跡時可借鏡。"
  },
  {
   "n": 480,
@@ -7197,7 +7676,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "Amazon 發表 Chronos-2，把時間序列預測從單變量擴到通用預測，做需求或指標預測的人可評估導入。"
  },
  {
   "n": 481,
@@ -7212,7 +7692,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "Unsloth 的文件介紹量化感知訓練，讓模型在訓練時就適應低精度，部署前想減少量化掉精度的人可看。"
  },
  {
   "n": 482,
@@ -7227,7 +7708,8 @@
   "venue_label": "ACL 2026",
   "importance": 52.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Glyph 將長文渲染成圖做 visual-text compression，達 3-4x 壓縮並加速長上下文推論。"
  },
  {
   "n": 483,
@@ -7242,7 +7724,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 32.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "QeRL 結合 NVFP4 量化與 LoRA 加速 RL，單張 H100 就能訓練 32B，rollout 快逾 1.5 倍。"
  },
  {
   "n": 484,
@@ -7257,7 +7740,8 @@
   "venue_label": "arXiv 2025-10",
   "importance": 17.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇提出 The Free Transformer，屬架構與訓練方法新嘗試，關心 Transformer 變體的人可看。"
  },
  {
   "n": 485,
@@ -7272,7 +7756,8 @@
   "venue_label": "CVPR 2025",
   "importance": 57.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "AA-CLIP 先拉開正常與異常的文字語意，再對齊影像特徵做零樣本異常偵測，免逐類標註就能定位缺陷。"
  },
  {
   "n": 486,
@@ -7287,7 +7772,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "NVIDIA 的教學頁說明如何在 Spark 上微調視覺語言模型，買了這台小機器想跑 VLM 的人可照著做。"
  },
  {
   "n": 487,
@@ -7302,7 +7788,8 @@
   "venue_label": "ICLR 2026",
   "importance": 52.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Grasp Any Region 讓多模態模型精準理解指定區域，1B 在區域問答甚至勝過 InternVL3-78B。"
  },
  {
   "n": 488,
@@ -7317,7 +7804,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "DGX Spark 跑 GPT-OSS 20B 解碼約 49.7 token／秒，頻寬是瓶頸，速度約 RTX 5090 四分之一。"
  },
  {
   "n": 489,
@@ -7332,7 +7820,8 @@
   "venue_label": null,
   "importance": 31.7,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算"
+  "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
+  "one_liner": "這是 reasoning with sampling 專案頁，收錄用取樣做推理的研究說明，關心推理方法的人可看。"
  },
  {
   "n": 490,
@@ -7347,7 +7836,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "討論認為 128GB 統一記憶體的最大好處是能本地裝下 120B 模型，雖然小模型解碼表現相對更好。"
  },
  {
   "n": 491,
@@ -7362,7 +7852,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "LMSYS 寫了 NVIDIA DGX Spark 的實測部落格，考慮買這台桌上型 AI 機器前可先看它的推論表現。"
  },
  {
   "n": 492,
@@ -7377,7 +7868,8 @@
   "venue_label": null,
   "importance": 18.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NVIDIA 的 DGX Spark playbooks 收錄上手範例，拿到機器想快速跑起模型與工作流可查這裡。"
  },
  {
   "n": 493,
@@ -7392,7 +7884,8 @@
   "venue_label": null,
   "importance": 16.2,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "OmniVinci 是 NVIDIA 實驗室開源的視覺語言模型專案，想試新 VLM 或看其實作方式的人可從程式碼入手。"
  },
  {
   "n": 494,
@@ -7407,7 +7900,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "這篇個人部落格文章談 SEAL，被歸在產業新聞類，關心這個主題新進展的人可點開看作者的整理。"
  },
  {
   "n": 495,
@@ -7422,7 +7916,8 @@
   "venue_label": null,
   "importance": 27.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "Karpathy 的 nanochat 是訓練聊天模型的開源專案，想親手從零跑一遍小型對話模型訓練流程的人可參考。"
  },
  {
   "n": 496,
@@ -7437,7 +7932,8 @@
   "venue_label": "ICLR 2026 (Oral)",
   "importance": 56.8,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "AnyUp 能把 DINO、CLIP 等低解析特徵通用上採樣，不必為每個編碼器重訓，異常定位圖太糊時可即插試用。"
  },
  {
   "n": 497,
@@ -7452,7 +7948,8 @@
   "venue_label": "ICLR 2026",
   "importance": 55.3,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "NEO 從零設計原生視覺語言模型，讓像素與詞在共享語意空間對齊，並公開程式與模型供研究者跟進。"
  },
  {
   "n": 498,
@@ -7467,7 +7964,8 @@
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算"
+  "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
+  "one_liner": "Talk2DINO 的專案頁展示如何與 DINO 特徵互動，做偵測或分割的人可看它把表徵用在哪些任務上。"
  },
  {
   "n": 499,
@@ -7482,7 +7980,8 @@
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算"
+  "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
+  "one_liner": "這是 Stanford 的 AgentFlow 專案站，收錄 Agent 框架說明，想看學界怎麼做 Agent 可參考。"
  },
  {
   "n": 500,
@@ -7497,7 +7996,8 @@
   "venue_label": "Journal (Springer)",
   "importance": 16.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇 Springer 期刊論文被歸在架構類，分享時未附說明，想知道它談什麼需要點開原文確認主題。"
  },
  {
   "n": 501,
@@ -7512,7 +8012,8 @@
   "venue_label": "arXiv 2025-09",
   "importance": 47.9,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "YOLO26 移除 DFL 並改用免 NMS 推論，在 Jetson 上比較多代模型，邊緣即時偵測選型時可作參考。"
  },
  {
   "n": 502,
@@ -7527,7 +8028,8 @@
   "venue_label": null,
   "importance": 19.0,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "AgentFlow 的開源專案提供 Agent 工作流的實作，想看社群怎麼組裝多步驟 Agent 的人可讀它的程式碼。"
  },
  {
   "n": 503,
@@ -7542,7 +8044,8 @@
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
-  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算"
+  "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
+  "one_liner": "DeepLearning.AI 的 Agentic AI 課程頁，想系統學 Agent 設計與實作的人可先看大綱。"
  },
  {
   "n": 504,
@@ -7557,7 +8060,8 @@
   "venue_label": "arXiv 2025-09",
   "importance": 25.1,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇逆向分析 Transformer 為何學不好乘法，指出長距離依賴的陷阱，提醒你架構能力有其結構上限。"
  },
  {
   "n": 505,
@@ -7572,7 +8076,8 @@
   "venue_label": "NeurIPS 2025",
   "importance": 46.5,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "EPIC 用漸進一致性蒸餾壓縮視覺 token，降低多模態模型的推論成本，同時避免特徵劇變讓訓練失穩。"
  },
  {
   "n": 506,
@@ -7587,6 +8092,7 @@
   "venue_label": "ICLR 2026",
   "importance": 46.4,
   "importance_estimated": false,
-  "importance_note": null
+  "importance_note": null,
+  "one_liner": "這篇發現連續 soft token 能保留多條推理路徑，數學表現追平離散思維鏈，多次採樣時甚至更好。"
  }
 ]

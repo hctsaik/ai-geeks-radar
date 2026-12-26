@@ -14,6 +14,7 @@ main{max-width:880px;margin:auto;padding:4px 16px 40px}
 .title{font-weight:700;font-size:16px;line-height:1.45}
 .title a{color:#173a5e}
 .meta{color:#5a6b7d;font-size:13px;margin:6px 0}
+.one{color:#33475e;font-size:14.5px;line-height:1.55;margin:6px 0 2px}
 .tag{display:inline-block;border:1px solid #9db8d6;color:#173a5e;border-radius:999px;padding:1px 8px;font-size:12px;margin-right:6px}
 .tag.solid{background:#173a5e;color:#fff}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -67,7 +68,7 @@ function render(){
     if(src&&s!==src)return false;
     if(st==="done"&&!it.briefing)return false;
     if(st==="todo"&&it.briefing)return false;
-    if(q&&!(it.title.toLowerCase().includes(q)||s.toLowerCase().includes(q)))return false;
+    if(q&&!(it.title.toLowerCase().includes(q)||s.toLowerCase().includes(q)||(it.one_liner||"").toLowerCase().includes(q)))return false;
     return true;
   });
   if(document.getElementById("sort").value==="imp")rows=[...rows].sort((a,b)=>(b.importance??-1)-(a.importance??-1));
@@ -79,7 +80,8 @@ function render(){
     const orig=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>`:`<span>無原文連結</span>`;
     const brief=it.briefing?`<a href="${esc(it.briefing)}">完整好讀版</a>`:`<span>好讀版・待補</span>`;
     const slides=it.slides?`<a href="${esc(it.slides)}" target="_blank" rel="noopener">投影片 ↗</a>`:`<span>投影片・待補</span>`;
-    return `<div class="card"><div class="title">${title}</div>
+    const one=it.one_liner?`<div class="one">${esc(it.one_liner)}</div>`:"";
+    return `<div class="card"><div class="title">${title}</div>${one}
     <div class="meta"><span class="tag${s==="討論洞見"?"":" solid"}">${esc(s)}</span>${esc(it.category)}・${esc(it.date)} ${imp}</div>
     <div class="links">${orig}${brief}${slides}</div></div>`;
   }).join("")||"<p>沒有符合的列。</p>";
