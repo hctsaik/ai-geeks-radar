@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SearchOS：把多個搜尋 agent 排程起來一起做研究｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header><div class="eyebrow">GitHub 開源專案 · antins-labs/SearchOS · MIT 授權 · 對應 arXiv:2607.15257</div>
+<h1>SearchOS：把多個搜尋 agent<br>排程起來一起做研究</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你常需要跨很多來源做研究，例如比較一批論文、整理一批產品規格，而且希望每個結論都附出處，這個開源專案值得試：它把多個搜尋 agent 像作業系統排程程序一樣調度，同時查網路和你自己的文件，把事實連同來源存下來，整理成對照表和報告。先講邊界：這是還在快速演進的開源專案，沒有正式版本發布，評測數字是作者自己辦的，你要自備模型和搜尋服務的金鑰。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 504" role="img"><rect width="390" height="504" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個研究任務，組織方式不同</text><text x="195" y="57" text-anchor="middle" font-size="13" fill="#5b6b7a">教學示意重畫，不是原文原圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 同一個任務：比較一批論文</text><text x="195" y="134" text-anchor="middle" font-size="14.5" fill="#24313d">單一 agent 一篇一篇查</text><text x="195" y="161" text-anchor="middle" font-size="14.5" fill="#24313d">查到後面忘了前面</text><rect x="10" y="190" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="220" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 多個 agent 分工並行</text><text x="195" y="248" text-anchor="middle" font-size="14.5" fill="#24313d" font-weight="700">任務、證據、缺口都存在共享狀態</text><text x="195" y="275" text-anchor="middle" font-size="14.5" fill="#24313d">誰缺什麼就派誰去補</text><rect x="10" y="304" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 結論附出處交回來</text><text x="195" y="362" text-anchor="middle" font-size="14.5" fill="#24313d">對照表每個格子</text><text x="195" y="389" text-anchor="middle" font-size="14.5" fill="#24313d">都能點回原始段落</text><rect x="10" y="418" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="448" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 亮點是共享狀態與出處追蹤，</text><text x="195" y="473" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">分數是作者自辦評測。</text></svg><figcaption>核心圖是教學示意，畫的是 SearchOS 的組織方式：多個 agent 共享任務與證據狀態，結論附出處。不是專案原圖。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">研究做得好不好，不只看 agent 聰不聰明，還看任務、證據和缺口有沒有被組織起來。</p><p>先把名詞講清楚。SearchOS 是一個多 agent 研究工作區，能查網路、也能查你自己的文件。它把研究狀態存在一個共享的地方，任務、已收集的證據、還缺什麼、目前策略都記著，agent 們對著明確的缺口工作，而不是各查各的。比較型問題會被整理成實體乘屬性的表格，哪個格子還空著，就派 agent 去補那個格子。</p><p>貫穿全頁的例子是比較一批論文的方法和評測設定。你把論文丟進知識庫，選混合模式，它一邊讀你的文件、一邊查網路上的相關工作，最後給你對照表，每個數字都能點回原文段落。研究進行中你還能插話改方向，不用等它跑完。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，研究型任務的瓶頸在組織：證據散在各 agent 的對話裡、缺口沒人追蹤、預算燒在重複搜尋上。所以他們把排程、共享狀態、覆蓋缺口和預算檢查做成系統層的機制，agent 只負責查和讀。技能系統則把查某個網站或某類任務的方法，存成可重用的技能包。</p><p>如果作者相信錯了，也就是你的研究任務很小、單一 agent 就能做完，那麼這套組織機制就是額外負擔：要安裝、要設定模型和搜尋服務、要學它的介面。專案還在快速演進，介面和功能變動頻繁，這也是導入成本的一部分。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">專案數據</span></h3><p class="big">+13.4<small> 分 F1（GISA 集合，作者報告）</small></p><p>專案頁宣稱 SearchOS-V1 在 WideSearch 和 GISA 兩個評測上領先報告的 F1 指標，其中 GISA 集合比次佳基線高 13.4 分。F1 是同時看答對率和完整度的分數。這是作者自己辦的評測，專案頁提醒要看原始結果和適用範圍；這頁沒有查核評測細節，別把 13.4 當成你任務的預期值。</p></div><div class="card"><h3>② 代價 <span class="tag paper">專案數據</span></h3><p>開源免費，MIT 授權。代價在設定：需要 Python 3.11 以上和 Node.js，自備模型與搜尋服務的金鑰，費用依你的用量。專案沒有正式版本發布，功能幾乎每週在變，升級要自己跟。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你常做跨來源比較研究，而且每個結論都要附出處。</li><li>你有一批自己的文件，想和網路資料一起查。</li><li>你願意自己架設和維護開源工具。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的問題很小，單一 agent 或一般搜尋就夠。</li><li>你需要穩定版本和官方支援，這是快速演進的開源專案。</li><li>你不想自備金鑰和負擔模型費用。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>研究任務大又要出處，值得架來試；小問題用一般搜尋就好。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是比較一批論文那個任務。假設研究跑到一半，你發現方向偏了，想改成只看真實任務的評測。你猜在 SearchOS 裡要怎麼做？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">等它跑完，再重跑一次</button><button type="button" class="choice" aria-pressed="false" data-i="1">直接插話改方向，它會喚醒統籌者調整</button><button type="button" class="choice" aria-pressed="false" data-i="2">砍掉重來，狀態不能改</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>SearchOS 支援研究進行中插話：你加限制、改範圍或要求直接給答案，等待中的統籌者會被喚醒，不用等子 agent 跑完。共享狀態讓改方向不用從零開始。要提醒你，這是依專案文件推演的教學示意，這頁沒有實際安裝測試。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>專案的數字驗證的是作者相信的那件事的一半：在 WideSearch 和 GISA 這類廣泛搜尋評測上，組織化的多 agent 做法分數領先，GISA 集合 F1 高出次佳基線 13.4 分。這類評測考的正是跨來源收集和整理，和專案的設計目標對齊。</p><p>另一半沒有數字：日常使用體驗、成本、穩定性，專案頁用功能清單和示範影片呈現，沒有量化。這頁讀的是專案說明文件，沒有實際安裝執行，所以好不好用這件事未查核，建議先用自己的小任務試跑再決定。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>三種查資料模式怎麼選</summary><p>網路模式查公開資訊，適合跨實體比較；本地模式只查你選的文件或整個知識庫，適合讀自己的論文和報告；混合模式同時用本地文件和網路，適合查證和延伸。知識庫支援 PDF、Office 文件、Markdown、試算表和圖片，引用能回到原文頁面或段落。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 GitHub 專案 antins-labs/SearchOS，MIT 授權，對應論文 arXiv:2607.15257，2026-12-26 查閱，查閱當下約 410 顆星、94 次提交、無正式版本。這頁由 AI 整理自專案說明文件，未實際安裝執行，評測細節和日常體驗未查核，導入前請以專案文件和自己的試跑為準。</p></details></section>
+<footer>來源：<a href="https://github.com/antins-labs/SearchOS">antins-labs/SearchOS</a>（GitHub，MIT 授權，2026-12-26 查閱）。本頁由 AI 整理自專案文件，未實際安裝測試；導入前請以專案文件和自己的試跑為準。</footer>
+</div></body></html>

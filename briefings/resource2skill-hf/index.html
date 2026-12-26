@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把教學影片和範例檔案蒸餾成 agent 能執行的技能｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header><div class="eyebrow">arXiv:2606.29538 · Hugging Face 論文頁 · 預印本，未經同儕審查</div>
+<h1>把教學影片和範例檔案，<br>蒸餾成 agent 能執行的技能</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做操作專業軟體的 agent，例如剪輯、試算表、簡報或 3D 建模，這篇值得看：它把人類做的教學影片、程式庫、文章和範例檔案，整理成 agent 能查、能組合、能直接執行的技能庫，七個領域平均比沒有技能的 agent 高 11.9 個百分點。但先講邊界：這是作者自己辦的實驗，摘要沒有公布每個領域的絕對分數和重跑波動，技能庫的建置成本也沒有在摘要交代。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 504" role="img"><rect width="390" height="504" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個 agent，有沒有技能庫差很多</text><text x="195" y="57" text-anchor="middle" font-size="13" fill="#5b6b7a">教學示意重畫，不是原文原圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 同一個任務：做一份簡報</text><text x="195" y="134" text-anchor="middle" font-size="14.5" fill="#24313d">沒有技能時，agent 靠自己摸索</text><text x="195" y="161" text-anchor="middle" font-size="14.5" fill="#24313d">步驟和版面都容易走樣</text><rect x="10" y="190" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="220" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 查技能庫，組合現成技能</text><text x="195" y="248" text-anchor="middle" font-size="14.5" fill="#24313d" font-weight="700">技能來自教學影片和範例檔案</text><text x="195" y="275" text-anchor="middle" font-size="14.5" fill="#24313d">含文字說明、程式和視覺範例</text><rect x="10" y="304" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 缺的技能，當場再學</text><text x="195" y="362" text-anchor="middle" font-size="14.5" fill="#24313d">覆蓋不足時，線上補抓新技能</text><text x="195" y="389" text-anchor="middle" font-size="14.5" fill="#24313d">不用停下來等人寫</text><rect x="10" y="418" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="448" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 平均高 11.9 個百分點是作者實驗，</text><text x="195" y="473" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">不是你領域的保證值。</text></svg><figcaption>核心圖是教學示意，畫的是這篇的做法：人類資源先整理成技能庫，agent 執行時查庫組合，缺的再線上補。不是論文原圖。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">人類的教學資源本來就存在，只是沒整理成 agent 能用的形狀；整理好，agent 就能站在人的經驗上做事。</p><p>先把名詞講清楚。技能是把做某件事的步驟整理成可重用的程序知識。過去的技能庫多半是人手寫的純文字，或從 agent 自己的執行紀錄裡挖，教學影片這類人類資源很少被用上。這篇的做法是把影片、程式庫、文章和範例檔案，蒸餾成結構化的技能條目，每條同時有文字說明、可執行程式、視覺範例和出處，組織成有層級的技能百科。</p><p>貫穿全頁的例子是做簡報：沒有技能時 agent 自己摸索版面和步驟；有技能庫時，它先查到人類教學裡整理出的做法，組合幾條技能來完成；遇到庫裡沒有的版型，就用同一個建置流程當場去抓新資源補上。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，不同資源各有不可取代的訊號：影片保留操作順序和視覺效果，程式保留可執行的工具用法，文章和範例檔案保留概念和風格。只用文字技能，等於把這些訊號丟掉。所以他們的技能條目刻意同時保留文字、程式和視覺範例，執行時再依任務挑選組合。</p><p>如果作者相信錯了，也就是你的領域沒有現成的教學資源、或任務簡單到 agent 自己就會，那麼建技能庫的成本就買不到收益。技能庫還需要維護，軟體改版後舊技能可能失效，這部分摘要沒有討論。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文數據</span></h3><p class="big">+11.9<small> 個百分點（七領域平均，對無技能）</small></p><p>摘要報告七個實作領域平均比沒有技能的 agent 高 11.9 個百分點，並且在 28 個模型與領域的組合格子裡，贏了強基線 26 格。這是作者自己辦的實驗，摘要沒有公布各領域絕對分數、基線身分細節和重跑波動，所以別把 11.9 當成你領域會重現的數字。</p></div><div class="card"><h3>② 代價 <span class="tag paper">論文數據</span></h3><p>代價在建庫：要收集資源、蒸餾成技能、組織成百科，執行時還要查庫和組合，缺技能時線上補抓也要時間和模型呼叫。摘要沒有公布建庫成本和延遲數字，這是導入前要自己量的部分。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的 agent 要操作專業軟體，步驟和版面都有講究。</li><li>你的領域有大量教學影片、範例檔案或程式庫可挖。</li><li>你想讓 agent 的能力隨資源累積，而不是每次重寫提示。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的領域幾乎沒有人類教學資源可整理。</li><li>任務簡單、agent 本來就會，建庫不划算。</li><li>你需要已驗證的建置成本數字，摘要沒有提供。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>有教學資源又有專業軟體任務，先建技能庫；沒資源就別硬建。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是做簡報那個任務。假設技能庫只保留文字說明，拿掉視覺範例和可執行程式。你猜結果會怎樣？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">沒差，文字說明就夠了</button><button type="button" class="choice" aria-pressed="false" data-i="1">變差，因為版面效果和工具用法正是文字最難講清的</button><button type="button" class="choice" aria-pressed="false" data-i="2">變好，因為技能變輕了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>作者的主張就是不同資源保留不同訊號：視覺範例告訴 agent 成品長什麼樣，可執行程式告訴它工具怎麼呼叫，這兩樣用文字描述最容易走樣。摘要說消融實驗證實多模態格式有價值，但沒有公布拿掉後掉多少分。要提醒你，這是依論文機制推演的教學示意，不是實測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>摘要的數字驗證的是作者相信的那件事：技能庫在七個領域都帶來收益，平均高 11.9 個百分點，而且不是只贏弱基線，在 28 個組合格子裡贏了強基線 26 格。消融部分摘要只說證實了多模態格式、層級組織、資源多樣性、挑選策略和線上補抓各自有價值，沒有給數字。</p><p>缺的是絕對分數、每個領域的差距、建庫成本和重跑波動。沒有絕對分數，你無法判斷 11.9 是從很低拉到及格、還是從及格拉到優秀，這兩種情況的導入價值完全不同。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>技能百科長什麼樣</summary><p>每條技能同時包含結構化文字、程式、視覺範例、詮釋資料和出處，組織成有層級的百科。執行時 agent 先檢索相關技能、再組合使用；覆蓋不足時，用同一個建置流程線上取得新技能。作者強調影片、程式、文章三種資源的訊號互補，缺一不可。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 Hugging Face 論文頁，對應 arXiv:2606.29538，標題 RESOURCE2SKILL: Distilling Executable Agent Skills from Human-Created Multimodal Resources。這頁由 AI 整理自摘要，未讀全文，所以各領域絕對分數、基線細節、建庫成本和消融數字都未查核，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：<a href="https://huggingface.co/papers/2606.29538">RESOURCE2SKILL 論文頁</a>（arXiv:2606.29538，2026-12-26 查閱）。本頁由 AI 整理自摘要；這是未經同儕審查的預印本，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

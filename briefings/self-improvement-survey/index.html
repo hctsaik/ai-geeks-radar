@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自我改進的 agent：一篇綜述幫你把改法分好類｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header><div class="eyebrow">arXiv:2607.13104v2 · 2026-12-16 修訂 · cs.AI 綜述預印本，未經同儕審查</div>
+<h1>自我改進的 agent：<br>一篇綜述幫你把改法分好類</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做會從經驗中自我改進的 agent，或想評估這類系統值不值得投入，這篇綜述值得先看：它把五花八門的自我改進方法，用同一個框架整理好，讓你能比較不同做法到底改了什麼、靠什麼訊號改。先講邊界：這是綜述不是新方法，沒有自己的實驗分數；而且是未經同儕審查的預印本，分類方式是作者的觀點，不是業界定案。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 504" role="img"><rect width="390" height="504" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個詞，底下是好幾種不同的事</text><text x="195" y="57" text-anchor="middle" font-size="13" fill="#5b6b7a">教學示意重畫，不是原文原圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 同一個 agent 做錯一件事</text><text x="195" y="134" text-anchor="middle" font-size="14.5" fill="#24313d">改提示、改記憶、改工具、改模型</text><text x="195" y="161" text-anchor="middle" font-size="14.5" fill="#24313d">四種改法常被混在一起談</text><rect x="10" y="190" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="220" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 用同一框架分清楚</text><text x="195" y="248" text-anchor="middle" font-size="14.5" fill="#24313d" font-weight="700">改的是模型本身，還是外圍配置</text><text x="195" y="275" text-anchor="middle" font-size="14.5" fill="#24313d">靠什麼訊號決定怎麼改</text><rect x="10" y="304" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 再決定你要哪一種</text><text x="195" y="362" text-anchor="middle" font-size="14.5" fill="#24313d">先分好類，</text><text x="195" y="389" text-anchor="middle" font-size="14.5" fill="#24313d">才比得出代價和風險</text><rect x="10" y="418" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="448" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 綜述的價值是地圖，</text><text x="195" y="473" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">不是證明哪條路最好。</text></svg><figcaption>核心圖是教學示意，畫的是這篇綜述的分類方式：先分清改的是模型還是外圍配置。不是論文原圖。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">自我改進不是一種技術，是一整類做法；先把改什麼、靠什麼改分清楚，才有辦法談哪種值得做。</p><p>先把名詞講清楚。自我改進的 agent，是能從自己的經驗中變強、盡量少靠人介入的系統。這篇綜述把一個 agent 看成兩部分：基礎模型，加上外圍配置，也就是提示、記憶、工具和控制邏輯。自我改進就是系統自己產生更新，去改模型參數或外圍配置的某個部分。</p><p>貫穿全頁的例子是 agent 把一件事做錯了。改提示是讓它下次記得教訓，改記憶是把經驗存下來查，改工具是給它新能力，改模型參數是直接訓練它。這四種改法的成本、風險和可控性完全不同，但平常都被同一句自我改進帶過，這篇就是要把這件事拆開。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，自我改進的目標是可控的演化：從經驗中適應，盡量少靠人。所以他們用兩個軸整理既有工作：改的對象是什麼，以及驅動改變的訊號是什麼，再談應用和評估，最後列開放問題。這個框架的好處是，看到任何新方法，你都能先問它改哪裡、靠什麼訊號、誰來把關。</p><p>如果作者的分類不合你的場景，例如你的系統改的是資料管線而不是模型或配置，這張地圖就幫不上忙。而且綜述只能整理已發表的工作，實務上沒公開的做法不在圖上，讀的時候要記得地圖不等於領土。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">論文資訊</span></h3><p class="big">2<small> 個分類軸：改什麼、靠什麼訊號改</small></p><p>這是綜述，沒有自己的分數。它的產出是框架：把 agent 拆成模型加外圍配置，把自我改進定義成自己產生並提交更新的機制，再依更新對象和驅動訊號整理既有工作。贏多少不適用，價值在幫你比較和提問。</p></div><div class="card"><h3>② 代價 <span class="tag judge">我的判斷</span></h3><p>讀綜述的代價是時間，它通常很長。但先讀框架再挑章節，比逐篇追新方法便宜。真正的代價在導入自我改進本身：改模型參數的風險和成本，遠高於改提示和記憶，分類就是幫你先看清這件事。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你在評估自我改進要做到哪一層，改提示還是改模型。</li><li>你看到新方法宣稱會自我進化，想快速判斷它改了什麼。</li><li>你需要一份地圖，知道這個領域有哪些路線和開放問題。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你想要可直接套用的新方法或分數，綜述不提供。</li><li>你把作者的分類當成業界定案，它是未經審查的觀點。</li><li>你的系統根本不需要自我改進，固定流程就夠。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>先用改什麼、靠什麼改分好類，再決定投入哪一層。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是 agent 做錯事那個例子。假設你只能選一種改法，而且團隊沒有訓練模型的資源。你猜該先改哪一層？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">改模型參數，效果最根本</button><button type="button" class="choice" aria-pressed="false" data-i="1">改提示和記憶，成本低又可控</button><button type="button" class="choice" aria-pressed="false" data-i="2">改工具，能力直接升級</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>改提示和記憶屬於外圍配置，不需要訓練資源，出錯也容易回滾；改模型參數成本和風險都高得多。綜述的分類價值就在這裡：先看清每一層的代價，再決定順序。要提醒你，這是依框架推演的教學示意，不是實測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>綜述沒有實驗數字要驗證，它要驗證的是分類能不能涵蓋既有工作。摘要交代了框架：agent 等於模型加外圍配置，自我改進等於自己產生更新的機制，整理軸是更新對象和驅動訊號，之後談應用、評估和開放問題。作者還維護了一個追蹤技術更新的 GitHub 頁面。</p><p>這頁只讀到摘要，所以各路線的代表作、評估方法的比較和開放問題清單都未查核。想深入的話，先讀框架章節，再依你的改法層級挑對應章節，不要從頭硬讀。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>框架的兩個軸怎麼用</summary><p>第一個軸問改的對象：模型參數，還是提示、記憶、工具、控制邏輯這些外圍配置。第二個軸問驅動訊號：改的依據是成敗回饋、自我評估、還是外部獎勵。看到任何自我改進方法，先用這兩個問題定位，它的成本和風險大致就清楚了。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 arXiv:2607.13104v2，2026-07-14 首投、2026-12-16 修訂，作者群包括 Zhe Ren、Jürgen Schmidhuber 等人，綜述預印本未經同儕審查。這頁由 AI 整理自摘要，未讀全文，所以代表作清單、評估比較和開放問題細節未查核，引用前請以原文為準。</p></details></section>
+<footer>來源：Ren 等人 <a href="https://arxiv.org/abs/2607.13104">Self-Improvements in Modern Agentic Systems: A Survey</a>（arXiv:2607.13104v2，2026-12-16 修訂，2026-12-26 查閱）。本頁由 AI 整理自摘要；這是未經同儕審查的預印本，引用前請以原文為準。</footer>
+</div></body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文件問答答錯，先查解析，不要先換模型｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header><div class="eyebrow">Beyond RAG 工作坊投影片 · AI Engineer Singapore 2026 · Pierre（LlamaIndex）· 116 頁</div>
+<h1>文件問答答錯，<br>先查解析，不要先換模型</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做文件問答系統（讓 AI 先查你的文件再回答），答案老是錯，先不要急著換更強的模型，先檢查文件被讀進系統時有沒有先被讀壞。這份工作坊投影片的主張很直接：瓶頸在查資料，不在生成答案；查資料裡面，瓶頸又在解析，也就是把 PDF 這類文件轉成 AI 看得懂的文字那一步；解析裡面，最傷的是把文件的結構弄丟，例如表格的欄位和數字對不起來。適合文件裡有大量表格和版面的團隊；如果你的文件本來就是乾淨的純文字，這篇的幫助就有限。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 504" role="img"><rect width="390" height="504" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個問題，錯在讀文件那一步</text><text x="195" y="57" text-anchor="middle" font-size="13" fill="#5b6b7a">教學示意重畫，不是原文原圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 同一份財報，問 2024 年美元存款</text><text x="195" y="134" text-anchor="middle" font-size="14.5" fill="#24313d">表格被壓成一行文字後，</text><text x="195" y="161" text-anchor="middle" font-size="14.5" fill="#24313d">2025 和 2024 兩欄黏在一起</text><rect x="10" y="190" width="370" height="98" rx="12" fill="#fdeeea" stroke="#f3c4ba" stroke-width="2"/><text x="195" y="220" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② AI 抓到隔壁欄的數字</text><text x="195" y="248" text-anchor="middle" font-size="14.5" fill="#24313d" font-weight="700">答 241,063（那是 2025 年的）</text><text x="195" y="275" text-anchor="middle" font-size="14.5" fill="#24313d">正確答案是 223,732</text><rect x="10" y="304" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 先把結構留住，再談模型</text><text x="195" y="362" text-anchor="middle" font-size="14.5" fill="#24313d">保留欄位、列和標題的關係，</text><text x="195" y="389" text-anchor="middle" font-size="14.5" fill="#24313d">AI 才有機會答對</text><rect x="10" y="418" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="448" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 證明的是「結構丟了，答案就跟著錯」，</text><text x="195" y="473" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">不是「換大模型就能救回來」。</text></svg><figcaption>核心圖是教學示意，例子來自投影片第 12 頁：同一張財報表格被壓成一行文字後，AI 抓到隔壁欄的數字。數字是投影片引用的範例，不是這頁實測的結果。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">文件問答的勝負，大多在 AI 開口回答之前就決定了：文件被讀壞，後面再聰明也救不回來。</p><p>先把名詞講清楚。RAG 是讓 AI 先查你的文件、再根據查到的內容回答的做法。解析是把 PDF、簡報這類給人看的文件，轉成 AI 能處理的文字。投影片用同一個例子貫穿：你問「2024 年美元存款是多少」，正確文件明明被查到了，但表格在解析時被壓成一行，欄位標題和數字脫鉤，AI 抓了緊鄰標籤的那個數字，也就是 2025 年那欄，於是自信地答錯。</p><p>投影片把這類失敗整理成十二種常見毛病，並指出其中解析只占一種，但它的錯誤會往下污染另外七種。所以很多看起來像查不到、答不準的問題，根源其實在最上游把文件讀壞了，團隊卻花時間在下游調模型。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，大部分調校力氣都花在模型上，但大部分收益在模型上游。他的排序是：先用重新排名（把查到的段落再排一次順序）這類便宜手段，再讓 AI 自己檢查查到的資料夠不夠、不夠就重查，最後才處理文件本身的解析品質。投影片第 41 頁把五種做法依投資報酬排好，並提醒多數團隊只需要前一到三種，不必全上。</p><p>如果作者相信錯了，也就是你的文件本來就乾淨、答案錯誤主要來自推理或資料根本不存在，那麼把錢花在解析上就買不到什麼。投影片自己也先講明：這裡幾乎所有說法到 2027 年都會過時，這個領域最佳做法的保鮮期不到一年，要把它當看問題的角度，不要當照抄的配方。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">投影片數據</span></h3><p class="big">7<small> 種毛病被解析錯誤污染（共 12 種）</small></p><p>這份投影片沒有給出「換解析器後分數漲多少」的對照實驗，它給的是失敗分類和優先順序。投影片提到企業文件查資料時，前十名命中率大約卡在 78% 左右，但沒有標明這個數字的出處和量法，所以只能當經驗談，不能當你系統的預期值。</p></div><div class="card"><h3>② 代價 <span class="tag paper">投影片數據</span></h3><p>代價主要是工程時間：文件要保留結構，儲存要多份不同粒度的索引，投影片說法是儲存變成三倍、但向量便宜，付得起。圖譜式做法（把文件抽成實體和關係再查詢）延遲大約是一般做法的兩到三倍，而且維護成本高，投影片明說它是軟體、要長期養。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>你的文件有大量表格、財報、合約，答案常錯在抓錯欄、錯列、錯年份。</li><li>你已經換過模型或調過提示，錯誤型態還是沒變。</li><li>你想先排優先順序，而不是一次把所有新技術都導入。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>你的文件是乾淨的純文字或 Markdown，解析本來就沒丟東西。</li><li>你需要的是可重現的量化證據，這份投影片是經驗整理，不是實驗論文。</li><li>你想照抄整套架構，作者自己警告保鮮期不到一年。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>答案錯在抓錯欄位，先修解析；文件本來就乾淨，就別為解析花錢。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是那張財報表。假設你把回答模型換成強一倍的，但解析方式不變，表格照樣被壓成一行。你猜 2024 年美元存款這題會怎樣？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">答對，因為模型更聰明會自己對欄位</button><button type="button" class="choice" aria-pressed="false" data-i="1">還是可能答錯，因為欄位關係在解析時已經丟了</button><button type="button" class="choice" aria-pressed="false" data-i="2">一定答對，強模型看得懂壓扁的文字</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>欄位和數字的對應關係在解析那一步就丟了，模型拿到的是黏在一起的數字串，只能猜哪個數字配哪一年。換強模型可能猜得比較準，但那是猜，不是讀懂。這正是投影片主張先修上游的原因：結構留住，普通模型也能答對；結構丟了，強模型也只是在補猜。要提醒你，這是依投影片機制推演的教學示意，不是實測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>這份投影片的數字不多，性質也和論文不同：它整理的是 2024 年一份被廣泛引用的十二種失敗分類，再逐一講到 2026 年每一種怎麼被處理。能核對的量化說法包括：查資料前十名命中率約 78%（出處未標明）、解析錯誤污染十二種毛病中的七種、圖譜式查詢延遲約為一般做法的兩到三倍、多粒度索引儲存約三倍。</p><p>這些數字驗證的不是某個方法的分數，而是作者相信的優先順序：先處理便宜又常見的失敗，再處理貴的。讀的時候要記得，這是 LlamaIndex 團隊的工作坊教材，他們賣的正是文件解析產品，所以「解析最重要」這個結論和他們的生意方向一致，這一點投影片沒有掩飾，但你評估時要把這層利益關係算進去。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>十二種毛病和五種解法，投影片怎麼排</summary><p>投影片前半逐一講十二種失敗：資料裡根本沒答案卻硬答、正確段落排在第十一名被切掉、答案分散在多個段落、表格壓扁抓錯欄、輸出格式不對等等。後半給五種解法並依投資報酬排序：重新排名、改寫問題、讓 AI 自我檢查後重查、圖片先轉文字再索引、表格走資料庫查詢。作者提醒多數團隊只需要前一到三種。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 Drive 上的 PDF，檔名 Beyond RAG: Building Agentic Document Workflows with LlamaIndex，AI Engineer Singapore 2026 工作坊投影片，共 116 頁，講者 Pierre，來自 LlamaIndex。這頁由 AI 讀完整份投影片後整理，數字出自第 5、10、12、21、41 頁等處。投影片沒有附實驗數據表，78% 這類數字無法追溯到原始量測，導入前請以自己的文件實測為準。</p></details></section>
+<footer>來源：<a href="https://drive.google.com/file/d/1IQ7G0aEyQQNBaxTBFkJ6YD-xvPZ5QM67/view">Beyond RAG 工作坊投影片（Drive PDF）</a>（2026-12-26 查閱）。本頁由 AI 整理自投影片全文；這是廠商工作坊教材，不是同儕審查論文，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>

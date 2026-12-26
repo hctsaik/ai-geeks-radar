@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多個 agent 共用一張知識圖，記憶才不會跟著對話消失｜AI Geeks 好讀版</title>
+<style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:6px 0 8px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}.tag.limit{background:#fdeeea;color:var(--coral)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.25}
+.big small{font-size:15px;color:var(--muted)}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:0}
+.decision-line b{color:#9fd8cf}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}td:first-child{min-width:92px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#e6f4f0;font-weight:700}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar-track{background:#e8eef5;border-radius:6px;height:22px}.bar-fill{height:100%;border-radius:6px;background:var(--teal)}.bar-fill.base{background:#9db8d2}.bar-fill.bad{background:var(--coral)}
+.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}
+figure.core{padding:6px;margin:10px 0 4px}
+section{margin:10px 0;padding:13px 14px}p{margin:0 0 8px}h2{margin:0 0 6px}.spirit{font-size:19px;margin:2px 0 8px}
+.cards{grid-template-columns:1fr}.cards{gap:10px}.card{padding:11px 13px 5px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}
+.bar-row{grid-template-columns:110px 1fr 56px;gap:8px;font-size:14px}
+table{font-size:14.5px}th,td{padding:7px 6px}
+.choice{font-size:15px;padding:6px 12px}.choices{gap:6px}fieldset{margin:7px 0;padding:9px 11px}
+.callout{padding:10px 13px;margin:8px 0}details{padding:10px 13px}}</style></head><body><div class="wrap">
+</head><body><div class="wrap">
+<header><div class="eyebrow">Knowledge Graph Engineering 研究筆記 · 2026 年 7 月獨立編纂 · 非 Anthropic 官方出版品</div>
+<h1>多個 agent 共用一張知識圖，<br>記憶才不會跟著對話消失</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你在做多個 AI agent 合作的系統，而且它們需要跨文件串連事實、或記住上一輪查到的東西，這份筆記值得看：它主張給 agent 一張共用的知識圖當長期記憶，圖裡每個事實都帶著出處。做法是四步，全部用 Claude 的 API 呼叫完成，不用訓練模型、不用另外的圖資料庫。但先講清楚身分：這是獨立編纂的研究筆記，作者明說與 Anthropic 無關、未經背書，內容整理自 Anthropic 公開的 cookbook 和文件。單一文件問答用不到這套，直接查文件就好。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 390 504" role="img"><rect width="390" height="504" fill="#f7fafd"/><text x="195" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#173A5E">同一個任務，記憶放在哪裡差很多</text><text x="195" y="57" text-anchor="middle" font-size="13" fill="#5b6b7a">教學示意重畫，不是原文原圖</text><rect x="10" y="76" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">① 五個 agent 各查各的</text><text x="195" y="134" text-anchor="middle" font-size="14.5" fill="#24313d">每人記得自己查到的，</text><text x="195" y="161" text-anchor="middle" font-size="14.5" fill="#24313d">對話結束，記憶就消失</text><rect x="10" y="190" width="370" height="98" rx="12" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/><text x="195" y="220" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">② 把事實寫進共用知識圖</text><text x="195" y="248" text-anchor="middle" font-size="14.5" fill="#24313d" font-weight="700">實體和關係都帶出處</text><text x="195" y="275" text-anchor="middle" font-size="14.5" fill="#24313d">誰查到的、從哪份文件來</text><rect x="10" y="304" width="370" height="98" rx="12" fill="#fff" stroke="#c9d9ea" stroke-width="2"/><text x="195" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#173A5E">③ 下一個 agent 直接查圖</text><text x="195" y="362" text-anchor="middle" font-size="14.5" fill="#24313d">不用重讀五份原始文件，</text><text x="195" y="389" text-anchor="middle" font-size="14.5" fill="#24313d">答案能指出依據哪條關係</text><rect x="10" y="418" width="370" height="72" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/><text x="195" y="448" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">💡 這是做法整理與小規模量測，</text><text x="195" y="473" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173A5E">不是 Anthropic 官方保證的效果。</text></svg><figcaption>核心圖是教學示意，畫的是筆記主張的共用記憶方式：事實寫進帶出處的知識圖，下一個 agent 查圖而不是重讀原文。不是原文原圖。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話</h2>
+<p class="spirit">agent 的記憶死在對話視窗裡；把事實抽出來存成帶出處的圖，記憶才能跨 agent、跨對話活下去。</p><p>先把名詞講清楚。知識圖是把文件裡的人、公司、事件抽出來當節點，再把「誰在哪工作、誰做了什麼」這類關係連成邊，每條邊記著出自哪份文件。傳統做法要訓練三套模型分別抓實體、抓關係、把同一個人的不同寫法合併，每套都要標註資料。這份筆記說，現在這三步都能用提示加結構化輸出完成，唯一需要設計的是一份資料格式定義。</p><p>貫穿全頁的例子是五個 agent 分工查一家公司：有人查財報、有人查新聞、有人查訴訟。沒有共用圖時，統籌者要把五份原始輸出全讀進自己的視窗才能彙整；有共用圖時，每人把查到的事實寫進圖，彙整者只查圖裡相關的那一小塊，還能逐條指出出處。</p></section>
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏，作者相信什麼</h2><p>作者相信的是，過去做知識圖太貴，所以大家不用；現在抽取、合併、彙整、查詢四步都能用便宜和貴的模型分工完成，這層基礎設施才第一次變得划算。他特別強調兩個細節：抽取時要每個實體附一句依文件寫的描述，合併同名實體時靠的就是這句描述；結構化輸出讓每一步的交接變成型別檢查過的合約，不會默默產出格式錯誤的資料。</p><p>如果作者相信錯了，也就是你的任務不需要跨文件串連、或事實錯一條代價很高，那麼這套就是多餘的複雜度：抽取會漏、合併會把不同實體誤併成一個，圖一旦寫錯，後面每個 agent 都會引用錯的那條。筆記自己也給了判斷表，單一文件問答和單步跨文件問題都建議用一般查文件就好。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>四個問題，一次看完</h2>
+<div class="cards"><div class="card"><h3>① 贏多少 <span class="tag paper">筆記數據</span></h3><p class="big">1.00<small> 精確率，但召回只有 0.38–0.55</small></p><p>筆記用兩篇維基文章對照人工整理的標準答案量測：抽出來的實體全部正確（精確率 1.00），但漏抓不少（召回 0.38 到 0.55）。作者解釋漏抓多半是提示故意只抓核心實體、或標準答案範圍比文章大。這是作者自己辦的小規模量測，只有兩篇文件，論文式重跑波動沒有報告，別把 1.00 當成你文件上的保證。</p></div><div class="card"><h3>② 代價 <span class="tag paper">筆記數據</span></h3><p>不用訓練模型、不用圖資料庫，一個圖函式庫加 API 呼叫就能跑。代價在每次建圖都要呼叫模型抽取，文件越多、更新越頻繁，費用越可觀；而且合併錯誤要人工抽查，筆記建議用評估流程持續抓誤併和漏抓。</p></div><div class="card fit"><h3>③ 適合誰 <span class="tag judge">我的判斷</span></h3><ul><li>多個 agent 要共享查到的事實，不想每次重讀原文。</li><li>問題需要跨文件串連，例如查供應商和母公司訴訟的關係。</li><li>答案需要逐條指出出處，給人核對。</li></ul></div><div class="card nofit"><h3>④ 不適合誰 <span class="tag limit">限制</span></h3><ul><li>單一文件問答，或答案就在一個段落裡，一般查文件就夠。</li><li>你以為這是 Anthropic 官方產品，它是獨立編纂的筆記。</li><li>你的事實容錯率極低，又沒有人力抽查合併錯誤。</li></ul></div></div>
+<p class="decision-line"><b>一句話分流：</b>需要跨文件串連又要出處，才值得建圖；單文件問答用一般查文件就好。</p></section>
+<section id="interact"><div class="sec-no">互動 · 先預測再揭曉</div><h2>改一個條件，你先猜結果</h2>
+<fieldset><legend>還是五個 agent 查公司那個任務。假設抽取時拿掉「每個實體附一句描述」這個要求，只留下名字。你猜最先出問題的是哪一步？</legend><div class="choices"><button type="button" class="choice" aria-pressed="false" data-i="0">查詢變慢，因為圖變大了</button><button type="button" class="choice" aria-pressed="false" data-i="1">合併同名實體，因為只剩名字可比對</button><button type="button" class="choice" aria-pressed="false" data-i="2">抽取變貴，因為提示變長了</button></div>
+<button type="button" class="reveal-btn" disabled>揭曉答案</button>
+<div class="result" role="status"></div></fieldset>
+<p class="small">這是教學示意，講的是這篇的機制與風險，不是實測結果；不點互動也能讀完整頁結論。</p></section>
+<script>
+(function(){var sel=-1,btns=document.querySelectorAll('.choice'),rb=document.querySelector('.reveal-btn'),res=document.querySelector('.result');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=+b.dataset.i;rb.disabled=false;});});
+rb.addEventListener('click',function(){var ok=sel===1;res.className='result show '+(ok?'good':'warn');res.innerHTML='<h3>'+(ok?'✓ 猜對了':'⚠ 這題的重點在機制，不在標準答案')+'</h3><p>合併步驟判斷「兩個寫法是不是同一個實體」，靠的正是抽取時寫的那句描述；只剩名字時，合併者只能猜，誤併和漏併都會變多。筆記把這句描述稱為合併能力的來源，不是附帶資訊。要提醒你，這是依筆記機制推演的教學示意，不是實測。</p>';});
+})();
+</script>
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼</h2><p>筆記的量化證據只有一組：兩篇維基文章的抽取品質，精確率 1.00、召回 0.38 到 0.55，綜合分數 0.55 和 0.71。這組數字驗證的是作者相信的那件事的一半：提示抽取可以很準、但會漏，而且漏是提示故意偏向精確的結果，調整提示就能在準和全之間移動。</p><p>另一半，也就是「共用圖讓多 agent 系統變好」，筆記沒有給對照實驗，只有架構論證和 Anthropic 公開文件裡的 agent 模式對照。讀的時候要把這兩半分開：抽取品質有小規模量測，系統收益是推理，不是量出來的。</p></section>
+<section id="details"><div class="sec-no">細節／出處</div><h2>想深挖再展開</h2><details><summary>四步怎麼做，模型怎麼分工</summary><p>第一步抽取用便宜的 Haiku 從文件抓實體、關係和一句描述；第二步合併用 Sonnet 把同一實體的不同寫法歸成一個節點；第三步彙整替重要節點寫摘要和關鍵事實；第四步查詢把相關子圖轉成文字交給模型回答，並要求引用支持的邊。筆記說整套不需要訓練模型、不需要外部自然語言函式庫、不需要圖資料庫。</p></details><details><summary>出處和這頁沒查核的事</summary><p>來源是 Drive 上的 PDF，檔名 Graph-Engineering-Athropic-Playbook.pdf，共 12 頁，2026 年 7 月獨立編纂，作者明說與 Anthropic 無關、未經背書，內容整理自 Anthropic 公開的知識圖 cookbook 和 Building Effective AI Agents 等文件。這頁由 AI 讀完整份筆記後整理。筆記沒有公布量測的完整標準答案和重跑結果，系統層收益未經對照實驗，導入前請以原文和自己的實測為準。</p></details></section>
+<footer>來源：<a href="https://drive.google.com/file/d/1zoBfq19IwYQdZamVEUmsBNfo44nws34Y/view?usp=drivesdk">Knowledge Graph Engineering 研究筆記（Drive PDF）</a>（2026-12-26 查閱）。本頁由 AI 整理自筆記全文；這是獨立編纂、非 Anthropic 官方出版品，導入前請以原文和自己的實測為準。</footer>
+</div></body></html>
