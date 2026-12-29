@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA-L2｜矩陣乘法最佳化｜速度提高了 25%，為什麼只省下 20% 時間？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="CUDA-L2 讓語言模型改寫在 GPU 上執行的矩陣乘法程式，交給工具核對結果和計時。比較同一份工作能做多快，和計算省下多少時間，兩者用的分母不同。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="375">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2512.02551" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>執行回饋與速度分</span><b>CUDA-L2｜矩陣乘法最佳化</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>速度提高了 25%，<span>為什麼只省下 20% 時間？</span></h1>
+<p>CUDA-L2 讓語言模型改寫在 GPU 上執行的矩陣乘法程式，交給工具核對結果和計時。比較同一份工作能做多快，和計算省下多少時間，兩者用的分母不同。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>從 100 微秒縮到 50 微秒，速度分為什麼是 1？</h2></div>
+<figure><figcaption>固定同一項矩陣運算，參考耗時 100 微秒，假設候選都已通過正確性驗證。只改候選耗時，依 CUDA-L2 式 2 手算單次速度分。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">候選用 80 微秒</button><button type="button" aria-controls="case-1" aria-pressed="false">候選用 50 微秒</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>參考耗時</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>100 微秒</strong></div></div></div><div class="gline"><b>候選耗時</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>80 微秒</strong></div></div></div><div class="gline"><b>節省時間</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>20 微秒</strong></div></div></div></div><div class="explain"><strong>速度為 1.25 倍，速度分 0.25</strong><p>100 ÷ 80 ＝ 1.25，依公式再減 1 得到 0.25。若問省下多少時間，應把少用的 20 微秒除以原本的 100，得到 20%。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>參考耗時</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>100 微秒</strong></div></div></div><div class="gline"><b>候選耗時</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>50 微秒</strong></div></div></div><div class="gline"><b>節省時間</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>50 微秒</strong></div></div></div></div><div class="explain"><strong>速度為 2 倍，速度分 1</strong><p>參考耗時是候選的兩倍，所以 100 ÷ 50 − 1 ＝ 1。耗時則從 100 降到 50 微秒，實際少了原來的一半。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>速度分以候選耗時作分母，節省時間的比例則以原本耗時作分母。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先確定兩份程式做的是同一件事</h2>
+<p>把兩張數字表依照矩陣乘法規則相乘，每個輸出位置都要累加許多乘積。GPU 可以讓許多運算同時進行。怎麼分配工作、何時讀取重複使用的數字，都可能影響速度。負責在 GPU 上執行這項運算的程式稱為核心函式。</p>
+<p>語言模型拿到要處理的矩陣尺寸、先前的候選程式和執行紀錄，可以根據記憶體讀寫量、運算單元忙碌程度等線索提出改寫。工具再把候選程式編譯成可執行版本，換幾組輸入核對結果，避免少算了一部分卻看起來更快。</p></section>
+<section id="training" data-teach="training"><h2>程式跑過一次，結果怎麼用來訓練？</h2>
+<p>研究者先用多種 CUDA 程式繼續預訓練模型，再讓它從一般 GPU 運算逐步練到半精度矩陣乘法。強化學習時，模型針對同一任務提出多份候選，訓練程式以 GRPO 比較同組回饋，調整產生各種寫法的機率。</p>
+<p>專門訓練矩陣乘法時，還要彙整多次測試，依數值偏差和程式長度扣分。換到新尺寸，模型提出的版本也得實際執行才能知道快慢。下面只手算式 2 的單次速度分。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣乘完兩張表，哪個數字當分母？</h2>
+<p>假設結果都已驗證正確，參考程式耗時 100 微秒。候選用 80 微秒，速度是參考的 100÷80＝1.25 倍。扣掉原來的 1 倍，速度分是 0.25。若看耗時，省下的 20 微秒占原本 100 微秒的 20%。</p>
+<p>只把候選時間改成 50 微秒，速度變成 100÷50＝2 倍，速度分是 2−1＝1。完成同一份工作少花 50 微秒，相當於節省一半時間。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>一次快，換個環境還會一樣嗎？</h2>
+<p>這些時間是手設數字。論文先暖機，再隨機變換測試順序、重複計時取平均，還分開比較連續執行和間隔執行。換了晶片、矩陣尺寸或工作間隔，速度都可能改變。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2512.02551">CUDA-L2 論文｜第 2.3–2.4 節正確性與式 2、第 3.1.1–3.1.2 節訓練與式 3</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
