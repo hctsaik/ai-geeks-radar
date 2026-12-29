@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISE｜解題步驟分析｜少用一個特徵，還能拼回原來的數字嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="RISE 想找出語言模型解題時反覆出現的特徵。研究者另訓練一個小網路，要求它只選少數幾個方向，就能把每個步驟的內部表示盡量拼回來。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="348">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2512.23988" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>稀疏自編碼器</span><b>RISE｜解題步驟分析</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>少用一個特徵，<span>還能拼回原來的數字嗎？</span></h1>
+<p>RISE 想找出語言模型解題時反覆出現的特徵。研究者另訓練一個小網路，要求它只選少數幾個方向，就能把每個步驟的內部表示盡量拼回來。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>多用一個字典方向，省下的誤差值得嗎？</h2></div>
+<figure><figcaption>依 RISE 式 2 手算。想重建的步驟表示為 (2, 1)，可拿來組合的方向合稱字典，這裡只有 (1, 0) 與 (0, 1)，偏差為 0。每個非零係數付出 0.5，只換第二個係數。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">編碼 (2, 0)</button><button type="button" aria-controls="case-1" aria-pressed="false">編碼 (2, 1)</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>重建平方誤差</b><div class="cells"><div class="bar"><i><s style="width:66.6667%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>稀疏代價</b><div class="cells"><div class="bar"><i><s style="width:33.3333%"></s></i><strong>0.5</strong></div></div></div><div class="gline"><b>兩項合計</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>1.5</strong></div></div></div></div><div class="explain"><strong>只用第一個方向，總損失為 1.5</strong><p>重建出 (2, 0)，第二維少了 1，平方誤差為 1。只有一個非零係數，再加 0.5 × 1 ＝ 0.5。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>重建平方誤差</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div><div class="gline"><b>稀疏代價</b><div class="cells"><div class="bar"><i><s style="width:66.6667%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>兩項合計</b><div class="cells"><div class="bar"><i><s style="width:66.6667%"></s></i><strong>1</strong></div></div></div></div><div class="explain"><strong>用兩個方向，總損失降到 1</strong><p>第二個方向補回缺少的 1，重建誤差降為 0。非零係數有兩個，稀疏代價為 0.5 × 2 ＝ 1，仍比原先合計少 0.5。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>多加一個特徵在這個例子中能降低總損失，特徵對應哪種推理行為還要另外驗證。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>怎麼把一段解答變成可研究的數字？</h2>
+<p>研究者從 MATH 訓練集隨機抽出 500 題，交給 DeepSeek-R1-Distill-Qwen-1.5B 作答。他們用空行分隔步驟，再把題目和整份解答送回模型，取出指定網路層在每個分隔位置留下的一串數字，當作那一步的表示。</p>
+<p>假設其中一步的表示只有 (2,1)。如果只保留第一個數字，的確少存了一個數字，卻缺了直接還原第二個數字的依據。研究者需要一種辦法，同時衡量少用了幾個特徵、遺失了多少資訊。</p></section>
+<section id="training" data-teach="training"><h2>每多用一個方向，就付一筆代價</h2>
+<p>這個小網路叫作稀疏自編碼器。編碼器讀進步驟表示，替一組可用方向各配一個係數。解碼器把每個方向乘上對應係數，再加起來重建原來的表示。這組方向合稱字典，係數是 0 的方向就沒用到。</p>
+<p>依論文式 2，訓練時先把重建結果和原值逐項相減、平方再加總，接著按非零係數的個數加收代價。模型反覆調整編碼方式和字典來降低總損失，這時不必事先標出哪一步在反省。</p></section>
+<section id="inference" data-teach="inference"><h2>第二個方向值不值得用？</h2>
+<p>手算時把字典固定為 (1,0) 和 (0,1)，偏差設為 0，每個非零係數的代價 λ 設為 0.5。若係數是 (2,0)，拼出 (2,0)，第二項少了 1。平方誤差為 1，加上一筆 0.5，總損失是 1.5。</p>
+<p>把第二個係數改為 1，就能拼回 (2,1)。誤差降到 0，兩筆代價共 1，總損失反而降低。分析新步驟時，編碼器會直接估出各係數，研究者便能追蹤哪些方向常一起出現。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>拼得回來，就知道模型在想什麼嗎？</h2>
+<p>光靠重建無法替方向命名。研究者還要比對不同解題行為，並試著移除特定方向的分量，觀察後續回答如何改變。空行未必恰好切開兩個行為，同一方向也可能同時反映多種行為。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2512.23988">RISE 論文｜第 3.1–3.2 節式 2、第 4.2–4.4.1 節與式 6</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

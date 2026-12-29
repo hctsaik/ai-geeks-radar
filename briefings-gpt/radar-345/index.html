@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROME｜監督微調｜測出程式有錯，這一回合還值得學嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="ROME 訓練軟體代理模仿操作示範時，會逐回合檢查工具有沒有執行出錯、動作和當前任務有沒有關係。兩關都過，這一回合才直接用來修正模型。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="345">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2512.24873" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>示範回合篩選</span><b>ROME｜監督微調</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>測出程式有錯，<span>這一回合還值得學嗎？</span></h1>
+<p>ROME 訓練軟體代理模仿操作示範時，會逐回合檢查工具有沒有執行出錯、動作和當前任務有沒有關係。兩關都過，這一回合才直接用來修正模型。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>剛好 500 元的測試，這個回合會計入訓練嗎？</h2></div>
+<figure><figcaption>任務是修正「滿 500 元免運」。固定這回合和任務相關，只改執行邊界測試時的工具日誌。依 ROME 式 2 手算監督微調的遮罩。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">工具執行失敗</button><button type="button" aria-controls="case-1" aria-pressed="false">工具正常跑完</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>執行無錯</b><b>任務相關</b><b>相乘所得</b></div></div><div class="gline"><b>判定依據</b><div class="cells"><span class="mark">執行錯誤</span><span class="">測試邊界</span><span class="">不計入</span></div></div><div class="gline"><b>旗標數值</b><div class="cells"><span class="mark">0</span><span class="">1</span><span class="mark">0</span></div></div></div><div class="explain"><strong>0 × 1 ＝ 0，這回合沒有直接監督</strong><p>雖然測試 500 元正好切中需求，工具呼叫本身卻失敗了。無錯旗標為 0，因此這回合被排除在直接計算損失的範圍外。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>執行無錯</b><b>任務相關</b><b>相乘所得</b></div></div><div class="gline"><b>判定依據</b><div class="cells"><span class="keep">正常完成</span><span class="">測試邊界</span><span class="">計入</span></div></div><div class="gline"><b>旗標數值</b><div class="cells"><span class="keep">1</span><span class="">1</span><span class="keep">1</span></div></div></div><div class="explain"><strong>1 × 1 ＝ 1，保留這回合的直接監督</strong><p>工具成功執行，當前回合也與任務相關，兩個條件都成立。測試有可能正常跑完卻發現程式收錯運費，還得另看驗收結果。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>監督遮罩要看工具有沒有執行錯誤和回合是否相關，整個任務成功與否另行判斷。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>剛好 500 元，為什麼要特別測？</h2>
+<p>購物網站的規格是「滿 500 元免運」。假設原程式寫成「超過 500 元」，買到 501 元可以免運，買到剛好 500 元卻還要付運費。只測 501 元，根本看不出新舊條件的差別。</p>
+<p>一份示範紀錄可以包含讀取規格、呼叫測試工具、查看輸出和修改條件等回合。這裡只看要求工具測試 500 元的那一回合。測試工具可能根本沒能執行，也可能順利跑完，並且指出程式多收了運費。</p></section>
+<section id="training" data-teach="training"><h2>怎麼讓模型學會該發出的操作？</h2>
+<p>監督微調時，模型讀到一個回合開始前的歷史，包括先前動作和工具回覆，接著預測示範者會寫出哪些文字或工具指令。示範中實際出現的下一小段文字，如果模型只給很低的機率，訓練時就會算出較大的預測損失。</p>
+<p>但示範也可能含有操作失誤。訓練程式查閱執行日誌，再依當前任務判斷回合是否相關。它把兩項判定相乘，得到決定是否計入損失的開關，叫作遮罩。最後依保留下來的示範詞元總數調整損失尺度。</p></section>
+<section id="inference" data-teach="inference"><h2>只改工具日誌，會留下哪次示範？</h2>
+<p>測 500 元直接關係到免運條件，相關這一項固定為 1。若工具呼叫發生執行錯誤，無錯這一項為 0，遮罩是 0×1＝0。這一回合的操作就不直接拿來教模型模仿。</p>
+<p>若工具正常執行，遮罩變成 1×1＝1。即使測試結果指出多收運費，這次呼叫仍有助於找出問題。接到新任務時，代理得自己選擇測試金額，讀取實際結果，再決定該修改哪個條件。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>遮罩只管這一回合的教學訊號</h2>
+<p>遮罩為 0，不能據此斷定後續回合完全看不到這段歷史。反過來，若日誌漏記一次工具錯誤，篩選規則也可能把失敗操作留下來，讓模型跟著學。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2512.24873">ROME 論文｜圖 7、第 3.2.2 節 Error-Masked Training、Task-Aware Context Masking 與式 1–2</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

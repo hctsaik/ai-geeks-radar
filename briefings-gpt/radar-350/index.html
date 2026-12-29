@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-R1-Zero｜算出 54 本或 56 本，模型怎麼知道要改？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="DeepSeek-R1-Zero 會針對同一道題目產生多份回答，讓程式依規則核對答案，再利用同組回答的相對得分調整模型。只要能獨立驗算，就能在沒有逐步示範的情況下提供回饋。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="350">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://magazine.sebastianraschka.com/p/state-of-llms-2025" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>可驗證的強化學習回饋</span><b>DeepSeek-R1-Zero</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>算出 54 本或 56 本，<span>模型怎麼知道要改？</span></h1>
+<p>DeepSeek-R1-Zero 會針對同一道題目產生多份回答，讓程式依規則核對答案，再利用同組回答的相對得分調整模型。只要能獨立驗算，就能在沒有逐步示範的情況下提供回饋。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>格式都合格，哪一份答案能拿到正確性回饋？</h2></div>
+<figure><figcaption>題目是「7 箱書，每箱 8 本，共幾本？」兩份手寫回答格式相同，只改末尾的數字。依 R1 的可驗證回饋概念，只看數值正確這一項。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">填 54 本</button><button type="button" aria-controls="case-1" aria-pressed="false">填 56 本</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>箱數</b><b>每箱本數</b><b>合計本數</b></div></div><div class="gline"><b>題目與重算</b><div class="cells"><span class="">7</span><span class="">8</span><span class="">56</span></div></div><div class="gline"><b>候選答案</b><div class="cells"><span class="">7</span><span class="">8</span><span class="mark">54</span></div></div><div class="gline"><b>核對結果</b><div class="cells"><span class="dim">未核對</span><span class="dim">未核對</span><span class="mark">不符</span></div></div></div><div class="explain"><strong>少了 2 本，正確性回饋為 0</strong><p>驗證器按題目重算 7 × 8 ＝ 56。即使順利讀到候選數字 54，它仍不等於標準值，所以這一項不得分。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>箱數</b><b>每箱本數</b><b>合計本數</b></div></div><div class="gline"><b>題目與重算</b><div class="cells"><span class="">7</span><span class="">8</span><span class="">56</span></div></div><div class="gline"><b>候選答案</b><div class="cells"><span class="">7</span><span class="">8</span><span class="keep">56</span></div></div><div class="gline"><b>核對結果</b><div class="cells"><span class="dim">未核對</span><span class="dim">未核對</span><span class="keep">相符</span></div></div></div><div class="explain"><strong>最終數字相符，正確性回饋為 1</strong><p>把最終數字改成 56，就能通過同一個驗證器。這一步只查看結果，沒有核對中間每一行推導，也未計其他訓練回饋。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>可以獨立重算的答案能提供訓練訊號，單靠答對仍無法確認推理過程。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>誰知道一共有幾本書？</h2>
+<p>題目是「7 箱書，每箱 8 本，共幾本？」在這個自編例子裡，語言模型拿到題目，依目前學到的文字分布一步步生成回答。讓它多試幾次，可能收到格式一樣、最終數字卻不同的兩份作答。</p>
+<p>另一個程式負責驗證。它事先有判分規則，能從指定欄位讀出候選數字，並依題目另外算出 7×8＝56。格式合格只說明欄位能被正確讀取，還得把數字拿來比對。</p></section>
+<section id="training" data-teach="training"><h2>兩份作答，怎麼變成下一輪的訓練訊號？</h2>
+<p>Sebastian Raschka 的年度回顧談到 DeepSeek-R1 系列。這裡聚焦其中的 R1-Zero，研究者直接從基礎模型開始做強化學習。後來的正式版 R1 還有先看少量示範等階段，兩者的起點有別。</p>
+<p>研究者採用 GRPO，讓同一題的多份回答彼此比較。訓練程式看各份回饋比組內平均高或低多少，再依組內差異調整尺度，用來更新模型產生這些文字的機率。如此反覆練習，較常得到好回饋的作答方式就有機會更常出現。</p></section>
+<section id="inference" data-teach="inference"><h2>只換末尾的數字，哪一項會變？</h2>
+<p>兩份手寫作答的格式都合格。第一份填 54，和驗證器算出的 56 差 2，數值正確這一項得 0。第二份只把末尾改成 56，就和驗證器相符，這一項得 1。圖中沒有合併其他回饋，也沒有計算整次參數更新。</p>
+<p>換到新題目，模型根據題目和自己已經寫出的文字繼續作答。訓練時負責核對的標準值，並不會自動出現在它的輸入裡。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>填對了，也可能是猜中的</h2>
+<p>如果前面把箱數看錯，最後卻湊巧填入 56，只檢查末尾數字的規則仍會給分。它能驗證這題的數值，無法證明每一步推導成立，也不能直接拿來評斷一篇文章寫得好不好。</p><p class="fine">技術依據　<a href="https://magazine.sebastianraschka.com/p/state-of-llms-2025">Sebastian Raschka 年度回顧｜第 1.1 節 The DeepSeek Moment 與圖 5</a>、<a href="https://arxiv.org/pdf/2501.12948">DeepSeek-R1 論文｜第 2.2.1–2.2.2 節 GRPO 與回饋規則</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
