@@ -1,0 +1,52 @@
+.ex2.teaching-art,.ex2.study{background:#fff;border-color:#bed5eb;border-radius:12px}
+.teaching-art .art-link,.teaching-art img{display:block;width:100%;height:auto}
+.teaching-art .art-link{padding:6px 6px 0;text-decoration:none}
+.teaching-art .art-link span{display:block;padding:6px 10px 10px;font-size:.9rem;text-align:right;color:#115da4;text-decoration:underline;text-underline-offset:3px}
+.ex2.study .xhead{padding:19px 20px 9px;border:0}
+.ex2.study .xhead b{font-weight:750;line-height:1.4;font-size:1.25rem;color:#0c365d}
+.study .where{line-height:1.75;padding:0 20px 14px;color:#22527c}
+.ex2.study .xpick{width:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 12px 14px}
+.ex2.study .xpick button{font:inherit;font-size:.98rem;white-space:normal;overflow-wrap:anywhere;padding:8px 16px;min-height:44px;max-width:100%;line-height:1.4;border-radius:8px}
+.ex2.study .xpick button[aria-pressed=true]{background:#145fae;color:white}
+.ex2.study .study-state:not([hidden]){display:grid;align-items:center;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:20px;padding:14px 18px 21px;border-top:1px solid #dceaf6}
+.ex2.study .study-state[hidden]{display:none}
+.study-state svg{display:block;width:100%;height:auto;max-width:480px;margin:auto}
+.study-state>div{line-height:1.78;font-size:1rem;overflow-wrap:anywhere}
+.study-state strong{display:block;font-size:1.12rem;line-height:1.55;margin-bottom:.45em;color:#104e88}
+.ex2.teaching-art figcaption,.ex2.study figcaption{display:flex;align-items:flex-start;gap:12px;line-height:1.75;font-size:1rem}
+.ex2.study figcaption{background:#fff5cb;border-color:#f0d579;color:#49380b}
+.ex2 figcaption svg{width:24px;height:30px;flex:none}
+@media(max-width:760px){.ex2.study .study-state:not([hidden]){grid-template-columns:minmax(0,1fr);padding:8px 3px 14px;gap:5px}.study-state>div{padding:6px 12px}.ex2.study .xhead{padding:16px 14px 8px}.study .where{padding:0 14px 12px}.ex2.teaching-art figcaption,.ex2.study figcaption{padding:12px;gap:8px}.teaching-art .art-link{padding:0}.teaching-art .art-link span{padding:7px 10px}.ex2.study .xpick button{padding:8px 11px}}
+
+article.wrap{max-width:1060px}
+article section>p,article section>h2{max-width:890px;margin-inline:auto}
+.geo-zoom{position:relative;display:block;overflow:hidden;width:100%;border-radius:9px}
+.geo-zoom img{display:block;position:absolute;max-width:none;height:auto}
+.wrap.lead{display:grid;grid-template-columns:minmax(0,1fr) 30%;gap:4%;align-items:center}
+.lead h1 span{display:block}
+.geo-cover{display:block;position:relative;justify-self:center;width:100%;max-width:330px;text-align:center;font-size:1rem;font-weight:650}
+[data-radar="506"] .geo-cover{max-width:244px}
+.geo-cover>span:last-child{display:inline-block;padding:4px 10px;margin-top:5px}
+.geo-full{display:block;padding:9px 9px 0}
+.geo-mobile{display:none}
+.geo-detail{display:block;padding:9px 16px 12px;text-align:right;font-size:.96rem;font-weight:600}
+.geo-lesson figcaption{align-items:flex-start}
+.ex2.geo-lesson+.study{margin-top:30px}
+@media(max-width:800px){
+ .geo-full{display:none}
+ .geo-mobile{display:block;padding:0 12px;max-width:490px;margin-inline:auto}
+ .geo-mobile h3{margin:18px 0 16px;font-size:1.24rem;line-height:1.48;color:#102747}
+ .geo-mobile ol,.geo-mobile li{list-style:none;margin:0;padding:0}
+ .geo-mobile li div{display:flex;gap:10px;align-items:baseline;font-size:1rem;color:#193b5a;line-height:1.65;padding:10px 3px 19px}
+ .geo-mobile li b{flex:none;color:#1261ce;font-variant-numeric:tabular-nums}
+ .wrap.lead{display:block}
+ .lead .geo-cover{margin:16px auto 0;max-width:248px}
+ [data-radar="506"] .lead .geo-cover{max-width:205px}
+ .geo-detail{padding-top:0}
+}
+@media print{.geo-mobile,.geo-detail,.geo-cover{display:none}.geo-full{display:block}.wrap.lead{display:block}.geo-lesson{break-inside:avoid}}
+
+#visual .states .state:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center;padding:1rem}
+#visual .pair-preview{min-width:0;max-width:390px;width:100%;justify-self:center}
+#visual .pair-preview .geo-zoom img{height:auto!important;max-width:none!important}
+@media(max-width:680px){#visual .states .state:not([hidden]){display:block;padding:.5rem}#visual .pair-preview{margin:0 auto 1rem}}
