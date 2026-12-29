@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA AITune｜兩套後端都跑 7 毫秒，拆開選怎麼只要 5 毫秒？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="AITune 讓同一個 PyTorch 模型的不同模組分別試跑候選後端，再依量到的時間挑選執行方式，讓各段運算都能用上適合自己的實作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="186">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/ai-dynamo/aitune" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>逐模組效能調校</span><b>NVIDIA AITune</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩套後端都跑 7 毫秒，<span>拆開選怎麼只要 5 毫秒？</span></h1>
+<p>AITune 讓同一個 PyTorch 模型的不同模組分別試跑候選後端，再依量到的時間挑選執行方式，讓各段運算都能用上適合自己的實作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩個串聯模組各挑最快的後端，合計需要多久？</h2></div>
+<figure><figcaption>手工示範 AITune 如何按模組選擇後端。固定同一批輸入及已通過檢查的兩個候選。只改可否分開挑選。各格是毫秒數，假設兩模組依序執行，暫不計轉換成本。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">全部用甲</button><button type="button" aria-controls="case-1" aria-pressed="false">全部用乙</button><button type="button" aria-controls="case-2" aria-pressed="false">各自挑最快</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一模組</b><b>第二模組</b></div></div><div class="gline"><b>後端甲耗時</b><div class="cells"><span style="background:hsl(214 80% 73.800%);color:#102747">2</span><span style="background:hsl(214 80% 39.000%);color:white">5</span></div></div><div class="gline"><b>後端乙耗時</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">4</span><span style="background:hsl(214 80% 62.200%);color:#102747">3</span></div></div><div class="gline"><b>選定耗時</b><div class="cells"><span style="background:hsl(214 80% 73.800%);color:#102747">2</span><span style="background:hsl(214 80% 39.000%);color:white">5</span></div></div></div><div class="explain"><strong>第一個模組快，第二個較慢，合計 7 毫秒</strong><p>若限定兩段都用甲，第一個模組要 2 毫秒，第二個要 5 毫秒。兩段都跑完需 2 + 5 = 7 毫秒。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一模組</b><b>第二模組</b></div></div><div class="gline"><b>後端甲耗時</b><div class="cells"><span style="background:hsl(214 80% 73.800%);color:#102747">2</span><span style="background:hsl(214 80% 39.000%);color:white">5</span></div></div><div class="gline"><b>後端乙耗時</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">4</span><span style="background:hsl(214 80% 62.200%);color:#102747">3</span></div></div><div class="gline"><b>選定耗時</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">4</span><span style="background:hsl(214 80% 62.200%);color:#102747">3</span></div></div></div><div class="explain"><strong>第二個模組較快，合計仍為 7 毫秒</strong><p>乙把第二個模組從 5 毫秒縮到 3 毫秒，第一個模組卻從 2 毫秒增加到 4 毫秒。4 + 3 = 7，兩邊抵銷。</p></div></div><div class="state" id="case-2" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一模組</b><b>第二模組</b></div></div><div class="gline"><b>後端甲耗時</b><div class="cells"><span style="background:hsl(214 80% 73.800%);color:#102747">2</span><span style="background:hsl(214 80% 39.000%);color:white">5</span></div></div><div class="gline"><b>後端乙耗時</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">4</span><span style="background:hsl(214 80% 62.200%);color:#102747">3</span></div></div><div class="gline"><b>選定耗時</b><div class="cells"><span style="background:hsl(214 80% 73.800%);color:#102747">2</span><span style="background:hsl(214 80% 62.200%);color:#102747">3</span></div></div></div><div class="explain"><strong>第一個用甲、第二個用乙，合計 5 毫秒</strong><p>按欄取較短的時間，得到 2 + 3 = 5 毫秒，比兩種單一後端方案都少 2 毫秒。若切換後端另花 2 毫秒，這個優勢就會消失。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>單一模組最快的後端可能不同，整條流程的實際延遲仍要一起量測。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>整個模型同樣快，裡面兩段卻不一樣</h2>
+<p>假設模型要先做第一段運算，再把結果交給第二段。兩套執行運算的軟體分別叫後端甲和後端乙。兩者都通過了本例的輸出檢查，現在只比較處理同一批輸入各要等多久。</p>
+<p>全部交給甲，第一段花 2 毫秒，第二段花 5 毫秒。全部交給乙，第一段要 4 毫秒，第二段只要 3 毫秒。若只記錄總時間，兩邊都是 7 毫秒，根本看不見各自快在哪一段。</p></section>
+<section id="training" data-teach="training"><h2>讓每一段都能單獨換後端</h2>
+<p>AITune 用接近實際工作的輸入跑過模型，找出可以調校的模組。程式替這些模組加上一層控制，讓同一段工作能改交不同後端執行，再檢查輸出並量測效能。原先學好的模型權重可以沿用。</p>
+<p>選擇標準也要先訂清楚。有人想縮短一筆請求從送出到完成的時間，有人想讓機器每秒處理更多筆。這裡只看單筆等待時間，並假設兩段依序執行，暫時忽略交接成本。</p></section>
+<section id="inference" data-teach="inference"><h2>第一段挑甲，第二段挑乙</h2>
+<p>第一段比較 2 和 4 毫秒，選甲，先省下相對於乙的 2 毫秒。第二段比較 5 和 3 毫秒，選乙，又避開甲較慢的那一段。</p>
+<p>這次實際要相加的是甲的第一段 2 毫秒和乙的第二段 3 毫秒，合計 5 毫秒。與任一套全程使用同一後端的做法相比，整體少等 2 毫秒。這組數字是手算示例。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>如果交接也要 2 毫秒呢？</h2>
+<p>若甲的輸出要先轉換格式才能給乙，轉換恰好花 2 毫秒，合計就回到 7 毫秒。這也是為什麼選完各段實作，還要把完整模型接起來，用實際請求重新量時間和核對輸出。</p><p class="fine">技術依據　<a href="https://github.com/ai-dynamo/aitune">NVIDIA AITune 官方說明｜逐模組量測、後端選擇與部署</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

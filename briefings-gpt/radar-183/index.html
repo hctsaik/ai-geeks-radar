@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugging Face ML Intern｜訓練跑完 50 步，模型參數真的有變嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="在 Hugging Face 的 ML Intern 實作案例裡，作者先請代理安排短時間試跑，再從存檔讀回可訓練的參數，檢查正式投入運算前，更新步驟是否真的生效。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="183">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/huggingface/ml-intern" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>微調前的試跑</span><b>Hugging Face ML Intern</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT4M"><i data-icon="clock" style="margin:0"></i>約 4 分鐘</time></div>
+<h1>訓練跑完 50 步，<span>模型參數真的有變嗎？</span></h1>
+<p>在 Hugging Face 的 ML Intern 實作案例裡，作者先請代理安排短時間試跑，再從存檔讀回可訓練的參數，檢查正式投入運算前，更新步驟是否真的生效。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>先試跑 50 步，怎麼知道該調的權重有沒有動？</h2></div>
+<figure><figcaption>依 Hugging Face 的 ML Intern 案例自製兩參數教具。固定訓練前的數值與 50 步短跑，只換讀回的檢查點。兩格代表全部可調參數，數值為假設，未執行訓練。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">兩個值都沒變</button><button type="button" aria-controls="case-1" aria-pressed="false">讀到權重變動</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>參數甲</b><b>參數乙</b></div></div><div class="gline"><b>訓練前</b><div class="cells"><span style="background:hsl(214 80% 68.000%);color:#102747">0.2</span><span style="background:hsl(214 80% 39.000%);color:white">0.4</span></div></div><div class="gline"><b>試跑後</b><div class="cells"><span style="background:hsl(214 80% 68.000%);color:#102747">0.2</span><span style="background:hsl(214 80% 39.000%);color:white">0.4</span></div></div><div class="gline"><b>變動絕對值</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div></div><div class="explain"><strong>兩個差值都是 0，先查短跑是否真的更新了權重</strong><p>讀回的參數仍是 0.20 和 0.40。應先核對是否讀到這次的檢查點，以及應該調整的參數是否有參與更新，避免直接投入更長的訓練。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>參數甲</b><b>參數乙</b></div></div><div class="gline"><b>訓練前</b><div class="cells"><span style="background:hsl(214 80% 68.000%);color:#102747">0.2</span><span style="background:hsl(214 80% 39.000%);color:white">0.4</span></div></div><div class="gline"><b>試跑後</b><div class="cells"><span style="background:hsl(214 80% 65.100%);color:#102747">0.22</span><span style="background:hsl(214 80% 40.450%);color:white">0.39</span></div></div><div class="gline"><b>變動絕對值</b><div class="cells"><span style="background:hsl(214 80% 94.100%);color:#102747">0.02</span><span style="background:hsl(214 80% 95.550%);color:#102747">0.01</span></div></div></div><div class="explain"><strong>甲多 0.02，乙少 0.01，這項檢查通過</strong><p>用試跑前後的值相減再取絕對值，甲是 0.02、乙是 0.01。這能證明儲存的數值有變，是否值得正式訓練還要看預算、其他檢查與後續評估。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>讀回檢查點可以確認權重是否變動，模型品質要另外用保留資料衡量。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>訓練紀錄一直往前跑，還少了哪項證據？</h2>
+<p>假設一個影像微調工作已順利讀入照片，畫面顯示訓練進度從第 1 步走到第 50 步。這說明程式執行了迴圈，但若負責學習的參數始終沒變，繼續加長時間也可能只是重複同樣的計算。</p>
+<p>作者的影像案例採用 LoRA，把原模型的大部分權重固定，只讓一小組額外參數學習。要驗證有沒有更新，應該追蹤這組准許改動的參數。拿原本就固定的權重來比，訓練正常時也會看不出差異。</p></section>
+<section id="training" data-teach="training"><h2>誰安排工作，誰在學習？</h2>
+<p>ML Intern 是安排實驗的代理。它依目標和可用資料撰寫程式，交給運算環境執行。環境裡的影像模型依訓練資料產生預測，程式計算誤差，再由最佳化器調整允許更新的數值。</p>
+<p>試跑結束後，程式把當時的模型狀態存成檢查點。代理可以讀回同一組參數，逐項對照訓練前的紀錄。先跑 50 步是這次案例的指定檢查，其他工作可以另訂試跑長度。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣跑 50 步，兩份存檔告訴我們什麼？</h2>
+<p>把所有可調參數簡化成甲、乙兩個數，起初是 0.20 和 0.40。若存檔讀回仍是 0.20 和 0.40，兩個差值都是零。先核對是否讀錯檔、參數是否被固定，以及更新幅度是否設得太小。</p>
+<p>若讀回 0.22 和 0.39，甲增加 0.02，乙減少 0.01。在其他前置檢查都通過的假設下，這次有證據顯示參數動過，可以考慮正式執行。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>數值改了，畫得更好嗎？</h2>
+<p>這兩個手算差值無法說明模型對新圖片的表現。要比較品質，還得用同一批保留資料和同一套指標檢查前後版本。ML Intern 原程式庫已封存，專案已移到 HuggingChat 程式庫。</p><p class="fine">技術依據　<a href="https://huggingface.co/blog/building-with-ml-intern">Hugging Face 實作紀錄｜影像 LoRA 與 50 步試跑</a>、<a href="https://huggingface.co/docs/chat-ui/main/ml-intern/getting-started">HuggingChat 官方指南｜設定運算預算與追蹤工作</a>、<a href="https://github.com/huggingface/ml-intern">ML Intern 原程式庫｜搬遷公告</a>、<a href="https://github.com/huggingface/chat-ui">HuggingChat 現行程式庫</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

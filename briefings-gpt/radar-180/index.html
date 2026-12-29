@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Garbage Collection｜小計和折扣都算過了，下一步還能直接查到哪一筆？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="神經垃圾回收（NGC）讓語言模型定期檢查最近幾步回看了哪些位置，依此替快取區塊打分，並從整題答對與否學習該保留哪些線索。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="180">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2604.18002" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>語言模型快取</span><b>Neural Garbage Collection</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>小計和折扣都算過了，<span>下一步還能直接查到哪一筆？</span></h1>
+<p>神經垃圾回收（NGC）讓語言模型定期檢查最近幾步回看了哪些位置，依此替快取區塊打分，並從整題答對與否學習該保留哪些線索。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>快取只留一塊，後面還能直接讀到折扣嗎？</h2></div>
+<figure><figcaption>依神經垃圾回收的評估規則手算。把一層快取縮為三個可選單鍵區塊，文字標籤只表示它帶有的線索。固定分數，改保留幾塊，分數高的優先。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">留最高 1 塊</button><button type="button" aria-controls="case-1" aria-pressed="false">留最高 2 塊</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>小計</b><b>折扣</b><b>舊試算</b></div></div><div class="gline"><b>原有線索</b><div class="cells"><span class="">300 元</span><span class="">30 元</span><span class="">舊結果</span></div></div><div class="gline"><b>保留分數</b><div class="cells"><span class="">0.5</span><span class="">0.3</span><span class="">0.2</span></div></div><div class="gline"><b>選完可讀</b><div class="cells"><span class="keep">300 元</span><span class="dim">已移除</span><span class="dim">已移除</span></div></div></div><div class="explain"><strong>只留下 300 元，這一層少了直接讀取折扣的途徑</strong><p>0.5 最高，所以只留下小計。稍後要算折後總額時，不能再直接查到被移出的 30 元。其他位置或層仍可能帶著折扣線索，不能斷定一定答錯。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>小計</b><b>折扣</b><b>舊試算</b></div></div><div class="gline"><b>原有線索</b><div class="cells"><span class="">300 元</span><span class="">30 元</span><span class="">舊結果</span></div></div><div class="gline"><b>保留分數</b><div class="cells"><span class="">0.5</span><span class="">0.3</span><span class="">0.2</span></div></div><div class="gline"><b>選完可讀</b><div class="cells"><span class="keep">300 元</span><span class="keep">30 元</span><span class="dim">已移除</span></div></div></div><div class="explain"><strong>折扣也留下了，可以從兩塊取回 300 − 30 = 270</strong><p>分數第二高的是折扣，增加一個名額後便可同時查到小計和折扣。舊試算分數最低，仍被移出。畫面上原先輸出的文字不會跟著消失。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>改變快取預算，會改變後續計算能直接查閱的線索。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>畫面上的字還在，模型回看時讀的是什麼？</h2>
+<p>假設模型正在算一筆訂單，前文已有「小計 300 元」「整單折扣 30 元」和一段舊試算。寫到最後要報總價時，它得找回小計和折扣。為了少做重複運算，模型在生成文字時，會把各層算過的資料暫存起來。</p>
+<p>這份暫存叫 KV 快取。鍵（K）讓模型拿當下的查詢比對先前位置，值（V）則提供那個位置可取用的資訊。圖裡用「小計」等字樣標記來源，實際快取裡放的是數值。</p></section>
+<section id="training" data-teach="training"><h2>沒有逐塊標準答案，怎麼學會取捨？</h2>
+<p>每隔一段文字，模型查看最近五個查詢對過去各位置分了多少注意力。先把多組注意力和查詢的結果平均，再把同一區塊內有效位置的分數平均，得到這一層各塊的重要程度。</p>
+<p>研究者用能驗算答案的題目訓練。挑選區塊時先加入隨機變動，讓模型試出不同保留方式，並記下每一步實際看得到哪些位置。重播時依紀錄還原，再用最終答案的獎勵一起調整文字生成和保留決策。</p></section>
+<section id="inference" data-teach="inference"><h2>分數固定，只改快取能放幾塊</h2>
+<p>評估時直接保留分數最高的區塊。論文實驗每塊有 32 個詞元，這裡縮成每塊一個位置，假設小計得 0.5、折扣得 0.3、舊試算得 0.2。</p>
+<p>只留一塊，小計排第一，折扣就無法從這些區塊直接取回。放寬到兩塊，小計和折扣都留下，模型就能同時參照兩筆資料，算出 300 減 30 等於 270 元。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>移出快取，不等於抹掉畫面上的字</h2>
+<p>讀者仍能在畫面看到折扣。即使這一層少了直接回查的位置，其他層或較新的特徵也可能保有線索。反過來，若某筆資料最近很少被看見，最後一步才需要它，靠近期注意力排名就可能太早把它移走。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2604.18002#S4">NGC §4、圖 2｜區塊分數、取樣與重播</a>、<a href="https://arxiv.org/html/2604.18002#S5">§5｜訓練任務與評估時的保留方式</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
