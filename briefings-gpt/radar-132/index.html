@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Engineering｜昨天已經修好了，今天怎麼又派同一件事？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Addy Osmani 介紹的代理迴圈，會在每輪啟動時讀取外部工作紀錄，挑出尚未完成的項目。驗收結果能否留到下一輪，決定了代理會接著做下一件事，還是重做昨天的工作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="132">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>跨回合進度</span><b>Loop Engineering</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>昨天已經修好了，<span>今天怎麼又派同一件事？</span></h1>
+<p>Addy Osmani 介紹的代理迴圈，會在每輪啟動時讀取外部工作紀錄，挑出尚未完成的項目。驗收結果能否留到下一輪，決定了代理會接著做下一件事，還是重做昨天的工作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>到期日已經修好，為什麼下一輪又派出同一件事？</h2></div>
+<figure><figcaption>依 Addy Osmani 的迴圈設計自製任務看板。甲修到期日，乙改收據欄名。固定甲已通過驗收，每次先看甲、再看乙，只派一件。切換甲的驗收結果是否寫回看板。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">未寫回</button><button type="button" aria-controls="case-1" aria-pressed="false">寫回通過</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>任務甲</b><b>任務乙</b></div></div><div class="gline"><b>工作內容</b><div class="cells"><span class="">修到期日</span><span class="">改收據欄</span></div></div><div class="gline"><b>實際進度</b><div class="cells"><span class="keep">已通過</span><span class="">待處理</span></div></div><div class="gline"><b>看板紀錄</b><div class="cells"><span class="mark">待處理</span><span class="">待處理</span></div></div><div class="gline"><b>本輪分派</b><div class="cells"><span class="mark">重派甲</span><span class="dim">等候</span></div></div></div><div class="explain"><strong>看板仍把甲列為待辦，乙繼續等候</strong><p>新一輪從持久保存的看板讀進度。雖然甲其實已通過，第一筆待辦仍是甲。排程器照優先順序分派，又做了一次相同的工作。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>任務甲</b><b>任務乙</b></div></div><div class="gline"><b>工作內容</b><div class="cells"><span class="">修到期日</span><span class="">改收據欄</span></div></div><div class="gline"><b>實際進度</b><div class="cells"><span class="keep">已通過</span><span class="">待處理</span></div></div><div class="gline"><b>看板紀錄</b><div class="cells"><span class="keep">已通過</span><span class="">待處理</span></div></div><div class="gline"><b>本輪分派</b><div class="cells"><span class="dim">略過</span><span class="keep">派乙</span></div></div></div><div class="explain"><strong>看板顯示甲已通過，下一件輪到乙</strong><p>把驗收結果存進看板後，程式略過已完成的甲，找到第一筆仍待處理的乙。兩回合之間靠外部紀錄接續，模型參數沒有更新。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>排程決定何時啟動，留下可核對的驗收紀錄才能決定接下來做什麼。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩件待辦，今天只有一個名額</h2>
+<p>假設工作看板上有兩張卡。甲要修正到期日，乙要更改收據欄名。先做甲，再做乙，每輪只派一件。昨天代理已修好到期日，測試也通過了。</p>
+<p>今天啟動的是新一輪工作。昨天的程式修改、測試結果和看板狀態分別保存在不同地方。即使程式確實修好了，今天的派工流程若只讀看板，就得靠看板知道昨天的結果。</p></section>
+<section id="training" data-teach="training"><h2>一次工作怎麼做，和下一次要做什麼</h2>
+<p>一次執行裡，模型讀取任務和相關程式，提出修改。執行工具負責寫檔、跑測試，把輸出交回來。驗收者依原始要求和測試結果判斷，這次修改是否真的解決了問題。</p>
+<p>外層迴圈還要處理前後兩次工作的銜接。排程決定何時啟動，派工規則決定先看哪張卡，外部紀錄則保存做過什麼、驗收結果與仍待處理的問題。這些資訊在下一輪重新讀入，不必為每一次進度變化更新模型權重。</p></section>
+<section id="inference" data-teach="inference"><h2>只改看板上的一個狀態</h2>
+<p>圖中的兩種情況，昨天的程式與測試結果都相同。若通過後沒有寫回，今天先讀甲，看到「待處理」，就把唯一名額派給甲。乙雖然也待處理，這輪只能繼續等。</p>
+<p>若昨天已把甲標為「已通過」，並留下能回查的測試結果，今天讀到甲就略過，繼續找到乙，將收據欄名的要求交給工作代理。當兩張卡都已通過，照這套規則就不再派工。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>寫錯進度，也可能讓必要工作消失</h2>
+<p>假如到期日只修好一般月份，月底仍出錯，看板卻先標為通過，外層迴圈就會跳過這個缺陷。保留測試條件與未決問題，才方便後續重查。兩張卡和一次派一件是手工示例，實際專案得自行訂出驗收與轉交人工的條件。</p><p class="fine">技術依據　<a href="https://addyosmani.com/blog/loop-engineering/">Addy Osmani 原文｜The five pieces 與 What one loop looks like</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

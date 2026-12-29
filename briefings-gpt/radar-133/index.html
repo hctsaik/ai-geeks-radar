@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Engineering｜兩個分支測試都過，為何一合併就缺欄位？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Addy Osmani 建議用 Git 的獨立工作目錄讓代理同時修改程式。兩邊的測試各自驗證當時看到的版本，把修改合在一起再跑，才有機會發現新報表和新欄名對不上。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="133">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>並行修改與整合</span><b>Loop Engineering</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩個分支測試都過，<span>為何一合併就缺欄位？</span></h1>
+<p>Addy Osmani 建議用 Git 的獨立工作目錄讓代理同時修改程式。兩邊的測試各自驗證當時看到的版本，把修改合在一起再跑，才有機會發現新報表和新欄名對不上。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩支程式都通過，合併後報表還讀得到金額嗎？</h2></div>
+<figure><figcaption>手工示範兩個獨立工作目錄。甲把金額欄 amount 改成 total，並修好原有讀取程式。乙從原版新增報表，仍讀 amount。兩邊都已合併，只改是否再跑新報表。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只看分支測試</button><button type="button" aria-controls="case-1" aria-pressed="false">合併後重驗</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲分支</b><b>乙分支</b><b>合併版</b></div></div><div class="gline"><b>資料欄位</b><div class="cells"><span class="">total</span><span class="">amount</span><span class="">total</span></div></div><div class="gline"><b>程式讀取</b><div class="cells"><span class="">total</span><span class="">amount</span><span class="">amount</span></div></div><div class="gline"><b>測試結果</b><div class="cells"><span class="keep">通過</span><span class="keep">通過</span><span class="dim">未驗證</span></div></div></div><div class="explain"><strong>兩支各自通過，合併版尚未驗證</strong><p>甲測的是修改後的原程式，乙測的是接在原版資料上的新報表。合併後的報表與資料欄名已對不上，但兩份舊測試結果都沒涵蓋這個組合。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲分支</b><b>乙分支</b><b>合併版</b></div></div><div class="gline"><b>資料欄位</b><div class="cells"><span class="">total</span><span class="">amount</span><span class="mark">total</span></div></div><div class="gline"><b>程式讀取</b><div class="cells"><span class="">total</span><span class="">amount</span><span class="mark">amount</span></div></div><div class="gline"><b>測試結果</b><div class="cells"><span class="keep">通過</span><span class="keep">通過</span><span class="mark">缺欄位</span></div></div></div><div class="explain"><strong>重跑新報表，才收到缺少 amount 的錯誤</strong><p>合併版只提供 total，新增報表卻要求 amount。把這次錯誤及兩支改動交回下一輪，修正報表讀取的欄名，再用合併版重跑。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>分開工作能避免互相覆寫，合併後的測試才檢查兩項改動能否一起運作。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>一邊替金額改名，一邊新增報表</h2>
+<p>原本的訂單資料把金額放在 amount 欄。代理甲接到要求，把這個欄位改名為 total，並同步修改原來讀取金額的程式。代理乙接到另一個要求，替訂單加一張金額報表。</p>
+<p>兩位代理從相同的舊版本出發。乙開工時看到的欄名還是 amount，於是新報表也讀 amount。甲修改原有讀取程式時，乙的報表還沒出現在甲的目錄裡。</p></section>
+<section id="training" data-teach="training"><h2>獨立工作目錄隔開了哪些東西？</h2>
+<p>Git worktree 讓同一個專案在不同目錄各自保有一份可修改的檔案，並共享版本歷史。兩位代理可以分別讀取需求、修改程式和執行測試，不會因為同時寫檔就蓋掉對方的內容。</p>
+<p>代理拿到測試的成功或錯誤紀錄後，能據此修改程式再試。這是工作流程的回饋，沒有重新訓練模型。每份測試結果都得連同它當時使用的程式和資料版本一起看。</p></section>
+<section id="inference" data-teach="inference"><h2>合併後，才第一次出現這個組合</h2>
+<p>甲那邊，資料提供 total，原有程式也讀 total，測試通過。乙那邊，資料仍提供 amount，新報表也讀 amount，同樣通過。兩邊修改不同檔案，Git 可能順利合併，完全不必處理文字衝突。</p>
+<p>合併後，資料只提供 total，新報表卻仍讀 amount。若只沿用先前的兩份結果，這個組合尚未驗證。圖中改成在合併版跑一次新報表，程式就回報找不到 amount。</p>
+<p>下一輪把錯誤、改名要求和報表程式一起交回代理。修正報表改讀 total，再重跑並核對金額，才能知道這次修改是否奏效。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>重跑哪些測試，決定看得見哪些問題</h2>
+<p>如果合併後只測舊畫面，仍然走不到新報表，欄位問題就會漏掉。這個手工案例刻意讓兩支程式依賴同一個欄名，示範目錄隔離能避免互相覆寫，卻不會自動檢查兩份修改的假設是否一致。</p><p class="fine">技術依據　<a href="https://addyosmani.com/blog/loop-engineering/">Addy Osmani 原文｜Worktrees、What one loop looks like 與驗收限制</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

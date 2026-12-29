@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponytail 5｜做一個日期選擇器，為何能少寫 325 行？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Ponytail 5 用一組工作指示，讓程式代理動筆前先查專案與平台已有哪些功能。作者示例裡，現有輸入元件搭配瀏覽器的日期欄位，就能省下自己寫一套月曆的工作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="127">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式代理指引</span><b>Ponytail 5</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>做一個日期選擇器，<span>為何能少寫 325 行？</span></h1>
+<p>Ponytail 5 用一組工作指示，讓程式代理動筆前先查專案與平台已有哪些功能。作者示例裡，現有輸入元件搭配瀏覽器的日期欄位，就能省下自己寫一套月曆的工作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>加一個日期欄位，哪些程式可以交給瀏覽器？</h2></div>
+<figure><figcaption>Ponytail 5 作者提供的單一日期選擇器範例。固定需求，比較自己做月曆和沿用專案元件兩條路。三條長條都以程式行數表示。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">自行做月曆</button><button type="button" aria-controls="case-1" aria-pressed="false">沿用 Input</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>自製版基準</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>335 行</strong></div></div></div><div class="gline"><b>本次需寫</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>335 行</strong></div></div></div><div class="gline"><b>相較少寫</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0 行</strong></div></div></div></div><div class="explain"><strong>自製版共 335 行</strong><p>這條路由專案自行處理月曆與選日互動。以這個版本作基準，新增程式是 335 行，少寫的行數為 0。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>自製版基準</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>335 行</strong></div></div></div><div class="gline"><b>本次需寫</b><div class="cells"><div class="bar"><i><s style="width:2.9851%"></s></i><strong>10 行</strong></div></div></div><div class="gline"><b>相較少寫</b><div class="cells"><div class="bar"><i><s style="width:97.0149%"></s></i><strong>325 行</strong></div></div></div></div><div class="explain"><strong>改用原生日期欄位，這個例子少寫 325 行</strong><p>代理先查到現成的 Input 元件，再設定 type=date，由瀏覽器提供選日介面。335 − 10 = 325，約少了 97%。這個百分比只描述作者選出的這一例。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>能省下多少程式，取決於現有元件能否提供需求中的功能。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>使用者要能選日期，月曆一定得自己寫嗎？</h2>
+<p>需求只有「替前端加一個日期選擇器」。如果代理直接開始設計月曆，得處理每個月有幾天、月份怎麼切換、點選之後把哪個日期交回表單。</p>
+<p>另一條路是先讀表單程式。假設專案已經有一個叫 Input 的輸入元件，還能把欄位類型傳給瀏覽器。這個細節不在需求那句話裡，得翻過元件定義和現有用法才知道。</p></section>
+<section id="training" data-teach="training"><h2>改變代理先查什麼</h2>
+<p>Ponytail 把搜尋順序寫成現成代理能讀的指引。先確認要解決的問題，沿受影響的程式看資料怎麼流動，再依次查專案內已有的功能、標準函式庫、平台原生能力和已安裝的套件。</p>
+<p>如果現成做法只差一小段銜接，代理就補那一段。都不合用，才自己實作缺少的部分。代理根據讀到的程式和工具結果調整方案，這套指引沒有拿短程式當訓練答案，也沒有要求模型單純追求最少行數。</p></section>
+<section id="inference" data-teach="inference"><h2>十行版本把哪些工作交了出去？</h2>
+<p>作者列出的自製版本用了 335 行。換成先查現有資源，代理找到 Input，將欄位設成 type=date。專案沿用原本的輸入元件，瀏覽器負責提供日期選擇介面，新增檔案只剩 10 行。</p>
+<p>把自製版本當分母，少寫了 335 − 10 = 325 行，約占原來的 97%。功能仍由程式執行，只是其中大部分工作已經有人在平台裡做過。這是作者挑出的單一範例，不能當成所有任務的平均節省比例。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>遇到特別的選日規則，還要回到需求</h2>
+<p>假如表單必須禁止選取一串臨時休業日，單靠日期欄位未必辦得到。還要實際試選那些日期，檢查錯誤提示與提交值。行數可以回答專案多了多少程式，驗收才知道使用者能否照規則完成操作。</p><p class="fine">技術依據　<a href="https://github.com/DietrichGebert/ponytail#readme">Ponytail 5 官方 README｜日期選擇器對照、查找順序與指令</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

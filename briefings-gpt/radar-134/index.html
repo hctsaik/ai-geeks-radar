@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Engineering｜匯出檔的合計算對了，怎麼還會漏掉一筆？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Cobus Greyling 把代理迴圈裡的製作與驗收交給不同角色。執行者交出檔案後，驗收者回到原始要求和來源逐筆核對，再決定工作能否結束。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="134">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://cobusgreyling.medium.com/loop-engineering-62926dd6991c" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>獨立驗收</span><b>Loop Engineering</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>匯出檔的合計算對了，<span>怎麼還會漏掉一筆？</span></h1>
+<p>Cobus Greyling 把代理迴圈裡的製作與驗收交給不同角色。執行者交出檔案後，驗收者回到原始要求和來源逐筆核對，再決定工作能否結束。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>匯出檔合計 30，誰會發現漏了一筆？</h2></div>
+<figure><figcaption>依 Greyling 的執行與驗收分工設計手算例。原表有 10、20、5 三筆，執行者只匯出前兩筆並回報完成。固定這份檔案，只改驗收時有沒有回到原表逐筆核對。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只讀完成回報</button><button type="button" aria-controls="case-1" aria-pressed="false">回原表逐筆核對</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 筆</b><b>第 2 筆</b><b>第 3 筆</b><b>合計</b></div></div><div class="gline"><b>原表</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">35</span></div></div><div class="gline"><b>匯出檔</b><div class="cells"><span class="">10</span><span class="">20</span><span class="dim">—</span><span class="">30</span></div></div><div class="gline"><b>逐項核對</b><div class="cells"><span class="dim">未查</span><span class="dim">未查</span><span class="dim">未查</span><span class="dim">未查</span></div></div></div><div class="explain"><strong>流程照自述結束，第三筆仍未匯出</strong><p>輸出檔裡的 10 + 20 確實等於 30。若只讀執行者的摘要，流程沒有把輸出和原表逐筆對過，少了第三筆也會被當成完成。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 筆</b><b>第 2 筆</b><b>第 3 筆</b><b>合計</b></div></div><div class="gline"><b>原表</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">35</span></div></div><div class="gline"><b>匯出檔</b><div class="cells"><span class="">10</span><span class="">20</span><span class="mark">缺漏</span><span class="">30</span></div></div><div class="gline"><b>逐項核對</b><div class="cells"><span class="keep">相符</span><span class="keep">相符</span><span class="mark">少 5</span><span class="mark">差 5</span></div></div></div><div class="explain"><strong>驗收者查到漏了第三筆，退回補正</strong><p>驗收者回讀原表，程式核對三筆共 10 + 20 + 5 = 35，檔案卻只有兩筆共 30。逐筆對照指出缺的是第三筆，把位置和差額一併交回修正。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>驗收者需要取得原始要求與資料，才能用獨立的依據判定是否完成。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>檔案裡的兩筆確實加起來是 30</h2>
+<p>假設任務是把原表完整匯出。原表依序有 10、20、5 三筆。執行代理只把前兩筆寫進檔案，算出合計 30，接著回報「已完成」。</p>
+<p>只讀匯出檔，就能驗算 10 加 20 確實等於 30。但「完整」要求的是原表每一筆都有匯出。要發現第三筆漏了，檢查者手上得有一份獨立於匯出檔的來源。</p></section>
+<section id="training" data-teach="training"><h2>讓兩個角色拿到不同的工作指示</h2>
+<p>執行者收到的是製作要求，負責讀資料並產生檔案。驗收者收到的是核對要求，要看原始規格、來源和實際產物。程式擅長重算筆數、總和及逐筆差異，語言模型則能依規格解釋差異是否違反要求。</p>
+<p>迴圈把檢查結果、上次嘗試與仍待處理的事項存下來。下次執行者可以讀到具體的錯誤位置，無法判定的項目也能留給人處理。改變的是下一輪拿到的資料與指示，模型權重沒有因這次退件而更新。</p></section>
+<section id="inference" data-teach="inference"><h2>同一份檔案，哪一種檢查會退件？</h2>
+<p>圖中先讓執行者的完成回報直接結束工作。這條路沒有把檔案和原表比對，第三筆始終缺著。即使換一位代理，如果也只能讀到同一段摘要，一樣無法從摘要看出少了哪筆。</p>
+<p>換成獨立驗收，先從原表重算，三筆合計 10 + 20 + 5 = 35。匯出檔只有兩筆，合計 30，少一筆也少了 5。再按順序核對，前兩筆相同，第三筆沒有對應資料。驗收者就能退回「請補上第三筆 5」，補完後重新比對。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>只換一位代理，卻沒給原表，仍會漏查</h2>
+<p>若驗收者也只讀到合計 30 的摘要，就會沿用同一個缺口。即使總和一致，也可能有兩筆金額一增一減，剛好抵銷。逐筆比對才能找出這類錯誤。</p>
+<p>指定的 Medium 頁面只能核對頁首。分工方式依 Greyling 在 Substack 公開的同名文章說明，未確認兩站全文相同。匯出資料是手算示例。</p><p class="fine">技術依據　<a href="https://cobusgreyling.substack.com/p/loop-engineering">Cobus Greyling 公開同名文章｜執行與驗收分工、跨輪紀錄及限制</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

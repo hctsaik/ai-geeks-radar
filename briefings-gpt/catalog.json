@@ -275,6 +275,90 @@
   "title": "代理的上下文管理｜旅館稅有兩筆，代理刪掉舊紀錄後還分得清嗎？",
   "lead": "研究者讓 GPT-5 操作同一套費用表單，每輪只保留最近五組工具呼叫與回覆，再把部分移出的舊訊息縮成一則摘要，觀察代理能否接著把帳單拆完。"
  },
+ "briefings-gpt/unlimited-ocr/": {
+  "title": "Unlimited-OCR 第一版｜一頁頁轉成文字，哪些內容得留在記憶體？",
+  "lead": "第一版 Unlimited-OCR 用 R-SWA 滑動視窗辨識長文件，讓模型每一步都能回看所有頁面的影像特徵，已抄出的文字則只回看最近一段。"
+ },
+ "briefings-gpt/qwen-agentworld-paper/": {
+  "title": "Qwen-AgentWorld｜工具只回了兩筆，代理怎麼學會再翻一頁？",
+  "lead": "Qwen-AgentWorld 學著模擬工具的回覆，研究者再讓它刻意把資料分頁，供另一個負責辦事的代理練習辨認何時該繼續查。"
+ },
+ "briefings-gpt/agents-last-exam/": {
+  "title": "Agents’ Last Exam｜八欄填對七欄，為什麼只通過一半？",
+  "lead": "Agents’ Last Exam（ALE）依任務規格檢查代理交出的檔案或操作結果，分別計算平均拿到多少分，以及有多少份工作拿到滿分。"
+ },
+ "briefings-gpt/radar-117/": {
+  "title": "ALE 執行框架實驗｜通過率差了 18 個百分點，換的是模型還是框架？",
+  "lead": "Agents’ Last Exam 團隊把模型和執行框架分開比較，每次固定其中一項，再看其餘搭配中，整題拿滿分的比例相差多少。"
+ },
+ "briefings-gpt/radar-118/": {
+  "title": "Sakana Fugu｜一張便當訂單，怎麼分工才不多算運費？",
+  "lead": "Sakana Fugu 學習把問題交給合適的模型，Ultra 版還能寫出分工計畫，指定最後算總價的模型要讀到哪些先前結果。"
+ },
+ "briefings-gpt/radar-119/": {
+  "title": "VisualAD｜沒人先說要找刮痕，模型怎麼圈出可疑處？",
+  "lead": "VisualAD 從標過缺陷的照片學出兩組視覺特徵，拿新照片的各個區塊分別跟「異常」和「正常」比較，就能標出值得細看的位置。"
+ },
+ "briefings-gpt/radar-120/": {
+  "title": "Paper-WorkFlow｜文稿寫九成完成，多出的一人從哪來？",
+  "lead": "Paper-WorkFlow 讓語言模型把論文中的主張連回資料和分析程式，再用統計工具重算，找出哪些句子和研究結果對不上。"
+ },
+ "briefings-gpt/radar-121/": {
+  "title": "M*｜同一題看圖問答，哪一步要把資料送到另一張卡？",
+  "lead": "M* 把多模態模型拆成彼此傳遞資料的元件，依每次請求安排執行順序，讓同一條看圖問答流程能放在一張或多張圖形處理器上執行。"
+ },
+ "briefings-gpt/radar-122/": {
+  "title": "M*（M-Star）｜資料還在一筆筆送來，下一段何時能開工？",
+  "lead": "M* 在模型元件之間設置串流連線，讓下游先暫存同一筆請求陸續送來的資料。用固定批次規則時，每湊齊指定數量，就能交出一批供下游處理。"
+ },
+ "briefings-gpt/radar-123/": {
+  "title": "Project Fetch 第二階段｜機器狗已走到球後方，為什麼還帶不回球？",
+  "lead": "Anthropic 的 Project Fetch 讓 Claude 寫程式，嘗試讓四足機器人把海灘球推回起點。推球改變了現場，控制程式得重新估計球在哪裡，才能依偏差修正下一步。"
+ },
+ "briefings-gpt/radar-124/": {
+  "title": "SAG｜問題裡沒提到場館，怎麼找出活動城市？",
+  "lead": "SAG 把每個段落整理成一件事和其中提到的名稱。查詢時，程式用 SQL 找出提到同一個名稱的其他事件，讓語言模型有機會讀到沒有直接提及問題主角的證據。"
+ },
+ "briefings-gpt/radar-125/": {
+  "title": "GraphAgents｜材料耐磨又耐熱，兩項都有文獻支持嗎？",
+  "lead": "MIT 團隊的 GraphAgents 讓代理沿材料知識圖尋找相關性質，再由語言模型組合候選。圖上的連線可能來自文獻，也可能是模型新提出的假設，兩者能支持的結論不同。"
+ },
+ "briefings-gpt/radar-126/": {
+  "title": "SpatialClaw｜杯子和書誰在左邊？換個方向還要重看嗎？",
+  "lead": "SpatialClaw 讓視覺語言模型在同一個 Python 工作環境裡分步寫程式。先把物件位置存起來，讀過中間結果後再決定怎麼算，換成鏡射方向時就能沿用原本的定位。"
+ },
+ "briefings-gpt/radar-127/": {
+  "title": "Ponytail 5｜做一個日期選擇器，為何能少寫 325 行？",
+  "lead": "Ponytail 5 用一組工作指示，讓程式代理動筆前先查專案與平台已有哪些功能。作者示例裡，現有輸入元件搭配瀏覽器的日期欄位，就能省下自己寫一套月曆的工作。"
+ },
+ "briefings-gpt/radar-128/": {
+  "title": "ENPIRE｜第一次推歪了，為什麼仍算任務成功？",
+  "lead": "NVIDIA 團隊的 ENPIRE 讓程式代理利用實機試跑結果改進機器人策略。團隊公布的 pass@8 還考慮了另一種能力，也就是在同一段操作中，機器人能否根據前一次失敗繼續修正。"
+ },
+ "briefings-gpt/radar-129/": {
+  "title": "GLM-5.2｜百萬詞元的視窗，能放進多少舊紀錄？",
+  "lead": "GLM-5.2 的官方模型卡列出百萬詞元的上下文視窗。處理長任務時，程式要把舊對話、檔案和工具結果放進這個空間，還得為模型接著要寫的內容留位置。"
+ },
+ "briefings-gpt/radar-130/": {
+  "title": "GLM-5.2 IndexShare｜四層共用一份清單，注意力也只算一次嗎？",
+  "lead": "GLM-5.2 的 IndexShare 讓四個稀疏注意力層共用選中的歷史位置。第一層先挑出值得回看的詞元，後面三層沿用位置編號，各自決定要從那裡讀取多少資訊。"
+ },
+ "briefings-gpt/radar-131/": {
+  "title": "Gemma 4 12B｜同一張紅貼紙，模型怎麼分辨左上和右下？",
+  "lead": "Gemma 4 12B 省去獨立的視覺編碼器，直接把每塊影像的像素轉成一串數字，再加上這塊在第幾列、第幾欄的位置訊息。即使貼紙長得一模一樣，模型也有線索分辨它放在哪裡。"
+ },
+ "briefings-gpt/radar-132/": {
+  "title": "Loop Engineering｜昨天已經修好了，今天怎麼又派同一件事？",
+  "lead": "Addy Osmani 介紹的代理迴圈，會在每輪啟動時讀取外部工作紀錄，挑出尚未完成的項目。驗收結果能否留到下一輪，決定了代理會接著做下一件事，還是重做昨天的工作。"
+ },
+ "briefings-gpt/radar-133/": {
+  "title": "Loop Engineering｜兩個分支測試都過，為何一合併就缺欄位？",
+  "lead": "Addy Osmani 建議用 Git 的獨立工作目錄讓代理同時修改程式。兩邊的測試各自驗證當時看到的版本，把修改合在一起再跑，才有機會發現新報表和新欄名對不上。"
+ },
+ "briefings-gpt/radar-134/": {
+  "title": "Loop Engineering｜匯出檔的合計算對了，怎麼還會漏掉一筆？",
+  "lead": "Cobus Greyling 把代理迴圈裡的製作與驗收交給不同角色。執行者交出檔案後，驗收者回到原始要求和來源逐筆核對，再決定工作能否結束。"
+ },
  "briefings-gpt/sam-3d/": {
   "title": "SAM 3D Objects｜只拍到正面，AI 怎麼補出椅背？",
   "lead": "SAM 3D Objects 用條件式流匹配（Flow Matching）生成 3D 物件。照片和遮罩告訴它要做哪張椅子。它從一組隨機數字開始，用 Transformer 反覆預測「下一步往哪裡改」，逐漸生成完整的立體形狀，連桌後那截椅腳也一起補出來。"

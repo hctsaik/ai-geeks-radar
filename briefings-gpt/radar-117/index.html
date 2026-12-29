@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALE 執行框架實驗｜通過率差了 18 個百分點，換的是模型還是框架？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Agents’ Last Exam 團隊把模型和執行框架分開比較，每次固定其中一項，再看其餘搭配中，整題拿滿分的比例相差多少。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="117">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://agents-last-exam.org/blogs/harness-matters" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理對照評測</span><b>ALE 執行框架實驗</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>通過率差了 18 個百分點，<span>換的是模型還是框架？</span></h1>
+<p>Agents’ Last Exam 團隊把模型和執行框架分開比較，每次固定其中一項，再看其餘搭配中，整題拿滿分的比例相差多少。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>18 個百分點，是哪兩個通過率相減？</h2></div>
+<figure><figcaption>ALE 團隊公開實驗。只切換要固定的條件，找出該組整題滿分通過率的最低值和最高值。圖中兩端都是通過率，差距另以百分點表示。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">固定 OpenClaw</button><button type="button" aria-controls="case-1" aria-pressed="false">固定 GPT-5.5</button><button type="button" aria-controls="case-2" aria-pressed="false">固定 Opus 4.7</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>最低通過率</b><div class="cells"><div class="bar"><i><s style="width:17.6667%"></s></i><strong>5.3%</strong></div></div></div><div class="gline"><b>最高通過率</b><div class="cells"><div class="bar"><i><s style="width:77.6667%"></s></i><strong>23.3%</strong></div></div></div></div><div class="explain"><strong>換模型，觀察到的全距是 18 個百分點</strong><p>在 OpenClaw 下比較受測模型，最高 23.3%，最低 5.3%。兩者相減為 18.0 個百分點。這是該組兩個端點的差距，沒有把任一模型升級前後當成一對。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>最低通過率</b><div class="cells"><div class="bar"><i><s style="width:64.3333%"></s></i><strong>19.3%</strong></div></div></div><div class="gline"><b>最高通過率</b><div class="cells"><div class="bar"><i><s style="width:84.3333%"></s></i><strong>25.3%</strong></div></div></div></div><div class="explain"><strong>換執行框架，全距是 6 個百分點</strong><p>同樣用 GPT-5.5，換成不同的執行框架。最高 25.3% 減去最低 19.3%，得到 6.0 個百分點。這裡固定的是模型，改變的是它看到的工具與執行方式。</p></div></div><div class="state" id="case-2" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>最低通過率</b><div class="cells"><div class="bar"><i><s style="width:49.0000%"></s></i><strong>14.7%</strong></div></div></div><div class="gline"><b>最高通過率</b><div class="cells"><div class="bar"><i><s style="width:66.6667%"></s></i><strong>20%</strong></div></div></div></div><div class="explain"><strong>換執行框架，全距是 5.3 個百分點</strong><p>固定 Claude Opus 4.7，受測框架的最高值是 20.0%，最低值是 14.7%。兩端相減得到 5.3 個百分點。這個結果只涵蓋作者實際測過的搭配。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>比較範圍先看哪個條件固定，再看同組最高值與最低值相差多少。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個模型，下一輪看到的資料可能不同</h2>
+<p>想像代理在桌面上填一份表。它想查單據日期，得先知道能用哪些工具讀檔。提出讀取要求後，還要有人執行、收回結果，再把日期連同工作說明交回模型，模型才能決定填哪一格。</p>
+<p>這些銜接工作由執行框架負責。框架也會整理對話歷史。如果一個框架保留單據日期，另一個在壓縮紀錄時漏掉日期，同一個模型就可能做出不同決定。這是說明分工的例子，實驗沒有把每道錯題都歸因到這一步。</p></section>
+<section id="training" data-teach="training"><h2>先把可以互相比較的結果排在一起</h2>
+<p>團隊在同一批桌面任務上測試現成模型與框架的搭配。每種搭配都先按任務要求驗收成品，再用拿滿分的題數除以受測題數，得到整題滿分通過率。評測期間沒有用這些成績訓練模型。</p>
+<p>要看換模型時有多大差距，就只挑使用同一框架的結果。反過來要看換框架時差多少，就只挑使用同一模型的結果。每一組都用最高通過率減最低通過率，這段距離叫全距。</p></section>
+<section id="inference" data-teach="inference"><h2>18、6 和 5.3 分別怎麼算？</h2>
+<p>固定 OpenClaw 框架時，受測模型的最低通過率是 5.3%，最高是 23.3%。兩端相減，得到 18 個百分點。這兩端來自不同模型，沒有哪一個模型經過更新就多答對了這麼多題。</p>
+<p>改成固定 GPT-5.5，比較不同框架，25.3% 減去 19.3%，全距為 6 個百分點。固定 Claude Opus 4.7，則是 20.0% 減去 14.7%，相差 5.3 個百分點。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>全距只描述這次測過的兩端</h2>
+<p>實驗沒有測遍所有模型和框架的組合。換掉其中一個端點，全距就可能改變。即使兩套框架拿到相同通過率，操作時間、成本和長期保存紀錄的能力仍可能不同，單次交件的滿分率看不出這些差別。</p><p class="fine">技術依據　<a href="https://agents-last-exam.org/blogs/harness-matters">ALE 團隊實驗 §2–5｜固定模型與固定框架的比較</a>、<a href="https://arxiv.org/html/2606.05405v1">ALE 第一版圖 9｜模型與執行框架的組合</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

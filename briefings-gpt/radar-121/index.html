@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M*｜同一題看圖問答，哪一步要把資料送到另一張卡？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="M* 把多模態模型拆成彼此傳遞資料的元件，依每次請求安排執行順序，讓同一條看圖問答流程能放在一張或多張圖形處理器上執行。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="121">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/mstar-project/mstar" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>多模態推論服務</span><b>M*</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一題看圖問答，<span>哪一步要把資料送到另一張卡？</span></h1>
+<p>M* 把多模態模型拆成彼此傳遞資料的元件，依每次請求安排執行順序，讓同一條看圖問答流程能放在一張或多張圖形處理器上執行。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>相同的圖文問答，要不要把視覺特徵搬到另一張卡？</h2></div>
+<figure><figcaption>手工示範 M* 看圖問答的三個步驟。固定模型、圖片與問題，只改元件放在哪張 GPU。只計第一次把資料送到下一步的跨卡次數，不含控制訊息。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">都在同一張卡</button><button type="button" aria-controls="case-1" aria-pressed="false">分放兩張卡</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>視覺編碼</b><b>讀取圖文</b><b>逐詞產生</b></div></div><div class="gline"><b>邏輯輸出</b><div class="cells"><span class="">影像特徵</span><span class="">圖文狀態</span><span class="">文字</span></div></div><div class="gline"><b>執行位置</b><div class="cells"><span class="">GPU 甲</span><span class="">GPU 甲</span><span class="">GPU 甲</span></div></div><div class="gline"><b>資料怎麼走</b><div class="cells"><span class="">起點</span><span class="keep">同卡交接</span><span class="keep">同卡交接</span></div></div></div><div class="explain"><strong>兩次交接都留在本卡，跨卡 0 次</strong><p>視覺編碼器先產生影像特徵，後面兩步在同一張卡上接續處理。資料仍有先後依賴，只是這條路徑沒有跨 GPU 傳遞。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>視覺編碼</b><b>讀取圖文</b><b>逐詞產生</b></div></div><div class="gline"><b>邏輯輸出</b><div class="cells"><span class="">影像特徵</span><span class="">圖文狀態</span><span class="">文字</span></div></div><div class="gline"><b>執行位置</b><div class="cells"><span class="">GPU 甲</span><span class="mark">GPU 乙</span><span class="mark">GPU 乙</span></div></div><div class="gline"><b>資料怎麼走</b><div class="cells"><span class="">起點</span><span class="mark">跨卡 1 次</span><span class="keep">同卡交接</span></div></div></div><div class="explain"><strong>影像特徵從甲送到乙，跨卡 1 次</strong><p>負責圖文處理的執行程序得先收到甲送來的影像特徵。其後的文字生成也在乙，這兩步之間不用再跨卡。元件計算和傳輸各花多久，才會決定整體速度。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>同一張運算圖能有不同的硬體配置，跨卡傳遞的位置由相鄰元件放在哪裡決定。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>問照片裡有什麼，要跑哪些步驟？</h2>
+<p>你上傳一張桌面照，問「桌上放著什麼？」模型先得把相片轉成能運算的影像特徵，再將特徵和問題合起來讀，最後逐步寫出回答。即使這套模型也會畫圖，這次只需要文字，就可以省下把數值轉成圖片的步驟。</p>
+<p>M* 用一張圖記錄這些關係。每個節點是一段運算，節點之間的線表示下一步要收到什麼資料。像是第一段交出的影像特徵，在程式裡是一組多維排列的數值，稱為張量。</p></section>
+<section id="training" data-teach="training"><h2>先寫好可走的路，再安排誰來跑</h2>
+<p>工程師先定義元件和可用的執行路徑，M* 稱一條路徑為 Walk。看圖問答這條路徑會反覆執行文字生成的步驟，每次接著先前內容預測下一個詞元，直到回答結束。辨識與寫作能力來自已訓練的模型，部署服務時不用重教模型認識桌上的物件。</p>
+<p>協調程式 Conductor 追蹤每個請求走到哪裡，通知負責那一段的執行程序 Worker 開始工作。算好的張量可以從一個執行程序直接送到下一個，協調程式只需安排進度。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣三步，改變影像特徵的去向</h2>
+<p>把視覺編碼、讀取圖文、逐詞產生這三步都放在圖形處理器 GPU 甲。第一次送入照片和問題後，兩次交接都在同一張卡上完成，資料跨卡零次。</p>
+<p>若只把後兩步放到 GPU 乙，第一步算出的影像特徵就得從甲送往乙，乙收齊後才能讀取圖文。接下來產生文字也在乙，這段首次輸入路徑合計跨卡一次。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>多一張卡，未必更早看到第一個字</h2>
+<p>這個例子只數首次輸入時元件間的資料交接，沒有把協調訊息和後續逐詞生成算進來。若搬動影像特徵所花的時間比省下的計算時間還長，讀者反而得多等一會兒。</p><p class="fine">技術依據　<a href="https://github.com/mstar-project/mstar">M* 官方程式庫｜元件圖、執行路徑與工作分配</a>、<a href="https://m-star.org/">M* 官方 BAGEL 互動圖｜不同請求需要哪些元件</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

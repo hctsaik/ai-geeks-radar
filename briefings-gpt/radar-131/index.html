@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma 4 12B｜同一張紅貼紙，模型怎麼分辨左上和右下？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Gemma 4 12B 省去獨立的視覺編碼器，直接把每塊影像的像素轉成一串數字，再加上這塊在第幾列、第幾欄的位置訊息。即使貼紙長得一模一樣，模型也有線索分辨它放在哪裡。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="131">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-gemma-4-12b" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>多模態輸入</span><b>Gemma 4 12B</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一張紅貼紙，<span>模型怎麼分辨左上和右下？</span></h1>
+<p>Gemma 4 12B 省去獨立的視覺編碼器，直接把每塊影像的像素轉成一串數字，再加上這塊在第幾列、第幾欄的位置訊息。即使貼紙長得一模一樣，模型也有線索分辨它放在哪裡。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一塊紅貼紙，換到右下角後哪裡不同？</h2></div>
+<figure><figcaption>手工示範 Gemma 4 12B 的影像輸入。將已調整成 96 × 96 像素的圖切成四塊，每塊 48 × 48。問「貼紙在哪裡？」只搬動整塊含紅貼紙的圖塊，其餘是相同的空白背景。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">貼紙在左上</button><button type="button" aria-controls="case-1" aria-pressed="false">貼紙在右下</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg viewBox="0 0 340 161" class="sketch" role="img" aria-label="紅色貼紙位於左上角"><rect width="340" height="161" rx="9" fill="#f2f7fc"/><rect x="17" y="10" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><circle cx="51.5" cy="44.5" r="22" fill="#c93932"/><rect x="88" y="10" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><rect x="17" y="81" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><rect x="88" y="81" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><text x="247" y="45" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">貼紙所在區塊</text><text x="247" y="86" text-anchor="middle" fill="#145fb3" font-size="25" font-weight="600">(0, 0)</text><text x="247" y="121" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">48 × 48 像素</text></svg><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>左欄 x = 0</b><b>右欄 x = 1</b></div></div><div class="gline"><b>上排 y = 0</b><div class="cells"><span class="mark">🔴 貼紙</span><span class="dim">空白</span></div></div><div class="gline"><b>下排 y = 1</b><div class="cells"><span class="dim">空白</span><span class="dim">空白</span></div></div></div><div class="explain"><strong>貼紙內容向量加上位置 (0, 0) 的向量</strong><p>紅貼紙這一塊包含 48 × 48 × 3 = 6,912 個 RGB 數值。模型先將像素投影成向量，再加入左上角的位置向量，經過正規化後交給主幹。</p></div></div><div class="state" id="case-1" hidden><svg viewBox="0 0 340 161" class="sketch" role="img" aria-label="紅色貼紙位於右下角"><rect width="340" height="161" rx="9" fill="#f2f7fc"/><rect x="17" y="10" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><rect x="88" y="10" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><rect x="17" y="81" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><rect x="88" y="81" width="69" height="69" fill="white" stroke="#9fbcd6" rx="2"/><circle cx="122.5" cy="115.5" r="22" fill="#c93932"/><text x="247" y="45" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">貼紙所在區塊</text><text x="247" y="86" text-anchor="middle" fill="#145fb3" font-size="25" font-weight="600">(1, 1)</text><text x="247" y="121" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">48 × 48 像素</text></svg><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>左欄 x = 0</b><b>右欄 x = 1</b></div></div><div class="gline"><b>上排 y = 0</b><div class="cells"><span class="dim">空白</span><span class="dim">空白</span></div></div><div class="gline"><b>下排 y = 1</b><div class="cells"><span class="dim">空白</span><span class="mark">🔴 貼紙</span></div></div></div><div class="explain"><strong>內容向量相同，改加位置 (1, 1) 的向量</strong><p>貼紙和整塊背景一起移動，6,912 個數值沒有改變。換了二維位置向量，送入主幹的表示就能帶有右下方的線索。這是輸入示意，沒有測量模型答對的機率。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>像素提供圖塊的內容，位置向量讓模型有線索分辨相同內容放在哪裡。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只看貼紙那一塊，兩張圖完全相同</h2>
+<p>假設有一張已調整成 96 × 96 像素的圖片，背景全白，左上角貼著紅貼紙。把畫面分成兩列兩欄，每塊寬高都是 48 像素。問題是「貼紙在哪裡？」</p>
+<p>現在把整塊含貼紙的畫面移到右下角，原處換成白底。每個像素包含紅、綠、藍三個數值，所以貼紙那一塊有 48 × 48 × 3 = 6,912 個數值。逐一比對，移動前後的這 6,912 個數完全相同。</p></section>
+<section id="training" data-teach="training"><h2>從像素到語言模型讀得懂的表示</h2>
+<p>12B 版用一組可學習的權重，把一塊圖的像素做加權組合，轉成符合語言模型輸入尺寸的向量。這一步叫線性投影。同一塊圖套用同一組權重，就得到相同的內容向量。</p>
+<p>Google 的技術報告說明，這個版本從頭訓練，資料涵蓋網頁、程式、影像與聲音。處理圖文時，模型根據圖塊表示和前文預測後續文字。若訓練原文中的下一個詞元只得到很低的機率，誤差就會推動參數調整。指令版再學習依提問作答。</p></section>
+<section id="inference" data-teach="inference"><h2>在內容向量上加進二維位置</h2>
+<p>圖中從左上角開始編號，向右增加欄號 x，向下增加列號 y。貼紙在左上時，程式把對應 (0, 0) 的位置向量加到內容向量上。移到右下後，改加 (1, 1) 的位置向量。</p>
+<p>接著用 LayerNorm 調整向量內各個數值的尺度，再把四塊影像的表示與問題交給同一個模型。模型就能結合「哪一塊有紅貼紙」和「那一塊在哪裡」，逐步產生方位答案。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>知道每塊的位置，仍可能認錯物件</h2>
+<p>假如左上還有一個紅色印章，模型可能把印章當成貼紙。位置資訊能區分兩塊影像，卻不會替模型認出貼紙。圖中只手算輸入如何改變，沒有測試實際答對率。這套直接投影流程也只是在說明 12B 版本。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.02770#S2.SS3">Google 技術報告 §2.3–2.4、§3｜直接投影、位置與訓練</a>、<a href="https://huggingface.co/google/gemma-4-12B">Gemma 4 12B 模型卡｜Unified 架構</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

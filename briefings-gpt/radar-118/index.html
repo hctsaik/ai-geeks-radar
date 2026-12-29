@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakana Fugu｜一張便當訂單，怎麼分工才不多算運費？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Sakana Fugu 學習把問題交給合適的模型，Ultra 版還能寫出分工計畫，指定最後算總價的模型要讀到哪些先前結果。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="118">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://sakana.ai/fugu-release/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>多模型分工</span><b>Sakana Fugu</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>一張便當訂單，<span>怎麼分工才不多算運費？</span></h1>
+<p>Sakana Fugu 學習把問題交給合適的模型，Ultra 版還能寫出分工計畫，指定最後算總價的模型要讀到哪些先前結果。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>都知道運費是 30 元，為何總價差了 60 元？</h2></div>
+<figure><figcaption>三份便當各 120 元，整單運費 30 元。甲、乙的分工固定，只改整合模型能不能讀到乙核對的「整單一次」。手繪 Fugu Ultra 協調流程，示意可能的誤算。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只傳金額</button><button type="button" aria-controls="case-1" aria-pressed="false">連規則一起傳</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲算商品</b><b>乙查運費</b><b>整合模型</b></div></div><div class="gline"><b>各自收到</b><div class="cells"><span class="">3 × 120</span><span class="">整單 30</span><span class="">三份總價</span></div></div><div class="gline"><b>交給整合者</b><div class="cells"><span class="">360 元</span><span class="mark">只傳 30</span><span class="">合併計算</span></div></div><div class="gline"><b>算式與結果</b><div class="cells"><span class="">360 元</span><span class="mark">加 3 × 30</span><span class="mark">450 元</span></div></div></div><div class="explain"><strong>漏掉「整單」可能多收 60 元</strong><p>只收到金額，最後一步無法確定計費單位。如果誤把每份都加上運費，就會算成 360 ＋ 3 × 30 ＝ 450 元。也可以先要求補齊條款。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲算商品</b><b>乙查運費</b><b>整合模型</b></div></div><div class="gline"><b>各自收到</b><div class="cells"><span class="">3 × 120</span><span class="">整單 30</span><span class="">三份總價</span></div></div><div class="gline"><b>交給整合者</b><div class="cells"><span class="">360 元</span><span class="keep">整單 30</span><span class="">合併計算</span></div></div><div class="gline"><b>算式與結果</b><div class="cells"><span class="">360 元</span><span class="keep">加 30</span><span class="keep">390 元</span></div></div></div><div class="explain"><strong>整單只加一次，總價 390 元</strong><p>甲交出小計 360 元，乙把 30 元和「整單只收一次」一起交出。整合模型讀到這項條件，就有依據算出 360 ＋ 30 ＝ 390 元。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>分派會改變誰處理哪一段，也要指定最後一步能讀到哪些中間結果。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>數量乘三，運費也要乘三嗎？</h2>
+<p>你問「訂三份便當，每份 120 元，整張訂單運費 30 元，總共多少？」一個模型讀完整題就能算出答案。若分給幾個模型做，負責計算的人就得知道，哪個金額跟著份數變，哪個只收一次。</p>
+<p>標準版 Fugu 讀完問題後，會把模型內部用來表示題意的一組數值交給「選擇頭」。這個小模組替每個候選模型打分，系統就能據此派工，省下先逐字寫出選擇理由的步驟。</p></section>
+<section id="training" data-teach="training"><h2>用每個模型過去的答題結果練習派工</h2>
+<p>研究者先讓每個候選模型反覆回答有標準答案的題目，按每一題的平均獎勵換算出分派比例。某個模型在這題上經常答對，分到的比例就較高。訓練時調整選擇頭和部分模型參數，讓預測比例逐漸靠近這份參考。</p>
+<p>多輪任務還要看最後有沒有完成。團隊試驗不同的參數調整方向，保留讓整體結果變好的方向。Ultra 版則另用強化學習訓練協調模型，讓它練習寫出子任務、執行者，以及各步能讀取的前一步結果。</p></section>
+<section id="inference" data-teach="inference"><h2>最後一步要拿到兩份答案</h2>
+<p>一個模型直接讀完整題，就能算出 3 × 120 ＋ 30 ＝ 390 元。為了看清楚分工的影響，圖中讓兩個模型分開處理，只改最後一步讀到的資訊。這是 Ultra 的教學示意，並未觀測產品實際走過哪條路徑。</p>
+<p>模型甲拿到數量和單價，交出小計 360 元。模型乙負責讀運費條款，確認 30 元只收一次。協調模型讓最後一步讀取甲、乙兩份結果，於是也能算出 390 元。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>每個人都答對，合起來仍可能錯</h2>
+<p>假如最後一步只收到份數、小計和「運費 30 元」，漏掉了乙核對的「整單」兩字，就可能算成 360 ＋ 3 × 30 ＝ 450 元。拆開任務後，分工計畫還得把計價條件一起送到需要它的地方。這時也可以先要求補看條款。數字本身無法告訴整合模型，應該算一次還是三次。</p><p class="fine">技術依據　<a href="https://sakana.ai/fugu-release/">Sakana AI｜Fugu 與 Fugu Ultra 的分工</a>、<a href="https://arxiv.org/html/2606.21228v2#S3">技術報告 §3.1–3.2.1、圖 2｜選擇頭與多步協調</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
