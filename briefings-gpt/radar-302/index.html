@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicoClaw｜本機模型設定｜只換一個模型別名，摘要要求會送到哪裡？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="PicoClaw 會從模型清單查找指定別名，再讀出服務類型、模型名稱和連線位置。這一步決定請求要交給誰，真正產生摘要的是接到請求的模型服務。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="302">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/sipeed/picoclaw" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>別名與服務位置</span><b>PicoClaw｜本機模型設定</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT4M"><i data-icon="clock" style="margin:0"></i>約 4 分鐘</time></div>
+<h1>只換一個模型別名，<span>摘要要求會送到哪裡？</span></h1>
+<p>PicoClaw 會從模型清單查找指定別名，再讀出服務類型、模型名稱和連線位置。這一步決定請求要交給誰，真正產生摘要的是接到請求的模型服務。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一段摘要要求，換個模型別名會送往哪裡？</h2></div>
+<figure><figcaption>固定要求「摘要這段話」，只改 PicoClaw 的預設模型別名。並列 README 的兩份本地設定，從 model_list 找出相符項目，未連線測試。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">local-llama</button><button type="button" aria-controls="case-1" aria-pressed="false">local-vllm</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>Ollama 範例</b><b>vLLM 範例</b></div></div><div class="gline"><b>別名比對</b><div class="cells"><span class="keep">相符</span><span class="dim">略過</span></div></div><div class="gline"><b>服務類型</b><div class="cells"><span class="keep">Ollama</span><span class="dim">vLLM</span></div></div><div class="gline"><b>本機連接埠</b><div class="cells"><span class="keep">11434</span><span class="dim">8000</span></div></div></div><div class="explain"><strong>選到 Ollama 的 llama3.1:8b</strong><p>local-llama 對應 ollama/llama3.1:8b。程式由前段辨認服務類型，再從同一筆設定取得本機連接埠 11434。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>Ollama 範例</b><b>vLLM 範例</b></div></div><div class="gline"><b>別名比對</b><div class="cells"><span class="dim">略過</span><span class="keep">相符</span></div></div><div class="gline"><b>服務類型</b><div class="cells"><span class="dim">Ollama</span><span class="keep">vLLM</span></div></div><div class="gline"><b>本機連接埠</b><div class="cells"><span class="dim">11434</span><span class="keep">8000</span></div></div></div><div class="explain"><strong>選到 vLLM 的設定，模型名稱仍是占位文字</strong><p>local-vllm 對應 vllm/your-model 和本機連接埠 8000。範例裡的 your-model 仍需換成實際提供的模型名稱。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>查到別名可以決定請求目的地，服務是否可用和模型是否答對還須另外驗證。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「摘要這段話」裡沒有連接埠</h2>
+<p>假設你選取同一段文章，兩次都要求「摘要這段話」。文章和要求決定模型要處理什麼內容，卻沒有指定應該連到哪個本機服務。這部分由管理者事先寫進模型清單 model_list。</p>
+<p>每個項目都有幾個分工不同的欄位。model_name 是用來查找的別名。model 的前段標示服務類型，後段是該服務要辨認的模型名稱。api_base 則提供服務位置，包括主機和連接埠。</p></section>
+<section id="training" data-teach="training"><h2>別名和真正的模型名稱為什麼分開？</h2>
+<p>假設你選的是 local-llama。程式先拿這串文字查 model_name，再讀同一項裡的其他設定。若只把 local-llama 原封不動交給服務，服務未必知道這個由使用者自訂的名字代表哪個模型。</p>
+<p>等服務收到正確請求並載入模型，模型才會讀取文章和指令，依前文逐步預測後續詞元，組成摘要。這裡使用已經訓練好的模型。變更設定會改變請求的目的地，無須用這篇文章微調模型。</p></section>
+<section id="inference" data-teach="inference"><h2>同一句話，沿兩份官方設定各查一次</h2>
+<p>在 Ollama 示例，local-llama 對應 ollama/llama3.1:8b。前段指出服務類型是 Ollama，後段的模型名稱為 llama3.1:8b，服務位置是本機連接埠 11434。</p>
+<p>只把預設別名改為 local-vllm，按另一份示例會找到 vllm/your-model，服務位置換成本機連接埠 8000。這裡的 your-model 是占位文字，部署時必須對應到該服務實際提供的模型名稱。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>查得到設定，還可能卡在哪裡？</h2>
+<p>即使別名正確，連接埠上也可能沒有服務正在執行，或指定的模型尚未載入。圖中只把兩份設定並列查表，沒有實際連線。只有取得回覆並對照原文，才能判斷摘要有沒有遺漏。</p><p class="fine">技術依據　<a href="https://github.com/sipeed/picoclaw/blob/a351c98d69337febd6d43d552fe1d14071c90532/README.md">PicoClaw 官方 README｜Local deployment、Providers &amp; Models</a>、<a href="https://github.com/sipeed/picoclaw/blob/main/docs/guides/providers.md">官方供應端設定說明｜模型清單與服務設定</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
