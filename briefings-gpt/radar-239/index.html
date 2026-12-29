@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Memory｜共用同一份行程，怎麼還報舊時間？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="多代理記憶的一致性問題，出在一個代理寫入的更新，何時才會被另一個代理讀到。即使共用同一份文件，回答時用的摘要也可能還停在上一版。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="239">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2603.10062" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>多代理記憶</span><b>Multi-Agent Memory</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>共用同一份行程，<span>怎麼還報舊時間？</span></h1>
+<p>多代理記憶的一致性問題，出在一個代理寫入的更新，何時才會被另一個代理讀到。即使共用同一份文件，回答時用的摘要也可能還停在上一版。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>甲更新了活動時間，乙怎麼還報舊時間？</h2></div>
+<figure><figcaption>共享文件已從第 1 版的 14 時更新到第 2 版的 16 時。乙手上仍有舊摘要。只改乙回答前有沒有比對版本並重新讀取。這是手寫的版本核對示例。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只讀本機摘要</button><button type="button" aria-controls="case-1" aria-pressed="false">核對版本並回讀</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>資料版本</b><b>活動時間</b></div></div><div class="gline"><b>共享文件</b><div class="cells"><span class="">第 2 版</span><span class="">16 時</span></div></div><div class="gline"><b>乙的舊摘要</b><div class="cells"><span class="">第 1 版</span><span class="">14 時</span></div></div><div class="gline"><b>乙本次採用</b><div class="cells"><span class="mark">第 1 版</span><span class="mark">14 時</span></div></div></div><div class="explain"><strong>乙回覆 14 時，沿用了更新前的時間</strong><p>甲已改過共享文件，但乙沒重新讀取。這一輪交給模型的摘要只寫 14 時，回答和摘要一致，卻落後了共享文件一版。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>資料版本</b><b>活動時間</b></div></div><div class="gline"><b>共享文件</b><div class="cells"><span class="">第 2 版</span><span class="">16 時</span></div></div><div class="gline"><b>乙的舊摘要</b><div class="cells"><span class="">第 1 版</span><span class="">14 時</span></div></div><div class="gline"><b>乙本次採用</b><div class="cells"><span class="keep">第 2 版</span><span class="keep">16 時</span></div></div></div><div class="explain"><strong>乙發現版本不同，改用第 2 版的 16 時</strong><p>乙比對同一場活動的版本，發現本機摘要較舊，於是重新讀取共享內容。這能解決此次版本差異，若新版資料本身有誤，仍須向來源查證。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>共享位置已寫入新資料，不代表每個代理當下讀到的摘要都已更新。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>甲已經改到 16 時，乙手上有什麼？</h2>
+<p>活動原訂 14 時開始。代理乙讀過第 1 版行程，把「活動，14 時」和版本號留在本機，方便下次直接回答。後來代理甲把共享文件改成第 2 版，開始時間延到 16 時。</p>
+<p>現在有人問乙「活動幾點開始？」問題本身沒提到改期。假如程式只把舊摘要和問題一起送進語言模型，模型就沒有線索知道 16 時這個新安排。</p></section>
+<section id="training" data-teach="training"><h2>同一件事，可能存放在三個地方</h2>
+<p>論文借用電腦架構的觀點，按用途分成三層。輸入輸出層接收問題和工具傳回的文件。快取層保存能迅速取用的摘要或最近紀錄。長期記憶層保存完整行程和歷史文件，必要時再讀取。</p>
+<p>共用長期記憶，讓甲乙都能讀同一份行程。各自保留快取，可以少讀幾次文件，但甲寫完第 2 版，乙手中的第 1 版摘要不會因此自動消失。這裡改動的是可供查閱的資料，語言模型的權重維持原樣。</p></section>
+<section id="inference" data-teach="inference"><h2>只改讀取步驟，答案就差兩小時</h2>
+<p>先讓乙只讀本機摘要，它依第 1 版回答 14 時。再加上一個版本檢查，程式發現摘要標著第 1 版，共享文件卻已到第 2 版，於是回讀新文件，把 16 時放進模型前文，乙才有依據回答新時間。</p>
+<p>這是用來說明更新何時可見的工程示例。原論文是觀點文章，整理了共享與分散記憶面臨的問題，沒有實測這套版本核對方式的成效。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>最新一筆，指的是同一場活動嗎？</h2>
+<p>若 14 時是工作人員集合，16 時才是觀眾入場，兩筆紀錄可能同時正確。版本號能指出誰先誰後，卻無法決定提問者要哪一個時間。系統還得保留對象和活動階段，才有辦法處理這類衝突。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2603.10062">Multi-Agent Memory from a Computer Architecture Perspective｜第 3–6 節、圖 2–3</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

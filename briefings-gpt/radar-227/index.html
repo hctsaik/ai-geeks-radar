@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goedel-Code-Prover｜這份清單答對了，怎麼證明每份都會對？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Goedel-Code-Prover 讓模型把程式應滿足的條件拆成小命題，逐一寫出證明，再由 Lean 4 檢查每一步能否推出結論。證明涵蓋哪些輸入，取決於規格最前面寫了什麼。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="227">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://goedelcodeprover.github.io/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式的形式驗證</span><b>Goedel-Code-Prover</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>這份清單答對了，<span>怎麼證明每份都會對？</span></h1>
+<p>Goedel-Code-Prover 讓模型把程式應滿足的條件拆成小命題，逐一寫出證明，再由 Lean 4 檢查每一步能否推出結論。證明涵蓋哪些輸入，取決於規格最前面寫了什麼。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>只改清單最後一項，還能保證答案唯一嗎？</h2></div>
+<figure><figcaption>規格要求恰有一種數字出現一次，其餘出現的數字都各有兩次。固定前四項 [2, 1, 3, 2]，只換末項。按數字手工計數，先檢查證明的前提。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">末項為 3</button><button type="button" aria-controls="case-1" aria-pressed="false">末項改為 4</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>數字 1</b><b>數字 2</b><b>數字 3</b><b>數字 4</b></div></div><div class="gline"><b>出現次數</b><div class="cells"><span class="">1</span><span class="">2</span><span class="">2</span><span class="">0</span></div></div><div class="gline"><b>符合哪一類</b><div class="cells"><span class="keep">單次</span><span class="">成對</span><span class="">成對</span><span class="dim">未出現</span></div></div></div><div class="explain"><strong>清單 [2, 1, 3, 2, 3] 只有數字 1 出現一次</strong><p>篩選後只剩 [1]。這次確實可以取第一項。要涵蓋所有合法輸入，還要向 Lean 證明每次篩完都至少剩一項，而且不會留下第二項。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>數字 1</b><b>數字 2</b><b>數字 3</b><b>數字 4</b></div></div><div class="gline"><b>出現次數</b><div class="cells"><span class="">1</span><span class="">2</span><span class="">1</span><span class="">1</span></div></div><div class="gline"><b>符合哪一類</b><div class="cells"><span class="mark">單次</span><span class="">成對</span><span class="mark">單次</span><span class="mark">單次</span></div></div></div><div class="explain"><strong>清單 [2, 1, 3, 2, 4] 有三種數字只出現一次</strong><p>篩選後留下 [1, 3, 4]。仍能取第一項，卻不能再由前提推出唯一性。這筆輸入本來就超出保證範圍。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>先查輸入是否符合前提，再看程式是否滿足結論。單筆計數無法代替一般性的形式證明。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先看規格允許哪一種清單</h2>
+<p>官方例題要求找出只出現一次的整數。前提是恰好一個數出現一次，其他出現過的數都各有兩次。清單 [2, 1, 3, 2, 3] 裡，2 和 3 都有一對，只有 1 落單，答案是 1。</p>
+<p>原程式先篩出出現次數為一的元素，再取第一個。若篩完是空清單，程式另有回傳 0 的分支。要保證答案正確，就得說明只要符合前提，為什麼一定找得到那個元素。</p></section>
+<section id="training" data-teach="training"><h2>怎麼教模型把大命題拆小？</h2>
+<p>研究者先拿其他模型產生的拆解與補證紀錄做監督微調，讓模型練習接續寫出證明。再讓它為同一目標提出多種拆法。若隨機測試找到反例，就淘汰那個拆法。留下來的還要比較是否真的簡化了原問題。</p>
+<p>研究者用這些評分做強化學習，同時重播品質好的補證紀錄，讓同一個模型兼學拆題和完成證明。抽樣能找出錯誤，抽不到反例仍然需要正式證明。</p></section>
+<section id="inference" data-teach="inference"><h2>改一個數，改變的是哪個條件？</h2>
+<p>假設模型寫了「取出第一項」的證明，Lean 卻還留著一個目標，要證明篩完的清單不為空。模型可以補一小段推理。前提保證有個數只出現一次，而篩選恰好保留這種數，所以它一定留在清單內。再用「只有一個」證明取出的就是它。</p>
+<p>這裡用白話重述可能的補證過程。真正執行時，模型要把小命題寫成形式語言，Lean 逐步檢查，若仍有未解目標就交回模型再補。</p>
+<p>把末項 3 改為 4，變成 [2, 1, 3, 2, 4]，此時 1、3、4 都落單。這份輸入已經超出原規格。圖中只手工點數，沒有執行證明檢查器。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>檢查通過，保證到哪裡？</h2>
+<p>所有必要的小命題和總證明都通過，才能說程式對每份符合前提的清單都滿足規格。若使用者其實也會交來多個落單數字，仍得另訂處理方式。搜尋時間用完也只代表尚未證成。</p><p class="fine">技術依據　<a href="https://goedelcodeprover.github.io/">官方例題 Find the Unique Number、Technical Overview 與 Training Pipeline</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

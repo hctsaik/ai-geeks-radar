@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenClaw-RL｜同樣被評為答錯，哪句話還能教它改？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="OpenClaw-RL 把事後回覆用在兩處。評判模型先替整輪動作打分，有具體改法時，再讓同一個生成模型讀提示重算各詞的機率，找出哪些寫法值得調整。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="238">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2603.10165" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>逐詞訓練訊號</span><b>OpenClaw-RL</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同樣被評為答錯，<span>哪句話還能教它改？</span></h1>
+<p>OpenClaw-RL 把事後回覆用在兩處。評判模型先替整輪動作打分，有具體改法時，再讓同一個生成模型讀提示重算各詞的機率，找出哪些寫法值得調整。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同樣被判為錯誤，哪一種回覆還能指出怎麼改？</h2></div>
+<figure><figcaption>重量表缺了單位。假設兩種情況下評判模型各取樣三次，都得到 −1、−1、0。只換使用者的更正，看能否另取出具體提示。票數和機率皆為手算示意。這裡假設「公斤」是一個詞元，觀察它接在「重量（」後的機率。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只說「不對」</button><button type="button" aria-controls="case-1" aria-pressed="false">說「單位應是公斤」</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>整輪多數票</b><b>單位提示</b><b>對數差</b></div></div><div class="gline"><b>評判結果</b><div class="cells"><span class="mark">−1</span><span class="dim">無</span><span class="dim">未計算</span></div></div><div class="gline"><b>計算依據</b><div class="cells"><span class="">兩票負評</span><span class="">只說不對</span><span class="dim">無提示</span></div></div></div><div class="explain"><strong>整輪回饋為 −1，沒有可用的單位提示</strong><p>三次取樣中兩票為負，整輪可得到負回饋。「不對」沒有指出正確單位，這次不建立帶提示的詞元比較，不能把缺少的訊號填成實測的零。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>整輪多數票</b><b>單位提示</b><b>對數差</b></div></div><div class="gline"><b>評判結果</b><div class="cells"><span class="mark">−1</span><span class="keep">補公斤</span><span class="keep">約 0.693</span></div></div><div class="gline"><b>計算依據</b><div class="cells"><span class="">兩票負評</span><span class="">明示單位</span><span class="">ln(0.4/0.2)</span></div></div></div><div class="explain"><strong>整輪仍為 −1，另可計算提示帶來的詞元差異</strong><p>假設某候選詞元原本的機率為 0.2，加上「單位應是公斤」後，同一模型給 0.4。對數差 ln(0.4 ÷ 0.2) 約為 0.693。這是未截斷的局部比較，後續還有篩選與加權。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>整輪票數概括這次表現，具體更正還能提供逐詞比較的線索，兩者的用途不同。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>漏寫單位，兩種回覆都能指出有錯</h2>
+<p>代理做了一張重量表，只有數字，沒有標單位。固定這張表，使用者接著可能只說「不對」，也可能說「單位應是公斤」。代理當初下筆時，兩句都還沒出現。</p>
+<p>評判模型讀表格和後續反應，每次可以給正分、負分或零分。假設兩種回覆都讓它三次給出 −1、−1、0，多數決都是 −1。這三票來自同一個評判模型的多次取樣。</p></section>
+<section id="training" data-teach="training"><h2>整輪得負分，哪個詞該調整？</h2>
+<p>整輪分數交給強化學習分支，讓訓練器比較不同動作的表現。只聽到「不對」，還不知道該改數字、欄名或單位。若評判器找不到具體提示，這筆樣本就只提供整輪回饋。</p>
+<p>遇到「單位應是公斤」，評判器可以摘出改法。用原本的前文預測下一個詞元，稱為學生。把提示加進前文，讓同一模型再算一次，稱為教師。兩次都停在原回覆的同一處，才看得出提示帶來什麼變化。</p></section>
+<section id="inference" data-teach="inference"><h2>候選機率從 0.2 變到 0.4</h2>
+<p>為了手算，假設「公斤」恰好是一個詞元。表頭寫到「重量（」後，輪到預測「公斤」時，學生給 0.2，教師給 0.4。兩者的對數機率差為 ln(0.4÷0.2)≈0.693。正值表示加提示後更傾向這個候選。若沒有提示，便沒有這一對數值可比較。</p>
+<p>論文還會從多個提示中挑出讓師生高機率候選重疊較多的提示，限制對數差的大小，再依學生給候選的相對機率加權。訓練器合併逐詞和整輪的誤差來更新模型。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>機率加倍，也可能教錯單位</h2>
+<p>0.693 是假設機率算出的中間值，無法直接當成權重更新量。若原始數據其實以公克記錄，教師也可能受錯誤提示影響。下一次遇到新表格，代理還得靠當下資料判斷單位。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2603.10165">OpenClaw-RL 論文｜第 3.1 節表 2、混合目標與第 3.2 節圖 4</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

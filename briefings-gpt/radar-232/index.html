@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSD｜同樣接受兩個詞元，為何有時還得等？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="雙重投機解碼（SSD）趁主模型驗證這輪草稿時，讓小模型猜幾種驗證結果，先替每種結果續寫下一輪。猜中了，就能省下等草稿的時間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="232">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2603.03251" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>投機解碼</span><b>SSD</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同樣接受兩個詞元，<span>為何有時還得等？</span></h1>
+<p>雙重投機解碼（SSD）趁主模型驗證這輪草稿時，讓小模型猜幾種驗證結果，先替每種結果續寫下一輪。猜中了，就能省下等草稿的時間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同樣接受兩個詞元，為什麼有一次還得重做草稿？</h2></div>
+<figure><figcaption>手繪兩條已備好的下一輪分支。分支一對應「接受 2、補甲」，分支二對應「接受 1、補乙」。固定本輪主模型接受兩個詞元，只換它接著補出的詞元。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">主模型補甲</button><button type="button" aria-controls="case-1" aria-pressed="false">主模型補丙</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>接受長度</b><b>主模型補字</b><b>兩欄核對</b></div></div><div class="gline"><b>分支一</b><div class="cells"><span class="keep">2</span><span class="keep">甲</span><span class="keep">相符</span></div></div><div class="gline"><b>分支二</b><div class="cells"><span class="">1</span><span class="">乙</span><span class="dim">不符</span></div></div><div class="gline"><b>實際結果</b><div class="cells"><span class="">2</span><span class="">甲</span><span class="keep">命中</span></div></div></div><div class="explain"><strong>命中分支一，下一輪已有可驗證的草稿</strong><p>主模型驗收本輪時，草稿模型已提前準備不同結局的續文。「接受 2、補甲」兩欄都對得上，下一輪可以直接把分支一的草稿送去驗證。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>接受長度</b><b>主模型補字</b><b>兩欄核對</b></div></div><div class="gline"><b>分支一</b><div class="cells"><span class="keep">2</span><span class="mark">甲</span><span class="mark">字不同</span></div></div><div class="gline"><b>分支二</b><div class="cells"><span class="">1</span><span class="">乙</span><span class="dim">不符</span></div></div><div class="gline"><b>實際結果</b><div class="cells"><span class="">2</span><span class="">丙</span><span class="mark">未命中</span></div></div></div><div class="explain"><strong>分支一只對了長度，得依新前文再做草稿</strong><p>主模型最後補的是丙，提前準備的分支卻接在甲之後。即使兩者接受的長度都為 2，前文已經不同，這次需要重新產生對應草稿。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>預先備稿只在驗收結果與分支條件吻合時省下等待，下一輪仍要經過主模型驗證。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>下一輪得接在哪一個字後面？</h2>
+<p>語言模型把文字切成稱為「詞元」的小段。一般投機解碼先讓較快的小模型根據前文連寫幾個詞元，再由主模型一起檢查。從開頭連續通過的部分可以留下，一遇到拒絕，後面的草稿就要捨棄。</p>
+<p>主模型還會補上一個詞元。就算知道它會接受前兩個，也得知道它接著補了什麼，才能確定下一輪的完整前文。圖裡用甲、乙、丙各代表一個可能的補字。</p></section>
+<section id="training" data-teach="training"><h2>同時準備幾種可能的前文</h2>
+<p>SSD 改變兩個模型在推論時的分工。主模型忙著驗證，小模型利用另一份運算資源，根據草稿各位置的候選機率，挑幾種可能的結局先算。這時還看不到主模型真正的決定。</p>
+<p>假設只夠準備兩份。第一份接在「接受 2、補甲」之後，第二份接在「接受 1、補乙」之後。程式把兩份續文暫存起來，用接受長度和補字一起查找。這次猜得準不準，都不會改寫模型權重。</p></section>
+<section id="inference" data-teach="inference"><h2>補甲能接著驗，補丙得重新寫</h2>
+<p>固定這輪接受兩個詞元。若主模型補甲，程式取出第一份續文，立刻交給主模型做下一輪驗證。若只把甲改成丙，兩份都接不上，這個例子便請小模型依真正的前文重新起草。</p>
+<p>直接拿甲的續文當答案，會把另一條分支的猜測混進輸出。即使命中，也只代表草稿已備好，主模型仍可拒絕其中的詞元。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>多準備一份，也要花算力</h2>
+<p>一批同時處理的請求越多，越容易至少有一筆得等備援。圖裡兩條分支只演示怎麼查找。實際省下多少時間，還得看並行硬體、批次大小和未命中時採用的策略。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2603.03251">Speculative Speculative Decoding｜第 3.1 節演算法 1、第 4.1 節圖 2、第 4.3 節</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

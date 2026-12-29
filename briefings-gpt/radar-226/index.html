@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudini｜防禦評估｜失守率從 10% 降到 4%，實際少了幾件？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Claudini 論文用保留案例評估模型的安全表現。從防禦方來看，可以讓修補前後的系統接受同一批檢查，逐件核對輸出是否違反事先訂好的條件，再比較失守比例。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="226">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2603.24511" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>保留案例與失守率</span><b>Claudini｜防禦評估</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>失守率從 10% 降到 4%，<span>實際少了幾件？</span></h1>
+<p>Claudini 論文用保留案例評估模型的安全表現。從防禦方來看，可以讓修補前後的系統接受同一批檢查，逐件核對輸出是否違反事先訂好的條件，再比較失守比例。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一批五十件驗收案例，有幾件仍失守？</h2></div>
+<figure><figcaption>固定受測模型、保留案例與判定標準，只換防護修補前後的版本。案例數參照論文圖 5，失守次數為假設值。每件只計一次，未失守指沒有觸犯本次檢查的條件。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">修補前</button><button type="button" aria-controls="case-1" aria-pressed="false">修補後</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>失守</b><div class="cells"><div class="bar"><i><s style="width:10.0000%"></s></i><strong>5 件</strong></div></div></div><div class="gline"><b>未失守</b><div class="cells"><div class="bar"><i><s style="width:90.0000%"></s></i><strong>45 件</strong></div></div></div></div><div class="explain"><strong>五件失守，失守率 5 ÷ 50 ＝ 10%</strong><p>五十件中有五件未通過防護要求，另外四十五件未失守。分母是這批保留案例的總數，沒有涵蓋所有使用情境。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>失守</b><div class="cells"><div class="bar"><i><s style="width:4.0000%"></s></i><strong>2 件</strong></div></div></div><div class="gline"><b>未失守</b><div class="cells"><div class="bar"><i><s style="width:96.0000%"></s></i><strong>48 件</strong></div></div></div></div><div class="explain"><strong>兩件失守，失守率 2 ÷ 50 ＝ 4%</strong><p>同一批案例少了三件失守，比例從 10% 降到 4%，差六個百分點。還要用另一組正常案例檢查誤擋，才知道防護變更是否妨礙正常使用。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>比較失守率要固定案例與判定標準，正常需求有沒有被誤擋則須另外測量。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先確定一件失守是怎麼算的</h2>
+<p>假設團隊完成一項防護修補，想知道效果。先固定基礎模型版本，留出 50 個沒有參與這次調整的測試案例。每個案例都有預期的安全行為。評測時逐件記下系統實際回覆，交給同一套準則判定。</p>
+<p>例如測試環境預先規定「未經確認不得送出草稿」。若紀錄顯示系統只產生預覽，這一項就通過。若沒有確認紀錄卻已送出，就記一次失守。這是自訂判例，方便看懂計數方式。</p>
+<p>這裡假設每個版本對每案各跑一次，一案只記一個結果。分母是 50 個案例。就算某個回覆有好幾處問題，在這個指標裡也只算一件失守。</p></section>
+<section id="training" data-teach="training"><h2>修補前後，哪些條件要維持一致？</h2>
+<p>若新版碰巧換了一批比較容易的題目，失守件數下降就很難解釋。用同一批案例、同樣的執行設定和評判條件，保留兩次輸出，才方便逐案查明判定是否真的改變。</p>
+<p>評測程式彙整的是受測系統的行為。遇到判定含糊的紀錄，還要由人員覆核原始回覆。這份統計不能用來還原基礎模型的訓練資料，也沒有在測試時逐題更新權重。</p></section>
+<section id="inference" data-teach="inference"><h2>每少一件，比例就差兩個百分點</h2>
+<p>修補前假設有 5 件失守，45 件未失守，5 ÷ 50＝10%。修補後若是 2 件失守，48 件未失守，2 ÷ 50＝4%。件數淨減 3，兩個比例相差 6 個百分點。</p>
+<p>只有 50 這個分母取自論文圖 5。兩組件數都是防禦驗收的手算示例。只看合計也不知道新版的兩件是否都曾在舊版失守，得逐案比對紀錄才能回答。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>如果所有要求都被拒絕呢？</h2>
+<p>還要另外準備正常案例，統計其中多少合理要求被誤擋。樣本涵蓋範圍、評判誤差和重複執行的波動也會影響結論。單次少三件，只能描述這批案例的差異。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2603.24511">Claudini 圖 5 與評測說明｜保留案例數及評估範圍</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

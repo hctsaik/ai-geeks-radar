@@ -875,6 +875,98 @@
   "title": "Coding Agent｜提示只改一段，為什麼有時要全重算？",
   "lead": "程式代理把規則、工具說明和問題串成提示。模型服務的前綴快取能重用從開頭起連續相同的計算，第一個不同的詞元決定了最多能沿用多長。"
  },
+ "briefings-gpt/radar-220/": {
+  "title": "AttentionPack｜價牌上哪一塊，值得多花算力還原？",
+  "lead": "AttentionPack 先把圖文模型讀過的內容壓成較少的數值，再根據最近幾步的注意力，決定每個位置要用多少資訊還原。模型的關注點一變，運算量也能跟著重新分配。"
+ },
+ "briefings-gpt/radar-221/": {
+  "title": "Transformer｜縮放點積注意力｜注意力有四分之三在甲，為何甲乙貢獻一樣大？",
+  "lead": "Transformer 的縮放點積注意力先把查詢和各位置的鍵比對，算出讀取比例，再用這些比例混合各位置的值。比例高的那一格，原本能提供的數值也可能比較小。"
+ },
+ "briefings-gpt/radar-222/": {
+  "title": "ECC｜tdd-workflow｜測試從全過變成只過一半，怎麼反而找到了問題？",
+  "lead": "ECC 的測試優先技能讓程式代理先寫出能揭露問題的測試，確認原程式真的跑錯，再做最小修補。修完後用同一批輸入重跑，才看得出哪一項行為改變了。"
+ },
+ "briefings-gpt/radar-223/": {
+  "title": "LongCat-Next｜DiNA｜一小塊影像，為什麼要用八層碼本？",
+  "lead": "LongCat-Next 用殘差向量量化把影像特徵變成多層代碼。第一層找一個接近的代表，下一層專門補前一層剩下的差距，讓同一個模型能接著處理圖片、語音和文字。"
+ },
+ "briefings-gpt/radar-224/": {
+  "title": "Claude Code｜代理迴圈｜代理說檔案改好了，報表真的多出總計了嗎？",
+  "lead": "Claude Code 用代理迴圈把讀檔、修改和驗證接起來。模型提出下一個動作，工具執行後交回結果。寫檔成功只回答了改動有沒有存下來，重跑報表才能看見使用者會拿到什麼。"
+ },
+ "briefings-gpt/radar-225/": {
+  "title": "Qwen3.5-Omni｜鈴聲響起的那一刻，亮的是左燈還是右燈？",
+  "lead": "Qwen3.5-Omni 把影格和聲音分別編成特徵，再用時間位置和秒數標記把兩條資料排在一起。這樣模型除了辨認燈和鈴聲，還能比較它們何時出現。"
+ },
+ "briefings-gpt/radar-226/": {
+  "title": "Claudini｜防禦評估｜失守率從 10% 降到 4%，實際少了幾件？",
+  "lead": "Claudini 論文用保留案例評估模型的安全表現。從防禦方來看，可以讓修補前後的系統接受同一批檢查，逐件核對輸出是否違反事先訂好的條件，再比較失守比例。"
+ },
+ "briefings-gpt/radar-227/": {
+  "title": "Goedel-Code-Prover｜這份清單答對了，怎麼證明每份都會對？",
+  "lead": "Goedel-Code-Prover 讓模型把程式應滿足的條件拆成小命題，逐一寫出證明，再由 Lean 4 檢查每一步能否推出結論。證明涵蓋哪些輸入，取決於規格最前面寫了什麼。"
+ },
+ "briefings-gpt/radar-228/": {
+  "title": "LeWorldModel｜動作規劃｜動作都還沒做，模型怎麼挑出比較近的一條路？",
+  "lead": "LeWorldModel 先把當前畫面和目標圖各編成一串數值，再預測不同動作會把狀態帶到哪裡。比較預測終點和目標表示的距離，就能挑出值得繼續嘗試的動作。"
+ },
+ "briefings-gpt/radar-229/": {
+  "title": "TurboQuant｜內積估計｜鍵向量少算了 1，內積為什麼會差 2？",
+  "lead": "TurboQuant 的內積版本先用少量位元近似注意力的鍵向量，再把沒記準的差距另外壓縮。下次查詢時，兩部分分開計算，補回第一輪近似漏掉的影響。"
+ },
+ "briefings-gpt/radar-230/": {
+  "title": "LeWorldModel｜聯合訓練｜預測誤差明明是零，怎麼連方塊動了都看不出來？",
+  "lead": "LeWorldModel 讓兩個網路一起學習，一個把畫面編成向量，一個預測動作後的向量。若所有畫面都編成同一點，預測也能全對，所以訓練時還要檢查整批向量的分布。"
+ },
+ "briefings-gpt/radar-231/": {
+  "title": "Memento-Skills｜這次漏了百分號，下次怎麼記得補上？",
+  "lead": "Memento-Skills 把代理用過的工作指引存成可改寫的技能檔。遇到錯誤，系統從執行紀錄追查哪份指引需要修訂，測試新版後放回技能庫，讓下次相似任務有機會用到。"
+ },
+ "briefings-gpt/radar-232/": {
+  "title": "SSD｜同樣接受兩個詞元，為何有時還得等？",
+  "lead": "雙重投機解碼（SSD）趁主模型驗證這輪草稿時，讓小模型猜幾種驗證結果，先替每種結果續寫下一輪。猜中了，就能省下等草稿的時間。"
+ },
+ "briefings-gpt/radar-233/": {
+  "title": "SubspaceAD｜只有一張瓶子照片，哪來 31 個視角？",
+  "lead": "SubspaceAD 把一張正常瓶照旋轉多次，從各個角度的局部特徵找出常見變化。檢查新瓶時，偏離這些變化的區域就值得留意。"
+ },
+ "briefings-gpt/radar-234/": {
+  "title": "SubspaceAD｜重建差距變三倍，異常分數為何變九倍？",
+  "lead": "SubspaceAD 把每一小塊瓶身的特徵投影到正常樣本常見的變化方向上。投影後還差多少，就用這段差距的平方替該處打異常分數。"
+ },
+ "briefings-gpt/radar-235/": {
+  "title": "TerraScope｜水面剛好蓋一半，模型會再看這格嗎？",
+  "lead": "TerraScope 回答衛星影像問題時，會先圈出文字提到的區域，再把圈內的視覺特徵插回文字序列，讓接下來的比較能用到那一帶的影像資訊。"
+ },
+ "briefings-gpt/radar-236/": {
+  "title": "TerraScope-Bench｜水面占一半答對了，圈的地方也對嗎？",
+  "lead": "TerraScope-Bench 把衛星影像問答拆成兩項檢查。先核對模型選的答案，再把它圈出的區域和標準遮罩疊起來，看兩者指的是不是同一片水面。"
+ },
+ "briefings-gpt/radar-237/": {
+  "title": "OpenClaw-RL｜「請補上公斤」，該拿來評哪一輪？",
+  "lead": "OpenClaw-RL 先按會話分開訊息，再把下一則主線回應接到上一個動作，讓評判模型看見這個動作帶來的結果。"
+ },
+ "briefings-gpt/radar-238/": {
+  "title": "OpenClaw-RL｜同樣被評為答錯，哪句話還能教它改？",
+  "lead": "OpenClaw-RL 把事後回覆用在兩處。評判模型先替整輪動作打分，有具體改法時，再讓同一個生成模型讀提示重算各詞的機率，找出哪些寫法值得調整。"
+ },
+ "briefings-gpt/radar-239/": {
+  "title": "Multi-Agent Memory｜共用同一份行程，怎麼還報舊時間？",
+  "lead": "多代理記憶的一致性問題，出在一個代理寫入的更新，何時才會被另一個代理讀到。即使共用同一份文件，回答時用的摘要也可能還停在上一版。"
+ },
+ "briefings-gpt/radar-240/": {
+  "title": "Flash-KMeans｜找最近的分群中心，得記住每個距離嗎？",
+  "lead": "Flash-KMeans 的 FlashAssign 把中心分塊讀進 GPU，每算完一塊，就只留下目前最近的中心和平方距離，省下整張距離表寫回顯示記憶體再讀出的工作。"
+ },
+ "briefings-gpt/radar-241/": {
+  "title": "Hugging Face Papers｜找同一篇論文的作者，換格式有什麼差別？",
+  "lead": "Hugging Face Papers 能把論文頁以 Markdown 文字交給 AI 代理，讓它沿著題名、作者等內容讀取資料，減少網頁導覽混入前文的機會。"
+ },
+ "briefings-gpt/radar-242/": {
+  "title": "NeMo Retriever｜代理沒交出清單，怎麼合併搜尋結果？",
+  "lead": "NVIDIA 的 NeMo Retriever 讓語言模型邊讀文件邊改寫查詢。若用完步數或上下文仍未交出清單，程式就用倒數排名融合（RRF），把各輪名次合成一份排序。"
+ },
  "briefings-gpt/dflash/": {
   "title": "DFlash｜AI 一次猜五個詞，為什麼還得從頭驗？",
   "lead": "大語言模型通常寫完一個詞，才知道下一個詞該怎麼接。DFlash 用區塊擴散讓小模型一次填好一段草稿，再交給大模型一次驗完。這種先猜再驗的做法，叫做「推測解碼」。"

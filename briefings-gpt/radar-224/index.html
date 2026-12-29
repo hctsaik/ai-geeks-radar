@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code｜代理迴圈｜代理說檔案改好了，報表真的多出總計了嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Claude Code 用代理迴圈把讀檔、修改和驗證接起來。模型提出下一個動作，工具執行後交回結果。寫檔成功只回答了改動有沒有存下來，重跑報表才能看見使用者會拿到什麼。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="224">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/instructkr/claude-code" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工具回傳與驗收</span><b>Claude Code｜代理迴圈</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>代理說檔案改好了，<span>報表真的多出總計了嗎？</span></h1>
+<p>Claude Code 用代理迴圈把讀檔、修改和驗證接起來。模型提出下一個動作，工具執行後交回結果。寫檔成功只回答了改動有沒有存下來，重跑報表才能看見使用者會拿到什麼。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>工具說寫檔成功，報表裡真的有總計嗎？</h2></div>
+<figure><figcaption>甲 120 元、乙 80 元，規格要求列出合計 200 元。固定同一份程式修補，只改是否已重跑報表並核對輸出。下表是自製的工具紀錄。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只看到寫檔成功</button><button type="button" aria-controls="case-1" aria-pressed="false">已重跑並核對</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>改寫程式</b><b>執行報表</b><b>核對總計</b></div></div><div class="gline"><b>預計取得</b><div class="cells"><span class="">寫入回覆</span><span class="">新報表</span><span class="">200 元</span></div></div><div class="gline"><b>工具紀錄</b><div class="cells"><span class="keep">已寫入</span><span class="dim">未重跑</span><span class="dim">沒有數字</span></div></div><div class="gline"><b>目前可確認</b><div class="cells"><span class="keep">已改檔</span><span class="dim">未知</span><span class="mark">待驗收</span></div></div></div><div class="explain"><strong>可以確認程式已改，還不知道總計有沒有出現</strong><p>寫檔工具只回報修改已存入。手上的 120 ＋ 80 ＝ 200 是預期答案，尚未取得新報表，不能拿預期值當作實際輸出。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>改寫程式</b><b>執行報表</b><b>核對總計</b></div></div><div class="gline"><b>預計取得</b><div class="cells"><span class="">寫入回覆</span><span class="">新報表</span><span class="">200 元</span></div></div><div class="gline"><b>工具紀錄</b><div class="cells"><span class="keep">已寫入</span><span class="keep">已產生</span><span class="keep">200 元</span></div></div><div class="gline"><b>目前可確認</b><div class="cells"><span class="keep">已改檔</span><span class="keep">已執行</span><span class="keep">相符</span></div></div></div><div class="explain"><strong>這份報表確實列出 200 元，該例通過</strong><p>重新執行後，工具在新報表中讀到總計 200 元，與甲乙兩筆加總相符。若讀回空欄或不同金額，代理還得依差異繼續修正。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>寫檔回覆證明修改已存入，重跑後的報表才提供驗收所需的數字。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一項需求，有兩件事可以核對</h2>
+<p>假設一份報表列出甲店 120 元和乙店 80 元，卻漏掉最後一列。你請代理在兩筆明細下方補上總計。這份樣本的預期結果可以事先算出來，120＋80＝200 元。</p>
+<p>代理先讀報表程式和輸入資料，找出產生明細的地方。這時模型看到的是程式片段和兩筆金額。即使它能算出 200，也還沒有看過修補後的輸出檔。</p></section>
+<section id="training" data-teach="training"><h2>模型決定要查什麼，工具帶回實際結果</h2>
+<p>Claude Code 的外層程式管理對話、檔案片段和可用工具。模型根據手上的資料提出修改，編輯工具在允許的範圍內寫入檔案，再把成功或失敗的訊息放回對話。下一次模型請求就能依這條紀錄決定要繼續改，還是開始驗證。</p>
+<p>開發者也可以設定 hook，在指定事件發生時自動執行檢查。假如它只檢查格式，就算每次都執行，也不會替你驗算金額。這些規則和工具回傳會改變代理下一步可用的資訊，無須重訓模型。</p></section>
+<section id="inference" data-teach="inference"><h2>固定同一份修補，只多跑一次報表</h2>
+<p>若停在「寫檔成功」，能確認的只有程式碼變了。新加的計算可能根本沒有在匯出時被呼叫，總計是否出現仍然未知。</p>
+<p>讓執行工具再用原來兩筆資料產生報表，讀回最後一列。若欄名為「總計」、金額是 200 元，就有證據說這個案例通過。若只讀到 120 元，便把預期 200、實際 120 的差異交回模型，繼續檢查乙店是否漏算。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>驗過一次，可以承諾到哪裡？</h2>
+<p>兩筆正數無法涵蓋退款或空報表。若沒有執行權限，也只能如實交代尚未驗證。這裡依 Anthropic 官方文件示意可觀察的工具流程，原分享連到非官方倉庫，未用它推斷產品內部實作。</p><p class="fine">技術依據　<a href="https://code.claude.com/docs/en/how-claude-code-works">Anthropic｜How Claude Code works 的代理迴圈與工具</a>、<a href="https://code.claude.com/docs/en/hooks-guide">Anthropic｜以 Hooks 在指定事件執行檢查</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
