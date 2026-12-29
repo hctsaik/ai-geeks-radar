@@ -32,7 +32,7 @@ function follow(){
 }
 addEventListener('scroll',follow,{passive:true});follow();
 
-room($('#scene'),'photo');
+room($('#scene'),'mask');
 function selectMask(mode){
  const src=$('#field'),detail=$('#detail');
  room(src,mode);

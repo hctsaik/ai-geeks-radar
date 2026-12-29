@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFlash｜AI 一次猜五個詞，為什麼還得從頭驗？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="用一句會議通知看懂 DFlash 的區塊擴散、KV 注入、草稿模型訓練與推測解碼。改變出錯位置，看大模型一輪能留下多少詞。">
+<link rel="stylesheet" href="style.css">
+<script defer src="lesson.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="https://hctsaik.github.io/ai-geeks-radar/briefings/dflash/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a>
+<a href="https://arxiv.org/abs/2602.06036" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
+</div></header>
+<main>
+<div class="wrap lead" id="idea" data-teach="method">
+<div class="eyebrow"><span>推論加速</span><b>DFlash</b><em></em>ICML 2026<em></em><i data-icon="clock"></i>約 4 分鐘</div>
+<h1>AI 一次猜五個詞，<span>為什麼還得從頭驗？</span></h1>
+<p>大語言模型通常寫完一個詞，才知道下一個詞該怎麼接。<strong>DFlash 用區塊擴散讓小模型一次填好一段草稿，再交給大模型一次驗完。</strong>這種先猜再驗的做法，叫做「推測解碼」。</p>
+</div>
+<div class="wrap"><section id="visual" data-teach="mechanism" aria-labelledby="df-title">
+  <div class="df-head">
+    <h2 id="df-title"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="2" width="8" height="5" rx="1"/><path d="M12 7v9M4 16v-5h16v5"/><rect x="1.5" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="17.5" y="16" width="5" height="5" rx="1"/></svg>一次猜五格，能留下幾格？</h2>
+    <div class="df-switch" role="group" aria-label="切換第一個猜錯的位置">
+      <button type="button" data-df-case="early" aria-pressed="false">開頭就錯</button>
+      <button type="button" data-df-case="late" aria-pressed="true">中途出錯</button>
+      <button type="button" data-df-case="all" aria-pressed="false">全部猜對</button>
+    </div>
+  </div>
+  <figure class="df-main" aria-label="小模型一次提案，大模型驗證連續正確的開頭">
+    <div class="df-line"><b>小模型提出草稿</b><span>點選任一候選詞，改變第一個錯誤的位置</span></div>
+    <div class="df-grid df-rail" aria-hidden="true">
+      <div>已知起點</div>
+      <div class="df-bus"><b>同一次運算，並行猜五格</b><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="df-draft" class="df-grid" role="group" aria-label="明天是大模型提供的起點，其餘五格是並行產生的草稿"></div>
+    <div class="df-line df-separator"><b>大模型一次驗證</b><span>由左到右，保留連續猜對的部分</span></div>
+    <div id="df-verdict" class="df-grid" aria-label="本輪確認結果"></div>
+    <div class="df-summary" aria-live="polite" aria-atomic="true">
+      <div class="df-count">接受草稿 <strong id="df-count">2</strong> / 5</div>
+      <p id="df-reason"></p>
+    </div>
+  </figure>
+  <div class="df-note"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#956000" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path fill="#ffdc58" d="M8.5 16c0-3-3.5-3.4-3.5-8a7 7 0 0 1 14 0c0 4.6-3.5 5-3.5 8Z"/><path d="M9 19h6m-5 3h4M12 16v-5m-2-2 2 2 2-2"/></svg><span id="df-takeaway">草稿可以同時猜，能留下的只有第一個錯字之前連續猜對的部分。</span></div>
+</section>
+
+<p class="caption">貪婪解碼示意・這裡的「猜對」指與大模型選詞一致。每格代表一個 token（模型處理的文字單位），中文分格為教學簡化。上圖只計算通過的草稿，沒有執行語言模型。</p>
+</div>
+<nav aria-label="文章章節"><div class="wrap row"><a class="active" href="#idea">先猜再驗</a><a href="#context">讀取前文</a><a href="#train">學會填空</a><a href="#verify">平行驗證</a><a href="#speed">加速條件</a></div></nav>
+<article class="wrap">
+<section id="context" data-teach="input">
+<h2>只看「明天」，怎麼知道要開會？</h2>
+<p>假設你請 AI「幫我提醒同事，明早九點在會議室碰面」。大模型讀完這句話，寫下第一個詞「明天」。接下來，小模型除了拿到「明天」，還會拿到大模型讀完提醒事項時留下的<strong>中間特徵</strong>。</p>
+<div class="panel">
+<div class="paneltop"><b>同一個起點，前文帶來哪些線索？</b></div>
+<div class="merge">
+<div class="prompt">幫我提醒同事，<mark>明早九點</mark>在<mark>會議室</mark>碰面。</div>
+<div class="branch" aria-hidden="true"></div>
+<div class="stack"><div>大模型的淺層</div><div>中間層</div><div>深層</div></div>
+<div class="branch upside" aria-hidden="true"></div>
+<div class="fuse">合併各層的數字，壓縮成前文特徵</div>
+<div class="route"><div><b>第 1 層</b><span>查閱前文</span></div><div><b>第 2 層</b><span>查閱前文</span></div><div><b>直到最後一層</b><span>都能查閱</span></div></div>
+</div>
+<div class="note"><i data-icon="bulb"></i>草稿模型的每一層都能查閱同一份前文特徵。它仍然要自己預測後面的字詞。</div>
+</div>
+<p>大模型在不同層把前文編成一串串數字。DFlash 從淺到深挑出幾層，把同一位置的數字接起來，再壓縮成較短的表示。圖上標出時間和地點，方便對照原句；模型實際收到的是數字。</p>
+<p>這些數字會轉成小模型每層注意力機制使用的<strong>鍵（Key）和值（Value）</strong>。每個待填位置提出查詢，和鍵比較，算出該參考哪些前文，再按比重讀取值。這就是 <strong>KV 注入</strong>。這份前文資料可以快取，下一輪沿用。</p>
+</section>
+<section id="train" data-teach="training">
+<h2>小模型怎麼學會一次填五格？</h2>
+<p>訓練時，先讓大模型回答問題，留下完整答案當教材。假設其中一句是「明天早上九點在會議室見」。「明天」是已知起點，接下來的草稿格從 1 算到 5。</p>
+<p>訓練程式從回答中隨機挑一個起點。這次保留「明天」，把後面五格全遮住。<strong>小模型能讀到前文的線索，卻看不到這五格的答案。</strong></p>
+<div class="panel" data-teach="mechanism">
+<div class="paneltop"><b>草稿第 3 格，教材寫「在」</b><span class="tag">示意機率</span></div>
+<div class="inner">
+<div class="mini"><b>模型輸入</b><div class="tokens"><span>明天</span><span>？</span><span>？</span><span class="hot">？</span><span>？</span><span>？</span></div></div>
+<div class="mini"><b>訓練答案</b><div class="tokens"><span>明天</span><span>早上</span><span>九點</span><span class="correct">在</span><span>會議室</span><span>見</span></div></div>
+<div class="meter"><label for="probability">草稿第 3 格給「在」的機率</label><input id="probability" type="range" min="5" max="95" step="5" value="25"><output id="pct" for="probability"></output></div>
+<div class="probabilities"><div>在</div><div class="track"><div id="pYes"></div></div><b id="yes"></b><div>到</div><div class="track"><div id="pNo"></div></div><b id="no"></b></div>
+</div>
+<div class="note" aria-live="polite"><i data-icon="bulb"></i><span id="feedback"></span></div>
+</div>
+<p class="fine">只保留兩個候選詞來示範。這一格的交叉熵損失等於 −ln（正確詞的機率），尚未乘上位置權重。滑桿改變的是示例機率，沒有重新訓練模型。</p>
+<h3>空格都一樣，怎麼知道哪格填什麼？</h3>
+<p>每個空格都帶有位置資訊，所以模型能分出緊接「明天」的第一格和更遠的第五格。小模型用<strong>雙向注意力</strong>，讓同一區塊裡各個位置的中間特徵互相影響。它們還能在每一層查閱大模型讀過前文後留下的特徵。交換的是計算中的線索，五格的正確答案仍然遮著。</p>
+<p>所以第五格不必等前四格填好才開始算。<strong>五格各自算出候選詞的機率，一次就交出整段草稿。</strong>這就是 DFlash 的區塊擴散。它把整段遮住的詞一次還原，只需要一次前向運算。</p>
+<h3>猜成「到」，模型怎麼知道要改？</h3>
+<p>訓練程式拿原句逐格核對。草稿第 3 格的答案是「在」，小模型給「在」的機率越低，這格的誤差就越大。訓練時固定大模型，調整小模型的參數。越前面的格子，誤差權重越高，因為前面一旦猜錯，後面整段就得重算。</p>
+</section>
+<section id="verify" data-teach="inference">
+<h2>能一起驗，為何只能從頭收？</h2>
+<p>真正回答時，手上沒有標準答案。大模型已經選了「明天」，小模型一次提出「早上｜九點｜到｜會議室｜見」。以下固定用首圖「中途出錯」的例子，採用<strong>貪婪解碼</strong>（溫度為 0），每一格都選機率最高的詞。</p>
+<p>一般生成時，得等上一個詞選出來，才有下一格要用的前文。現在草稿先提供了整段候選前文，大模型就能把各位置的下一詞預測放進同一次運算。它仍遵守由左到右的規則。驗「早上」時只能看「明天」和更早的前文，驗「九點」時則多看得到「早上」。</p>
+<div class="panel">
+<div class="paneltop"><b>大模型驗每一格時，看得到哪些詞？</b></div>
+<div class="inner">
+<div class="legend"><span>藍色是已讀前文</span><span>橘框是待驗位置</span></div>
+<div id="prefix" class="tokens" role="group" aria-label="選擇要驗證的草稿位置"></div>
+<div class="readout" aria-live="polite"><b id="query"></b><p id="prefixText"></p></div>
+</div><div class="note"><i data-icon="bulb"></i><span id="why"></span></div></div>
+<p class="fine">點選不同詞可查看各位置能讀到的前文。這五個位置是在同一次運算裡驗證的。由左到右決定保留哪幾格，是取得驗證結果之後的步驟。</p>
+<p>前兩格都一致，收下「早上｜九點」。草稿第 3 格大模型選「在」，草稿卻是「到」。這時就改用大模型的「在」，停在這裡。</p>
+<p>即使草稿第 4 格也選了「會議室」，那也是接在「明天早上九點<strong>到</strong>」後面算的。現在前文已經改成「明天早上九點<strong>在</strong>」，下一詞的機率就可能改變。舊結果無法保證大模型仍會選同一個詞。</p>
+<p><strong>這一輪新增三個詞。</strong>兩個來自通過驗證的草稿，一個由大模型補上。下一輪從已確認的「在」接著往下猜。</p>
+</section>
+<section id="speed" data-teach="limits">
+<h2>一次猜五格，為什麼不一定快五倍？</h2>
+<p>一輪花的時間，包含小模型寫草稿和大模型驗證。攤到每個新詞的成本，要看這一輪總共增加了幾個詞。首圖只數通過的草稿，這裡把大模型的那一個也算進來。</p>
+<div class="panel">
+<div class="paneltop"><b>同樣花一輪，能往前走多遠？</b></div>
+<div class="inner speedtable">
+<div><b>開頭就錯</b><span><strong>0</strong> 個草稿 ＋ 1 個改正詞</span><b>新增 1 個</b></div>
+<div><b>中途出錯</b><span><strong>2</strong> 個草稿 ＋ 1 個改正詞</span><b>新增 3 個</b></div>
+<div><b>全部猜對</b><span><strong>5</strong> 個草稿 ＋ 1 個續寫詞</span><b>新增 6 個</b></div>
+</div><div class="note"><i data-icon="bulb"></i>如果第一格就猜錯，大模型只補上一個詞，還多花了寫草稿的時間。</div>
+</div>
+<p>假設回答還沒結束，全部猜對時，大模型會再給下一個詞，例如「。」。這個詞就成了下一輪起點。論文說的區塊長度 16，也包含一個已知起點，留給草稿模型的空格是 15 個。</p>
+<p>另一個限制是硬體。當同時處理的請求很多，GPU 原本就很忙，整段驗證的額外計算可能抵消省下的時間。要知道快多少，仍要比較同一設備、模型和工作量下的實際耗時。</p>
+<p class="fine">本頁用每格選最高機率的方式解釋驗證。隨機取樣時會依機率接受或重抽，目標是保留大模型的輸出分布。技術依據見 <a href="https://arxiv.org/html/2602.06036v2#S3.SS1">DFlash 論文 §3.1</a>、<a href="https://arxiv.org/html/2602.06036v2#S4.SS1">§4.1 推論</a>、<a href="https://arxiv.org/html/2602.06036v2#S4.SS2">§4.2 訓練</a>和<a href="https://github.com/z-lab/dflash/blob/1a3834c3bcadca24a3b996ef102ec8dd957514a0/dflash/model.py#L233-L308">官方實作</a>。</p>
+</section>
+<footer class="row"><a href="https://hctsaik.github.io/ai-geeks-radar/">AI Geeks 雷達總覽</a><a href="#top">回到頁首</a></footer>
+</article>
+</main>
+</body></html>

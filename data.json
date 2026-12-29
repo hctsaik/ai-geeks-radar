@@ -4953,6 +4953,7 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2602.06036",
   "briefing": "briefings/dflash/",
+  "briefing_gpt": "briefings-gpt/dflash/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe810ba5aeca910f13ef52",
   "venue_label": "ICML 2026",

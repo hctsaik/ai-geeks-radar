@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>只拍到正面，AI 怎麼補出椅背？｜SAM 3D Objects・AI Geeks 好讀版 GPT</title>
 <meta name="description" content="用同一張藍椅子，從物件遮罩看懂 SAM 3D Objects 如何推估立體形狀、位置與材質。">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=ai2">
 <script defer src="chair.js"></script>
 <script defer src="room.js"></script>
-<script defer src="lesson.js"></script>
+<script defer src="lesson.js?v=ai2"></script>
+<script defer src="flow.js?v=ai2"></script>
 </head>
 <body id="top">
 <header><div class="wrap row">
@@ -18,22 +19,22 @@
 <a href="https://arxiv.org/abs/2511.16624" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
 </div></header>
 <main>
-<div class="wrap lead" id="idea">
-<div class="eyebrow"><span>3D 重建</span><b>Meta</b><em></em>CVPR 2026<em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<div class="wrap lead" id="idea" data-teach="method">
+<div class="eyebrow"><span>3D 重建</span><b>Meta</b><em></em>CVPR 2026<em></em><i data-icon="clock"></i>約 5 分鐘</div>
 <h1>只拍到正面，<span>AI 怎麼補出椅背？</span></h1>
-<p>桌子擋住了半截椅腳，照片也沒拍到椅背後方。<strong>SAM 3D Objects</strong> 如何從這張照片，做出一張能轉到背面看的椅子？</p>
+<p><strong>SAM 3D Objects 用條件式流匹配（Flow Matching）生成 3D 物件。</strong>照片和遮罩告訴它要做哪張椅子。它從一組隨機數字開始，用 Transformer 反覆預測「下一步往哪裡改」，逐漸生成完整的立體形狀，連桌後那截椅腳也一起補出來。</p>
 </div>
 <div class="wrap">
 <section class="plate" id="visual" aria-label="從單張影像到立體模型">
-<div class="platehead row"><h2><i data-icon="cube"></i>從一張照片到立體模型</h2>
+<div class="platehead row"><h2><i data-icon="cube"></i>照片怎麼變成立體模型？</h2>
 <div class="actions"><div class="switch" role="group" aria-label="模型視角"><button data-view="0">正面</button><button data-view="40">斜側面</button><button data-view="180">背面</button></div>
 <button id="expand" aria-label="放大教學圖" title="放大教學圖"><i data-icon="expand"></i></button></div></div>
 <div class="flow">
-<figure class="original"><canvas id="scene" width="800" height="640" role="img" aria-label="房間裡的藍色木椅，右前腳被書桌遮擋。"></canvas><figcaption><b>原始視角</b><small>照片只提供一個角度</small></figcaption></figure>
+<figure class="original"><canvas id="scene" width="800" height="640" role="img" aria-label="房間裡以藍綠色標記的目標椅子，右前腳被書桌遮擋。"></canvas><figcaption><b>照片與目標遮罩</b><small>DINOv2 編碼照片與遮罩</small></figcaption></figure>
 <div class="arrow" aria-hidden="true"></div>
-<figure><canvas class="turn" id="coarse" role="img" aria-label="方塊組成的椅子，顯示椅背、椅面和四隻腳的大致位置。"></canvas><figcaption><b>估出粗略形狀</b><small>先決定哪裡有體積</small></figcaption></figure>
+<figure><canvas class="turn" id="coarse" role="img" aria-label="方塊組成的椅子，顯示椅背、椅面和四隻腳的大致位置。"></canvas><figcaption><b>生成形狀和擺法</b><small>幾何模型估計體積、朝向與位置</small></figcaption></figure>
 <div class="arrow" aria-hidden="true"></div>
-<figure><canvas class="turn" id="finish" role="img" aria-label="藍布軟墊與木製椅腳的完整立體示意模型。"></canvas><figcaption><b>補上細節與材質</b><small>再做出圓角、布面和木紋</small></figcaption></figure>
+<figure><canvas class="turn" id="finish" role="img" aria-label="藍布軟墊與木製椅腳的完整立體示意模型。"></canvas><figcaption><b>細化形狀和材質</b><small>細化模型補出圓角、布面和木紋</small></figcaption></figure>
 </div>
 <div class="rotate"><label for="angle"><i data-icon="orbit"></i>旋轉模型</label><span>正面</span><input id="angle" type="range" min="0" max="180" value="40"><span>背面</span><output for="angle" id="degrees">40°</output></div>
 <div class="note"><i data-icon="bulb"></i><span id="insight" aria-live="polite"></span></div>
@@ -41,12 +42,12 @@
 <div class="caption">互動示意・房間和椅子均由程式繪製，沒有執行 SAM 3D。拖動模型或滑桿，原始視角會保持不變。</div>
 </div>
 <nav aria-label="文章章節"><div class="wrap row">
-<a href="#idea" class="active">單張照片</a><a href="#mask">選出椅子</a><a href="#shape">建立形狀</a><a href="#back">轉到背面</a>
+<a href="#idea" class="active">技術全貌</a><a href="#mask">讀圖</a><a href="#learn">訓練</a><a href="#generate">生成</a><a href="#shape">細化</a><a href="#back">限制</a>
 </div></nav>
 <article class="wrap">
-<section id="mask">
-<h2>有桌也有椅，怎麼選出椅子？</h2>
-<p>先把照片中看得見的椅子標出來。這張只有黑白兩色的圖叫做<strong>遮罩（mask）</strong>。白色代表椅子，黑色代表其他地方。桌子擋住的那一段，照片裡拍到的是桌子，所以也要塗黑。</p>
+<section id="mask" data-teach="input">
+<h2>AI 從照片裡讀到了什麼？</h2>
+<p>第一步是指定目標。可以先用影像分割工具，把照片中看得見的椅子標出來。這張只有黑白兩色的圖叫做<strong>遮罩（mask）</strong>。白色代表椅子，黑色代表其他地方。桌子擋住的那一段，照片裡拍到的是桌子，所以也要塗黑。</p>
 <div class="panel">
 <div class="paneltop"><b>同一個位置，三種看法</b><div class="switch" role="group" aria-label="遮罩顯示方式"><button data-mask="photo">原圖</button><button data-mask="mask" aria-pressed="true">疊上遮罩</button><button data-mask="binary">黑白遮罩</button></div></div>
 <div class="pair select-pair">
@@ -55,11 +56,49 @@
 </div>
 <div class="note"><i data-icon="bulb"></i><span id="maskNote" aria-live="polite"></span></div>
 </div>
-<p>SAM 3D 同時看<strong>物體特寫和完整場景</strong>，兩邊都附上對應的遮罩。特寫能保留椅墊邊緣的細節，全圖則保留了椅子、桌子和地板的相對位置。即使把照片放得再大，桌後那截椅腳仍然看不見。</p>
+<p>遮罩只負責指定哪一塊是椅子。接下來，影像編碼器 <strong>DINOv2</strong> 會讀取兩組資料。一組是整張照片和它的遮罩，保留桌子擋在椅子前面的線索。另一組是整張椅子的裁切圖和對應遮罩，讓椅墊邊緣、椅腳走向等細節更清楚。上圖右側再放大其中一角，方便看遮擋。</p>
+<p>編碼器把圖像切成小區塊，每一塊用一串數字描述。這些數字叫做<strong>影像特徵</strong>。後面的生成模型會反覆參考這些特徵。照片裡沒有右前腳的下半截，所以光靠讀圖，還得不到完整椅子。</p>
+</section>
+<section id="learn" data-teach="training">
+<h2>沒看見的半截椅腳，AI 從哪裡學？</h2>
+<p>想像訓練時有一張完整的 3D 椅子。把它放進房間，讓桌子擋住右前腳，再從正面產生一張圖片。這時就有了一對教材。<strong>模型看到的是被擋住的照片和遮罩，訓練時用來核對的答案卻有完整的四隻腳。</strong></p>
+<div class="panel">
+<div class="paneltop"><b>同一張椅子，訓練和使用時差在哪裡？</b>
+<div class="switch" role="group" aria-label="比較訓練和推論"><button data-phase="learn" aria-pressed="true">訓練時</button><button data-phase="use" aria-pressed="false">使用時</button></div></div>
+<div class="pair trainpair">
+<figure><canvas id="example" width="800" height="640" role="img" aria-label="桌子擋住椅腳的照片，綠色表示可見部分的遮罩"></canvas><figcaption><b>模型輸入</b><small>只能看見桌面以上的右前腳</small></figcaption></figure>
+<figure><canvas id="supervision" width="800" height="640" role="img"></canvas><figcaption><b id="superTitle">已知的 3D 答案</b><small id="superLabel">訓練程式知道椅腳延伸到哪裡</small></figcaption></figure>
+</div>
+<div class="note"><i data-icon="bulb"></i><span id="phaseNote" aria-live="polite"></span></div>
+</div>
+<p>研究團隊先用單一合成物件教模型認識立體結構，再把物件合成到真實場景，練習處理遮擋和雜亂背景。最後用真實照片，讓標註者挑選、對齊較符合照片的 3D 候選結果，再用這些標註和偏好調整模型。這套取得訓練資料的方法，是論文的重要貢獻。</p>
+<h3>模型每次練習，究竟在猜什麼？</h3>
+<p>核心方法叫<strong>條件式流匹配（Flow Matching）</strong>。訓練程式把完整形狀編成數字，再抽一組隨機數字當起點。沿著起點與答案之間的直線挑一個中間狀態，請模型根據照片特徵、現在的狀態和進度，預測該往哪個方向改、改多快。</p>
+<p>接下來追蹤靠背中央的一格。椅子在這裡有靠背，用 +1 表示實心。凳子在這裡沒有東西，用 −1 表示空白。</p><p>先算有靠背的例子。假設生成時間從 0 到 1，起點是 −0.6，答案是 +1，這條直線的目標速度就是 1 − (−0.6) ＝ <strong>+1.6</strong>。若模型預測 +1.2，就少估了 0.4。訓練程式能用這個誤差調整模型權重。</p>
+</section>
+<section id="generate" data-teach="inference">
+<h2>換一張新照片，沒有答案怎麼生成？</h2>
+<p>這次模型權重固定，只有照片和遮罩可供參考。幾何模型從雜訊開始，讓 <strong>Transformer</strong> 一邊參考影像特徵，一邊預測更新方向。往這個方向走一小步，再用更新後的狀態重算下一步。<strong>照片保持不變，一直改變的是模型內部表示 3D 形狀的數字。</strong></p>
+<div class="panel" data-teach="mechanism">
+<div class="paneltop"><b>同一組雜訊，改變一條線索</b><div class="switch" role="group" aria-label="生成條件"><button data-condition="1" aria-pressed="true">有靠背</button><button data-condition="0" aria-pressed="false">無靠背</button></div></div>
+<p class="labhint">簡化線性模型示意，沒有執行 SAM 3D。用開關代替影像線索。停在第 4 步切換條件，對照橘框中的同一格。深藍代表實心，空白代表沒有物體。</p>
+<div class="minimodel">
+<figure><canvas id="startNoise" width="560" height="448" role="img" aria-label="固定的隨機初始值"></canvas><figcaption><b>起點</b><small>相同的雜訊</small></figcaption></figure>
+<figure><canvas id="flowNow" width="560" height="448" role="img" aria-label="當前步驟的形狀"></canvas><figcaption><b id="stepLabel">更新中</b><small>每一步都重算方向</small></figcaption></figure>
+<figure><canvas id="flowEnd" width="560" height="448" role="img" aria-label="簡化模型的輸出"></canvas><figcaption><b>生成結果</b><small id="endLabel"></small></figcaption></figure>
+</div>
+<div class="stepbar"><button id="restart">回到起點</button><input type="range" min="0" max="8" value="4" step="1" id="step" aria-label="簡化生成步驟"><button id="next">下一步</button></div>
+<div class="cell" aria-live="polite"><b>追蹤靠背中央的一格</b><span id="trace"></span></div>
+<div class="note"><i data-icon="bulb"></i><span id="flowText"></span></div>
+</div>
+<p class="fine">這個實驗用椅子和凳子兩種預設形狀，在瀏覽器裡訓練線性模型，直接更新格子。每一步把預測速度乘上 1/8，再加回目前數值。這個模型只能演示兩種條件，無法讀取新照片。</p>
+<h3>真正的 SAM 3D 怎麼把各個部位連起來？</h3>
+<p>如果只看被桌子擋住的那一小塊，模型能看到的幾乎全是桌面。Transformer 的<strong>注意力機制</strong>讓不同位置交換資訊，因此右前腳的推估也能參考座面寬度、另一隻腳的位置與照片中的線索。形狀和擺放方式各有一組 Transformer 處理，兩組也會交換資訊。</p>
+<p>實際模型先更新 16 × 16 × 16 組壓縮特徵，每組有 8 個數字。生成後才解碼成 <strong>64 × 64 × 64 的立體格子</strong>，每一格叫作體素。它同時估計物件的位置、旋轉和大小。這樣才知道哪些空間由椅子占據，以及椅子怎麼擺回照片中的場景。</p>
 </section>
 <section id="shape">
-<h2>沒拍到的椅腳，模型怎麼補？</h2>
-<p>模型在訓練時看過許多完整的 3D 物件，也練習過從被遮擋的照片重建物體。看到這張椅子的座面、左前腳和右前腳的上半截時，它能依照學過的結構，推測右前方可能也有一隻腳。</p>
+<h2>有了立體格子，木紋和圓角怎麼來？</h2>
+<p>粗略形狀能指出哪裡有椅腳，卻還沒有木紋。第二個模型只取出有物體的格子，再參考照片特徵，用類似的流匹配方法生成局部形狀與外觀。這樣就能把運算集中在椅子上，省去周圍大片空白。</p>
 <div class="panel">
 <div class="paneltop"><b>放大看椅墊和右前腳</b></div>
 <div class="stages">
@@ -69,10 +108,10 @@
 </div>
 <div class="note"><i data-icon="bulb"></i>看右前腳。方塊已經排出椅腳的位置，第二階段再修出外形和木紋。</div>
 </div>
-<p><strong>第一階段先估形狀和擺法。</strong>把空間切成一格格小立方體，每一格叫做一個「體素」。模型估計椅子占了哪些格子，同時估計它在畫面中的位置、朝向和大小。把椅面轉到側邊，就能看出這些格子也描述了深度。</p>
-<p><strong>第二階段再補細節。</strong>模型根據第一階段估出的區域和照片線索，細化形狀並生成紋理。圖中把這個階段拆開展示，讓你分別看清圓角和布紋。</p>
+<p>最後，解碼器把這些局部特徵轉成可以從不同角度觀看的 3D 物件，例如帶有顏色的三角形網格。圖中把細化階段拆成兩個畫面，讓圓角和材質的差別更明顯。</p>
+<p class="fine">技術依據見 <a href="https://arxiv.org/html/2511.16624v2#S2">論文第 2 節與圖 2</a>、<a href="https://arxiv.org/html/2511.16624v2#S3">第 3 節的訓練資料</a>及<a href="https://arxiv.org/html/2511.16624v2#A3.SS2">附錄 C.2 的流匹配目標</a>。</p>
 </section>
-<section id="back">
+<section id="back" data-teach="limits">
 <h2>兩張椅子從正面看一樣，背面呢？</h2>
 <p>這裡把椅墊、椅腳和拍攝角度都固定，只改椅背後方的木製零件。一張用整片木板，另一張用兩根橫木。把兩張椅子同時轉回正面，看看這個差異還在不在畫面裡。</p>
 <div class="panel">
@@ -84,7 +123,7 @@
 <div class="rotate"><label for="both"><i data-icon="orbit"></i>同步旋轉</label><span>正面</span><input id="both" type="range" min="0" max="180" value="180"><span>背面</span><output for="both" id="pairAngle">180°</output></div>
 <div class="note"><i data-icon="bulb"></i><span id="conclusion" aria-live="polite"></span></div>
 </div>
-<p>拍照時，椅背前面的藍色軟墊擋住了後方的木件。兩種結構都能留下同一張正面影像。模型學過的例子能讓它偏向某一種答案，但原圖沒有線索能排除另一種。</p>
+<p>拍照時，椅背前面的藍色軟墊擋住了後方的木件。兩種結構都能留下同一張正面影像。對生成模型來說，更換起始雜訊，可能得到不同的合理背面。即使每次都補出木板，也只能說模型偏好這個答案。</p>
 <p><strong>旋轉模型，只會看見模型補了什麼。</strong>如果再從椅子後方拍一張照片，才會多出一份能核對木板和橫木的證據。</p>
 </section>
 <footer class="row"><a href="https://hctsaik.github.io/ai-geeks-radar/">AI Geeks 雷達總覽</a><a href="#top">回到頁首</a></footer>
