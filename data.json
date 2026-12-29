@@ -39,13 +39,14 @@
   "type": "作品",
   "url": "https://docs.nvidia.com/noca/docs/overview",
   "briefing": "briefings/noca-docs/",
-  "slides": "https://notebook.google.com/notebook/4da02ce5-205d-4078-a67d-517564b344b6",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/003.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81939298d00ae540576b",
   "venue_label": "NVIDIA 文件 2026",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "這是NVIDIA NOCA的官方總覽文件，適合先確認這套Agent工具的定位、功能範圍與上手方式。"
+  "one_liner": "這是NVIDIA NOCA的官方總覽文件，適合先確認這套Agent工具的定位、功能範圍與上手方式。",
+  "slides_notebook": "https://notebook.google.com/notebook/4da02ce5-205d-4078-a67d-517564b344b6"
  },
  {
   "n": 4,
@@ -55,13 +56,14 @@
   "type": "作品",
   "url": "https://github.com/NVIDIA/NOCA?tab=readme-ov-file",
   "briefing": "briefings/noca-github/",
-  "slides": "https://notebook.google.com/notebook/f5cd9c1e-ed7b-4002-8c3b-e4670625a367",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/004.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81c09e6af7ff0fe73ffa",
   "venue_label": "GitHub 2026",
   "importance": 22.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "NVIDIA在GitHub公開NOCA專案原始碼，可直接查看Agent工程實作、安裝方式與更新狀態。"
+  "one_liner": "NVIDIA在GitHub公開NOCA專案原始碼，可直接查看Agent工程實作、安裝方式與更新狀態。",
+  "slides_notebook": "https://notebook.google.com/notebook/f5cd9c1e-ed7b-4002-8c3b-e4670625a367"
  },
  {
   "n": 5,
@@ -71,13 +73,14 @@
   "type": "作品",
   "url": "https://nvlabs.github.io/SuperSONIC/",
   "briefing": "briefings/supersonic/",
-  "slides": "https://notebook.google.com/notebook/d870b00c-5667-4b63-900f-ed0c6cfc9b65",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/005.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81bfac07d95cc81dc7c4",
   "venue_label": "專案頁 2026",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "NVIDIA實驗室的SuperSONIC專案頁集中展示成果與資料，是快速判斷這項研究做什麼的入口。"
+  "one_liner": "NVIDIA實驗室的SuperSONIC專案頁集中展示成果與資料，是快速判斷這項研究做什麼的入口。",
+  "slides_notebook": "https://notebook.google.com/notebook/d870b00c-5667-4b63-900f-ed0c6cfc9b65"
  },
  {
   "n": 6,
@@ -87,13 +90,14 @@
   "type": "作品",
   "url": "https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf",
   "briefing": "briefings/supersonic-paper/",
-  "slides": "https://notebook.google.com/notebook/d27fc3d8-20cb-4cf2-92f7-8d55c913f3d6",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/006.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81a69c87df249c94e62b",
   "venue_label": "技術報告 2026",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "SuperSONIC技術報告的PDF全文，可查方法、實驗設定與結果細節，補足專案頁沒寫的證據。"
+  "one_liner": "SuperSONIC技術報告的PDF全文，可查方法、實驗設定與結果細節，補足專案頁沒寫的證據。",
+  "slides_notebook": "https://notebook.google.com/notebook/d27fc3d8-20cb-4cf2-92f7-8d55c913f3d6"
  },
  {
   "n": 7,
@@ -135,13 +139,14 @@
   "type": "作品",
   "url": "https://www.youtube.com/playlist?list=PLPRcF5HR02_U",
   "briefing": "briefings/yt-playlist-plprc/",
-  "slides": "https://notebook.google.com/notebook/56010e1d-517d-4e20-b9ce-e57b9ca77894",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/009.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81aea7fef0dac7b002ef",
   "venue_label": "YouTube 2026",
   "importance": 29.1,
   "importance_estimated": false,
   "importance_note": "實查指標：YouTube播放清單觀看138,084；以同主分類中位數 27.8 為基準，社群熱度分量 11.3/20 調整",
-  "one_liner": "這是群組分享的YouTube播放清單，標題未留下主題資訊，點開前只能先從清單內容判斷是否相關。"
+  "one_liner": "這是群組分享的YouTube播放清單，標題未留下主題資訊，點開前只能先從清單內容判斷是否相關。",
+  "slides_notebook": "https://notebook.google.com/notebook/56010e1d-517d-4e20-b9ce-e57b9ca77894"
  },
  {
   "n": 10,
@@ -151,13 +156,14 @@
   "type": "作品",
   "url": "https://www.youtube.com/watch?v=RFeRCi9NTgs",
   "briefing": "briefings/yt-rfe/",
-  "slides": "https://notebook.google.com/notebook/24f9a01e-efe7-438f-acd5-56f9dde296f4",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/010.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817da575f4ef911b5c9d",
   "venue_label": "YouTube 2026",
   "importance": 29.6,
   "importance_estimated": false,
   "importance_note": "實查指標：YouTube觀看約23.8萬；以同主分類中位數 27.8 為基準，社群熱度分量 11.8/20 調整",
-  "one_liner": "這是群組分享的YouTube影片，標題未留下主題資訊，內容價值需點開影片本身才能判斷。"
+  "one_liner": "這是群組分享的YouTube影片，標題未留下主題資訊，內容價值需點開影片本身才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/24f9a01e-efe7-438f-acd5-56f9dde296f4"
  },
  {
   "n": 11,
@@ -167,13 +173,14 @@
   "type": "作品",
   "url": "https://news.berkeley.edu/2026/11/09/recent-advances-in-ai-are-creating-a-paradigm-shift-for-robotics/",
   "briefing": "briefings/berkeley-robotics-paradigm/",
-  "slides": "https://notebook.google.com/notebook/ee8640e7-442e-44e1-93c9-becbb1dde26e",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/011.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81f8826aec25890f507b",
   "venue_label": "Berkeley News 2026",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "Berkeley News談近期AI進展如何改變機器人研究典範，適合看世界模型路線對實體AI的影響。"
+  "one_liner": "Berkeley News談近期AI進展如何改變機器人研究典範，適合看世界模型路線對實體AI的影響。",
+  "slides_notebook": "https://notebook.google.com/notebook/ee8640e7-442e-44e1-93c9-becbb1dde26e"
  },
  {
   "n": 12,
@@ -183,13 +190,14 @@
   "type": "作品",
   "url": "https://crossbow-paper.github.io/",
   "briefing": "briefings/crossbow/",
-  "slides": "https://notebook.google.com/notebook/675750ed-0050-474a-b480-3de490428ca4",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/012.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8110b282c40b654a4494",
   "venue_label": "arXiv 2026-12",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Crossbow論文的專案頁彙整研究內容與成果入口，可先看它主張解決什麼問題再決定是否讀全文。"
+  "one_liner": "Crossbow論文的專案頁彙整研究內容與成果入口，可先看它主張解決什麼問題再決定是否讀全文。",
+  "slides_notebook": "https://notebook.google.com/notebook/675750ed-0050-474a-b480-3de490428ca4"
  },
  {
   "n": 13,
@@ -199,13 +207,14 @@
   "type": "作品",
   "url": "https://yewr.github.io/cwm/",
   "briefing": "briefings/cwm/",
-  "slides": "https://notebook.google.com/notebook/79332852-d33f-4f96-8975-32e9bc3a89aa",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/013.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe811a8df9ed63fc37026b",
   "venue_label": "NeurIPS 2026 Workshop",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是NeurIPS 2026 Workshop的CWM專案頁，收錄該工作坊論文的說明與相關資料連結。"
+  "one_liner": "這是NeurIPS 2026 Workshop的CWM專案頁，收錄該工作坊論文的說明與相關資料連結。",
+  "slides_notebook": "https://notebook.google.com/notebook/79332852-d33f-4f96-8975-32e9bc3a89aa"
  },
  {
   "n": 14,
@@ -215,13 +224,14 @@
   "type": "作品",
   "url": "https://github.com/QwenLM/Qwen-SVG",
   "briefing": "briefings/qwen-svg/",
-  "slides": "https://notebook.google.com/notebook/eea6fc12-71c9-44d6-a9be-5e1533e8fe1e",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/014.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81fb862fe727e240bd35",
   "venue_label": "arXiv 2026-12",
   "importance": 21.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Qwen團隊公開Qwen-SVG專案，聚焦用模型生成SVG向量圖形，對圖示與介面素材自動化有參考價值。"
+  "one_liner": "Qwen團隊公開Qwen-SVG專案，聚焦用模型生成SVG向量圖形，對圖示與介面素材自動化有參考價值。",
+  "slides_notebook": "https://notebook.google.com/notebook/eea6fc12-71c9-44d6-a9be-5e1533e8fe1e"
  },
  {
   "n": 15,
@@ -231,13 +241,14 @@
   "type": "作品",
   "url": "https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/",
   "briefing": "briefings/vla-iclr-2027/",
-  "slides": "https://notebook.google.com/notebook/c8272470-39f0-4772-9d25-b6292f0b2eed",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/015.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81ff8c81c09b6f9ba75d",
   "venue_label": "NVIDIA SRL 綜述 2026-12",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "NVIDIA SRL整理視覺語言動作模型的研究綜述，適合快速掌握VLA在機器人控制上的路線與進展。"
+  "one_liner": "NVIDIA SRL整理視覺語言動作模型的研究綜述，適合快速掌握VLA在機器人控制上的路線與進展。",
+  "slides_notebook": "https://notebook.google.com/notebook/c8272470-39f0-4772-9d25-b6292f0b2eed"
  },
  {
   "n": 16,
@@ -247,13 +258,14 @@
   "type": "作品",
   "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
   "briefing": "briefings/nvidia-huang-board/",
-  "slides": "https://notebook.google.com/notebook/a55722b4-8653-45be-b082-6605a78dc89a",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/016.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe814c9c71cf7b3b9d8f08",
   "venue_label": "NVIDIA Newsroom 2026-11-23",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "NVIDIA董事會恢復黃仁勳總裁、執行長與董事身分的新聞稿，是追蹤公司治理變動的一手來源。"
+  "one_liner": "NVIDIA董事會恢復黃仁勳總裁、執行長與董事身分的新聞稿，是追蹤公司治理變動的一手來源。",
+  "slides_notebook": "https://notebook.google.com/notebook/a55722b4-8653-45be-b082-6605a78dc89a"
  },
  {
   "n": 17,
@@ -263,13 +275,14 @@
   "type": "作品",
   "url": "https://www.youtube.com/watch?v=hORDMRY_bZ0",
   "briefing": "briefings/feifei-world-model-yt/",
-  "slides": "https://notebook.google.com/notebook/3d00f401-1663-4ac0-9acc-3b5e361b27cb",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/017.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8111a3f9ef3e16165d0d",
   "venue_label": "YouTube 2026",
   "importance": 34.0,
   "importance_estimated": false,
   "importance_note": "實查指標：YouTube觀看約40.3萬；以同主分類中位數 31.7 為基準，社群熱度分量 12.3/20 調整",
-  "one_liner": "影片拆解李飛飛世界模型Atlas的核心創新，從預測下一幀走向預測多模態視角，並延伸到機器人模擬。"
+  "one_liner": "影片拆解李飛飛世界模型Atlas的核心創新，從預測下一幀走向預測多模態視角，並延伸到機器人模擬。",
+  "slides_notebook": "https://notebook.google.com/notebook/3d00f401-1663-4ac0-9acc-3b5e361b27cb"
  },
  {
   "n": 18,
@@ -279,13 +292,14 @@
   "type": "作品",
   "url": "https://www.deeplearning.ai/the-batch/amds-world-model-arrives",
   "briefing": "briefings/amd-world-model/",
-  "slides": "https://notebook.google.com/notebook/c04a56c0-7803-4089-a917-c1c3089d2d68",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/018.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81169b94d61ac155b0e1",
   "venue_label": "The Batch 2026",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "The Batch介紹AMD的世界模型登場，適合對照各家如何把世界模型做成產品與研究路線。"
+  "one_liner": "The Batch介紹AMD的世界模型登場，適合對照各家如何把世界模型做成產品與研究路線。",
+  "slides_notebook": "https://notebook.google.com/notebook/c04a56c0-7803-4089-a917-c1c3089d2d68"
  },
  {
   "n": 19,
@@ -295,14 +309,15 @@
   "type": "作品",
   "url": "https://e-means.github.io/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZA80MDk5NjI2MjMwODU2MDkAAR_TnSE60o2oXMuhdBRrV5fs5G-vWB_aKiY7Jh5ssNLQx_-f7_WV8XTm0LoKaA_aem_Y3UbMzgmKPKQO0YvuCUUrQ",
   "briefing": "briefings/e-means/",
-  "briefing_gpt": "briefings-gpt/e-means/",
-  "slides": "https://notebook.google.com/notebook/2c352dc6-304a-411f-9335-c9a7a0fd3213",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/019.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81d0be67d00610d00959",
   "venue_label": "arXiv 2026-11",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "這項研究主張讓經典K-means分群快十倍，若屬實可直接降低大規模資料前處理與檢索的等待時間。"
+  "one_liner": "這項研究主張讓經典K-means分群快十倍，若屬實可直接降低大規模資料前處理與檢索的等待時間。",
+  "slides_notebook": "https://notebook.google.com/notebook/2c352dc6-304a-411f-9335-c9a7a0fd3213",
+  "briefing_gpt": "briefings-gpt/e-means/"
  },
  {
   "n": 20,
@@ -312,13 +327,14 @@
   "type": "作品",
   "url": "https://github.com/NVIDIA/auto-ontology",
   "briefing": "briefings/nvidia-auto-ontology/",
-  "slides": "https://notebook.google.com/notebook/7dbfc69f-8d82-449c-b50d-846a5fe71d20",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/020.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81f793b9d65c3be3443e",
   "venue_label": "GitHub 2026",
   "importance": 25.3,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "NVIDIA的auto-ontology專案聚焦自動建立本體知識結構，可參考它如何整理RAG背後的概念關係。"
+  "one_liner": "NVIDIA的auto-ontology專案聚焦自動建立本體知識結構，可參考它如何整理RAG背後的概念關係。",
+  "slides_notebook": "https://notebook.google.com/notebook/7dbfc69f-8d82-449c-b50d-846a5fe71d20"
  },
  {
   "n": 21,
@@ -344,13 +360,14 @@
   "type": "作品",
   "url": "https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming",
   "briefing": "briefings/qwen35-08b-weight-space/",
-  "slides": "https://notebook.google.com/notebook/9803fd6c-87a8-43bb-bb0e-eb553de94510",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/022.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8126819be61ab8dabc95",
   "venue_label": "Hugging Face 2026",
   "importance": 19.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Hugging Face上的Qwen3.5-0.8B權重空間程式設計模型，探索直接在權重層面寫入行為的可能性。"
+  "one_liner": "Hugging Face上的Qwen3.5-0.8B權重空間程式設計模型，探索直接在權重層面寫入行為的可能性。",
+  "slides_notebook": "https://notebook.google.com/notebook/9803fd6c-87a8-43bb-bb0e-eb553de94510"
  },
  {
   "n": 23,
@@ -360,13 +377,14 @@
   "type": "作品",
   "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
   "briefing": "briefings/inkling-2-small-card/",
-  "slides": "https://notebook.google.com/notebook/02157881-1b66-474e-a361-2323d2d3c1e8",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/023.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81c9a08afdd6ce92a246",
   "venue_label": "Thinking Machines Lab 模型卡 2026-11-05",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Inkling 2 Small的官方模型卡，群組關心NVIDIA實驗室之後是否會託管這個模型。"
+  "one_liner": "Inkling 2 Small的官方模型卡，群組關心NVIDIA實驗室之後是否會託管這個模型。",
+  "slides_notebook": "https://notebook.google.com/notebook/02157881-1b66-474e-a361-2323d2d3c1e8"
  },
  {
   "n": 24,
@@ -376,13 +394,14 @@
   "type": "作品",
   "url": "https://thinkingmachines.ai/news/inkling-2-small/",
   "briefing": "briefings/inkling-2-small-news/",
-  "slides": "https://notebook.google.com/notebook/df15df8b-6c7d-4a08-bf45-36374d29a0e2",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/024.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817e824ffbfc060a8f45",
   "venue_label": "Thinking Machines Lab 新聞稿 2026-11-05",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Thinking Machines Lab發布Inkling 2 Small官方新聞稿，可查模型定位與發布重點。"
+  "one_liner": "Thinking Machines Lab發布Inkling 2 Small官方新聞稿，可查模型定位與發布重點。",
+  "slides_notebook": "https://notebook.google.com/notebook/df15df8b-6c7d-4a08-bf45-36374d29a0e2"
  },
  {
   "n": 25,
@@ -441,14 +460,14 @@
   "type": "作品",
   "url": "https://arxiv.org/html/2610.18861v1",
   "briefing": "briefings/hybrid-reasoning-agents/",
-  "briefing_gpt": "briefings-gpt/hybrid-reasoning-agents/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe8144accec670d4848886",
   "venue_label": "arXiv 2026-10",
   "importance": 17.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "HybridAgents在潛在推理與文字工具互動之間動態切換，試圖同時保住速度、工具能力與思考品質。"
+  "one_liner": "HybridAgents在潛在推理與文字工具互動之間動態切換，試圖同時保住速度、工具能力與思考品質。",
+  "briefing_gpt": "briefings-gpt/hybrid-reasoning-agents/"
  },
  {
   "n": 29,
@@ -458,14 +477,14 @@
   "type": "作品",
   "url": "https://github.com/togethercomputer/HybridAgent",
   "briefing": "briefings/hybridagent/",
-  "briefing_gpt": "briefings-gpt/hybridagent/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe8127b2cdd9fbc0d85a77",
   "venue_label": "GitHub 2026",
   "importance": 16.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Together公開HybridAgent程式碼，是把混合推理Agent想法落到可跑實作的對照材料。"
+  "one_liner": "Together公開HybridAgent程式碼，是把混合推理Agent想法落到可跑實作的對照材料。",
+  "briefing_gpt": "briefings-gpt/hybridagent/"
  },
  {
   "n": 30,
@@ -491,14 +510,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.29845",
   "briefing": "briefings/transformer-two-thoughts/",
-  "briefing_gpt": "briefings-gpt/transformer-two-thoughts/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe816b961ddae9f697dfd2",
   "venue_label": "arXiv 2026-09",
   "importance": 8.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇論文提出證據，顯示Transformer能同時線性疊加兩個想法，挑戰模型一次只想一件事的直覺。"
+  "one_liner": "這篇論文提出證據，顯示Transformer能同時線性疊加兩個想法，挑戰模型一次只想一件事的直覺。",
+  "briefing_gpt": "briefings-gpt/transformer-two-thoughts/"
  },
  {
   "n": 32,
@@ -524,14 +543,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.24974",
   "briefing": "briefings/harness-zero/",
-  "briefing_gpt": "briefings-gpt/harness-zero/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81caae93e193f355bd58",
   "venue_label": "arXiv 2026-09",
   "importance": 32.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Harness-Zero 把最佳化 harness 的行為蒸餾進模型權重，讓增益在單一固定 harness 下仍能保留。"
+  "one_liner": "Harness-Zero 把最佳化 harness 的行為蒸餾進模型權重，讓增益在單一固定 harness 下仍能保留。",
+  "briefing_gpt": "briefings-gpt/harness-zero/"
  },
  {
   "n": 34,
@@ -621,14 +640,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.02737",
   "briefing": "briefings/lm-control-attention/",
-  "briefing_gpt": "briefings-gpt/lm-control-attention/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe815f8bf3fcb9050f9990",
   "venue_label": "arXiv 2026",
   "importance": 24.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "DeepMind這篇主張語言模型能控制自己的注意力，若成立會改變我們理解與調控模型內部運作的方式。"
+  "one_liner": "DeepMind這篇主張語言模型能控制自己的注意力，若成立會改變我們理解與調控模型內部運作的方式。",
+  "briefing_gpt": "briefings-gpt/lm-control-attention/"
  },
  {
   "n": 40,
@@ -638,14 +657,14 @@
   "type": "作品",
   "url": "https://www.arxiv.org/abs/2606.05107v1",
   "briefing": "briefings/who-needs-labels/",
-  "briefing_gpt": "briefings-gpt/who-needs-labels/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe8110bb2cea95f4eda29d",
   "venue_label": "NeurIPS 2026",
   "importance": 20.3,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇不用新標籤，改用手邊已有的詮釋資料適應視覺基礎模型，直接回應標註成本太高的痛點。"
+  "one_liner": "這篇不用新標籤，改用手邊已有的詮釋資料適應視覺基礎模型，直接回應標註成本太高的痛點。",
+  "briefing_gpt": "briefings-gpt/who-needs-labels/"
  },
  {
   "n": 41,
@@ -767,14 +786,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.28272",
   "briefing": "briefings/memharness/",
-  "briefing_gpt": "briefings-gpt/memharness/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81fe925cfdde7c876164",
   "venue_label": "arXiv 2026-07",
   "importance": 26.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "MemHarness 不逐字重播舊經驗，而是依當前狀態重構記憶再行動，避免負遷移並勝過靜態記憶方法。"
+  "one_liner": "MemHarness 不逐字重播舊經驗，而是依當前狀態重構記憶再行動，避免負遷移並勝過靜態記憶方法。",
+  "briefing_gpt": "briefings-gpt/memharness/"
  },
  {
   "n": 49,
@@ -816,14 +835,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.26497",
   "briefing": "briefings/bm25-wins/",
-  "briefing_gpt": "briefings-gpt/bm25-wins/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81aa9b16e727d213a32d",
   "venue_label": "arXiv 2026-07",
   "importance": 20.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這項擴展研究發現老牌BM25檢索在大規模RAG下依然勝出，提醒向量檢索不是預設答案。"
+  "one_liner": "這項擴展研究發現老牌BM25檢索在大規模RAG下依然勝出，提醒向量檢索不是預設答案。",
+  "briefing_gpt": "briefings-gpt/bm25-wins/"
  },
  {
   "n": 52,
@@ -833,14 +852,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.22529",
   "briefing": "briefings/skill-self-play/",
-  "briefing_gpt": "briefings-gpt/skill-self-play/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81f0893fec7601cb7204",
   "venue_label": "arXiv 2026-07",
   "importance": 30.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Skill Self-Play用不斷長大的技能庫當課程引擎，讓模型自產訓練任務時不至於只出簡單或不可靠的題目。"
+  "one_liner": "Skill Self-Play用不斷長大的技能庫當課程引擎，讓模型自產訓練任務時不至於只出簡單或不可靠的題目。",
+  "briefing_gpt": "briefings-gpt/skill-self-play/"
  },
  {
   "n": 53,
@@ -946,14 +965,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.05391",
   "briefing": "briefings/llm-as-a-verifier-paper/",
-  "briefing_gpt": "briefings-gpt/llm-as-a-verifier-paper/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe810b86baf02756ba8e93",
   "venue_label": "arXiv:2607.05391v2 預印本，未經同儕審查",
   "importance": 39.7,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "LLM-as-a-Verifier用評分token機率算連續分把關Agent，Terminal-Bench達86.5%。"
+  "one_liner": "LLM-as-a-Verifier用評分token機率算連續分把關Agent，Terminal-Bench達86.5%。",
+  "briefing_gpt": "briefings-gpt/llm-as-a-verifier-paper/"
  },
  {
   "n": 60,
@@ -963,14 +982,14 @@
   "type": "作品",
   "url": "https://huggingface.co/papers/2606.29538",
   "briefing": "briefings/resource2skill-hf/",
-  "briefing_gpt": "briefings-gpt/resource2skill-hf/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe817486e6f40f1e196461",
   "venue_label": "arXiv:2606.29538 預印本（Hugging Face 論文頁）",
   "importance": 33.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "RESOURCE2SKILL把教學影片與文章蒸餾成可執行技能，七個領域平均比無技能高11.9個百分點。"
+  "one_liner": "RESOURCE2SKILL把教學影片與文章蒸餾成可執行技能，七個領域平均比無技能高11.9個百分點。",
+  "briefing_gpt": "briefings-gpt/resource2skill-hf/"
  },
  {
   "n": 61,
@@ -980,14 +999,14 @@
   "type": "作品",
   "url": "https://microsoft.github.io/Resource2Skill/",
   "briefing": "briefings/resource2skill-site/",
-  "briefing_gpt": "briefings-gpt/resource2skill-site/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81c08418e0d7b26bb97f",
   "venue_label": "Microsoft 官方專案頁（Resource2Skill）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "微軟的Resource2Skill專案頁彙整論文成果與展示，是快速看懂技能蒸餾做法的入口。"
+  "one_liner": "微軟的Resource2Skill專案頁彙整論文成果與展示，是快速看懂技能蒸餾做法的入口。",
+  "briefing_gpt": "briefings-gpt/resource2skill-site/"
  },
  {
   "n": 62,
@@ -2325,14 +2344,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2511.16624",
   "briefing": "briefings/sam-3d/",
-  "briefing_gpt": "briefings-gpt/sam-3d/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe8104991dd43d14f25f6f",
   "venue_label": "CVPR 2026",
   "importance": 66.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "SAM 3D 能從單張圖片重建物體形狀、紋理與位置，人評至少以 5 比 1 勝過近期方法。"
+  "one_liner": "SAM 3D 能從單張圖片重建物體形狀、紋理與位置，人評至少以 5 比 1 勝過近期方法。",
+  "briefing_gpt": "briefings-gpt/sam-3d/"
  },
  {
   "n": 146,
@@ -4966,14 +4985,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2602.06036",
   "briefing": "briefings/dflash/",
-  "briefing_gpt": "briefings-gpt/dflash/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe810ba5aeca910f13ef52",
   "venue_label": "ICML 2026",
   "importance": 65.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "DFlash用區塊擴散平行產生推測解碼草稿，帶來逾6倍無損加速，勝過EAGLE-3。"
+  "one_liner": "DFlash用區塊擴散平行產生推測解碼草稿，帶來逾6倍無損加速，勝過EAGLE-3。",
+  "briefing_gpt": "briefings-gpt/dflash/"
  },
  {
   "n": 311,
@@ -7319,13 +7338,14 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2504.13837",
   "briefing": "briefings/rlvr/",
-  "slides": "https://notebook.google.com/notebook/a09c45cb-6283-44aa-9b0b-9d63bb86d3e8",
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/457.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe813a81f4d37fe9569cdf",
   "venue_label": "NeurIPS 2025 (Oral)",
   "importance": 74.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇 NeurIPS 口頭報告發現，強化學習多半只是挑出基底模型本來會的答案，提醒你別把 RL 當推理萬靈丹。"
+  "one_liner": "這篇 NeurIPS 口頭報告發現，強化學習多半只是挑出基底模型本來會的答案，提醒你別把 RL 當推理萬靈丹。",
+  "slides_notebook": "https://notebook.google.com/notebook/a09c45cb-6283-44aa-9b0b-9d63bb86d3e8"
  },
  {
   "n": 458,
