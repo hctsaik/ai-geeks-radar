@@ -1,7 +1,7 @@
 {
  "briefings-gpt/radar-001/": {
   "title": "GR00T 2 Lightning｜點的是同一個把手，機器人怎麼知道要拉還是推？",
-  "lead": "GR00T 2 Lightning 把語言指令和相機畫面一起讀進來，同時預測接下來的畫面與全身動作，讓機器人能對同一個抽屜把手做出相反的動作。"
+  "lead": "機器人知道要碰哪個把手，還得知道該往哪裡使力。SuperSONIC 採用以 GR00T 2 Lightning 為基礎的模型，讀取畫面和口令，同時預測手要怎麼動，以及接下來的畫面會怎麼變。"
  },
  "briefings-gpt/radar-002/": {
   "title": "NVIDIA NOCA｜Linux 能啟動代理，就能操作每一台 Windows 嗎？",
