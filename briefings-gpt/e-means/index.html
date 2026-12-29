@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-means｜同一張照片，為什麼會換群？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="用照片亮度學會 e-means 的小批次分群。調整新資料的權重，觀察中心、分界與新照片的歸屬一起改變。">
+<link rel="stylesheet" href="style.css">
+<script defer src="lesson.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="https://hctsaik.github.io/ai-geeks-radar/briefings/e-means/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a>
+<a href="https://e-means.github.io/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
+</div></header>
+<main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#70bafa"/><stop offset="1" stop-color="#fff1c1"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#bbecff"/><stop offset="1" stop-color="#529ad0"/></linearGradient>
+<path id="pine" d="M0 0l-3 7h1.8L-5 13h2.8L-7 20H7l-4.8-7H5L1.2 7H3Z"/>
+<symbol id="photo" viewBox="0 0 160 100">
+<path fill="url(#sky)" d="M0 0h160v100H0z"/>
+<circle cx="117" cy="28" r="17" fill="#fffcda"/><circle cx="117" cy="28" r="20" opacity=".24" fill="#fff"/>
+<path fill="#78a9d0" d="M0 63 31 35 48 46 73 19 85 34 92 33 109 49 123 40 160 62v22H0"/>
+<path fill="#fafaff" d="m52 42 21-23 12 15 7-1 9 9-15-5-3 4-9-9-7 6-3-2Z"/>
+<path fill="#3e7fae" d="M0 29 17 35 51 56 76 52 111 64 160 36v36H0"/>
+<path fill="url(#lake)" d="M0 64h160v36H0z"/>
+<path fill="#205684" d="M0 43 28 56 49 61 65 66 29 69 0 67ZM160 44 135 54 120 62 98 66l62 6Z"/>
+<path stroke="#f4fbff" stroke-width="1.7" opacity=".8" d="M65 71h30m-53 7h19m23-2h28m-41 9h40m-55 7h25"/>
+<g fill="#103f65"><path d="M0 72 18 77 38 83 62 100H0ZM160 70 137 78 106 100h54Z"/>
+<use href="#pine" transform="translate(12 37) scale(2.3)"/><use href="#pine" transform="translate(29 55) scale(1.5)"/><use href="#pine" transform="translate(44 73)"/><use href="#pine" transform="translate(153 42) scale(2)"/><use href="#pine" transform="translate(136 57) scale(1.5)"/><use href="#pine" transform="translate(124 73)"/></g>
+</symbol>
+</defs></svg>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>非監督式學習</span><b>e-means</b><em></em>向量分群<em></em><i data-icon="clock"></i>約 4 分鐘</div>
+<h1>同一張照片，<span>為什麼會換群？</span></h1>
+<p>把相簿分成偏暗、偏亮兩群，電腦怎麼知道多亮才算亮？<strong>e-means 把相簿分成小批次，每看完一批就重新計算各群的代表值。</strong>這個代表值叫作「群中心」。中心一移動，下一張照片就可能分到另一邊。</p>
+</div>
+<div class="wrap">
+<section class="plate" id="visual" data-teach="mechanism" aria-labelledby="diagram-title">
+<div class="platehead row"><h2 id="diagram-title"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1664cd" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>亮度 9.4 的照片，離哪個中心近？</h2>
+<div class="actions"><b>這批 6、8 的權重</b><div class="switch" role="group" aria-label="調整亮度 6 和 8 這一批的權重"><button type="button" data-weight="25" aria-pressed="true">25%</button><button type="button" data-weight="50" aria-pressed="false">50%</button><button type="button" data-weight="75" aria-pressed="false">75%</button></div></div></div>
+<figure>
+<div class="scene" role="img" aria-label="左側偏暗群中心為 4，右側偏亮群中心為 14，固定的新照片亮度 9.4 在分界 9 的右側。">
+<div class="axis">
+<div class="zone dark"></div><div class="zone light"></div>
+<div class="marker left"><b>偏暗群 <span id="middle">4</span></b><span class="picture"><svg viewBox="0 0 160 100"><use href="#photo"/></svg></span></div>
+<div class="marker right"><b>偏亮群 14</b><span class="picture"><svg viewBox="0 0 160 100"><use href="#photo"/></svg></span></div>
+<div class="marker test"><b>待分的 9.4</b><span class="picture"><svg viewBox="0 0 160 100"><use href="#photo"/></svg></span></div>
+<div class="cut"><b>分界 <span id="cut">9</span></b></div>
+<span class="min">0</span><span class="max">16</span>
+</div>
+</div>
+<figcaption aria-live="polite" aria-atomic="true"><div><b>偏暗群中心</b><strong id="shift">3 → 4</strong></div><div><b>到兩個中心的距離</b><span>偏暗 <strong id="d1">5.4</strong>　偏亮 <strong id="d2">4.6</strong></span></div><div><b>9.4 的歸屬</b><strong id="result">偏亮群</strong></div></figcaption>
+</figure>
+<div class="note"><i data-icon="bulb"></i><span id="reason">9.4 在分界 9 的右邊，離偏亮群更近。把新資料權重調到 50%，看看分界移到哪裡。</span></div>
+</section>
+<p class="caption">手算示意｜照片用插圖表示，亮度分數由 0 到 16。每次都從中心 3 和 14 開始。這批 6、8 都歸偏暗群，所以只有偏暗中心移動，偏亮中心仍是 14。亮度 9.4 的照片只用來看結果。</p>
+</div>
+<nav aria-label="文章段落"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">分群依據</a><a href="#learn">更新中心</a><a href="#use">新照片歸哪群</a><a href="#epochs">為何更快</a></div></nav>
+<article class="wrap">
+<section id="input" data-teach="input">
+<h2>電腦看見的是亮度，怎麼學出兩群？</h2>
+<p>假設你有一萬張照片。先用程式把每張照片的平均亮度換成 0 到 16 的分數，越亮分數越高。你指定分成兩群，但不用一張張標出「偏暗」或「偏亮」。這就是<strong>非監督式分群</strong>。</p>
+<p>演算法先選出兩個起始中心。假設現在這兩個中心在 3 和 14。分數 8.5 剛好離兩邊一樣遠，所以它是分界。接下來這批照片亮度是 6 和 8，都在 8.5 左邊，先分給中心在 3 的那一群。</p>
+<div class="panel examples"><div class="paneltop"><b>先用舊中心，分好這一批</b><small>距離取兩個分數的差距</small></div>
+<div class="example"><span><svg viewBox="0 0 160 100" style="filter:brightness(.63)"><use href="#photo"/></svg>亮度 6</span><div><b style="--w:37.5%">離 3 差 3</b><b style="--w:100%">離 14 差 8</b></div><strong>歸偏暗群</strong></div>
+<div class="example"><span><svg viewBox="0 0 160 100" style="filter:brightness(.76)"><use href="#photo"/></svg>亮度 8</span><div><b style="--w:62.5%">離 3 差 5</b><b style="--w:75%">離 14 差 6</b></div><strong>歸偏暗群</strong></div>
+</div>
+<p>這兩張都比中心 3 亮，表示中心可能偏低。演算法用一個數字衡量分群的好壞，把每張照片到最近中心的距離平方，再取平均。<strong>訓練的目標，就是找到讓這個平均值盡量小的中心位置。</strong></p>
+<p>真實影像分群常用模型抽出的多個特徵，合起來叫作向量。這裡只用亮度一項，方便把距離畫在一條線上。</p>
+</section>
+<section id="learn" data-teach="training">
+<h2>每看一小批，中心就能移動一次</h2>
+<p>e-means 替每一群記下兩個數字，<strong>亮度總和</strong>與<strong>照片張數</strong>。每次更新都保留一部分舊紀錄，再加進這一批的資料。舊資料的影響會一批批減弱，這個做法叫「指數移動平均」。例如每批都保留舊紀錄的一半，兩批後就只剩原來的四分之一。</p>
+<p>假設偏暗群之前記下的加權總和是 6，加權張數是 2，所以舊中心是 6 ÷ 2 ＝ 3。這一批的亮度總和是 6 ＋ 8 ＝ 14，共兩張。先讓新舊資料各占一半。</p>
+<div class="panel math">
+<div class="paneltop"><b>偏暗群怎麼從 3 移到 5？</b><small>以新資料權重 50% 為例</small></div>
+<div class="sum"><b>加權總和</b><span>6 × 0.5 ＋ 14 × 0.5</span><strong>＝ 10</strong></div>
+<div class="sum"><b>加權張數</b><span>2 × 0.5 ＋ 2 × 0.5</span><strong>＝ 2</strong></div>
+<div class="sum"><b>新中心</b><span>10 ÷ 2</span><strong>＝ 5</strong></div>
+<div class="note"><i data-icon="bulb"></i>先分別更新總和與張數，再相除。這樣每一批有幾張照片，也會影響新中心。</div>
+</div>
+<p>如果這一批只來一張亮度 6 的照片呢？同樣取一半，新總和是 6，加權張數是 1.5，中心會移到 <strong>6 ÷ 1.5 ＝ 4</strong>。直接把舊中心 3 和這一張的 6 平均，會得到 4.5，等於讓一張照片抵過舊的兩張。</p>
+<p>偏亮群這次沒有分到照片。它的總和和張數都減半，兩者相除後，中心仍是 14。</p>
+</section>
+<section id="use" data-teach="inference">
+<h2>分界一移動，9.4 就換群了</h2>
+<p>現在拿出一張亮度 9.4 的照片。它沒有參與剛才的更新。把同一批 6 和 8 再算一次，只改新資料的權重，就能看出剛才學到的中心如何影響下一次判斷。</p>
+<table><thead><tr><th>新資料權重</th><th>兩個中心</th><th>分界</th><th>9.4 的歸屬</th></tr></thead>
+<tbody><tr><td>25%</td><td>4 和 14</td><td>9</td><td>偏亮群</td></tr><tr><td>50%</td><td>5 和 14</td><td>9.5</td><td>偏暗群</td></tr><tr><td>75%</td><td>6 和 14</td><td>10</td><td>偏暗群</td></tr></tbody></table>
+<p>當權重從 25% 提高到 50%，分界就從 9 移到 9.5，跨過了 9.4。此時它離偏暗中心差 4.4，離偏亮中心差 4.6，於是改歸偏暗群。<a href="#visual">回到圖上看分界移動 ↑</a></p>
+<p>圖中比較的是訓練途中的同一步。等訓練完成，中心固定下來，每張新照片只要算出亮度，再找最近的中心，就能歸群。</p>
+</section>
+<section id="epochs" data-teach="limits">
+<h2>原文說的「快十倍」，快在哪裡？</h2>
+<p>把一萬張照片全看過一次，叫作一輪。傳統 k-means 常用的 Lloyd 演算法整輪都沿用同一組中心，最後才更新。假設 e-means 每批看 2,500 張，看完第一批就能修正中心，接下來的 7,500 張都能用上更新過的結果。</p>
+<div class="panel timeline"><div class="paneltop"><b>同樣看完一萬張照片</b><small>每格 2,500 張，圓點代表更新中心</small></div>
+<div class="track"><b>Lloyd</b><div><i></i><i></i><i></i><i></i></div><strong>更新 1 次</strong></div>
+<div class="track many"><b>e-means</b><div><i></i><i></i><i></i><i></i></div><strong>更新 4 次</strong></div>
+<div class="note"><i data-icon="bulb"></i>一輪裡有更多機會修正中心，就有可能用更少輪達到相同的分群誤差。</div></div>
+<p>但如果一批剛好全是偏亮的照片，新資料權重又很高，中心也可能暫時被拉得太遠。完整的 e-means 會依資料規模設定批次大小與起始權重，訓練後期再逐步降低權重，讓中心穩定下來。</p>
+<p><a href="https://e-means.github.io/">作者專案頁的實驗</a>以 Lloyd 跑 25 輪後的測試誤差為基準。15 組設定中，有 13 組用 1 到 2.6 輪就追上，另外兩組跑到第 5 輪仍未達標。實際省下多少時間，還取決於硬體與程式實作。</p>
+<p class="fine">這個相簿例子也有一個限制。夕陽和室內照只要平均亮度相同，就會落在同一點。想分辨場景，還得讓向量保留場景特徵。更新中心的計算方式見<a href="https://arxiv.org/abs/2611.09501">原始論文</a>。</p>
+</section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer>
+</article></main>
+</body></html>

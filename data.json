@@ -295,6 +295,7 @@
   "type": "作品",
   "url": "https://e-means.github.io/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZA80MDk5NjI2MjMwODU2MDkAAR_TnSE60o2oXMuhdBRrV5fs5G-vWB_aKiY7Jh5ssNLQx_-f7_WV8XTm0LoKaA_aem_Y3UbMzgmKPKQO0YvuCUUrQ",
   "briefing": "briefings/e-means/",
+  "briefing_gpt": "briefings-gpt/e-means/",
   "slides": "https://notebook.google.com/notebook/2c352dc6-304a-411f-9335-c9a7a0fd3213",
   "notion_url": "https://app.notion.com/p/43d42435cebe81d0be67d00610d00959",
   "venue_label": "arXiv 2026-11",
