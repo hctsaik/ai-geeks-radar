@@ -1,0 +1,79 @@
+/* Common treatment for the two GEO reference illustrations. */
+article.wrap:has(.atlas){max-width:1160px}
+article.wrap:has(.atlas) section>:is(p,h2,h3),article.wrap:has(.atlas) footer{max-width:900px;margin-inline:auto}
+figure.atlas.ex2{border:1px solid #b6cef1;background:#fff;border-radius:12px;overflow:hidden;box-shadow:none;color:#0a2145;line-height:1.5;font-variant-numeric:tabular-nums}
+.atlas .av-heading{text-align:center;padding:14px 18px;background:linear-gradient(100deg,#f2f7fe,white,#f1f7ff);border-bottom:1px solid #d4e4fc}
+.atlas .av-heading small{color:#174cab;font-size:.91rem;font-weight:600;display:block;margin-bottom:5px;line-height:1.5}
+.atlas .av-heading strong{display:block;font-size:clamp(1.36rem,2.45vw,2.03rem);line-height:1.36;letter-spacing:-.015em;color:#0b1c3c;text-wrap:balance;font-weight:750}
+.atlas .xstage{max-width:930px;margin:7px auto;padding:6px 0;min-height:130px;width:94%}
+.atlas .xstage.xloop{padding-bottom:40px}
+.atlas .xcycle{background:white;bottom:2px}
+.atlas .xnode{font-size:1.1rem;line-height:1.43;color:#0d4195}
+.atlas .xnode svg{width:95px;height:60px}
+.atlas .xnode:nth-child(3){color:#0c6c49}
+.atlas .xjoin .xnode,.atlas .xfork .xnode{gap:5px}
+.atlas .xjoin,.atlas .xfork{min-height:135px}
+.atlas .av-rel{display:grid;grid-template-columns:18% minmax(0,1fr);align-items:center;padding:3px 15px;margin:0 auto;max-width:1060px}
+.av-sample{border-right:1px solid #c7d9ef;padding:0 12px 0 0}
+.av-object{display:block;aspect-ratio:1;background-size:300% 300%;background-repeat:no-repeat;width:100%;max-width:152px;margin:auto}
+.av-lab{background-image:url(lab-scenes.webp)}.av-office{background-image:url(office-scenes.webp)}
+.atlas .xpair{padding:0 16px 17px;border-top:0}
+.atlas .xpair .xread{border-top:1px solid #d5e5fa;padding:10px 12px 12px;color:#264579;text-align:center;line-height:1.65;text-wrap:balance}
+.atlas .xquestion{padding:10px 8px 0;justify-content:center;color:#254679;font-size:1.04rem;text-align:center}
+.atlas .xtwins{gap:16px;align-items:stretch}
+.atlas .xtwins>div{border:1.5px solid #91b2e8;border-radius:10px;padding:12px 12px 14px;justify-content:center;gap:10px;min-width:0;background:linear-gradient(#f5f9ff,#fff 22%)}
+.atlas .xtwins>div:nth-child(2){border-color:#85b4d0}
+.atlas .xtwins>div>b{color:#0c4299;font-size:1.16rem;line-height:1.5}
+.atlas .xtwins>div svg{width:100%;height:auto;display:block;max-width:460px;margin:auto}
+.atlas .xtwins>div svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
+.atlas.ex2 figcaption{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff4cc;border-top:1px solid #f3d073;color:#102343;font-size:1.1rem;padding:15px 25px;text-align:left;line-height:1.62}
+.atlas.ex2 figcaption svg{display:block;flex:none;background:none;max-width:32px}
+.atlas.ex2 .xhead{justify-content:center;border:0;padding:10px 10px 6px}
+.atlas .xcompare{padding:10px 18px 15px;gap:35px;--gap:35px}
+.atlas .xstep>span{font-size:1.08rem;font-weight:650;color:#0c4299}
+.atlas .xstep .xcell{background:white;border:1px solid #90b2e7;padding:10px 8px;color:#122f5f;font-weight:600;gap:10px}
+.atlas .xstep .xcell:last-child{border-color:#76b8ae;color:#0d5f50}
+.atlas .xcell svg{width:64px;height:45px}
+.atlas .xstep:not(:last-child) .xcell:after{content:"";width:calc(var(--gap) - 4px);height:24px;right:calc(2px - var(--gap));background:linear-gradient(90deg,#c4dfff,#0865f1 77%);clip-path:polygon(0 32%,55% 32%,55% 0,100% 50%,55% 100%,55% 68%,0 68%)}
+.av-ledger{padding:0 18px 16px;max-width:1000px;margin:auto}
+.av-key{font-size:.92rem;color:#54401e;text-align:center;margin:1px auto 10px;line-height:1.6}
+.av-key:before{content:"";display:inline-block;border:2px solid #ea841c;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:7px;background:#fff9f1}
+.av-grid{display:grid;grid-template-columns:minmax(0,.87fr) repeat(2,minmax(0,1fr));align-items:stretch;border:1px solid #c3d9f4;border-radius:8px;overflow:hidden;text-align:center;line-height:1.42}
+.av-grid>*{display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:1rem;border-right:1px solid #d6e5f7;border-bottom:1px solid #d6e5f7;padding:7px 9px;overflow-wrap:anywhere;min-width:0;position:relative}
+.av-grid>b{color:#123f88;background:#ebf3ff}
+.av-grid>*:nth-child(3n){border-right:0}
+.av-grid>*:nth-last-child(-n+3){border-bottom:0}
+.av-grid .av-field{background:#f5f9fe;color:#214a77}
+.av-grid .av-hit{box-shadow:inset 0 0 0 1.5px #e69743;background:#fffaf1;font-weight:650}
+.av-grid .av-dim{color:#54637a}
+.av-grid .av-value span{min-width:52%;border-radius:3px;padding:3px 9px}
+.av-grid .av-track{display:block;width:90%;height:10px;background:#e1eaf5;border-radius:3px;margin:4px auto}
+.av-grid .av-track i{display:block;height:100%;background:#1261c5;border-radius:3px}
+.av-grid .av-value:nth-child(3n) .av-track i{background:#007f65}
+.atlas[data-focus="0"] .av-grid>*:nth-child(3n),.atlas[data-focus="1"] .av-grid>*:nth-child(3n+2){filter:grayscale(1);opacity:.67}
+@media(max-width:780px){
+.atlas .av-heading{padding:12px 10px}
+.atlas .av-rel{display:flex;flex-direction:column;padding:6px 0 0}
+.atlas .av-sample{width:100%;padding:0;border-right:0}
+.atlas .av-object{max-width:106px}
+.atlas .xnode{font-size:.93rem}
+.atlas .xnode svg{width:66px;height:45px}
+.atlas .xstage{margin:6px auto 12px;width:93%}
+.atlas .xtwins{grid-template-columns:1fr;gap:10px}
+.atlas .xpair{padding:0 8px 12px}
+.atlas .xtwins>div{gap:6px;padding:8px 4px}
+.atlas .xtwins>div>b{font-size:1.02rem}
+.atlas .xpair .xread{font-size:.95rem;text-align:left}
+.atlas .xcompare{gap:18px;padding:8px 10px 14px;--gap:18px;grid-template-columns:1fr}
+.atlas .xstep{grid-template-rows:auto 1fr;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+.atlas .xstep>span{grid-column:1/-1;font-size:.96rem}
+.atlas .xstep .xcell{padding:6px 4px;gap:3px;flex-direction:column;font-size:.94rem}
+.atlas .xstep:not(:last-child) .xcell:after{width:21px;height:16px;right:auto;top:auto;bottom:-22px;left:50%;transform:translateX(-50%) rotate(90deg)}
+.atlas .xcell svg{width:52px;height:34px}
+.atlas.ex2 figcaption{padding:12px 11px;font-size:1rem;gap:7px}
+.atlas.ex2 figcaption svg{width:23px}
+.av-ledger{padding:0 8px 12px}
+.av-grid>*{font-size:.9rem;padding:6px 3px}
+.av-grid .av-value span{min-width:80%;padding:2px 4px}
+.av-key{font-size:.86rem}
+}
