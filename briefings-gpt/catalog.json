@@ -43,6 +43,18 @@
   "title": "Skill Self-Play｜AI 自己出訂位題，為何答對六次比九次好？",
   "lead": "Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。"
  },
+ "briefings-gpt/drive-file-1iq7/": {
+  "title": "LlamaParse｜運費欄寫著 120，怎麼讀出 12 萬美元？",
+  "lead": "LlamaParse 能把散在兩頁的續表接起來，讓答題模型查到運費時，也看得到同一欄的年份和整張表的計價單位。"
+ },
+ "briefings-gpt/radar-057/": {
+  "title": "LlamaIndex 屬性圖｜兩份文件各說一半，怎麼查到模組維護者？",
+  "lead": "LlamaIndex 的屬性圖索引讓語言模型從段落抽出「誰和誰有什麼關係」，再把兩份文件提到的同一個模組接起來，讓搜尋程式沿線找到維護者。"
+ },
+ "briefings-gpt/drive-file-1zob/": {
+  "title": "Zep 與 Graphiti｜模組四月換人接手，怎麼查三月誰負責？",
+  "lead": "Zep 把訊息裡的負責人和模組連起來，並為這段關係記下有效期間，讓能讀取同一張圖的代理查到交接前後各是誰負責。"
+ },
  "briefings-gpt/llm-as-a-verifier-paper/": {
   "title": "LLM-as-a-Verifier｜兩份修補都拿八分，AI 裁判怎麼分出高下？",
   "lead": "LLM-as-a-Verifier 讓語言模型比較兩份解題紀錄，再把每個可能分數乘上模型給它的機率，保留只看單一分數時會漏掉的差異。"
