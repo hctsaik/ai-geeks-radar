@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGX Spark｜推論效能｜提示長一倍，為什麼只多等一秒？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="語言模型讀取已知提示時能同時處理多個位置，開始寫回答後卻要依序接字。LMSYS 分別量出這兩個階段的速率，我們就能拆開估算一段對話的等待時間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="491">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://lmsys.org/blog/2025-10-13-nvidia-dgx-spark/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>預填與解碼</span><b>DGX Spark｜推論效能</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>提示長一倍，<span>為什麼只多等一秒？</span></h1>
+<p>語言模型讀取已知提示時能同時處理多個位置，開始寫回答後卻要依序接字。LMSYS 分別量出這兩個階段的速率，我們就能拆開估算一段對話的等待時間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同樣再寫 497 個詞元，提示加倍會多等多久？</h2></div>
+<figure><figcaption>用 LMSYS 在單台 DGX Spark、批量 1 的 Ollama 測速做線性估算。GPT‑OSS 20B MXFP4 預填每秒 2,053 個詞元，解碼每秒 49.7 個，只改輸入長度。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">輸入 2,053 個</button><button type="button" aria-controls="case-1" aria-pressed="false">輸入 4,106 個</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="等待估計 11 秒"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="23" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">藍色預填，綠色解碼，長度代表秒數</text><rect x="19" y="54" width="25" height="48" rx="4" stroke="#1259a6" stroke-width="1.6" fill="#e4f3ff"/><text x="31.5" y="83.0" text-anchor="middle" fill="#1259a6" font-size="14" font-weight="600">1</text><rect x="44" y="54" width="250" height="48" rx="4" stroke="#007661" stroke-width="1.6" fill="#e0f7ee"/><text x="169.0" y="83.0" text-anchor="middle" fill="#007661" font-size="14" font-weight="600">解碼 10 秒</text><text x="170" y="142" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">1 ＋ 10 ＝ 11 秒</text></svg><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>預填輸入</b><div class="cells"><div class="bar"><i><s style="width:8.3333%"></s></i><strong>1 秒</strong></div></div></div><div class="gline"><b>解碼輸出</b><div class="cells"><div class="bar"><i><s style="width:83.3333%"></s></i><strong>10 秒</strong></div></div></div><div class="gline"><b>兩段合計</b><div class="cells"><div class="bar"><i><s style="width:91.6667%"></s></i><strong>11 秒</strong></div></div></div></div><div class="explain"><strong>預填約 1 秒，合計約 11 秒</strong><p>先處理提示，2,053÷2,053＝1 秒。接著解碼 497 個詞元約需 497÷49.7＝10 秒。兩段加起來約 11 秒。</p></div></div><div class="state" id="case-1" hidden><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="等待估計 12 秒"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="23" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">藍色預填，綠色解碼，長度代表秒數</text><rect x="19" y="54" width="50" height="48" rx="4" stroke="#1259a6" stroke-width="1.6" fill="#e4f3ff"/><text x="44.0" y="83.0" text-anchor="middle" fill="#1259a6" font-size="14" font-weight="600">2</text><rect x="69" y="54" width="250" height="48" rx="4" stroke="#007661" stroke-width="1.6" fill="#e0f7ee"/><text x="194.0" y="83.0" text-anchor="middle" fill="#007661" font-size="14" font-weight="600">解碼 10 秒</text><text x="170" y="142" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">2 ＋ 10 ＝ 12 秒</text></svg><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>預填輸入</b><div class="cells"><div class="bar"><i><s style="width:16.6667%"></s></i><strong>2 秒</strong></div></div></div><div class="gline"><b>解碼輸出</b><div class="cells"><div class="bar"><i><s style="width:83.3333%"></s></i><strong>10 秒</strong></div></div></div><div class="gline"><b>兩段合計</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>12 秒</strong></div></div></div></div><div class="explain"><strong>預填約 2 秒，合計約 12 秒</strong><p>提示變長，預填約需 4,106÷2,053＝2 秒。若解碼速率維持不變，同樣的輸出仍約 10 秒，合計只多 1 秒。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>提示與輸出分屬不同運算階段，這次按固定速率估算，實際等待還會受上下文長度與其他開銷影響。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>一次輸入 2,053 個詞元，要跑 2,053 輪嗎？</h2>
+<p>先把提示切成模型能處理的文字單位，也就是詞元。原本的提示已經完整存在，例如你一次貼上整份會議紀錄，要求模型整理成摘要。模型能在同一層中平行處理許多位置，同時遵守各位置只能讀取允許前文的限制。</p>
+<p>這個階段叫預填。它也會替後續生成建立注意力需要的鍵和值快取。到了逐步產生摘要的解碼階段，第二個新詞元必須接著第一個新詞元，計算條件已經改變。</p></section>
+<section id="training" data-teach="training"><h2>同一個模型，為什麼有兩個速率？</h2>
+<p>預訓練讓模型從已知前文學習預測下一個詞元。測速時模型權重已經固定，計算預填或解碼需要多久，都不涉及重新訓練。</p>
+<p>LMSYS 在一台 DGX Spark 上用 Ollama 執行 GPT-OSS 20B 的 MXFP4 版本，批次大小為 1。報告中預填平均每秒 2,053 個詞元，解碼每秒 49.7 個。要估處理時間，得讓每一段的詞元數除以自己那段的速率。</p></section>
+<section id="inference" data-teach="inference"><h2>固定要寫的長度，只把會議紀錄加長</h2>
+<p>假設計入解碼的新增量固定為 497 個詞元，以每秒 49.7 個估算，需要 10 秒。若原提示有 2,053 個詞元，預填約要 1 秒，兩段合計約 11 秒。</p>
+<p>把提示加長到 4,106 個詞元，預填就從 1 秒變成 2 秒。假設解碼速率維持不變，合計約 12 秒。這次加倍的只有預填時間。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>真的送出兩份文件，差距一定是一秒嗎？</h2>
+<p>這是依原文速率換算的理想例子。實際上，前文變長也可能讓解碼時讀取快取變慢。模型載入、排隊和第一個詞元如何分段計時，都會影響最後量到的總時間。</p><p class="fine">技術依據　<a href="https://lmsys.org/blog/2025-10-13-nvidia-dgx-spark/">LMSYS 原文推論基準的 Ollama 表與 GPT-OSS 20B MXFP4 測量段落</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

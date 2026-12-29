@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-OSS 20B｜本機解碼｜第一個字出現後，還要多久才寫得完？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="語言模型開始回覆後，通常會依照已寫出的內容逐步生成下一個詞元。原討論缺少獨立測速紀錄，以下用 LMSYS 公開的 DGX Spark 測試，估算這段解碼時間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="488">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://lmsys.org/blog/2025-10-13-nvidia-dgx-spark/" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>串流等待時間</span><b>GPT-OSS 20B｜本機解碼</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>第一個字出現後，<span>還要多久才寫得完？</span></h1>
+<p>語言模型開始回覆後，通常會依照已寫出的內容逐步生成下一個詞元。原討論缺少獨立測速紀錄，以下用 LMSYS 公開的 DGX Spark 測試，估算這段解碼時間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>第一個詞元已經出現，還要等多久？</h2></div>
+<figure><figcaption>原討論缺少可重現的測速紀錄。採 LMSYS 在單台 DGX Spark 上以 Ollama、批量 1 執行 GPT‑OSS 20B MXFP4 的解碼速率 49.7 詞元／秒，手算剩餘時間。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">再生成 100 個</button><button type="button" aria-controls="case-1" aria-pressed="false">再生成 200 個</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="等待估計 2.01 秒"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="23" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">從第一個詞元之後開始估算</text><rect x="22" y="55" width="147" height="46" rx="4" stroke="#007661" stroke-width="1.6" fill="#e0f7ee"/><text x="95.5" y="83.0" text-anchor="middle" fill="#007661" font-size="14" font-weight="600">100 個詞元</text><text x="170" y="139" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">100 ÷ 49.7 ≈ 2.01 秒</text></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>新增詞元</b><b>每秒詞元</b><b>估計秒數</b></div></div><div class="gline"><b>前 100 個</b><div class="cells"><span class="">100</span><span class="">49.7</span><span class="keep">2.01</span></div></div><div class="gline"><b>後 100 個</b><div class="cells"><span class="dim">無</span><span class="dim">—</span><span class="dim">—</span></div></div></div><div class="explain"><strong>首詞元後約再等 2.01 秒</strong><p>假設後續解碼維持相同的平均速率，100÷49.7≈2.01。這段計時從第一個詞元送達之後開始。</p></div></div><div class="state" id="case-1" hidden><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="等待估計 4.02 秒"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="23" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">從第一個詞元之後開始估算</text><rect x="22" y="55" width="147" height="46" rx="4" stroke="#007661" stroke-width="1.6" fill="#e0f7ee"/><text x="95.5" y="83.0" text-anchor="middle" fill="#007661" font-size="14" font-weight="600">100 個詞元</text><rect x="170" y="55" width="147" height="46" rx="4" stroke="#007661" stroke-width="1.6" fill="#e0f7ee"/><text x="243.5" y="83.0" text-anchor="middle" fill="#007661" font-size="14" font-weight="600">100 個詞元</text><text x="170" y="139" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">200 ÷ 49.7 ≈ 4.02 秒</text></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>新增詞元</b><b>每秒詞元</b><b>估計秒數</b></div></div><div class="gline"><b>前 100 個</b><div class="cells"><span class="">100</span><span class="">49.7</span><span class="">2.01</span></div></div><div class="gline"><b>後 100 個</b><div class="cells"><span class="">100</span><span class="">49.7</span><span class="keep">2.01</span></div></div></div><div class="explain"><strong>首詞元後約再等 4.02 秒</strong><p>同樣的解碼速率下，多寫第二段 100 個詞元還需約 2.01 秒。合計 200÷49.7≈4.02 秒。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>這是依公開速率換算的解碼時間，尚未計入首詞元之前的等待，詞元數也不等於中文字數。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>回答開始前和開始後，電腦做的事有何不同？</h2>
+<p>你輸入一段話，程式先把文字切成詞元，也就是模型依序處理的單位。一個詞元可能是一個字、某個詞的一部分，或一段標點。提示已經完整存在，模型可以一次處理許多位置，準備第一次預測。</p>
+<p>第一個詞元出現後，接下來寫什麼，開始取決於模型剛剛選了什麼。例如接在「今天」後面的是「會」或「已經」，會影響下一步有哪些自然的接法。</p></section>
+<section id="training" data-teach="training"><h2>前文算過的部分，可以留下哪些？</h2>
+<p>模型在訓練時讀取大量文字，根據前文預測下一個詞元，再由實際出現的詞元提供修正訊號。測速時使用已訓練好的參數，生成一段回答不會重新調整這些參數。</p>
+<p>解碼時，注意力可以把已處理位置的鍵和值留在記憶體，後續步驟直接沿用。這份快取省去重算舊位置的工作。新詞元仍須通過網路，讀取前文並算出新的候選分數，因此輸出長度會影響等候時間。</p></section>
+<section id="inference" data-teach="inference"><h2>把每秒 49.7 個詞元換成秒數</h2>
+<p>LMSYS 在單台 DGX Spark 上用 Ollama 跑 GPT-OSS 20B 的 MXFP4 版本，一次處理一筆，報告的解碼速率是每秒 49.7 個詞元。假設第一個詞元已經出現，往後的平均速率維持不變。</p>
+<p>若還要寫 100 個詞元，估計要 100 ÷ 49.7 ≈ 2.01 秒。換成 200 個，時間約為 4.02 秒。這兩個秒數是依同一筆測速換算，沒有另外執行兩次實驗。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>為什麼從按下送出開始計時會更久？</h2>
+<p>模型載入、排隊和處理提示都可能發生在第一個詞元出現之前。即使只看後半段，前文越來越長，讀取快取的成本也可能改變。要估計使用者完整的等待時間，得把這些因素分開記錄。</p><p class="fine">技術依據　<a href="https://lmsys.org/blog/2025-10-13-nvidia-dgx-spark/">LMSYS 的 DGX Spark 推論硬體比較、框架設定表與 Ollama 實測段落</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

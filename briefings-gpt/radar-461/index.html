@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gpt-oss｜混合專家模型｜模型有上千億個參數，每寫一個詞都會用到嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="原討論中的本機比較缺少可核實的測速紀錄。這裡另依 OpenAI 模型卡表 1，比較 gpt-oss 兩個版本如何在每個混合專家層只選四位專家，算出單一詞元實際啟用的參數占比。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="461">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/pdf/2508.10925" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>總參數與啟用量</span><b>gpt-oss｜混合專家模型</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>模型有上千億個參數，<span>每寫一個詞都會用到嗎？</span></h1>
+<p>原討論中的本機比較缺少可核實的測速紀錄。這裡另依 OpenAI 模型卡表 1，比較 gpt-oss 兩個版本如何在每個混合專家層只選四位專家，算出單一詞元實際啟用的參數占比。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>模型總參數有多少，處理一個詞元時又會用到多少？</h2></div>
+<figure><figcaption>原本機比較沒有可核實的網址。改用 OpenAI 模型卡表 1，比較單一詞元一次前向運算。B 代表十億個參數。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">gpt-oss-120b</button><button type="button" aria-controls="case-1" aria-pressed="false">gpt-oss-20b</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="單次啟用比例 4.39%"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="22" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">同一列為全部參數，綠色是單次啟用量</text><rect x="20" y="50" width="300" height="39" rx="4" stroke="#607c98" stroke-width="1.6" fill="#e3e9ef"/><rect x="20" y="50" width="13.17" height="39" rx="4" stroke="#007661" stroke-width="1.6" fill="#52c4a1"/><text x="170" y="119" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">5.13 ÷ 116.83 ≈ 4.39%</text><text x="170" y="149" text-anchor="middle" fill="#607c98" font-size="14" font-weight="600">兩個數都以十億個參數為單位</text></svg><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>全部參數</b><div class="cells"><div class="bar"><i><s style="width:97.3583%"></s></i><strong>116.83B</strong></div></div></div><div class="gline"><b>每詞元啟用</b><div class="cells"><div class="bar"><i><s style="width:4.2750%"></s></i><strong>5.13B</strong></div></div></div></div><div class="explain"><strong>啟用約 4.39% 的參數</strong><p>用每詞元啟用的 5.13B 除以總數 116.83B，得到約 4.39%。這一版每個 MoE 層從 128 個專家中選出 4 個。</p></div></div><div class="state" id="case-1" hidden><svg viewBox="0 0 340 165" class="sketch" role="img" aria-label="單次啟用比例 17.26%"><rect width="340" height="165" rx="9" fill="#f2f7fc"/><text x="170" y="22" text-anchor="middle" fill="#263f61" font-size="14" font-weight="600">同一列為全部參數，綠色是單次啟用量</text><rect x="20" y="50" width="300" height="39" rx="4" stroke="#607c98" stroke-width="1.6" fill="#e3e9ef"/><rect x="20" y="50" width="51.78" height="39" rx="4" stroke="#007661" stroke-width="1.6" fill="#52c4a1"/><text x="170" y="119" text-anchor="middle" fill="#007661" font-size="17" font-weight="600">3.61 ÷ 20.91 ≈ 17.26%</text><text x="170" y="149" text-anchor="middle" fill="#607c98" font-size="14" font-weight="600">兩個數都以十億個參數為單位</text></svg><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>全部參數</b><div class="cells"><div class="bar"><i><s style="width:17.4250%"></s></i><strong>20.91B</strong></div></div></div><div class="gline"><b>每詞元啟用</b><div class="cells"><div class="bar"><i><s style="width:3.0083%"></s></i><strong>3.61B</strong></div></div></div></div><div class="explain"><strong>啟用約 17.26% 的參數</strong><p>每詞元啟用 3.61B，除以總數 20.91B，得到約 17.26%。這一版每層從 32 個專家中選 4 個，啟用比例較高，啟用總數卻較少。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>單一詞元啟用的參數只是全模型的一部分，單看這個比例無法算出本機速度或所需記憶體。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先分清楚模型擁有多少、這次用到多少</h2>
+<p>模型把輸入文字切成小單位，稱為詞元。處理一個詞元時，模型先利用前文算出它在當下的表示，再由一層層網路轉換這串數字。網路中透過訓練調整的數字叫作參數。</p>
+<p>有些層準備了許多組可以分別轉換資訊的網路，每一組稱為專家。負責選擇的路由器讀取當前詞元的表示，為這一層挑出要執行的專家。沒有被選到的參數仍屬於模型，換到下一個詞元就可能派上用場。</p></section>
+<section id="training" data-teach="training"><h2>模型怎麼學會分配工作？</h2>
+<p>預訓練時，模型從文字序列的前面部分預測下一個詞元，用原文實際出現的詞元檢查預測。預測誤差用來調整注意力、路由器和專家等網路，讓它們能配合處理不同的上下文。</p>
+<p>讀新文字時，兩個版本在每個混合專家層都選四位。gpt-oss-120b 有 128 位可選，gpt-oss-20b 有 32 位可選。整個模型還有注意力等共用運算，所以不能把四位除以候選數，就當成全模型的啟用占比。</p></section>
+<section id="inference" data-teach="inference"><h2>固定一個詞元，換算兩個版本的占比</h2>
+<p>模型卡用 B 代表十億個參數。gpt-oss-120b 的總量為 116.83B，一個詞元跑過整個模型啟用 5.13B。相除得到 5.13÷116.83，約為 4.39%。</p>
+<p>換成 gpt-oss-20b，總量為 20.91B，啟用量是 3.61B，算得約 17.26%。第二個版本啟用的比例較高，實際啟用的參數個數卻較少，因為分母也小得多。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>啟用比例能換算成本機速度嗎？</h2>
+<p>裝置還要存放其他可能用到的專家。每個參數占多少空間、資料需要搬動幾次、前文有多長，都影響執行時間。這兩個比例無法判定哪台電腦跑得快，或需要多少記憶體。</p><p class="fine">技術依據　<a href="https://arxiv.org/pdf/2508.10925">OpenAI gpt-oss 模型卡｜表 1 總參數、每詞元啟用量和專家配置</a>、<a href="https://openai.com/index/introducing-gpt-oss/">OpenAI 官方介紹｜gpt-oss 模型架構與訓練</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
