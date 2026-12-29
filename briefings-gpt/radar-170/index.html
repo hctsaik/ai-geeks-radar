@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaggle 電信用戶流失預測｜四位客戶都有答案，為什麼還要輪流藏起來？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Kaggle 參賽者用折外預測（OOF）組合多個流失模型。先把客戶分組，每輪保留一組不參與訓練，再請模型替這組打分。這讓下一層模型能看見前一層遇到陌生客戶時的表現。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="170">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://developer.nvidia.com/blog/winning-a-kaggle-competition-with-generative-ai-assisted-coding/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>折外預測</span><b>Kaggle 電信用戶流失預測</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>四位客戶都有答案，<span>為什麼還要輪流藏起來？</span></h1>
+<p>Kaggle 參賽者用折外預測（OOF）組合多個流失模型。先把客戶分組，每輪保留一組不參與訓練，再請模型替這組打分。這讓下一層模型能看見前一層遇到陌生客戶時的表現。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>四位客戶分兩折，哪一輪能填入誰的流失分數？</h2></div>
+<figure><figcaption>依 Kaggle 參賽者的折外預測流程手繪。固定甲乙為第一折、丙丁為第二折，只改查看哪輪結束後的檔案。分數是自訂示意，空格表示還沒有合格的折外預測。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">第一輪後</button><button type="button" aria-controls="case-1" aria-pressed="false">第二輪後</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b><b>丙</b><b>丁</b></div></div><div class="gline"><b>這輪用途</b><div class="cells"><span class="keep">預測</span><span class="keep">預測</span><span class="">訓練</span><span class="">訓練</span></div></div><div class="gline"><b>這輪新分數</b><div class="cells"><span class="keep">0.2</span><span class="keep">0.8</span><span class="dim">—</span><span class="dim">—</span></div></div><div class="gline"><b>已存折外分數</b><div class="cells"><span class="">0.2</span><span class="">0.8</span><span class="dim">待填</span><span class="dim">待填</span></div></div></div><div class="explain"><strong>先填甲、乙，共有 2 筆折外預測</strong><p>先拿丙、丁和他們的流失標籤訓練。這個模型沒看過甲、乙的答案，所以可把對甲、乙的預測放回對應欄。丙、丁參與了訓練，不能用這個模型填入。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b><b>丙</b><b>丁</b></div></div><div class="gline"><b>這輪用途</b><div class="cells"><span class="">訓練</span><span class="">訓練</span><span class="keep">預測</span><span class="keep">預測</span></div></div><div class="gline"><b>這輪新分數</b><div class="cells"><span class="dim">—</span><span class="dim">—</span><span class="keep">0.4</span><span class="keep">0.7</span></div></div><div class="gline"><b>已存折外分數</b><div class="cells"><span class="">0.2</span><span class="">0.8</span><span class="keep">0.4</span><span class="keep">0.7</span></div></div></div><div class="explain"><strong>補上丙、丁，四筆都由沒見過該筆答案的模型預測</strong><p>這一輪改拿甲、乙訓練另一個模型，替丙、丁產生分數。第一輪的兩筆保留在原位，四筆就能按客戶順序交給後續的模型組合步驟。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>每一列的折外分數都必須來自沒有用該列訓練的模型。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>把已知答案的客戶，當成新客戶來預測</h2>
+<p>假設甲、乙、丙、丁四位電信用戶都有客戶資料，也知道他們後來有沒有離開。目標是根據當時可取得的欄位，替每人估計流失風險，讓風險較高的人排在前面。原競賽用 AUC 衡量這種排序能力。</p>
+<p>如果模型練習時看過甲的資料與答案，再請它替甲打分，漂亮的分數可能只是記住了這一列。另一個模型若拿這種分數當線索，就容易高估前一個模型預測新人的本事。</p></section>
+<section id="training" data-teach="training"><h2>讓代理寫程式，再由程式分折訓練</h2>
+<p>作者讓語言模型代理協助讀懂欄位、撰寫訓練程式和嘗試不同特徵。真正拿客戶資料和流失標籤學習的是預測模型。例如把已流失的用戶估成低風險，訓練程式就能依預測與標籤的差距調整模型。</p>
+<p>圖中把甲乙編成第一組，丙丁編成第二組，每一組稱為一折。輪到哪一折接受預測，那一折的客戶和答案都要先拿開。各輪訓練各自的模型，才能確保留下的每個分數都來自沒拿該列練習過的模型。</p></section>
+<section id="inference" data-teach="inference"><h2>兩輪填完四格，再按客戶對齊</h2>
+<p>第一輪只用丙丁訓練，替甲乙預測，按原順序填回 0.2、0.8。丙丁兩格暫時留白。第二輪只用甲乙訓練另一個模型，再替丙丁補上 0.4、0.7。這四個分數都是手工示意。</p>
+<p>其他模型也照各自的折外流程產生一欄分數。把同一客戶的不同分數排在一起，配上實際流失標籤，下一層就能學習如何組合。遇到新客戶時，改用各模型對新資料的預測，交給這一層整合。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>留出客戶，還要留意欄位來自哪一天</h2>
+<p>假如某個輸入欄位記的是解約後才填寫的原因，模型即使從未見過這位客戶，也能偷看到結果。折外做法只處理哪些列參與訓練，無法自動排除這種事後資訊。</p><p class="fine">技術依據　<a href="https://developer.nvidia.com/blog/winning-a-kaggle-competition-with-generative-ai-assisted-coding/">參賽者 Chris Deotte 原文｜圖 1、步驟 2 與多層模型組合</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

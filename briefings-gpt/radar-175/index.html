@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFlash 第一版｜第二字猜錯了，第三字明明相同也要丟？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="DFlash 讓小模型一次擬出幾個候選詞元，再由目標模型平行核對。採用貪婪解碼時，第一處不符就是這輪草稿的截止點。目標模型補上自己在該處最可能選的詞元，剩下的草稿全部作廢。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="175">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/z-lab/dflash" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>貪婪解碼驗收</span><b>DFlash 第一版</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>第二字猜錯了，<span>第三字明明相同也要丟？</span></h1>
+<p>DFlash 讓小模型一次擬出幾個候選詞元，再由目標模型平行核對。採用貪婪解碼時，第一處不符就是這輪草稿的截止點。目標模型補上自己在該處最可能選的詞元，剩下的草稿全部作廢。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>只改草稿第二字，這一輪能多留下幾個字？</h2></div>
+<figure><figcaption>依第一版 DFlash 手算貪婪核對。「明天下雨」是目標模型逐字生成的事後對照，核對時看不到完整答案。起點後四個候選各用一字代表一個詞元，只改草稿第二字。綠格為接受的草稿，橘格由目標模型補上。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">草稿為明日下雪</button><button type="button" aria-controls="case-1" aria-pressed="false">草稿為明天下雪</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 字</b><b>第 2 字</b><b>第 3 字</b><b>第 4 字</b></div></div><div class="gline"><b>事後對照</b><div class="cells"><span class="">明</span><span class="">天</span><span class="">下</span><span class="">雨</span></div></div><div class="gline"><b>平行草稿</b><div class="cells"><span class="keep">明</span><span class="omit">日</span><span class="omit">下</span><span class="omit">雪</span></div></div><div class="gline"><b>本輪交出</b><div class="cells"><span class="keep">明</span><span class="mark">天</span><span class="dim">待生成</span><span class="dim">待生成</span></div></div></div><div class="explain"><strong>接受草稿一字，再補「天」，本輪交出「明天」</strong><p>第二字「日」已和「天」不同。後面的「下」雖然碰巧一樣，核對時依據的前文卻是「明日」，所以也要捨棄。目標模型在首次不符處補上「天」。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 字</b><b>第 2 字</b><b>第 3 字</b><b>第 4 字</b></div></div><div class="gline"><b>事後對照</b><div class="cells"><span class="">明</span><span class="">天</span><span class="">下</span><span class="">雨</span></div></div><div class="gline"><b>平行草稿</b><div class="cells"><span class="keep">明</span><span class="keep">天</span><span class="keep">下</span><span class="omit">雪</span></div></div><div class="gline"><b>本輪交出</b><div class="cells"><span class="keep">明</span><span class="keep">天</span><span class="keep">下</span><span class="mark">雨</span></div></div></div><div class="explain"><strong>接受草稿三字，再補「雨」，本輪交出「明天下雨」</strong><p>前三字連續吻合，到第四字「雪」才不同。這次留下「明天下」，再由目標模型補「雨」。同樣提出四個候選，本輪多交出兩個字。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>草稿可以同時提出多個候選，核對時只能沿用第一個錯誤之前的連續片段。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「明日下雪」和「明天下雨」都有一個「下」</h2>
+<p>假設給定同一段前文，讓目標模型每次選機率最高的詞元，依序寫出來會是「明天下雨」。這是圖中拿來對照的完整續文。實際核對時，系統並沒有事先拿到寫好的四字答案。</p>
+<p>目標模型先讀提示，產生一個已確定的詞元作起點。圖中只數起點後的四個候選，並假設一字一個詞元。若草稿是「明日下雪」，逐格對照會看見第一、第三字相同，能直接把這兩字都留下嗎？</p></section>
+<section id="training" data-teach="training"><h2>越早猜錯，後面越多工作會白做</h2>
+<p>訓練時固定目標模型，從示範回答抽出一些已知詞元作為區塊起點，遮住後面要猜的位置。目標模型從不同深度交出讀過前文的內部特徵，合併後送進小模型每一層，供各個空位共同參照。</p>
+<p>小模型同時預測一整塊內容，把各位置的預測機率和示範詞元對照。正確詞元的機率越低，誤差越大。論文又讓前面位置的誤差占較大比重，因為一個早到的錯誤會使後面的草稿都無法採用。</p></section>
+<section id="inference" data-teach="inference"><h2>用「明日」驗過的字，不能直接接在「明天」後面</h2>
+<p>先看草稿「明日下雪」。目標模型接受「明」，到第二字卻選「天」。核對第三個位置時，模型讀到的草稿前文是「明日」。改掉第二字後，真正要問的變成「明天」後面接什麼，前一次計算已無法替這個問題作保。</p>
+<p>所以這輪只收草稿的「明」，由目標模型補「天」，交出「明天」。後面兩字留待下一輪重新產生。若只把草稿第二字改為「天」，前三字便連續吻合，第四字才出錯。這輪可以收下「明天下」，再補「雨」。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>多留下兩個字，能快多少？</h2>
+<p>兩次都提出四個候選，實際交出兩字或四字，當中各有一字由目標模型補上。這是貪婪核對的手算例，隨機抽樣另有驗收規則。真正耗時還包括擬稿和核對，不能只靠字數決定加速倍數。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2602.06036">DFlash 第一版論文｜圖 2、圖 4 與位置誤差加權</a>、<a href="https://github.com/z-lab/dflash">作者程式庫｜DFlash 的並行草稿與推論</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

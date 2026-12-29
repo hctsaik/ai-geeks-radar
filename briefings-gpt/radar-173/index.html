@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforced Agent｜覆核修對了兩題，怎麼只多答對一題？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Reinforced Agent 在工具真正執行前，讓另一個代理檢查準備送出的工具名稱和參數。覆核可能救回錯誤，也可能改壞正確的呼叫，所以兩種變化要分開計算。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="173">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2604.27233" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工具呼叫覆核</span><b>Reinforced Agent</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>覆核修對了兩題，<span>怎麼只多答對一題？</span></h1>
+<p>Reinforced Agent 在工具真正執行前，讓另一個代理檢查準備送出的工具名稱和參數。覆核可能救回錯誤，也可能改壞正確的呼叫，所以兩種變化要分開計算。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>覆核救回兩題，為什麼最後只多答對一題？</h2></div>
+<figure><figcaption>Reinforced Agent 手算。固定十道工具呼叫題，原本六對四錯。只改執行前是否加入覆核。長條用題數表示，從兩組起始答案分別追蹤最後答對幾題。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">直接執行</button><button type="button" aria-controls="case-1" aria-pressed="false">先覆核再執行</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原對組共 6 題</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>6 題</strong></div></div></div><div class="gline"><b>其中最後答對</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>6 題</strong></div></div></div><div class="gline"><b>原錯組共 4 題</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>4 題</strong></div></div></div><div class="gline"><b>其中改對</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0 題</strong></div></div></div><div class="gline"><b>最後共答對</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>6 題</strong></div></div></div></div><div class="explain"><strong>保留原來六題正確，正確率為 60%</strong><p>沒有覆核者介入，直接採用主代理提出的呼叫。原來答對的六題都保留，四題錯誤沒有機會在執行前修正。最後是 6 ÷ 10 = 60%。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原對組共 6 題</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>6 題</strong></div></div></div><div class="gline"><b>其中最後答對</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>5 題</strong></div></div></div><div class="gline"><b>原錯組共 4 題</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>4 題</strong></div></div></div><div class="gline"><b>其中改對</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>2 題</strong></div></div></div><div class="gline"><b>最後共答對</b><div class="cells"><div class="bar"><i><s style="width:70.0000%"></s></i><strong>7 題</strong></div></div></div></div><div class="explain"><strong>修對兩題也改錯一題，正確率變成 70%</strong><p>原錯的四題中救回兩題，幫助率為 2 ÷ 4 = 50%。原對的六題中改壞一題，傷害率為 1 ÷ 6 ≈ 16.7%。最後答對 5 + 2 = 7 題，淨增一題。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>幫助率和傷害率的分母不同，淨改善要回到實際改對與改錯的題數計算。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先看代理打算送出什麼</h2>
+<p>假設有十道查詢任務，其中一題要求列出七月的訂單。主代理準備呼叫訂單查詢工具，已填好月份和其他條件，但還沒有送出。若它把月份寫成六月，此時就有機會改正。</p>
+<p>覆核代理看得到原要求、工具規格和這份呼叫草稿。它可以核對是否選對工具、參數格式是否合規，也能判斷是否根本不需要用工具。此刻資料庫尚未回覆，無從核對實際會傳回幾張訂單。</p></section>
+<section id="training" data-teach="training"><h2>把批評送回去，讓主代理再寫一次</h2>
+<p>論文的逐輪覆核方法會把問題說明加進主代理下一次收到的內容。例如指出「要求七月，草稿卻填六月」，再由主代理產生修正版。覆核者繼續檢查，直到沒有發現問題，或已用完允許的輪數。</p>
+<p>這段回饋改變當次準備執行的呼叫，不會逐題更新模型權重。評測時研究者另外對照標準答案，把原先正確和原先錯誤的題目分成兩組，才看得出覆核意見造成了哪些改變。</p></section>
+<section id="inference" data-teach="inference"><h2>一組算修對多少，另一組算改錯多少</h2>
+<p>手工例固定十題。直接採用初稿會答對六題、答錯四題，正確率 60%。加上覆核後，原本答錯的四題裡有兩題修對，幫助率是 2 ÷ 4 = 50%。</p>
+<p>再回看原本答對的六題，其中一題反而被改錯。傷害率是 1 ÷ 6，約 16.7%。所以最後答對的是原本保住的五題，加上救回的兩題，共七題。正確率變成 70%，淨增加一題，也就是 10 個百分點。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>為什麼不能直接拿兩個百分比相減？</h2>
+<p>50% 看的是四道錯題，16.7% 看的是六道對題，兩個比例的分母不同。換一批初稿本來就很準的題目，能救回來的錯題更少，覆核也可能得不償失。圖中只追蹤答案變化，沒有計入多輪檢查增加的等待時間。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2604.27233#S2.SS1">Reinforced Agent 論文 §2.1 圖 2｜工具執行前的回饋</a>、<a href="https://arxiv.org/html/2604.27233#S4.SS1">論文 §4.1、表 2 與圖 4｜修正與引入錯誤</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

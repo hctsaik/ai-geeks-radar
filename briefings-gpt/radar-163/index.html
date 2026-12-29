@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.7-Max｜同樣把兩格相加，怎麼換個工具就多讀一次？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Qwen3.7-Max 搭配代理框架工作時，會參照當下能用的工具和參數格式來安排操作，讓同一個試算表任務能用不同步驟完成。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="163">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://qwen.ai/blog?id=qwen3.7" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>跨工具操作</span><b>Qwen3.7-Max</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同樣把兩格相加，<span>怎麼換個工具就多讀一次？</span></h1>
+<p>Qwen3.7-Max 搭配代理框架工作時，會參照當下能用的工具和參數格式來安排操作，讓同一個試算表任務能用不同步驟完成。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一張表改用另一套工具，需要多讀幾次？</h2></div>
+<figure><figcaption>Qwen3.7-Max 跨工具使用的手工例。固定 A1 是 10、A2 是 20，要求把合計寫入 A3。只改工具能一次讀幾格。最後另讀 A3 驗收，不計入取得原數值的次數。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">可讀範圍</button><button type="button" aria-controls="case-1" aria-pressed="false">一次讀一格</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第一次讀</b><b>第二次讀</b><b>寫入</b><b>驗收讀回</b></div></div><div class="gline"><b>操作位置</b><div class="cells"><span class="">A1:A2</span><span class="dim">省略</span><span class="">A3</span><span class="">A3</span></div></div><div class="gline"><b>取得或寫入</b><div class="cells"><span class="">10、20</span><span class="dim">—</span><span class="">30</span><span class="keep">30</span></div></div></div><div class="explain"><strong>讀原數值 1 次，合計寫入後讀回 30</strong><p>模型依工具說明選擇範圍 A1:A2，工具回傳兩個值。取得 10 和 20 後算出 30，再交給寫入工具。讀回 A3 才能驗證儲存格已更新。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第一次讀</b><b>第二次讀</b><b>寫入</b><b>驗收讀回</b></div></div><div class="gline"><b>操作位置</b><div class="cells"><span class="">A1</span><span class="mark">A2</span><span class="">A3</span><span class="">A3</span></div></div><div class="gline"><b>取得或寫入</b><div class="cells"><span class="">10</span><span class="mark">20</span><span class="">30</span><span class="keep">30</span></div></div></div><div class="explain"><strong>讀原數值 2 次，驗收結果仍是 30</strong><p>這套工具每次只能指定一格。第一次只拿到 10，模型還要請工具讀 A2，才知道另一個值是 20。輸入齊備後同樣寫入並讀回 A3。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>工具介面改變取得資料的步驟，任務是否完成仍由儲存格最後的內容判定。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>你看得到表格，模型一開始看得到嗎？</h2>
+<p>假設試算表 A1 填著 10，A2 填著 20，A3 還是空白。你只告訴代理「把 A1 和 A2 的合計填入 A3」。如果目前傳給模型的內容只有這句話和工具說明，它還不知道兩格各是多少。</p>
+<p>現在有兩個工作環境。甲提供一次讀取整個範圍的工具，乙只能一次讀一個儲存格。兩邊都能把一個數字寫入指定格子。這兩套介面是手工示例，方便比較工具差異會讓哪一步改變。</p></section>
+<section id="training" data-teach="training"><h2>工具說明決定下一步能怎麼寫</h2>
+<p>以 MCP 工具規格為例，框架會提供工具名稱、用途和可接受的參數。模型讀完後提出呼叫要求，包含要用哪個工具和哪個位置。真正開啟表格、讀出數字的是工具服務，結果再交回模型，讓它決定下一步。</p>
+<p>Qwen 團隊把能適應不同代理框架的能力，部分歸因於多樣的訓練環境。公開說明沒有列出逐筆訓練資料。執行這道題時，代理根據工具的新說明調整呼叫方式，無須為每一種介面重新訓練模型。</p></section>
+<section id="inference" data-teach="inference"><h2>甲讀一個範圍，乙分兩次拿到數字</h2>
+<p>甲接受範圍 A1:A2，一次就傳回 10 和 20。換到乙，代理先指定 A1，收到 10，再指定 A2，收到 20。若仍照搬甲的範圍格式，工具可能拒絕要求，兩個數字就還沒拿齊。</p>
+<p>兩邊取得原數值後都能算出 10 ＋ 20 ＝ 30，再呼叫一次寫入工具，把 30 放進 A3。圖中比較的是取得原數值所需的讀取次數，最後還要另讀一次 A3，核對結果。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>回答裡有 30，表格裡也有嗎？</h2>
+<p>即使代理已算對，若工具沒有寫入權限，A3 仍可能是空白。把「已算出合計」和「讀回 A3 確認是 30」分開記錄，才能指出工作究竟完成到哪一步。</p><p class="fine">技術依據　<a href="https://qwen.ai/blog?id=qwen3.7&amp;locale=en">Qwen 團隊｜Qwen3.7 的辦公任務與跨框架表現</a>、<a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP 工具規格｜列出可用工具、參數與呼叫結果</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

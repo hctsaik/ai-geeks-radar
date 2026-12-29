@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>turbovec｜一條向量有 768 個數，怎麼裝進 192 位元組？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="turbovec 把向量的每個座標換成一個短編號，搜尋時再用編號查表估計相似程度。每個座標只用 2 位元，就能把 768 維向量的座標代碼打包成 192 位元組。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="169">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/RyanCodrai/turbovec" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>向量量化</span><b>turbovec</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>一條向量有 768 個數，<span>怎麼裝進 192 位元組？</span></h1>
+<p>turbovec 把向量的每個座標換成一個短編號，搜尋時再用編號查表估計相似程度。每個座標只用 2 位元，就能把 768 維向量的座標代碼打包成 192 位元組。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一條 768 維向量，壓成代碼後要占幾個位元組？</h2></div>
+<figure><figcaption>依 turbovec 的量化選項手算。固定 768 個維度，只改每維代碼的位元數。長條以位元組計，假設緊密打包，排除長度、校正值、編號與其他索引成本。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">每維 2 位元</button><button type="button" aria-controls="case-1" aria-pressed="false">每維 4 位元</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原本 float32</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>3072 B</strong></div></div></div><div class="gline"><b>打包後代碼</b><div class="cells"><div class="bar"><i><s style="width:6.2500%"></s></i><strong>192 B</strong></div></div></div><div class="gline"><b>節省空間</b><div class="cells"><div class="bar"><i><s style="width:93.7500%"></s></i><strong>2880 B</strong></div></div></div></div><div class="explain"><strong>每維只有 4 種代碼，座標合計 192 位元組</strong><p>每維 2 位元能表示 2² = 4 個編號。768 × 2 = 1,536 位元，再除以 8 得 192 位元組。原本需要 768 × 4 = 3,072 位元組，兩者相差 2,880。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原本 float32</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>3072 B</strong></div></div></div><div class="gline"><b>打包後代碼</b><div class="cells"><div class="bar"><i><s style="width:12.5000%"></s></i><strong>384 B</strong></div></div></div><div class="gline"><b>節省空間</b><div class="cells"><div class="bar"><i><s style="width:87.5000%"></s></i><strong>2688 B</strong></div></div></div></div><div class="explain"><strong>每維可用 16 種代碼，座標合計 384 位元組</strong><p>每維 4 位元能表示 2⁴ = 16 個編號。768 × 4 ÷ 8 = 384 位元組，比 2 位元的代碼多一倍空間，可用來區分更多不同的座標值。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>代碼越短，同一編號要代表的數值範圍可能越廣，搜尋時相近的候選可能換序。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>搜尋文章時，原來要存多少數字？</h2>
+<p>假設要搜尋「怎麼替包裹計算運費」。嵌入模型先把每篇文章轉成一串能反映內容的數字，這裡每篇有 768 個數，稱為一條 768 維向量。搜尋問題也由相同的嵌入模型轉成向量，才能和文章比較。</p>
+<p>若每個座標都存成 32 位元的浮點數，也就是 float32，一個座標要 4 位元組。單篇文章光存這 768 個數，就要 768 × 4 = 3,072 位元組。</p></section>
+<section id="training" data-teach="training"><h2>把接近的數值放進同一格</h2>
+<p>建索引時，turbovec 先記下向量長度，把向量縮放成相同長度，再用同一套方式旋轉所有向量。共同旋轉保留彼此的角度，並讓各座標的數值分布較容易用同一張表描述。</p>
+<p>接著用 Lloyd-Max 碼本把數值範圍切成若干區間，替每區選一個能減少近似誤差的代表值。原座標落在哪一區，就只存那一區的編號。這叫量化，處理的是已產生的向量，不必重新訓練嵌入模型。</p></section>
+<section id="inference" data-teach="inference"><h2>編號多用兩個位元，會換來什麼？</h2>
+<p>每維 2 位元可以編出 4 個號碼。768 維合計 1,536 位元，每 8 位元打包成 1 位元組，得到 192 位元組。改成每維 4 位元，有 16 種編號，能區分更多數值，代碼也增為 384 位元組。</p>
+<p>查詢時，程式把問題向量做相同旋轉，預先算好每一維和各代表值相乘的結果。讀取文章代碼後就能逐項查表加總，再用建索引時保存的校正值修正，估計兩條向量的內積來排序。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>不同的座標，可能拿到同一個編號</h2>
+<p>用一維手算。假設 0.11 和 0.13 都編成第 2 號，代表值是 0.12。若查詢這一維是 0.5，原本各自貢獻 0.055 和 0.065，查表後卻都只加 0.06。當兩篇文章的總分很接近，這類誤差就可能讓它們交換名次。即使重新查完所有代碼，也取不回同一區間內原有的細微差別。圖中手算只含座標代碼，沒有計入向量長度、校正值、文件編號或其他索引空間。</p><p class="fine">技術依據　<a href="https://github.com/RyanCodrai/turbovec#how-it-works">turbovec 官方說明｜How it works 與近似搜尋限制</a>、<a href="https://github.com/RyanCodrai/turbovec/blob/main/docs/how-it-works.md">作者技術文件｜旋轉、碼本和查表計分</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

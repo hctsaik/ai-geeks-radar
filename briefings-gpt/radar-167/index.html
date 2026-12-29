@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karpathy 的 autoresearch｜訓練五分鐘後，代理怎麼決定要不要留下改動？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="autoresearch 讓研究代理修改訓練程式，試跑一個固定預算的實驗，再依保留文字上的預測成績，決定下一輪從原版還是改版繼續。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="167">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://x.com/karpathy/status/2056753169888334312?s=46" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>自動化實驗</span><b>Karpathy 的 autoresearch</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>訓練五分鐘後，<span>代理怎麼決定要不要留下改動？</span></h1>
+<p>autoresearch 讓研究代理修改訓練程式，試跑一個固定預算的實驗，再依保留文字上的預測成績，決定下一輪從原版還是改版繼續。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>跑完五分鐘，下一輪要從哪個版本開始？</h2></div>
+<figure><figcaption>依 Karpathy 的獨立專案 autoresearch 手算，並非原貼文內容。固定基線每位元組 1.00 位元、訓練五分鐘、資源與複雜度相同。只改候選的驗證結果，數值越低越好。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">候選為 1.02</button><button type="button" aria-controls="case-1" aria-pressed="false">候選為 0.98</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原版驗證值</b><div class="cells"><div class="bar"><i><s style="width:90.9091%"></s></i><strong>1 BPB</strong></div></div></div><div class="gline"><b>候選驗證值</b><div class="cells"><div class="bar"><i><s style="width:92.7273%"></s></i><strong>1.02 BPB</strong></div></div></div><div class="gline"><b>下輪基線</b><div class="cells"><div class="bar"><i><s style="width:90.9091%"></s></i><strong>1 BPB</strong></div></div></div></div><div class="explain"><strong>候選多用 0.02 位元，下一輪仍從原版開始</strong><p>在同一批驗證文字上，候選每位元組的估計碼長從 1.00 增至 1.02。實驗記錄留下這次結果，程式改動則捨棄，原版繼續當基線。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原版驗證值</b><div class="cells"><div class="bar"><i><s style="width:90.9091%"></s></i><strong>1 BPB</strong></div></div></div><div class="gline"><b>候選驗證值</b><div class="cells"><div class="bar"><i><s style="width:89.0909%"></s></i><strong>0.98 BPB</strong></div></div></div><div class="gline"><b>下輪基線</b><div class="cells"><div class="bar"><i><s style="width:89.0909%"></s></i><strong>0.98 BPB</strong></div></div></div></div><div class="explain"><strong>候選少用 0.02 位元，下一輪從改版開始</strong><p>同一種驗證方式下，1.00 − 0.98 = 0.02。這次資源和複雜度沒有增加，代理保留候選程式，下一輪就要和 0.98 比較。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>實驗結果決定下一輪沿用哪份程式，外層研究代理本身沒有因此重訓。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>要比較兩個版本，先固定什麼？</h2>
+<p>原分享涉及人事消息，原貼文未能直接核對。這裡另取 Karpathy 的開源專案 autoresearch 示範如何比較實驗，無法據此推論任何人的職務或工作內容。</p>
+<p>假設目前有一份能跑完的訓練程式。研究代理讀過程式和歷次紀錄，想試試調整每次更新所用的資料量。若改版多跑了一倍時間，分數進步就很難解釋。因此每個版本各給五分鐘訓練，並用同一套方式驗收。</p></section>
+<section id="training" data-teach="training"><h2>代理改程式，小模型練習預測下一個詞元</h2>
+<p>實驗啟動後，受訓的小型語言模型讀取前文，預測下一個詞元。程式拿原文實際出現的詞元比對，反覆更新小模型。外層研究代理的工作是提出改動、查看結果和管理版本，這一輪沒有訓練代理自己的參數。</p>
+<p>驗收時用另一批保留文字，將模型分給實際詞元的機率換算成碼長。給正確詞元的機率越高，理想碼長就越短。例如機率是二分之一，碼長為 1 位元，若只有四分之一，就要 2 位元。全部加總後除以原文位元組數，得到紀錄裡的 val_bpb，數值越低越好。</p></section>
+<section id="inference" data-teach="inference"><h2>原版是 1.00，改版多或少 0.02 有何差別？</h2>
+<p>圖裡固定兩版所需資源和程式複雜度相同。假設改版得到 1.02，平均每個位元組多用 0.02 位元。代理記下結果、捨棄這次修改，下一輪仍從 1.00 的原版開始。</p>
+<p>若改版得到 0.98，就比原版少用 0.02 位元。這次保留修改，下一輪的新想法會拿來跟 0.98 比。紀錄中還要留下版本、改了什麼、記憶體用量和取捨結果，才能追查下一輪為什麼從這裡出發。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>沒跑完的實驗，不能當作零分勝出</h2>
+<p>程式若中途失敗，紀錄裡暫填的數字沒有可比較的驗證意義。即使兩次都成功，手算例中的小幅差距也可能來自隨機變動。專案還會考慮記憶體和程式簡潔度，單次成績不足以證明所有任務都會進步。</p><p class="fine">技術依據　<a href="https://github.com/karpathy/autoresearch">Karpathy 的 autoresearch｜固定訓練時間與驗證指標</a>、<a href="https://github.com/karpathy/autoresearch/blob/master/program.md">公開實驗規則｜紀錄結果、保留修改與處理失敗</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

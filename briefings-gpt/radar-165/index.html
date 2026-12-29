@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Agent｜已經存成繁體中文，為什麼開頭還寫著英文？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Hermes Agent 把使用者偏好存進檔案，每段對話開始時再讀出一份固定快照，所以剛改好的偏好和本輪開頭載入的內容可能暫時不同。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="165">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>持久記憶</span><b>Hermes Agent</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>已經存成繁體中文，<span>為什麼開頭還寫著英文？</span></h1>
+<p>Hermes Agent 把使用者偏好存進檔案，每段對話開始時再讀出一份固定快照，所以剛改好的偏好和本輪開頭載入的內容可能暫時不同。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>偏好已改成繁中，為什麼舊快照還寫著英文？</h2></div>
+<figure><figcaption>手工示範 Hermes Agent 的記憶載入。預設語言原為英文，這次已成功把繁體中文寫入 USER.md。只改觀察哪個工作階段，假設原會話尚未壓縮或重載。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">留在原會話</button><button type="button" aria-controls="case-1" aria-pressed="false">另開新會話</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>磁碟偏好</b><b>起始快照</b></div></div><div class="gline"><b>原會話開始</b><div class="cells"><span class="">英文</span><span class="">英文</span></div></div><div class="gline"><b>查看時</b><div class="cells"><span class="keep">繁體中文</span><span class="mark">英文</span></div></div><div class="gline"><b>是否同步</b><div class="cells"><span class="">已更新</span><span class="mark">尚未重載</span></div></div></div><div class="explain"><strong>檔案已更新，這段會話開頭的快照仍是英文</strong><p>原會話開始時已把英文偏好放進系統提示。後來工具改寫檔案，沒有重建那段前文。模型仍能從本輪對話或工具回覆知道新偏好，未必會繼續用英文。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>磁碟偏好</b><b>起始快照</b></div></div><div class="gline"><b>原會話開始</b><div class="cells"><span class="">英文</span><span class="">英文</span></div></div><div class="gline"><b>查看時</b><div class="cells"><span class="keep">繁體中文</span><span class="keep">繁體中文</span></div></div><div class="gline"><b>是否同步</b><div class="cells"><span class="">已更新</span><span class="keep">重新讀取</span></div></div></div><div class="explain"><strong>新會話讀取已更新的檔案，快照帶入繁體中文</strong><p>新會話建立時再讀 USER.md，這次用新偏好組成系統提示。變化發生在模型收到的文字，模型權重沒有跟著更新。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>寫入記憶、載入快照和實際遵守偏好是三件可以分開檢查的事。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個偏好，有兩個地方可以查</h2>
+<p>假設你原本請代理預設用英文。開始一段新對話時，Hermes 從 USER.md 讀出這條偏好，和其他說明一起放進系統提示。這份提示在對話前面，讓模型每輪回答時都有一段共同的背景。</p>
+<p>談到一半，你改口說「以後預設用繁體中文」。代理透過記憶工具修改 USER.md，工具也回報成功。這時打開檔案會看到繁體中文，回頭查看這段對話最初載入的提示，卻仍然是英文。</p></section>
+<section id="training" data-teach="training"><h2>為什麼檔案改了，開頭不跟著改？</h2>
+<p>Hermes 把使用者的偏好和溝通方式放在 USER.md，環境資訊與工作慣例等則放在 MEMORY.md。記憶工具可以新增、修正或移除紀錄。這次修改的是外部文字檔，沒有把你的要求拿去更新模型參數。</p>
+<p>對話開始時，系統先把檔案內容讀成一份快照。讓提示開頭在多輪對話間維持相同，模型服務就有機會重用先前算過的部分，省下重複處理這段文字的成本。</p></section>
+<section id="inference" data-teach="inference"><h2>同一份檔案，兩段對話各讀到什麼？</h2>
+<p>先留在原對話，假設還沒壓縮或重新載入。開頭的快照仍寫英文，但模型同時看得到你剛說的要求和工具回覆，所以這一輪就有可能改用繁體中文。</p>
+<p>接著另開一段對話，Hermes 重新讀取已更新的 USER.md。這次開頭帶入的就是繁體中文，即使新對話裡沒有再說一次，也有這條偏好可參照。原對話在壓縮整理時，也有機會帶入更新。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>偏好寫得太廣，往後就會反覆出現</h2>
+<p>如果你只要求這次翻譯用繁中，代理卻存成所有工作都預設繁中，往後的新對話也會帶入這個誤解。要追查問題，可以分開核對檔案存了什麼、當時載入什麼，以及最後實際用哪種語言回答。</p><p class="fine">技術依據　<a href="https://hermesagent.com/docs/user-guide/features/memory">Hermes Agent 官方記憶指南｜固定快照、記憶更新與對話壓縮</a>、<a href="https://github.com/NousResearch/hermes-agent">Hermes Agent 官方專案｜跨工作階段保存資訊</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

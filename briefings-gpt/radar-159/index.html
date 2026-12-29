@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabPFN-3｜只改一筆舊運費，新包裹的估價怎麼跟著變？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="TabPFN-3 先在大量模擬表格上學習如何根據已知列找線索，拿到新表時，就能讓缺答案的那一列參照其他列，推估空白欄位的值。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="159">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://priorlabs.ai/tabpfn" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>表格預測</span><b>TabPFN-3</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>只改一筆舊運費，<span>新包裹的估價怎麼跟著變？</span></h1>
+<p>TabPFN-3 先在大量模擬表格上學習如何根據已知列找線索，拿到新表時，就能讓缺答案的那一列參照其他列，推估空白欄位的值。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一件 3 公斤包裹，哪一列運費會改變推估？</h2></div>
+<figure><figcaption>TabPFN-3 的手算教具。包裹規格相同，固定 1 公斤收 40 元，只改已知的 2 公斤運費。前兩列有答案，末列假設每加一公斤增加相同金額，未執行模型。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">2 公斤收 60 元</button><button type="button" aria-controls="case-1" aria-pressed="false">2 公斤收 70 元</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>已知 1 公斤</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>40 元</strong></div></div></div><div class="gline"><b>已知 2 公斤</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>60 元</strong></div></div></div><div class="gline"><b>推估 3 公斤</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>80 元</strong></div></div></div></div><div class="explain"><strong>已知每公斤差 20 元，直線延伸到 80 元</strong><p>從 40 到 60 增加 20 元。把相同差額再加到 60 元上，得到 80 元。待查列只有 3 公斤這項特徵，實際運費沒有提供給模型。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>已知 1 公斤</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>40 元</strong></div></div></div><div class="gline"><b>已知 2 公斤</b><div class="cells"><div class="bar"><i><s style="width:70.0000%"></s></i><strong>70 元</strong></div></div></div><div class="gline"><b>推估 3 公斤</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>100 元</strong></div></div></div></div><div class="explain"><strong>已知每公斤差 30 元，直線延伸到 100 元</strong><p>第二列標籤改為 70 元，差額變成 70 − 40 = 30。照相同假設再加 30 元，得到 100 元。調整的是當前表格提供的線索，模型權重不必跟著重訓。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>已知列影響新列推估，兩筆資料仍不足以排除分段計費等其他規則。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>三個包裹，只知道前兩筆運費</h2>
+<p>一張表列出三個規格相同的包裹。第一列重 1 公斤，運費 40 元。第二列重 2 公斤，運費 60 元。第三列重 3 公斤，運費空白。你想知道，能不能先用前兩筆估算第三筆？</p>
+<p>在這張表裡，重量是用來推估的特徵，運費是想預測的目標。前兩列同時提供重量和運費，第三列只提供重量。把空格填成零送進去，就可能把「還不知道」變成「免運」。</p></section>
+<section id="training" data-teach="training"><h2>先在很多張規則不同的表上練習</h2>
+<p>研究者用程式合成大量表格，讓不同表格有各自的數值分布和欄位關係。每次只讓模型看見部分列的答案，要求它預測其他列。因為產生資料時已知道答案，訓練程式能依預測誤差反覆調整模型參數。</p>
+<p>換到眼前的運費表，模型先把欄位資料轉成數值表示，沿著欄位觀察不同列的分布。接著在每列內整合特徵，把一列濃縮成固定長度的一組數值。已知列還帶著運費資訊，最後讓待估的第三列參照這些列，產生數值預測。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣是 3 公斤，換一筆參考資料</h2>
+<p>用一條簡化規則手算。假設每多一公斤都加收相同金額，從 40 元到 60 元多了 20 元，下一公斤也加 20 元，就估出 80 元。</p>
+<p>若第二筆改成 70 元，每公斤增額變成 30 元，第三筆就估成 100 元。兩次都沒有重訓模型，改變的是當下可參照的資料。圖裡用直線延伸方便追算，實際模型沒有被限定只能這樣算。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>前兩列相同，第三列仍可能另有價格</h2>
+<p>貨運公司也可能規定超過 2 公斤就換一個級距。前兩筆完全沒有跨過這條界線，無法告訴模型新的費率。要確認實際報價，仍要查價目表或補上同級距的紀錄。</p><p class="fine">技術依據　<a href="https://priorlabs.ai/technical-reports/tabpfn-3">Prior Labs｜TabPFN-3 技術報告</a>、<a href="https://arxiv.org/html/2605.13986#S2">論文 §2.1、§2.5｜三階段表格表示與預訓練</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
