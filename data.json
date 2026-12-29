@@ -435,13 +435,14 @@
   "url": "https://x.com/rikiyatakehi/status/2117313742891327994?a=gVfIBXBNFEY6o9UIlh8&s=46",
   "briefing": "briefings/x-rikiyatakehi/",
   "briefing_gpt": "briefings-gpt/x-rikiyatakehi/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/025.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe811aae46e4958bc49847",
   "venue_label": "X 2026-11",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是rikiyatakehi在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
+  "one_liner": "這是rikiyatakehi在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/514fbce6-91f5-409f-abd5-bed1b9704cb8"
  },
  {
   "n": 26,
@@ -452,13 +453,14 @@
   "url": "https://x.com/jon_barron/status/2113707875290042665?s=53",
   "briefing": "briefings/x-jon-barron/",
   "briefing_gpt": "briefings-gpt/x-jon-barron/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/026.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817888fbd77965c8e67f",
   "venue_label": "arXiv 2026-10",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是jon_barron在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
+  "one_liner": "這是jon_barron在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/8d14a26d-b7c3-4131-a8ed-ef1183dd87fc"
  },
  {
   "n": 27,
@@ -469,13 +471,14 @@
   "url": "https://huggingface.co/blog/nvidia/kumo-anomaly",
   "briefing": "briefings/kumo-anomaly/",
   "briefing_gpt": "briefings-gpt/kumo-anomaly/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/027.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81dcbc3fe9c6c69fd876",
   "venue_label": "NVIDIA HF Blog 2026-10",
   "importance": 29.2,
   "importance_estimated": false,
   "importance_note": "實查指標：HF upvotes 8；以同主分類中位數 34.9 為基準，社群熱度分量 4.3/20 調整",
-  "one_liner": "NVIDIA在Hugging Face介紹Kumo異常偵測方案，可看它如何把異常判斷做成可部署的模型流程。"
+  "one_liner": "NVIDIA在Hugging Face介紹Kumo異常偵測方案，可看它如何把異常判斷做成可部署的模型流程。",
+  "slides_notebook": "https://notebook.google.com/notebook/2bb552a8-6b16-4f18-8eff-dcf107c01300"
  },
  {
   "n": 28,
@@ -485,14 +488,15 @@
   "type": "作品",
   "url": "https://arxiv.org/html/2610.18861v1",
   "briefing": "briefings/hybrid-reasoning-agents/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/028.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8144accec670d4848886",
   "venue_label": "arXiv 2026-10",
   "importance": 17.9,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "HybridAgents在潛在推理與文字工具互動之間動態切換，試圖同時保住速度、工具能力與思考品質。",
-  "briefing_gpt": "briefings-gpt/hybrid-reasoning-agents/"
+  "briefing_gpt": "briefings-gpt/hybrid-reasoning-agents/",
+  "slides_notebook": "https://notebook.google.com/notebook/fca61de5-cb1f-4ec0-afe6-68bc269b82c8"
  },
  {
   "n": 29,
@@ -502,14 +506,15 @@
   "type": "作品",
   "url": "https://github.com/togethercomputer/HybridAgent",
   "briefing": "briefings/hybridagent/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/029.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8127b2cdd9fbc0d85a77",
   "venue_label": "GitHub 2026",
   "importance": 16.9,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "Together公開HybridAgent程式碼，是把混合推理Agent想法落到可跑實作的對照材料。",
-  "briefing_gpt": "briefings-gpt/hybridagent/"
+  "briefing_gpt": "briefings-gpt/hybridagent/",
+  "slides_notebook": "https://notebook.google.com/notebook/fdffa3f5-296a-4b3c-a165-c3bd8b4c1144"
  },
  {
   "n": 30,
@@ -520,13 +525,14 @@
   "url": "https://arxiv.org/abs/2610.06783",
   "briefing": "briefings/subquadratic-3sum-apsp/",
   "briefing_gpt": "briefings-gpt/subquadratic-3sum-apsp/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/030.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8104831ff9ab17d93b4e",
   "venue_label": "arXiv 2026-10",
   "importance": 40.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "首次多項式改進 3SUM 與 APSP 經典演算法並推翻多個假設，屬演算法理論突破而非直接工程工具。"
+  "one_liner": "首次多項式改進 3SUM 與 APSP 經典演算法並推翻多個假設，屬演算法理論突破而非直接工程工具。",
+  "slides_notebook": "https://notebook.google.com/notebook/08019ea2-941b-4a43-be08-3e23f3db5f4b"
  },
  {
   "n": 31,
@@ -536,14 +542,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.29845",
   "briefing": "briefings/transformer-two-thoughts/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/031.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe816b961ddae9f697dfd2",
   "venue_label": "arXiv 2026-09",
   "importance": 8.0,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "這篇論文提出證據，顯示Transformer能同時線性疊加兩個想法，挑戰模型一次只想一件事的直覺。",
-  "briefing_gpt": "briefings-gpt/transformer-two-thoughts/"
+  "briefing_gpt": "briefings-gpt/transformer-two-thoughts/",
+  "slides_notebook": "https://notebook.google.com/notebook/f6eafa5c-dfd4-4a82-8a7a-68586038066b"
  },
  {
   "n": 32,
@@ -554,13 +561,14 @@
   "url": "https://github.com/DCI-Agent/DCI-Agent-Lite",
   "briefing": "briefings/dci-agent-lite/",
   "briefing_gpt": "briefings-gpt/dci-agent-lite/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/032.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe811ebbe0fd554cfb6114",
   "venue_label": "NeurIPS 2026 Spotlight",
   "importance": 15.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "DCI-Agent-Lite是輕量版Agent專案原始碼，適合看別人如何把Agent做小、做得容易部署。"
+  "one_liner": "DCI-Agent-Lite是輕量版Agent專案原始碼，適合看別人如何把Agent做小、做得容易部署。",
+  "slides_notebook": "https://notebook.google.com/notebook/e2b3ffa9-d92c-49eb-9897-f620e5cbb87c"
  },
  {
   "n": 33,
@@ -570,14 +578,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.24974",
   "briefing": "briefings/harness-zero/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/033.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81caae93e193f355bd58",
   "venue_label": "arXiv 2026-09",
   "importance": 32.6,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "Harness-Zero 把最佳化 harness 的行為蒸餾進模型權重，讓增益在單一固定 harness 下仍能保留。",
-  "briefing_gpt": "briefings-gpt/harness-zero/"
+  "briefing_gpt": "briefings-gpt/harness-zero/",
+  "slides_notebook": "https://notebook.google.com/notebook/d1672467-f792-435b-ba41-1ae0fc578d42"
  },
  {
   "n": 34,
