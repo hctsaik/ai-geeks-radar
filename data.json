@@ -423,6 +423,7 @@
   "type": "作品",
   "url": "https://huggingface.co/blog/nvidia/kumo-anomaly",
   "briefing": "briefings/kumo-anomaly/",
+  "briefing_gpt": "briefings-gpt/kumo-anomaly/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe81dcbc3fe9c6c69fd876",
   "venue_label": "NVIDIA HF Blog 2026-10",

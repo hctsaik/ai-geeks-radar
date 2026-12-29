@@ -79,11 +79,12 @@ function render(){
     const title=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)} ↗</a>`:esc(it.title);
     const orig=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>`:`<span>無原文連結</span>`;
     const brief=it.briefing?`<a href="${esc(it.briefing)}">完整好讀版</a>`:`<span>好讀版・待補</span>`;
+    const gpt=it.briefing_gpt?`<a href="${esc(it.briefing_gpt)}">好讀版 GPT</a>`:"";
     const slides=it.slides?`<a href="${esc(it.slides)}" target="_blank" rel="noopener">投影片 ↗</a>`:`<span>投影片・待補</span>`;
     const one=it.one_liner?`<div class="one">${esc(it.one_liner)}</div>`:"";
     return `<div class="card"><div class="title">${title}</div>${one}
     <div class="meta"><span class="tag${s==="討論洞見"?"":" solid"}">${esc(s)}</span>${esc(it.category)}・${esc(it.date)} ${imp}</div>
-    <div class="links">${orig}${brief}${slides}</div></div>`;
+    <div class="links">${orig}${brief}${gpt}${slides}</div></div>`;
   }).join("")||"<p>沒有符合的列。</p>";
 }
 fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
