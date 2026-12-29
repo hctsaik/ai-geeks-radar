@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLM-5.2 與 colibri｜幾百 GB 的模型，25 GB 記憶體怎麼跑？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="colibri 把 GLM-5.2 的完整權重留在磁碟，每到一層先看模型選了哪些專家，再把需要的參數搬進記憶體。關鍵在於分開計算儲存整份模型和當下運算所需的空間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="76">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>本機推論</span><b>GLM-5.2 與 colibri</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT4M"><i data-icon="clock" style="margin:0"></i>約 4 分鐘</time></div>
+<h1>幾百 GB 的模型，<span>25 GB 記憶體怎麼跑？</span></h1>
+<p>colibri 把 GLM-5.2 的完整權重留在磁碟，每到一層先看模型選了哪些專家，再把需要的參數搬進記憶體。關鍵在於分開計算儲存整份模型和當下運算所需的空間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>一層有 256 個可選專家，這一步要搬幾個？</h2></div>
+<figure><figcaption>固定 GLM-5.2 一個詞元的一層路由結果，示意選中編號 1 到 8。假設快取空白，只換載入方式。長條只數可路由專家，另有 1 個常駐共享專家。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">先載入整層</button><button type="button" aria-controls="case-1" aria-pressed="false">按需載入</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>磁碟完整集</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>256</strong></div></div></div><div class="gline"><b>路由選中</b><div class="cells"><div class="bar"><i><s style="width:3.1250%"></s></i><strong>8</strong></div></div></div><div class="gline"><b>本次載入</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>256</strong></div></div></div><div class="gline"><b>載入未用</b><div class="cells"><div class="bar"><i><s style="width:96.8750%"></s></i><strong>248</strong></div></div></div></div><div class="explain"><strong>這次搬入 256 份，其中 248 份沒有參與運算</strong><p>作為對照，先把這一層所有可路由專家的權重搬進快速記憶體。模型仍只選 8 個，其餘 256 − 8 = 248 個暫時占著空間。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>磁碟完整集</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>256</strong></div></div></div><div class="gline"><b>路由選中</b><div class="cells"><div class="bar"><i><s style="width:3.1250%"></s></i><strong>8</strong></div></div></div><div class="gline"><b>本次載入</b><div class="cells"><div class="bar"><i><s style="width:3.1250%"></s></i><strong>8</strong></div></div></div><div class="gline"><b>載入未用</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div></div><div class="explain"><strong>這次只搬入 8 份，完整權重仍保存在磁碟</strong><p>引擎先看路由結果，只搬入這 8 個專家的權重。8 ÷ 256 = 3.125%，只代表本層可路由專家的比例。注意力、共享專家和長文快取都還要另外占空間。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>按需載入改變的是同時放進快速記憶體的權重數量，完整模型仍需要儲存空間。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>如果每個參數只占四個位元呢？</h2>
+<p>依 colibri 作者列出的規模，GLM-5.2 有約 7,440 億個參數。即使假設每個只用 4 位元，8 位元合成 1 位元組，光數值就要約 372 GB。實際格式還要存縮放資訊，有些部分也會保留較高精度。</p>
+<p>那麼，作者提到記憶體約 25 GB 的筆電，其他幾百 GB 去哪裡了？它們仍在磁碟上。要理解為什麼不用一次全部搬進來，得先看模型每一步用到哪些參數。</p></section>
+<section id="training" data-teach="training"><h2>模型本來就會挑選運算路徑</h2>
+<p>GLM-5.2 採用混合專家架構。所謂專家，是一組能把輸入向量轉成另一組特徵的神經網路。依模型公開設定，每個路由層有 256 個候選專家，每個詞元挑 8 個，另有 1 個共享專家也會參與。</p>
+<p>要挑哪 8 個，由已訓練的路由器根據該詞元在這一層的表示決定。colibri 沿用模型的選擇，把常用的嵌入、注意力和共享部分留在記憶體。它調度其餘權重的位置，沒有為了適應筆電而重新訓練模型。</p></section>
+<section id="inference" data-teach="inference"><h2>同一層、同一個詞元，換兩種搬法</h2>
+<p>假設快取是空的，路由器剛好選中編號 1 到 8。若預先載入全層 256 份候選權重，有 248 份這一步根本用不到。按需載入只搬 8 份，算完後照原規則合併輸出，再送到下一層。</p>
+<p>到了下一層，路由器重新做決定。剛才的 8 ÷ 256＝3.125%，只描述那一層入選的候選專家比例。共享部分、其他層與保存前文用的快取都沒算在裡面。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>能裝得下，還要等多久？</h2>
+<p>如果每一步都選到記憶體裡沒有的專家，運算就常得等磁碟送資料。長對話還要多留空間給前文。25 GB 是作者描述的使用情境，不能當成所有版本的最低需求，也無法據此推算每秒能產生幾個字。</p><p class="fine">技術依據　<a href="https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json">GLM-5.2 原始模型設定｜路由數、每詞元選用數與共享數</a>、<a href="https://github.com/JustVugg/colibri/blob/main/docs/guide.md">colibri 指南｜What colibri is, and why 與 How it works</a>、<a href="https://github.com/JustVugg/colibri#models">專案 README｜不同權重版本的磁碟用量</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

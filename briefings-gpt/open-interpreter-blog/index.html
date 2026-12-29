@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Interpreter｜請 AI 讀出檔案第一行，誰真的打開了檔案？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Open Interpreter 能調整模型提出操作的方式。同樣要讀檔，一套介面接收函式呼叫，另一套從文字裡取出命令，再交給本機程式執行。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="74">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/open-interpreter-blog/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://www.openinterpreter.com/blog/open-interpreter" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工具呼叫</span><b>Open Interpreter</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>請 AI 讀出檔案第一行，<span>誰真的打開了檔案？</span></h1>
+<p>Open Interpreter 能調整模型提出操作的方式。同樣要讀檔，一套介面接收函式呼叫，另一套從文字裡取出命令，再交給本機程式執行。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>讀同一份檔案，模型要怎麼把要求交給程式？</h2></div>
+<figure><figcaption>固定相容的 chat 介面、模型與可讀檔案 note.txt，要求讀出第一行。只換操作介面。格子用簡寫標示傳遞的內容，並非實際協議欄位。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">minimal</button><button type="button" aria-controls="case-1" aria-pressed="false">swe-agent</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>動作或結果</b><b>目標</b><b>範圍</b></div></div><div class="gline"><b>讀檔要求</b><div class="cells"><span class="">讀取</span><span class="">note.txt</span><span class="">首行</span></div></div><div class="gline"><b>模型交出</b><div class="cells"><span class="keep">函式呼叫</span><span class="keep">檔名參數</span><span class="keep">範圍參數</span></div></div><div class="gline"><b>程式解析</b><div class="cells"><span class="">讀檔工具</span><span class="">note.txt</span><span class="">第一行</span></div></div><div class="gline"><b>執行回傳</b><div class="cells"><span class="keep">本季報告</span><span class="">note.txt</span><span class="dim">1 行</span></div></div></div><div class="explain"><strong>程式從工具呼叫中取出參數</strong><p>模型依可見的函式規格提出讀檔要求。執行層解析工具名稱和參數，檢查權限、讀取檔案後，把「本季報告」當作工具結果送回。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>動作或結果</b><b>目標</b><b>範圍</b></div></div><div class="gline"><b>讀檔要求</b><div class="cells"><span class="">讀取</span><span class="">note.txt</span><span class="">首行</span></div></div><div class="gline"><b>模型交出</b><div class="cells"><span class="keep">文字命令</span><span class="keep">檔名文字</span><span class="keep">行數文字</span></div></div><div class="gline"><b>程式解析</b><div class="cells"><span class="">命令解析</span><span class="">note.txt</span><span class="">第一行</span></div></div><div class="gline"><b>執行回傳</b><div class="cells"><span class="keep">本季報告</span><span class="">note.txt</span><span class="dim">1 行</span></div></div></div><div class="explain"><strong>程式先從文字回應辨認命令</strong><p>模型用這套介面約定的格式寫出文字命令。解析器取出命令後，執行層才能讀取同一份檔案。若格式無法辨認，寫了「本季報告」也不代表真的開過檔案。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>換介面會改變動作怎麼表示和解析，讀到了什麼仍要以程式回傳為準。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只給檔名，模型少了什麼？</h2>
+<p>你在終端機問「note.txt 的第一行寫什麼？」假設檔案可以讀取，內容還沒有貼進對話。模型看得到檔名和要求，卻沒有第一行的文字。它需要一條能把要求送出去、把結果帶回來的路。</p>
+<p>這裡固定同一個模型和相容的 chat 連線，只換模型面前的操作介面。兩次都從同一個目錄讀同一份檔案，第一行都是「本季報告」。</p></section>
+<section id="training" data-teach="training"><h2>為什麼要替同一件事準備兩種說法？</h2>
+<p>開發者的出發點是，不同模型受訓時接觸的工具格式可能不同。有的常見到「函式名稱和參數」，有的常見到「先說明，再列命令」。如果程式只認其中一種，模型即使理解讀檔要求，也可能交出程式接不住的回答。</p>
+<p>Open Interpreter 把系統指示、能用的工具、訊息格式與回應解析方式組成一套操作規則，稱為 harness。切換規則時，程式重新組裝送給模型的內容，再用相應的方法處理回覆。這一步沿用原模型的參數。</p></section>
+<section id="inference" data-teach="inference"><h2>沿著兩條路，追到同一行文字</h2>
+<p>在 minimal 模式，模型看到精簡指令和函式工具清單。它依工具規格發出呼叫，表達要讀 note.txt 的第一行。程式取出工具名稱和參數，通過權限檢查後執行，再把「本季報告」當成工具結果送回。</p>
+<p>在 swe-agent 模式，模型把讀檔命令寫進約定的文字區段。解析器先找出命令，本機執行層才會讀檔，把輸出當成下一輪觀察。兩條路最後都讓模型取得原先缺少的內容。圖中的欄位是操作意思的簡寫。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>文字看起來像命令，可能一步也沒跑</h2>
+<p>如果模型只寫「我會讀取第一行」，解析器找不到可執行的命令，這輪就沒有讀檔結果。即使模型恰巧猜中標題，仍要靠工具回傳才能證明它讀過檔案。兩種模式也都要求相容的連線格式。</p><p class="fine">技術依據　<a href="https://www.openinterpreter.com/blog/open-interpreter?launch=20260713b">Open Interpreter 發表文｜Harness Emulation 的設計動機</a>、<a href="https://www.openinterpreter.com/docs/terminal/harness">官方文件｜Route Compatibility、swe-agent 與 minimal</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

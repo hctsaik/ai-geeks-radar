@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper-replication｜重跑誤差已經達標，為何還不能交出報告？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Paper-replication 把論文主張、執行紀錄、重跑產物和報告位置逐項連起來。程式代理算出合格的數值後，外部檢查程式還得確認讀者能從報告追到當初的實驗。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="79">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/html/2607.02134#S2" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>研究證據管理</span><b>Paper-replication</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>重跑誤差已經達標，<span>為何還不能交出報告？</span></h1>
+<p>Paper-replication 把論文主張、執行紀錄、重跑產物和報告位置逐項連起來。程式代理算出合格的數值後，外部檢查程式還得確認讀者能從報告追到當初的實驗。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>算出 4% 以後，為什麼工作還可能沒完成？</h2></div>
+<figure><figcaption>假設要重現「相對均方誤差小於 5%」，重跑得到 4%。固定方法、執行紀錄、來源、比較和報告檔，其餘檢查都通過。只改有沒有記下這個目標在報告的哪裡。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">缺少報告對應</button><button type="button" aria-controls="case-1" aria-pressed="false">補上報告位置</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>目標</b><b>證據</b><b>報告位置</b></div></div><div class="gline"><b>工作區內容</b><div class="cells"><span class="">小於 5%</span><span class="">重跑 4%</span><span class="mark">未記錄</span></div></div><div class="gline"><b>檢查結果</b><div class="cells"><span class="keep">已定義</span><span class="keep">符合條件</span><span class="mark">待補</span></div></div></div><div class="explain"><strong>4% 符合數值要求，報告覆蓋檢查仍未通過</strong><p>程式能確認 4% 小於 5%，也找得到這次執行和輸出。但即使報告檔存在，驗收程序仍缺少從目標指回報告內容的紀錄。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>目標</b><b>證據</b><b>報告位置</b></div></div><div class="gline"><b>工作區內容</b><div class="cells"><span class="">小於 5%</span><span class="">重跑 4%</span><span class="keep">第 2 表</span></div></div><div class="gline"><b>檢查結果</b><div class="cells"><span class="keep">已定義</span><span class="keep">符合條件</span><span class="keep">有對應</span></div></div></div><div class="explain"><strong>補上第 2 表的對應，這個工作區通過驗收</strong><p>假設第 2 表已列出重跑數值和比較，現在把這個位置連回目標。報告覆蓋檢查也通過了。改變的是證據能否追溯，沒有重新計算誤差。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>完成複現需要讓讀者從主張追到執行證據，再找到報告裡對應的結果。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>報告有一個 4%，它在證明什麼？</h2>
+<p>借用論文摘要裡的主張類型，假設要驗證「模型在指定測試集上的相對均方誤差小於 5%」。代理重跑得到 4%，也做出一份報告，結果列在第 2 表。</p>
+<p>如果報告同時列出好幾種方法、測試集和誤差，光知道某處有個 4% 還不夠。得分清楚那是原作者的數字、這次重跑的結果，還是另一個模型的比較值。</p></section>
+<section id="training" data-teach="training"><h2>先讓每一項主張有自己的紀錄</h2>
+<p>這套技能指引讓現成程式代理先讀原始論文和附錄，把每項主張的出處、所需資料、方法、產物和驗收規則寫進工作區。一次只把一項標為進行中。中途重開工作時，代理能從檔案找回進度。</p>
+<p>接著代理依原文重建方法，執行程式，把新產物和論文附帶的圖表分開存放。每次執行還要留下程式版本、設定、隨機種子等線索。外部檢查程式核對這些紀錄，缺件時代理回頭補查。這些回饋推進的是本次實驗，沒有拿來微調程式代理。</p></section>
+<section id="inference" data-teach="inference"><h2>保持數值和 PDF 相同，只補一條對應</h2>
+<p>圖中假設資料、方法和計算方式均已核對。4% 小於 5%，因此數值條件成立。可是工作區若沒登記這項證據在報告的哪裡，報告覆蓋檢查就無法從目標找到第 2 表。即使 PDF 已經存在，整份工作仍待補。</p>
+<p>把這項重跑結果連回報告第 2 表，再做一次檢查。現在規格完整、進度一致、報告對應齊全，所有目標都符合要求，也沒有進行中的項目，工作區才會標成完成。這一次沒有重新訓練實驗模型，4% 從頭到尾都沒變。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>紀錄完整，還有哪些事要看原文？</h2>
+<p>如果原論文沒說如何切分測試集，代理只能明列採用的假設。連結再完整，也不能證明兩邊用的是同一批樣本。漏列的主張也不會因為已登記的項目全數通過而自動獲得驗證。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.02134#S2">原論文 §2.1–2.2｜逐項主張、證據與工作區</a>、<a href="https://arxiv.org/html/2607.02134#S2.SS3">§2.3、式 3｜報告覆蓋與整體完成條件</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

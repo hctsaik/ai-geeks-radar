@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-as-a-Verifier｜同一對答案評十六次，為什麼仍會選錯？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="LLM-as-a-Verifier 讓語言模型反覆評同一對解題紀錄，再比較雙方的平均分。這能減少一次評分的偶然起伏，卻不會替候選清單補上一份新解答。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="85">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/x-omarsar0/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://x.com/omarsar0/status/2074556579580711050" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>重複驗證</span><b>LLM-as-a-Verifier</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一對答案評十六次，<span>為什麼仍會選錯？</span></h1>
+<p>LLM-as-a-Verifier 讓語言模型反覆評同一對解題紀錄，再比較雙方的平均分。這能減少一次評分的偶然起伏，卻不會替候選清單補上一份新解答。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>第一輪甲領先，重評後還會選甲嗎？</h2></div>
+<figure><figcaption>同一對修補紀錄，切換使用的評分輪數。手算示例把每輪分數換成百分制，最下列是平均分。這些是假設的評分，和下文的實驗正確率分開看。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">評 1 次</button><button type="button" aria-controls="case-1" aria-pressed="false">評 16 次</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b></div></div><div class="gline"><b>第一輪</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">80</span><span style="background:hsl(214 80% 56.400%);color:#102747">70</span></div></div><div class="gline"><b>第一輪占比 %</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">100</span><span style="background:hsl(214 80% 39.000%);color:white">100</span></div></div><div class="gline"><b>平均分</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">80</span><span style="background:hsl(214 80% 56.400%);color:#102747">70</span></div></div></div><div class="explain"><strong>只看第一次，甲多 10 分</strong><p>甲的紀錄說已修好，第一輪評審給 80 分。乙有更多測試，第一輪卻只拿 70 分。此時兩邊都只評過一次，平均分就是初評分。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b></div></div><div class="gline"><b>第一輪</b><div class="cells"><span style="background:hsl(214 80% 50.600%);color:white">80</span><span style="background:hsl(214 80% 56.400%);color:#102747">70</span></div></div><div class="gline"><b>第一輪占比 %</b><div class="cells"><span style="background:hsl(214 80% 93.375%);color:#102747">6.25</span><span style="background:hsl(214 80% 93.375%);color:#102747">6.25</span></div></div><div class="gline"><b>平均分</b><div class="cells"><span style="background:hsl(214 80% 59.300%);color:#102747">65</span><span style="background:hsl(214 80% 47.700%);color:white">85</span></div></div></div><div class="explain"><strong>重評後乙平均 85 分，反超甲</strong><p>第一輪只占 1/16＝6.25%。假設後 15 輪甲共得 960 分、乙共得 1,290 分。甲的平均是 (80 ＋ 960) ÷ 16＝65，乙是 (70 ＋ 1,290) ÷ 16＝85。改變的是評分紀錄，兩份修補都沒有變。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>重評能減少單次判斷的影響。每次都漏看同一個錯誤時，平均分也會跟著偏。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>多做一份，和多看一遍差在哪裡？</h2>
+<p>想像要代理修好一支指令列程式。甲、乙都留下操作步驟、修改內容和終端機輸出。重新做題可能得到第三種修法。把甲、乙原封不動再送去評一次，增加的只有兩份舊解答的評分紀錄。</p>
+<p>原始 X 貼文的全文無法獨立查證。這裡的技術和數字以 LLM-as-a-Verifier 論文為準，互動圖使用手算例，實驗數字另見下方。</p></section>
+<section id="training" data-teach="training"><h2>每一輪先算出兩個分數</h2>
+<p>評審是現成語言模型。它依任務說明、評分標準和兩份紀錄，預測每一方各個分數出現的機率。程式用機率替每個分數加權，再加總成這一輪的期望分。即使最可能的分數相同，其他分數的機率仍可能讓甲、乙分出高下。</p>
+<p>重評 K 次，就把甲的 K 個期望分加起來除以 K，乙也一樣，再選平均分較高的一方。偶爾一次看走眼，對平均值的影響會變小。評測時才對照已知的任務成敗，統計選對多少次，過程沒有依這些答案更新模型。</p></section>
+<section id="inference" data-teach="inference"><h2>先看選對一對，再看解完一題</h2>
+<p>圖 7 固定候選配對，評一次時選對較佳紀錄的比例是 74.7%，評十六次後為 77.5%，增加 2.8 個百分點。換算後還有 22.5% 的配對選錯。原文有一處摘要寫成 77.4%，本頁採第 4.2 節內文與圖 7 一致的 77.5%。</p>
+<p>論文表 3 另做了一項完整任務實驗。GPT-5.5 每題產生五份紀錄，單次成功率為 83.1%。假如只要有正解就一定能挑中，成功率上限是 92.1%。實際交由 Gemini 2.5 Flash 挑選，達到 86.5%，距離上限還有 5.6 個百分點。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>同一個盲點會被保留下來</h2>
+<p>假如甲只印出「修復完成」卻沒改檔，評審每回都相信這句話，平均後仍可能偏愛甲。兩項實驗分別衡量配對判斷與整題成功，也沒有固定相同費用比較兩種做法，無法據此判定算力應該花在多寫還是多評。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.05391v1#S3.SS2">論文 §3.2｜機率加權與重複評分</a>、<a href="https://arxiv.org/html/2607.05391v1#S4.F7">論文 §4.2 圖 7｜配對判斷</a>、<a href="https://arxiv.org/html/2607.05391v1#S5.SS1">論文 §5.1 與表 3｜五份候選的任務成功率</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

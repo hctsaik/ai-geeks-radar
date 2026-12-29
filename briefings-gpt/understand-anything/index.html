@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand Anything｜訂單檔匯入了折扣函式，結帳就會打九折嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Understand Anything 用 Tree-sitter 解析程式，把匯入和呼叫畫成不同的連線，再讓語言模型讀著程式碼解說用途。沿著線查，就能分辨哪裡提過折扣、哪裡真的寫了折扣計算。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="84">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/understand-anything/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://github.com/Egonex-AI/Understand-Anything" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式知識圖譜</span><b>Understand Anything</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>訂單檔匯入了折扣函式，<span>結帳就會打九折嗎？</span></h1>
+<p>Understand Anything 用 Tree-sitter 解析程式，把匯入和呼叫畫成不同的連線，再讓語言模型讀著程式碼解說用途。沿著線查，就能分辨哪裡提過折扣、哪裡真的寫了折扣計算。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>訂單檔還匯入折扣函式，結帳就一定打折嗎？</h2></div>
+<figure><figcaption>手工範例。固定訂單模組匯入 discount 函式，單價 100，函式會打九折。只改結帳那一行。圖中比較能從程式碼確認的兩種關係，最後一列假設這條路徑確實執行。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">呼叫折扣函式</button><button type="button" aria-controls="case-1" aria-pressed="false">直接回傳原價</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>匯入關係</b><b>直接呼叫</b><b>結帳金額</b></div></div><div class="gline"><b>程式碼線索</b><div class="cells"><span class="">匯入函式</span><span class="">呼叫函式</span><span class="">先算九折</span></div></div><div class="gline"><b>圖上關係</b><div class="cells"><span class="keep">有匯入邊</span><span class="keep">有呼叫邊</span><span class="dim">待執行</span></div></div><div class="gline"><b>執行示例</b><div class="cells"><span class="">仍匯入</span><span class="keep">用到折扣</span><span class="keep">90</span></div></div></div><div class="explain"><strong>匯入和呼叫都能在程式碼裡找到</strong><p>結帳時回傳 discount(100)。語法分析可找到匯入宣告和函式呼叫位置。若執行到這一行，金額變成 100 × 0.9 = 90。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>匯入關係</b><b>直接呼叫</b><b>結帳金額</b></div></div><div class="gline"><b>程式碼線索</b><div class="cells"><span class="">匯入函式</span><span class="">回傳原價</span><span class="">直接用值</span></div></div><div class="gline"><b>圖上關係</b><div class="cells"><span class="keep">有匯入邊</span><span class="omit">呼叫邊</span><span class="dim">待執行</span></div></div><div class="gline"><b>執行示例</b><div class="cells"><span class="">仍匯入</span><span class="mark">未用折扣</span><span class="mark">100</span></div></div></div><div class="explain"><strong>匯入關係還在，直接呼叫已經消失</strong><p>結帳改成回傳 100，原先的匯入宣告沒有刪。若模型根據檔名或宣告仍摘要為「會打九折」，就可以回查呼叫位置，指出這句話缺乏依據。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>匯入表示程式引用了哪個模組，實際有沒有套用折扣還要看呼叫位置和執行路徑。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個名稱，出現在兩種位置</h2>
+<p>商品標價 100 元。折扣模組定義了 discount 函式，給它一個金額，它就回傳金額的九成。訂單檔開頭匯入這個函式，讓後面的程式能用 discount 這個名字。</p>
+<p>現在問「這筆訂單會收多少錢？」搜尋 discount 會找到檔頭的宣告，也可能找到結帳函式裡的 discount(100)。前一處交代名字從哪裡來，後一處才要求程式拿 100 去算。</p></section>
+<section id="training" data-teach="training"><h2>解析器找位置，語言模型解釋用途</h2>
+<p>工具先掃描檔案與程式語言。Tree-sitter 按該語言的文法，把文字拆成有層次的語法樹。從樹上能分辨哪段是匯入宣告、哪段是函式呼叫，還能看出呼叫寫在哪個函式裡。</p>
+<p>分析程式把檔案、函式各記成有識別碼的節點，將它們的關係記成連線，稱為「邊」。語言模型再讀取這些結構與原始碼，寫出用途摘要、加上標籤。新專案的資訊保存在圖裡，不必拿程式碼重新訓練模型。</p></section>
+<section id="inference" data-teach="inference"><h2>只改回傳值，看看哪條線消失</h2>
+<p>結帳函式回傳 discount(100) 時，檔案之間能找到匯入關係，從結帳函式也能沿著呼叫關係找到折扣函式。假設執行到這一行，回傳值便是 100 × 0.9，也就是 90 元。</p>
+<p>改成直接回傳 100，保留檔頭那一行。重新分析後，匯入關係還在，結帳函式通往 discount 的直接呼叫線卻消失了。若摘要仍寫「結帳時打九折」，對照回傳那一行就能發現矛盾。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>圖上有呼叫，也要看顧客走哪條路</h2>
+<p>假設折扣呼叫寫在「會員」分支裡，非會員走另一條路。兩人看到的程式圖相同，實付金額卻可能不同。圖中 90 和 100 元是依指定路徑手算的結果。要確認一筆真實訂單，還需要當時的會員資料和執行紀錄。</p><p class="fine">技術依據　<a href="https://github.com/KnowifyLab/Understand-Anything#tree-sitter--llm-hybrid">官方 README｜Tree-sitter 與語言模型的分工</a>、<a href="https://github.com/KnowifyLab/Understand-Anything#multi-agent-pipeline">官方 README｜各分析代理的工作</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

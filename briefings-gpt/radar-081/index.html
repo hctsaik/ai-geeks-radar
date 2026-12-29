@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-as-a-Verifier｜程式輸出看起來正確，加看錯誤紀錄會改選誰？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="LLM-as-a-Verifier 讓同一個語言模型分開核對規格、輸出和錯誤紀錄，再平均各項評分，讓埋在執行過程裡的失敗訊號也能改變排序。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="81">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/html/2607.05391v1#S3.SS2" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>驗證評準</span><b>LLM-as-a-Verifier</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>程式輸出看起來正確，<span>加看錯誤紀錄會改選誰？</span></h1>
+<p>LLM-as-a-Verifier 讓同一個語言模型分開核對規格、輸出和錯誤紀錄，再平均各項評分，讓埋在執行過程裡的失敗訊號也能改變排序。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一份修補，加看錯誤紀錄後還會排第一嗎？</h2></div>
+<figure><figcaption>固定兩份程式修補的示意期望分。甲在規格、輸出、錯誤紀錄依序得 0.9、0.8、0.1，乙三項都是 0.7。只切換納入哪些評準，格中是各項對總分的貢獻，顯示到小數點後兩位。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只看規格</button><button type="button" aria-controls="case-1" aria-pressed="false">三項等權</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>修補甲</b><b>修補乙</b></div></div><div class="gline"><b>規格貢獻</b><div class="cells"><span style="background:hsl(214 80% 44.800%);color:white">0.9</span><span style="background:hsl(214 80% 56.400%);color:#102747">0.7</span></div></div><div class="gline"><b>輸出貢獻</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>紀錄貢獻</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>總分</b><div class="cells"><span style="background:hsl(214 80% 44.800%);color:white">0.9</span><span style="background:hsl(214 80% 56.400%);color:#102747">0.7</span></div></div></div><div class="explain"><strong>甲以 0.9 領先，錯誤紀錄還沒算進去</strong><p>只看是否符合需求，整份分數由規格決定。下面兩列的 0 表示不計入，並不表示模型對輸出和錯誤紀錄都給了零分。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>修補甲</b><b>修補乙</b></div></div><div class="gline"><b>規格貢獻</b><div class="cells"><span style="background:hsl(214 80% 79.600%);color:#102747">0.3</span><span style="background:hsl(214 80% 83.660%);color:#102747">0.23</span></div></div><div class="gline"><b>輸出貢獻</b><div class="cells"><span style="background:hsl(214 80% 81.340%);color:#102747">0.27</span><span style="background:hsl(214 80% 83.660%);color:#102747">0.23</span></div></div><div class="gline"><b>紀錄貢獻</b><div class="cells"><span style="background:hsl(214 80% 95.260%);color:#102747">0.03</span><span style="background:hsl(214 80% 83.660%);color:#102747">0.23</span></div></div><div class="gline"><b>總分</b><div class="cells"><span style="background:hsl(214 80% 62.200%);color:#102747">0.6</span><span style="background:hsl(214 80% 56.400%);color:#102747">0.7</span></div></div></div><div class="explain"><strong>甲降到 0.6，乙以 0.7 超過甲</strong><p>甲的錯誤紀錄只有 0.1，三項平均為 (0.9 + 0.8 + 0.1) ÷ 3 = 0.6。乙每項都是 0.7，平均仍是 0.7。總分先用未取整的數字計算。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>採用哪些評準，會決定原本藏在錯誤紀錄裡的問題能不能影響排序。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩份程式都交出了報表</h2>
+<p>任務是讀取一批訂單，依月份輸出銷售總額。甲的修補逐項對應需求，最後也列出了一張漂亮的表格。但翻回執行紀錄，中間曾出現「檔案讀取失敗」。乙的說明較簡短，表格格式普通，紀錄裡卻沒看到同樣的警訊。</p>
+<p>只看最後一張表，很難知道甲漏了哪些訂單。把修改步驟、工具輸出和錯誤紀錄一併保留，評分模型才有機會注意到這個差異。</p></section>
+<section id="training" data-teach="training"><h2>同一批材料，分三次問清楚</h2>
+<p>這個方法使用現成的評分模型。研究者固定兩份候選紀錄，依次請模型核對三件事。修改有沒有符合需求？輸出格式是否正確？工具執行過程是否留下失敗跡象？最後一項分數越高，代表紀錄看起來越乾淨。</p>
+<p>每次評分，程式讀出模型對各個分數符號的預測機率，把每檔分數乘上它的機率再加總，得到這一項的期望分。若同一項重評多次，再取平均。這些額外運算用在查驗既有解法，模型參數沒有改變。</p></section>
+<section id="inference" data-teach="inference"><h2>讓紀錄裡的錯誤也占三分之一</h2>
+<p>圖中假設甲在規格、輸出和錯誤紀錄分別得到 0.9、0.8、0.1，乙三項都是 0.7。只採用規格時，甲以 0.9 領先。圖上另外兩項的貢獻為零，表示它們沒參與這次決定。</p>
+<p>改成三項等權，甲的低分就進入計算，得到（0.9＋0.8＋0.1）÷ 3＝0.6。乙仍是 0.7，順位翻轉。兩份修補從頭到尾都沒有改動，換的是哪些證據會影響選擇。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>沒有錯誤訊息，仍可能少算一筆</h2>
+<p>如果程式靜悄悄地略過某份檔案，三種評準都可能沒看出來。還得比對預期和實際讀入的訂單數。論文在程式任務上合用三項評準，配對選對率達 78.3%。圖中乙的 0.7 只是示意評分，不能當成七成機率修對了。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.05391v1#S3.SS2">原論文 §3.2、式 3.1｜各分數的機率加權</a>、<a href="https://arxiv.org/html/2607.05391v1#S4.SS3">§4.3、圖 4 右圖｜分開核對三種評準</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

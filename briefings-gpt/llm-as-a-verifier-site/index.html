@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-as-a-Verifier｜三份解答輪流比，總分最高為何落選？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="LLM-as-a-Verifier 先讓語言模型比較成對的解答，再挑出幾份當作共同的比較基準。基準會多比幾場，所以最後要算每場平均得到多少支持。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="83">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/llm-as-a-verifier-site/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://llm-as-a-verifier.com/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>候選排序</span><b>LLM-as-a-Verifier</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>三份解答輪流比，<span>總分最高為何落選？</span></h1>
+<p>LLM-as-a-Verifier 先讓語言模型比較成對的解答，再挑出幾份當作共同的比較基準。基準會多比幾場，所以最後要算每場平均得到多少支持。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>基準答案多比了一場，累積分數能直接比嗎？</h2></div>
+<figure><figcaption>以下是手算示例。三份答案先繞一圈各比兩場，再讓領先的甲各和乙、丙重比一次。固定這五場的偏好分，只換最後的排名算法。每場雙方共分 1 分，圖中各列放大 100 倍。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">直接比累積</button><button type="button" aria-controls="case-1" aria-pressed="false">除以各自場次</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b><b>丙</b></div></div><div class="gline"><b>環形輪</b><div class="cells"><span style="background:hsl(214 80% 66.487%);color:#102747">121</span><span style="background:hsl(214 80% 66.991%);color:#102747">119</span><span style="background:hsl(214 80% 81.870%);color:#102747">60</span></div></div><div class="gline"><b>基準輪</b><div class="cells"><span style="background:hsl(214 80% 69.513%);color:#102747">109</span><span style="background:hsl(214 80% 81.617%);color:#102747">61</span><span style="background:hsl(214 80% 89.435%);color:#102747">30</span></div></div><div class="gline"><b>累積偏好</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">230</span><span style="background:hsl(214 80% 51.609%);color:white">180</span><span style="background:hsl(214 80% 74.304%);color:#102747">90</span></div></div><div class="gline"><b>排名用分</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">230</span><span style="background:hsl(214 80% 51.609%);color:white">180</span><span style="background:hsl(214 80% 74.304%);color:#102747">90</span></div></div></div><div class="explain"><strong>甲累積 2.30 分最高，但它比了 4 場</strong><p>第一圈甲對乙拿 0.51、乙對丙拿 0.70、丙對甲拿 0.30，對手各拿剩餘分數。甲以 1.21 分領先，成為基準。重評時甲對乙拿 0.39、對丙拿 0.70，又多累積 1.09 分。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>乙</b><b>丙</b></div></div><div class="gline"><b>環形輪</b><div class="cells"><span style="background:hsl(214 80% 66.487%);color:#102747">121</span><span style="background:hsl(214 80% 66.991%);color:#102747">119</span><span style="background:hsl(214 80% 81.870%);color:#102747">60</span></div></div><div class="gline"><b>基準輪</b><div class="cells"><span style="background:hsl(214 80% 69.513%);color:#102747">109</span><span style="background:hsl(214 80% 81.617%);color:#102747">61</span><span style="background:hsl(214 80% 89.435%);color:#102747">30</span></div></div><div class="gline"><b>累積偏好</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">230</span><span style="background:hsl(214 80% 51.609%);color:white">180</span><span style="background:hsl(214 80% 74.304%);color:#102747">90</span></div></div><div class="gline"><b>排名用分</b><div class="cells"><span style="background:hsl(214 80% 82.500%);color:#102747">57.5</span><span style="background:hsl(214 80% 81.870%);color:#102747">60</span><span style="background:hsl(214 80% 89.435%);color:#102747">30</span></div></div></div><div class="explain"><strong>乙每場平均 0.60，超過甲的 0.575</strong><p>甲比了 4 場，乙和丙各比 3 場。甲為 2.30 ÷ 4 = 0.575，乙為 1.80 ÷ 3 = 0.60，丙為 0.90 ÷ 3 = 0.30。相同配對重評時分數可能波動，每次比較都計入分母。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>以每場平均偏好排序，才能避免基準答案光靠多出場就累積較高分。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個程式錯誤，有三份修法</h2>
+<p>假設任務是修好一支會把空白行也算進去的計數程式。代理交出甲、乙、丙三份紀錄，每份都包含改了哪些程式、跑過哪些指令和看到的輸出。人再給一條評分標準，要求修正計數，同時保留原有功能。</p>
+<p>每次送兩份紀錄給驗證器。它能讀到紀錄中的測試結果，卻不知道沒跑過的測試會怎樣。若只問哪份勝出，險勝和大勝都只記一勝。</p></section>
+<section id="training" data-teach="training"><h2>把評分時的猶豫也算進去</h2>
+<p>這套方法直接使用現成模型。它在要填分數的位置預測各個評分符號的機率，程式再把每個分數乘上對應機率後相加。假設只有 8 分和 9 分兩種可能，機率分別是六成和四成，加權後就是 8.4 分。</p>
+<p>程式把雙方評分換到 0 至 1 的同一尺度，再依分差分配這一場的 1 分。兩邊一樣好時各得 0.5。例如甲得 0.72，乙得 0.68，分差為 0.04，依論文的換算式，甲就分到 1 ÷ (1 ＋ exp(−0.04)) ≈ 0.51。整個過程不必重新訓練評審。</p></section>
+<section id="inference" data-teach="inference"><h2>先排成一圈，再讓領先者多比兩場</h2>
+<p>圖中是假設的五場分數。三份解答隨機排成一圈，甲比乙、乙比丙、丙比甲。每份各在左、右出現一次，減少評審偏愛某一邊的影響。甲從乙手上拿到 0.51，對上丙又拿到 0.70，合計 1.21，剛好超過乙的 1.19。</p>
+<p>挑甲當基準，讓它再跟乙、丙各比一次。重評時甲對乙只拿到 0.39，乙分到 0.61。甲共得 2.30 分，但比了四場，平均 0.575。乙三場合計 1.80，平均 0.60，於是程式選乙。</p>
+<p>三份解答的小例子用來看懂分母，沒有省下比較次數。候選很多、基準很少時，第二輪只需讓其他候選和基準比，再讓基準彼此比，便可省去大量非基準之間的配對。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>排名第一的修法仍可能算錯</h2>
+<p>假如三份都只測了完全空白的行，沒有測只含空格的行，評審可能一直漏看同一個錯誤。除以場次能消除多比幾場的累積優勢，無法補上缺少的測試。乙的 0.60 也不能解讀成通過測試的機率。</p><p class="fine">技術依據　<a href="https://llm-as-a-verifier.com/">專案網站｜評分方法與基準比較流程</a>、<a href="https://arxiv.org/html/2607.05391v1#S3.SS2">論文 §3.2｜公式 3.1、3.2 與圖 6</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

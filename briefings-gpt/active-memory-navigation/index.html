@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NapMem｜平常靠窗，這次靠走道，代理怎麼學會再查一句？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NapMem 讓代理自己決定該讀個人摘要、查某次事件，還是回看對話原文。訓練時，同一題會試走幾條查找路徑，最後答得好不好，也會影響下次怎麼選工具。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="91">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/active-memory-navigation/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2607.05794" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>記憶與強化學習</span><b>NapMem</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>平常靠窗，這次靠走道，<span>代理怎麼學會再查一句？</span></h1>
+<p>NapMem 讓代理自己決定該讀個人摘要、查某次事件，還是回看對話原文。訓練時，同一題會試走幾條查找路徑，最後答得好不好，也會影響下次怎麼選工具。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>平常坐靠窗，台南這趟也選靠窗嗎？</h2></div>
+<figure><figcaption>假設旅客平常偏好靠窗，這趟去台南卻另有交代。固定同一份對話記憶和問題，只改讀到哪一層才作答。圖中分數依訓練規則手算，假設兩次格式都正確、都用過記憶工具。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">讀完摘要就答</button><button type="button" aria-controls="case-1" aria-pressed="false">查到這趟原話</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>個人摘要</b><b>本次紀錄</b><b>原始訊息</b></div></div><div class="gline"><b>讀取內容</b><div class="cells"><span class="">偏好靠窗</span><span class="dim">未讀</span><span class="dim">未讀</span></div></div><div class="gline"><b>證據範圍</b><div class="cells"><span class="">一般偏好</span><span class="dim">未確認</span><span class="dim">未確認</span></div></div><div class="gline"><b>可用線索</b><div class="cells"><span class="">靠窗</span><span class="mark">可能有例外</span><span class="dim">待查</span></div></div></div><div class="explain"><strong>若答「靠窗」，這條訓練路徑得 −0.5</strong><p>代理已用工具讀過個人摘要，但它回答的是平常偏好。題目問這次去台南的要求，回答與標準答案不符，依規則得到答錯且有用工具的分數。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>個人摘要</b><b>本次紀錄</b><b>原始訊息</b></div></div><div class="gline"><b>讀取內容</b><div class="cells"><span class="">偏好靠窗</span><span class="keep">台南行程</span><span class="keep">這次靠走道</span></div></div><div class="gline"><b>證據範圍</b><div class="cells"><span class="">一般偏好</span><span class="">這次例外</span><span class="">本人指定</span></div></div><div class="gline"><b>可用線索</b><div class="cells"><span class="dim">平常靠窗</span><span class="keep">台南這趟</span><span class="keep">靠走道</span></div></div></div><div class="explain"><strong>若答「靠走道」，這條訓練路徑得 +1</strong><p>代理找到台南行程的記憶紀錄，再依來源編號回查原話。這次的要求優先於一般偏好。答對且使用過工具才得到 1 分，增加呼叫次數本身沒有額外獎勵。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>查到這次的例外可以改變本次回答，無須把長期偏好也改成靠走道。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「台南這趟」把問題縮小了</h2>
+<p>假設一位旅客常說喜歡靠窗，最近卻交代「這次去台南，幫我選靠走道」。現在問「台南這趟想坐哪裡？」個人摘要裡的靠窗偏好仍然正確，但它沒有回答這一趟的要求。</p>
+<p>系統按時間保存每句原話、說話者和訊息編號，再從對話抽出偏好、指示等紀錄。相關紀錄可整理成旅行主題，長期習慣才濃縮成個人摘要。每筆指示保留出處，能追到對方說「這次」的那一句。</p></section>
+<section id="training" data-teach="training"><h2>最後才打一次分，先前怎麼查也會受影響</h2>
+<p>研究者用 LoCoMo 與 PersonaMem-v2 的對話問答訓練代理。對同一題，讓它嘗試不同的工具和答案。圖中兩條路都用過記憶工具，格式也正確。照論文規則，答錯「靠窗」得 −0.5，答對「靠走道」得 1。</p>
+<p>如果只用這兩條路示範，平均分是 0.25。各自減去平均，得到 −0.75 和 +0.75。這種稱為 GRPO 的訓練方法會用相對得分調整模型，連產生工具呼叫的文字也一起調整。較好的查法和回答因此更有機會再次出現。</p></section>
+<section id="inference" data-teach="inference"><h2>下一步要看剛才找到了什麼</h2>
+<p>遇到新問題時，代理沒有標準答案。假如先讀摘要，只看到「平常靠窗」，問題中的「台南這趟」還沒對上。代理可以用「台南」搜尋記憶紀錄，取得本次行程，再按來源編號取回原話，最後回答「這次要靠走道」。</p>
+<p>也可以一開始就搜尋原始訊息。模型每次都依問題和已讀內容決定再查或作答，沒有規定必須逐層讀完。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>多查一次不會自動多得一分</h2>
+<p>論文推論實驗每題最多用四步工具，每次檢索最多回傳五項。若搜尋結果全是過去的台南行程，就可能錯過這次的例外。圖中分數是依訓練規則手算的回饋，實際訂票時不會跳出分數提醒代理答錯。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.05794#S3.SS2">NapMem 論文 §3.2–3.4、圖 2｜記憶工具與訓練回饋</a>、<a href="https://arxiv.org/html/2607.05794#S4.SS1">論文 §4.1、§4.4 表 4｜資料切分、查找限制與對照實驗</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

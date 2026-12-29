@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NapMem 的工廠調查示例｜摘要只提保養後的刮痕，漏掉的紀錄怎麼找？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="把 NapMem 的分層記憶用在缺陷調查，可以讓代理從主題摘要找到相關批次，再沿來源編號讀回檢查單。這是把對話研究移用到工廠的討論示例，所有現場紀錄都是假設。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="90">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/html/2607.05794#S3.SS2" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>記憶檢索的應用</span><b>NapMem 的工廠調查示例</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>摘要只提保養後的刮痕，<span>漏掉的紀錄怎麼找？</span></h1>
+<p>把 NapMem 的分層記憶用在缺陷調查，可以讓代理從主題摘要找到相關批次，再沿來源編號讀回檢查單。這是把對話研究移用到工廠的討論示例，所有現場紀錄都是假設。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>摘要只記了一次檢出，沿著出處往回查會看到什麼？</h2></div>
+<figure><figcaption>用工廠調查示範對話記憶的查找方式，資料為假設。固定 M1 機台、L7 批次和「保養後才有刮痕」的假設，只改查到摘要就停，或繼續讀取摘要所連結的紀錄。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">停在摘要</button><button type="button" aria-controls="case-1" aria-pressed="false">沿來源編號回查</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>09:40</b><b>10:00</b><b>10:20</b></div></div><div class="gline"><b>主題摘要</b><div class="cells"><span class="dim">未提及</span><span class="">保養</span><span class="">檢出刮痕</span></div></div><div class="gline"><b>追查原始單據</b><div class="cells"><span class="dim">尚未讀</span><span class="dim">尚未讀</span><span class="dim">尚未讀</span></div></div><div class="gline"><b>可核對的時序</b><div class="cells"><span class="mark">情況未知</span><span class="">時間分界</span><span class="">保養後檢出</span></div></div></div><div class="explain"><strong>摘要能指向要查的批次，不能證明刮痕何時開始</strong><p>高層摘要只保留部分事件。它提到保養和稍後的檢查，沒有交代 09:40。就算摘要每句都對，省略的紀錄仍可能改變結論。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>09:40</b><b>10:00</b><b>10:20</b></div></div><div class="gline"><b>主題摘要</b><div class="cells"><span class="dim">未提及</span><span class="">保養</span><span class="">檢出刮痕</span></div></div><div class="gline"><b>追查原始單據</b><div class="cells"><span class="mark">同類刮痕</span><span class="">保養單</span><span class="">檢查單</span></div></div><div class="gline"><b>可核對的時序</b><div class="cells"><span class="mark">保養前已有</span><span class="">時間分界</span><span class="">再次檢出</span></div></div></div><div class="explain"><strong>找到被摘要省略的紀錄，保養前 20 分鐘已有同類刮痕</strong><p>沿主題紀錄附的來源編號取得原始檢查單，核對機台、批次和缺陷種類。09:40 的紀錄足以反駁「保養後才有」，仍不足以證明刮痕的真正原因。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>摘要有助於找到相關紀錄，容易影響判斷的時間和條件要回到原始證據核對。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>摘要裡的兩句話都對，為何還會誤判？</h2>
+<p>機台 M1 的 L7 批次有一則摘要，寫著「10:00 保養，10:20 檢出刮痕」。有人據此提出「這批產品是保養後才出現這種刮痕」。要核對的是「才」這個字。</p>
+<p>假設檢查資料庫一直保存著三張單據，主題摘要只摘錄其中兩個時間。摘要沒有寫保養前的情形，和檢查員當時確認沒有刮痕，是兩種完全不同的證據。</p></section>
+<section id="training" data-teach="training"><h2>保留從摘要回到原文的路</h2>
+<p>NapMem 原本為每位使用者保存對話原文，從中抽出事件等簡短紀錄，再整理成主題與個人摘要。每層保留指向下層的來源編號。論文用對話問答訓練代理，依答案是否正確、格式和工具使用給整段查找過程回饋，讓它學習何時還需要查證。</p>
+<p>移到這個例子，底層換成檢查單和保養單。每件事另記機台、批次、時間、缺陷種類與單號，再把相關事件編進 L7 刮痕主題，上層才整理成機台概況。即使摘要省略一句，仍能從主題附的紀錄清單往下找。</p></section>
+<section id="inference" data-teach="inference"><h2>沿著同一批次的編號再查一層</h2>
+<p>只讀摘要，能確定的只有保養後曾檢出刮痕。若代理繼續查，它可以先取出這個主題所連結的事件，再以單號讀回原始檢查表，逐一核對是不是 M1、L7 和同一類刮痕。</p>
+<p>其中一張檢查表記著 09:40 已檢出同類刮痕，比保養早了 20 分鐘。三張單據都沒變，改變的是代理讀到的範圍。現在可以排除「保養後才出現」，但最早一筆檢出時間仍未必是刮痕形成的時間。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>找到較早的紀錄，還不能認定根因</h2>
+<p>保養前已有刮痕，也可能在保養後變得更嚴重。要判斷這點，還得比對前後抽樣數、檢查方式和刮痕深度。論文評量的是對話記憶問答，沒有用這批資料訓練影像偵測器，也沒有量測工廠的根因判定準確率。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.05794#S3.SS2">NapMem 論文 §3.2–3.4｜記憶層次、來源與工具</a>、<a href="https://arxiv.org/html/2607.05794#S4.SS1">論文 §4.1｜實際採用的對話資料和評估設定</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
