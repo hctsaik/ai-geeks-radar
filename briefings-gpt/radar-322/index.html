@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3-Max-Thinking｜鉛筆到底剩幾支，計算工具在哪一步幫上忙？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Qwen3-Max-Thinking 可以依問題選擇搜尋、記憶或程式執行工具。遇到算術題，模型先把文字轉成算式，程式執行後交回數字，模型再決定怎麼修正回答。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="322">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://qwen.ai/blog?id=qwen3-max-thinking" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工具選擇與結果核對</span><b>Qwen3-Max-Thinking</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>鉛筆到底剩幾支，<span>計算工具在哪一步幫上忙？</span></h1>
+<p>Qwen3-Max-Thinking 可以依問題選擇搜尋、記憶或程式執行工具。遇到算術題，模型先把文字轉成算式，程式執行後交回數字，模型再決定怎麼修正回答。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>鉛筆還有幾支，工具能幫忙核對哪一步？</h2></div>
+<figure><figcaption>每盒 18 支，共 24 盒，送出 7 支。固定手寫暫答 435，只切換有沒有收到並採用算式核算結果。這是工具分工示意，沒有呼叫模型。右邊假設工具成功，模型也採用回傳值。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">沿用暫答</button><button type="button" aria-controls="case-1" aria-pressed="false">採用工具核算</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>原有支數</b><b>送出支數</b><b>剩餘支數</b></div></div><div class="gline"><b>題目關係</b><div class="cells"><span class="">18 × 24</span><span class="">7</span><span class="">原有減 7</span></div></div><div class="gline"><b>工具回傳</b><div class="cells"><span class="dim">未核算</span><span class="dim">未核算</span><span class="dim">未核算</span></div></div><div class="gline"><b>採用答案</b><div class="cells"><span class="dim">未列</span><span class="dim">未列</span><span class="mark">435</span></div></div></div><div class="explain"><strong>沿用 435 支，缺少計算依據</strong><p>這條路徑直接採用暫答。每盒數和盒數已給定，可以先用 18 × 24 核對原有支數，再檢查送出鉛筆後是否可能比原本還多。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>原有支數</b><b>送出支數</b><b>剩餘支數</b></div></div><div class="gline"><b>題目關係</b><div class="cells"><span class="">18 × 24</span><span class="">7</span><span class="">原有減 7</span></div></div><div class="gline"><b>工具回傳</b><div class="cells"><span class="keep">432</span><span class="">7</span><span class="keep">425</span></div></div><div class="gline"><b>採用答案</b><div class="cells"><span class="">432</span><span class="">7</span><span class="keep">425</span></div></div></div><div class="explain"><strong>原有 432 支，送出後剩 425 支</strong><p>模型把題目轉成 18 × 24 − 7，程式算得 425。用這個結果取代 435，修正了 10 支的差距。若模型把減號寫成加號，工具仍可能照錯誤算式計算。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>工具能核算收到的式子，題目有沒有被翻成正確算式仍須檢查。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>送出七支，和送出七盒差在哪裡？</h2>
+<p>題目是「每盒有 18 支鉛筆，共 24 盒，已經送出 7 支，還有幾支？」其中 18 是每盒的支數，24 是盒數，7 是送出去的支數。要先把盒數換成支數，才有相同單位可以相減。</p>
+<p>假設模型先寫了一個暫答「435 支」。這個數字看起來很接近幾百支的量級，卻還沒有經過核算。題目已經給足數量，這時需要的是可靠的算術結果，額外搜尋鉛筆的資料也補不了這一步。</p></section>
+<section id="training" data-teach="training"><h2>怎麼學會在需要時使用工具？</h2>
+<p>依官方發布文，研究者先微調工具使用方式，再讓模型在不同任務中練習，利用程式規則和評判模型提供的回饋繼續訓練。模型要學會判斷手上的資訊夠不夠、選哪個工具、傳什麼內容，以及如何使用回傳結果。</p>
+<p>可執行的程式負責算術。至於「7」指的是支還是盒，仍要由模型讀懂題意。官方沒有公開完整的工具選擇分數、門檻和訓練樣本，因此無法斷言看到乘法就一定會啟動程式。</p></section>
+<section id="inference" data-teach="inference"><h2>同一份暫答，有沒有讀回核算結果？</h2>
+<p>若停在暫答，圖中就保留 435 支。單靠這份文字，讀者看不出代理是否真的執行過算式。</p>
+<p>另一種情況讓模型提交 18 × 24−7。程式先算出 18 × 24＝432，再減掉 7，交回 425。模型讀取結果並採納後，最後才改答「剩下 425 支」。這些回覆是手寫示意，沒有對真實模型送出這道題。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>算得準，也可能列錯式</h2>
+<p>若模型把 7 當成盒數，交給程式的就會是 18 × (24−7)。程式可以正確算出 306，卻回答了另一道題。核對時得連同算式、原始單位和回傳結果一起看。</p><p class="fine">技術依據　<a href="https://qwen.ai/blog?id=qwen3-max-thinking">Qwen 官方發布文｜Adaptive Tool-Use Capabilities 與 Test-Time Scaling</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALO｜混合模型蒸餾｜要換掉一層注意力，先怎麼知道它學得像不像？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="HALO 讓一個會逐步更新記憶的循環層，先練習模仿原本能逐一查找前文的注意力層。相同輸入送進兩邊，輸出數值差多少，就是第一階段的訓練訊號。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="321">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2601.22156" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>注意力與循環層的對齊</span><b>HALO｜混合模型蒸餾</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>要換掉一層注意力，<span>先怎麼知道它學得像不像？</span></h1>
+<p>HALO 讓一個會逐步更新記憶的循環層，先練習模仿原本能逐一查找前文的注意力層。相同輸入送進兩邊，輸出數值差多少，就是第一階段的訓練訊號。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>循環層的兩個輸出離原注意力層多遠？</h2></div>
+<figure><figcaption>固定同一層、同一筆輸入。教師注意力輸出為 (2, 4)，只換學生循環層的候選輸出，手算 HALO 第一階段式 7 的均方誤差。兩個數只代表層內特徵，尚未生成文字。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">學生輸出 (2, 6)</button><button type="button" aria-controls="case-1" aria-pressed="false">學生輸出 (2, 4)</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一維</b><b>第二維</b></div></div><div class="gline"><b>教師輸出</b><div class="cells"><span class="">2</span><span class="">4</span></div></div><div class="gline"><b>學生輸出</b><div class="cells"><span class="">2</span><span class="">6</span></div></div><div class="gline"><b>相差多少</b><div class="cells"><span class="">0</span><span class="">2</span></div></div><div class="gline"><b>平方差</b><div class="cells"><span class="keep">0</span><span class="mark">4</span></div></div></div><div class="explain"><strong>第二維多 2，均方誤差為 2</strong><p>第一維與教師相同。第二維的 6 和 4 相差 2，平方後是 4。兩維平均為 (0 ＋ 4) ÷ 2 ＝ 2，能用來調整候選循環層。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一維</b><b>第二維</b></div></div><div class="gline"><b>教師輸出</b><div class="cells"><span class="">2</span><span class="">4</span></div></div><div class="gline"><b>學生輸出</b><div class="cells"><span class="">2</span><span class="">4</span></div></div><div class="gline"><b>相差多少</b><div class="cells"><span class="">0</span><span class="">0</span></div></div><div class="gline"><b>平方差</b><div class="cells"><span class="keep">0</span><span class="keep">0</span></div></div></div><div class="explain"><strong>兩維都吻合，這一筆的誤差為 0</strong><p>學生兩個分量都對上教師，平方差總和成為 0。換另一筆輸入仍可能出錯，決定保留哪些注意力層也需要另外評估。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>這個誤差只衡量一層輸出有多像教師，不能直接換算成整個模型的答對率。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>讀過前文，兩種網路怎麼留下線索？</h2>
+<p>假設文章開頭提到「展覽在北館」，幾段後又問「展覽在哪一館？」注意力層可以拿當下的查詢，與先前各位置留下的鍵比對，再取回相關的值。文章越長，需要保留的位置就越多。</p>
+<p>循環層改用一份持續更新的狀態。每讀到一個詞元，就把它和上一刻的狀態合在一起，產生下一份狀態。若「北館」這個線索在更新時被沖淡，最後就可能答不出來。</p></section>
+<section id="training" data-teach="training"><h2>先把原本那一層當老師</h2>
+<p>研究者從已訓練的 Transformer 取出各注意力層的投影權重，為每一層建立一個候選循環層。先讓原本的教師層與候選層讀取相同輸入，逐一比對它們交給下一層的數值。</p>
+<p>第一階段只調整候選循環層，其他權重固定。把每個分量的差距平方後取平均，就是均方誤差。它能在模型還沒寫出完整句子以前，指出目前這層在哪些分量偏離了教師。</p></section>
+<section id="inference" data-teach="inference"><h2>一筆輸出吻合，這層就能換掉嗎？</h2>
+<p>假設教師輸出 (2, 4)，候選層給出 (2, 6)。逐項平方差是 0 和 4，平均為 2。只把候選改成 (2, 4)，兩項差距都消失，平均為 0。這只表示這一筆輸出吻合。</p>
+<p>研究者還會逐層試換，檢查找回前文與常識推理的表現，再保留重要性分數最高的約四分之一注意力層。組合後的模型繼續模仿教師預測下一詞的機率分布，最後再用較長的上下文微調。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>局部學得像，長文章仍可能出錯</h2>
+<p>新文章交給混合模型獨立處理。循環層沿途更新狀態，留下的注意力層仍可直接查找前文。多層細小偏差可能逐步累積，圖中的零誤差不能證明最後一定會回答「北館」。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2601.22156">HALO 第 4.1–4.5 節、圖 3、式 7–10｜逐層對齊、選層與整體蒸餾</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

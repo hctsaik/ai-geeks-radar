@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTT-Discover｜同一題已經試了很多次，下一次怎麼從經驗中學？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="TTT-Discover 讓模型在處理同一道新題目時繼續訓練。程式替每份候選方案算出回饋，模型用這些差異調整參數，之後再提方案時，產生各種做法的傾向也會改變。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="324">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://test-time-training.github.io/discover/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>解新題時的強化學習</span><b>TTT-Discover</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一題已經試了很多次，<span>下一次怎麼從經驗中學？</span></h1>
+<p>TTT-Discover 讓模型在處理同一道新題目時繼續訓練。程式替每份候選方案算出回饋，模型用這些差異調整參數，之後再提方案時，產生各種做法的傾向也會改變。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩個排程只差一分，哪個會在更新時更受重視？</h2></div>
+<figure><figcaption>兩案都完成任務。手設 10 分鐘內得 1 分，超時得 0 分。固定甲乙排程原本各有一半機率，回饋分別為 0 和 1。依 TTT-Discover 第 3.2 節手算，僅調整 β。用指數值除以期望，得到相對更新權重。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">β ＝ ln 2</button><button type="button" aria-controls="case-1" aria-pressed="false">β ＝ ln 3</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲 12 分鐘</b><b>乙 9 分鐘</b></div></div><div class="gline"><b>回饋 R</b><div class="cells"><span class="">0</span><span class="">1</span></div></div><div class="gline"><b>指數值</b><div class="cells"><span class="">1</span><span class="">2</span></div></div><div class="gline"><b>共同分母</b><div class="cells"><span class="">1.5</span><span class="">1.5</span></div></div><div class="gline"><b>更新權重</b><div class="cells"><span class="">2/3</span><span class="keep">4/3</span></div></div></div><div class="explain"><strong>乙的權重是甲的 2 倍</strong><p>exp(βR) 對甲為 1、對乙為 2。原本兩個排程等可能，期望就是 (1 ＋ 2) ÷ 2 ＝ 1.5。兩個值各除以 1.5 得 2/3 和 4/3。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲 12 分鐘</b><b>乙 9 分鐘</b></div></div><div class="gline"><b>回饋 R</b><div class="cells"><span class="">0</span><span class="">1</span></div></div><div class="gline"><b>指數值</b><div class="cells"><span class="">1</span><span class="">3</span></div></div><div class="gline"><b>共同分母</b><div class="cells"><span class="">2</span><span class="">2</span></div></div><div class="gline"><b>更新權重</b><div class="cells"><span class="">0.5</span><span class="keep">1.5</span></div></div></div><div class="explain"><strong>乙的權重擴大為甲的 3 倍</strong><p>回饋不變，乙的指數值升為 3，期望改成 (1 ＋ 3) ÷ 2 ＝ 2。兩個權重成為 0.5 和 1.5，較高回饋的例子在這次更新中更受重視。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>分母是原策略下的期望，更新權重可以大於 1，不能當成抽樣機率。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>排程問題還沒有最佳解，怎麼打分？</h2>
+<p>假設要替一批工作排出先後順序，目標是全部做完並縮短總時間。就算沒有人知道最好的排法，程式仍能檢查有沒有漏掉工作、是否符合先後限制，再比較完成時間。</p>
+<p>模型先提出多個版本。系統把候選排程、分數和試過的修改留下來，後面可以挑出有希望的舊方案繼續改。這是選擇下一次從哪裡出發，還有另一個問題是每份結果在訓練時要占多少分量。</p></section>
+<section id="training" data-teach="training"><h2>讓表現較好的方案多影響一點</h2>
+<p>把兩個候選排程叫作甲和乙。假設在相同起點，原模型產生兩者的機率各為一半，評估器給甲 0 分、乙 1 分。這些是示意回饋，分數越高越好。</p>
+<p>論文第 3.2 節先把回饋 R 乘上一個控制差距的參數 β，再取指數 exp(βR)。接著除以原策略下這個數值的期望。本例兩案原本等機率，期望就是兩個指數值的平均。</p></section>
+<section id="inference" data-teach="inference"><h2>只提高 β，乙的影響變多大？</h2>
+<p>先設 β＝ln 2，也就是取指數後等於 2 的數。甲乙兩案的指數值為 1、2，平均是 1.5。分別除以 1.5，權重是 2/3 和 4/3，乙是甲的兩倍。</p>
+<p>改設 β＝ln 3，指數值變成 1、3，平均是 2。兩份權重變成 0.5、1.5，乙是甲的三倍。權重能超過 1，因為它表示更新時的相對分量，無法據此說下次抽中乙的機率是 150%。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>這樣就能找到最快的排法嗎？</h2>
+<p>實際訓練還會依當前狀態調整 β，並限制模型偏離原策略的程度。圖中只算其中一項。若評估器只看耗時，沒查完整性，模型反而可能學會漏排工作。反覆試算也不能保證找到全域最佳解。</p><p class="fine">技術依據　<a href="https://test-time-training.github.io/discover/">作者專案圖 1｜同題持續訓練與模型權重變化</a>、<a href="https://arxiv.org/html/2601.16175v1">論文第 2、3.2 節與附錄 A.1｜重用方案、回饋加權與搜尋</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPO｜答對以外還改對格式，訓練怎麼看出這份進步？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="GDPO 把同一題的多份回答排在一起，先分別比較答案正確性和格式，再加總各項相對表現。這樣可以保留一份回答究竟在哪幾個條件上領先。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="337">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://nvlabs.github.io/GDPO/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>多項獎勵的強化學習</span><b>GDPO</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>答對以外還改對格式，<span>訓練怎麼看出這份進步？</span></h1>
+<p>GDPO 把同一題的多份回答排在一起，先分別比較答案正確性和格式，再加總各項相對表現。這樣可以保留一份回答究竟在哪幾個條件上領先。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>只有甲把格式改對，兩項回饋合起來會怎樣？</h2></div>
+<figure><figcaption>規定只寫數字。乙一直寫「答案是 18」。同一題有甲、乙兩份答案，甲答對、乙答錯。只改甲的格式是否合格。依 GDPO 公開程式，逐項減去組內平均，除以樣本標準差加 0.0001，兩項權重各 1。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">甲寫「答案是 20」</button><button type="button" aria-controls="case-1" aria-pressed="false">甲只寫「20」</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>回答甲</b><b>回答乙</b></div></div><div class="gline"><b>正確性原分</b><div class="cells"><span class="">1</span><span class="">0</span></div></div><div class="gline"><b>格式原分</b><div class="cells"><span class="">0</span><span class="">0</span></div></div><div class="gline"><b>正確性標準化</b><div class="cells"><span class="">0.707</span><span class="">−0.707</span></div></div><div class="gline"><b>格式標準化</b><div class="cells"><span class="dim">0</span><span class="dim">0</span></div></div><div class="gline"><b>合併後</b><div class="cells"><span class="keep">0.707</span><span class="">−0.707</span></div></div></div><div class="explain"><strong>格式沒有組內差異，合併值約為正負 0.707</strong><p>正確性扣平均後是 0.5 和 −0.5，除以約 0.7071 加 0.0001，得到約 0.707 和 −0.707。格式兩筆都是零，減平均後也都是零。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>回答甲</b><b>回答乙</b></div></div><div class="gline"><b>正確性原分</b><div class="cells"><span class="">1</span><span class="">0</span></div></div><div class="gline"><b>格式原分</b><div class="cells"><span class="keep">1</span><span class="">0</span></div></div><div class="gline"><b>正確性標準化</b><div class="cells"><span class="">0.707</span><span class="">−0.707</span></div></div><div class="gline"><b>格式標準化</b><div class="cells"><span class="keep">0.707</span><span class="">−0.707</span></div></div><div class="gline"><b>合併後</b><div class="cells"><span class="keep">1.414</span><span class="">−1.414</span></div></div></div><div class="explain"><strong>兩項都能區分甲乙，合併值約為正負 1.414</strong><p>格式原分也變為 1 和 0，標準化後和正確性相同。兩項相加後甲約為 1.414，乙約為 −1.414，接下來還要在整個批次重新標準化。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>圖中的和只到逐項標準化後的合併步驟，無法由此推論最終更新會翻倍。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>算出 20，還得只寫數字</h2>
+<p>假設要求模型計算 12 ＋ 8，而且只能回覆數字。回答甲寫「答案是 20」，乙寫「答案是 18」。正確性評分器會抽出數值核對，所以甲得 1、乙得 0。格式評分器檢查整段文字，兩份都有多餘的字，都得 0。</p>
+<p>現在只把甲改成「20」。甲的總分從 1 變 2，乙仍是 0。若先把分數加完才比較兩份答案離平均有多遠，差距和標準差會一起放大，換算後的相對表現幾乎不變。</p></section>
+<section id="training" data-teach="training"><h2>GDPO 怎麼拆開兩項回饋？</h2>
+<p>訓練時，模型對同一題產生多份候選。依作者公開的 TRL 程式，每一項獎勵都先在同題內減去平均，再除以「樣本標準差加 0.0001」。小常數讓所有人同分時也能計算。</p>
+<p>正確性這欄是 1、0，平均 0.5，扣掉後是 0.5、−0.5。兩個偏差平方相加為 0.5，除以樣本數減一，也就是 1，再開根號，得約 0.7071。兩個偏差分別除以 0.7071 ＋ 0.0001，得到約 0.707、−0.707。</p></section>
+<section id="inference" data-teach="inference"><h2>格式一欄多出什麼訊號？</h2>
+<p>若兩份格式都錯，這欄扣掉平均後全為零。兩欄權重都設為 1，合起來仍約為 0.707、−0.707。若只有甲改對格式，這欄變成 1、0，算出的相對表現就和正確性相同。</p>
+<p>兩欄相加，甲約為 1.414，乙約為 −1.414。這筆結果還要放回整個批次重新標準化，才用來調整生成策略。模型日後看到新算式時直接作答，無須先取得標準答案。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>合併值加倍，學習力道也加倍嗎？</h2>
+<p>後面那次標準化還會改變數值，無法從這兩份回答推算最後參數改了多少。評分規則也有影響，若題目明明要求列出算式，仍堅持只准寫數字，這套方法就會把不合需求的格式偏好一起學進去。</p><p class="fine">技術依據　<a href="https://nvlabs.github.io/GDPO/">GDPO 作者專案｜圖 4–5、Overview of GDPO 與 TRL 實作</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
