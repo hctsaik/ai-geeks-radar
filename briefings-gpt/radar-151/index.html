@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Skills｜同樣提到 NCCL，要找文件還是編譯程式？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NVIDIA Skills 把不同工作的操作指引分開整理。代理看到 NCCL 這個名稱後，還要辨認使用者要的是某個版本的文件依據，還是一份可以使用的函式庫，才能載入相應的技能。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="151">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/nvidia/skills" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式代理技能</span><b>NVIDIA Skills</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同樣提到 NCCL，<span>要找文件還是編譯程式？</span></h1>
+<p>NVIDIA Skills 把不同工作的操作指引分開整理。代理看到 NCCL 這個名稱後，還要辨認使用者要的是某個版本的文件依據，還是一份可以使用的函式庫，才能載入相應的技能。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同樣提到 NCCL，代理怎麼知道該讀哪一份技能？</h2></div>
+<figure><figcaption>依 NVIDIA 技能目錄手工示範。固定同一版 NCCL 與兩份可用技能，查文件用 nccl-docs，編譯用 nccl-build。只改要求的工作，未安裝或執行工具。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">查這版文件</button><button type="button" aria-controls="case-1" aria-pressed="false">編譯這一版</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>nccl-docs</b><b>nccl-build</b></div></div><div class="gline"><b>說明用途</b><div class="cells"><span class="">查文件</span><span class="">編譯</span></div></div><div class="gline"><b>符合要求</b><div class="cells"><span class="keep">讀取說明</span><span class="dim">不需載入</span></div></div><div class="gline"><b>預期證據</b><div class="cells"><span class="keep">版本出處</span><span class="dim">—</span></div></div></div><div class="explain"><strong>查閱相符版本，交回文件出處</strong><p>要求的是這個版本如何說明功能。代理可依 nccl-docs 查找對應版本與段落，讓讀者能回查。即使有其他版本的說明，也要先核對版本。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>nccl-docs</b><b>nccl-build</b></div></div><div class="gline"><b>說明用途</b><div class="cells"><span class="">查文件</span><span class="">編譯</span></div></div><div class="gline"><b>符合要求</b><div class="cells"><span class="dim">不需載入</span><span class="keep">讀取說明</span></div></div><div class="gline"><b>預期證據</b><div class="cells"><span class="dim">—</span><span class="keep">建置產物</span></div></div></div><div class="explain"><strong>改讀建置說明，須用實際結果驗收</strong><p>要求轉成產出可用的函式庫，對應 nccl-build。工作仍需合適的工具與環境執行，並查看建置日誌及產物。光找到一份說明不能算編譯成功。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>套件名稱只能縮小查找範圍，要求交付的成果才區分了這兩份技能。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只看套件名稱，兩份技能都說得通</h2>
+<p>NCCL 是協助多張 GPU 交換資料的通訊函式庫。假設專案已選定一個版本，也備好兩份技能。第一個要求是「查一下這一版怎麼說明通訊設定」，第二個則是「把這一版編譯出來」。</p>
+<p>兩句話的產品和版本都相同。第一個人需要可以回查的說明段落，第二個人需要實際的建置產物。如果代理只搜尋 NCCL，就算找對了專案，也還不能判定工作完成。</p></section>
+<section id="training" data-teach="training"><h2>技能目錄提供線索，技能檔交代步驟</h2>
+<p>NVIDIA 的產品團隊維護工作指引和相關資源，目錄列出各項技能名稱與適用範圍。模型可以先對照要求與用途，再讀取符合任務的詳細說明。</p>
+<p>以這兩份技能為例，nccl-docs 說明如何確認版本和核對文件，nccl-build 則列出原始碼、編譯環境及建置步驟。載入技能讓這些指示出現在代理能讀取的內容裡，不需要改動模型權重。真正的檔案讀取或編譯仍由工具執行。</p></section>
+<section id="inference" data-teach="inference"><h2>同一個版本，要找兩種不同證據</h2>
+<p>要求查文件時，代理依 nccl-docs 確認指定版本，再查相符的說明段落，交回內容和出處。若只找到較舊的手冊，就得標明版本差異，不能直接說這一版也適用。</p>
+<p>改成編譯時，代理依 nccl-build 核對原始碼版本與可用的編譯工具，執行建置後讀取結果、檢查產物。即使說明文件已經找齊，編譯若中途失敗，報告仍應指出失敗位置。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>目錄裡找得到，不保證本機做得到</h2>
+<p>例如原始碼版本正確，環境卻缺少需要的 CUDA 編譯器。代理可以指出缺了哪個工具，無法憑建置指引交出已編譯的函式庫。圖中是假設兩份技能都可用的流程示意，沒有實際安裝或建置。</p><p class="fine">技術依據　<a href="https://github.com/NVIDIA/skills#skill-catalog">官方技能目錄｜NCCL 工作分類</a>、<a href="https://github.com/NVIDIA/skills/blob/main/skills/nccl-docs/SKILL.md">nccl-docs｜版本與文件來源</a>、<a href="https://github.com/NVIDIA/skills/blob/main/skills/nccl-build/SKILL.md">nccl-build｜環境檢查與建置</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

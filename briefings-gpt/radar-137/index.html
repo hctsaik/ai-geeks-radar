@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAO Skill Bank｜拿到工作編號，怎麼確認模型真的訓練完了？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="TAO Skill Bank 提供代理可讀的操作說明，讓它把訓練要求交給執行平台，再沿著同一個工作編號查進度、找回模型檔和評估結果。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="137">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/NVIDIA-TAO/tao-skills-bank" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理追蹤訓練工作</span><b>TAO Skill Bank</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>拿到工作編號，<span>怎麼確認模型真的訓練完了？</span></h1>
+<p>TAO Skill Bank 提供代理可讀的操作說明，讓它把訓練要求交給執行平台，再沿著同一個工作編號查進度、找回模型檔和評估結果。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>工作 J7 已送出，什麼時候能交付？</h2></div>
+<figure><figcaption>手工示範 TAO Skill Bank 查詢同一批照片的訓練進度。這份任務要求最後的模型檢查點和評估檔，只改查詢時機。兩份檔案都要在 J7 的結果目錄核對。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">執行途中</button><button type="button" aria-controls="case-1" aria-pressed="false">完成後再查</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>工作狀態</b><b>最終權重</b><b>評估檔</b></div></div><div class="gline"><b>交付要求</b><div class="cells"><span class="">成功結束</span><span class="">檢查點</span><span class="">評估檔</span></div></div><div class="gline"><b>J7 查到</b><div class="cells"><span class="mark">執行中</span><span class="dim">尚未有</span><span class="dim">尚未有</span></div></div><div class="gline"><b>逐項核對</b><div class="cells"><span class="mark">待完成</span><span class="dim">待查</span><span class="dim">待查</span></div></div></div><div class="explain"><strong>已取得工作編號，現在只能回報進度</strong><p>代理依技能說明向平台查詢 J7。平台顯示訓練還在進行，兩份最後要交付的檔案也尚未出現。送出工作的回執不足以證明結果已經產生。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>工作狀態</b><b>最終權重</b><b>評估檔</b></div></div><div class="gline"><b>交付要求</b><div class="cells"><span class="">成功結束</span><span class="">檢查點</span><span class="">評估檔</span></div></div><div class="gline"><b>J7 查到</b><div class="cells"><span class="keep">成功結束</span><span class="keep">找到檔案</span><span class="keep">找到檔案</span></div></div><div class="gline"><b>逐項核對</b><div class="cells"><span class="keep">符合</span><span class="keep">符合</span><span class="keep">符合</span></div></div></div><div class="explain"><strong>J7 成功結束，兩份指定檔案都找到了</strong><p>代理核對平台傳回的狀態，再到 J7 對應的目錄確認檔案。這時可以回報產物齊備。若要說分類效果改善，還得讀評估內容並和基準比較。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>工作編號把送出紀錄、執行狀態和產物連在一起，三者回答的問題各不相同。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「這批照片訓練好了嗎？」</h2>
+<p>你請代理用一批已標好「完好」或「破損」的照片訓練分類器，並要求交回兩份東西。一份是能重新載入模型參數的檢查點，另一份是記錄分類表現的評估檔。</p>
+<p>代理讀到任務、資料位置和指定模型後，查閱相關技能說明，確認照片要整理成什麼格式、訓練需要哪些設定，以及該透過哪個平台執行。這些說明能幫代理安排行動，照片上的裂痕則要交給分類模型去學。</p></section>
+<section id="training" data-teach="training"><h2>先登記結果放哪裡，再啟動工作</h2>
+<p>平台在啟動前先給這次工作一個編號，並記下專屬的結果目錄。假設編號是 J7，之後代理就能指名查 J7 的狀態和執行日誌，無須憑檔名或時間猜哪一批是你的。</p>
+<p>真正開始訓練後，TAO 讓分類模型預測照片類別，用標籤計算誤差，再更新模型參數。代理讀取技能說明時，自己的參數並沒有跟著改變。若任務只要用現成模型辨識照片，也可以直接載入既有檢查點。</p></section>
+<section id="inference" data-teach="inference"><h2>同一個 J7，兩個時間點能交代什麼？</h2>
+<p>第一次查詢時，平台顯示 J7 執行中，結果目錄還沒有最後的檢查點和評估檔。代理可以依日誌報告進度，單憑平台已接收工作，還不能交付模型。</p>
+<p>晚一點再查，J7 已成功結束。代理依原先登記的目錄找到最後的檢查點，再核對評估檔也屬於這次執行，才有依據交出兩份檔案。這是本例約定的交件要求，其他工作可能產生不同檔案。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>檔案齊了，準確率有提高嗎？</h2>
+<p>若先前的版本用另一批照片評估，兩個分數就未必能直接比較。要回答有沒有進步，還得讓兩個版本接受同一批、標籤經核對的驗證照片，再比較各自分對幾張。</p><p class="fine">技術依據　<a href="https://github.com/NVIDIA-TAO/tao-skill-bank">NVIDIA TAO Skill Bank｜技能分工、工作登記與狀態追蹤</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

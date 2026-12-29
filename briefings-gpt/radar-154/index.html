@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 4.8｜寫到一半改了字數上限，舊摘要會自動變短嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Anthropic 在 Opus 4.8 發表文中介紹了 Messages API 的中途系統訊息。開發者可以把新規格接在先前對話後面，讓模型下一次產生內容時讀到更新。已寫好的摘要仍須重新檢查。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="154">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>對話中途更新</span><b>Claude Opus 4.8</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>寫到一半改了字數上限，<span>舊摘要會自動變短嗎？</span></h1>
+<p>Anthropic 在 Opus 4.8 發表文中介紹了 Messages API 的中途系統訊息。開發者可以把新規格接在先前對話後面，讓模型下一次產生內容時讀到更新。已寫好的摘要仍須重新檢查。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一份 150 字摘要，為什麼下一輪需要縮短？</h2></div>
+<figure><figcaption>依 Opus 4.8 發表文手算。原本要求不超過 200 字，固定同一份 150 字候選摘要。只改下一輪是否在訊息尾端加入新系統指示。由程式依當前規格算字數差。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">沿用舊規格</button><button type="button" aria-controls="case-1" aria-pressed="false">追加上限 100 字</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原始上限</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>200 字</strong></div></div></div><div class="gline"><b>當前上限</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>200 字</strong></div></div></div><div class="gline"><b>候選長度</b><div class="cells"><div class="bar"><i><s style="width:75.0000%"></s></i><strong>150 字</strong></div></div></div><div class="gline"><b>超出字數</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0 字</strong></div></div></div></div><div class="explain"><strong>150 字在上限內，通過長度檢查</strong><p>訊息中仍以 200 字為上限。候選比上限短 50 字，超出部分為 0。這一步只驗收長度，沒有判斷摘要是否完整。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原始上限</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>200 字</strong></div></div></div><div class="gline"><b>當前上限</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>100 字</strong></div></div></div><div class="gline"><b>候選長度</b><div class="cells"><div class="bar"><i><s style="width:75.0000%"></s></i><strong>150 字</strong></div></div></div><div class="gline"><b>超出字數</b><div class="cells"><div class="bar"><i><s style="width:25.0000%"></s></i><strong>50 字</strong></div></div></div></div><div class="explain"><strong>同一份摘要超出 50 字，須交回縮短</strong><p>在先前對話後追加「從現在起最多 100 字」，下一輪模型就能讀到更新。舊稿仍是 150 字，程式算出 150 − 100 = 50，須讓模型重寫再查。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>新系統指示改變之後的生成條件，已產生的內容仍要重新驗收。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>原本最多 200 字，現在版面只剩一半</h2>
+<p>假設應用程式先請模型把會議紀錄整理成不超過 200 字的摘要。模型交回一份 150 字的草稿。編輯排版後才發現，這個欄位最多只能放 100 字。</p>
+<p>此時有三樣東西要分清楚。原始會議紀錄提供內容，草稿是模型先前的輸出，字數上限則是應用程式要遵守的規格。修改規格不會改變原文，也不會直接刪掉草稿裡的字。</p></section>
+<section id="training" data-teach="training"><h2>把後來才知道的條件放在哪裡？</h2>
+<p>應用程式通常把起始系統指示放在所有對話之前。若多輪請求的開頭完全相同，又符合快取條件，服務可以重用先前處理那段內容的結果。直接把開頭的 200 改成 100，從這裡往後的輸入就和原先不同了。</p>
+<p>中途系統訊息讓開發者保留舊對話的順序，在下一次請求的訊息清單裡追加「從現在起，摘要最多 100 字」。這樣模型能讀到新要求，前面相同的部分仍有機會重用。變動發生在推論時送入的內容，不需要更新模型參數。</p></section>
+<section id="inference" data-teach="inference"><h2>同一份 150 字草稿，跑兩次長度檢查</h2>
+<p>若沒有追加指示，程式沿用 200 字上限。草稿是 150 字，比上限少 50 字，所以超出字數是 0，這項檢查通過。</p>
+<p>若已把規格改成 100 字，原稿還是 150 字。程式重算得到 150 − 100 = 50，應把草稿交回模型，要求縮短並保留主要決議。等新稿回來，還得用相同的計字方式再驗一次。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>模型收到限制，誰來確定真的符合？</h2>
+<p>API 的輸出長度可以用詞元限制，但一個詞元和一個中文字未必一一對應。即使精確截到第 100 字，也可能把會議決議切掉一半。圖中手算只驗證長度，摘要有沒有漏掉重要內容還要對照原文。</p><p class="fine">技術依據　<a href="https://www.anthropic.com/news/claude-opus-4-8">Anthropic 發表文｜Also launching today</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages">Messages API 官方文件｜中途系統訊息與快取前綴</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

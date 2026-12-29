@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft SkillOpt｜只多讀一份技能檔，運費 12 怎麼變成 12,000？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="SkillOpt 把挑選過的工作說明匯出成 best_skill.md。部署時，應用程式要把文件內容交給原本的代理，讓它處理新報表時能照著核對單位，無須每次再請最佳化模型改稿。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="156">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/microsoft/SkillOpt" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理技能部署</span><b>Microsoft SkillOpt</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>只多讀一份技能檔，<span>運費 12 怎麼變成 12,000？</span></h1>
+<p>SkillOpt 把挑選過的工作說明匯出成 best_skill.md。部署時，應用程式要把文件內容交給原本的代理，讓它處理新報表時能照著核對單位，無須每次再請最佳化模型改稿。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一個模型，讀到技能檔後怎麼處理「運費 12」？</h2></div>
+<figure><figcaption>固定模型、表頭「單位千元」和運費 12，匯出要求為元。只切換是否載入 best_skill.md。手工示範兩種可能的判讀，模型看見提醒後仍可能漏讀。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">未載入技能</button><button type="button" aria-controls="case-1" aria-pressed="false">載入技能</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>單位判讀</b><b>金額運算</b><b>匯出欄位</b></div></div><div class="gline"><b>來源與要求</b><div class="cells"><span class="">千元</span><span class="">12</span><span class="">元</span></div></div><div class="gline"><b>本次判讀</b><div class="cells"><span class="mark">漏看千元</span><span class="">照抄 12</span><span class="">元</span></div></div><div class="gline"><b>輸出結果</b><div class="cells"><span class="dim">未換算</span><span class="">12</span><span class="mark">12 元</span></div></div></div><div class="explain"><strong>這次只抄了數字，誤填成 12 元</strong><p>即使最佳技能檔已經匯出，若沒有把它交給代理，代理就讀不到新增的核對提醒。本例假設它漏看表頭，直接把 12 填入以元計價的欄位。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>單位判讀</b><b>金額運算</b><b>匯出欄位</b></div></div><div class="gline"><b>來源與要求</b><div class="cells"><span class="">千元</span><span class="">12</span><span class="">元</span></div></div><div class="gline"><b>本次判讀</b><div class="cells"><span class="keep">看見千元</span><span class="keep">12 × 1,000</span><span class="">元</span></div></div><div class="gline"><b>輸出結果</b><div class="cells"><span class="keep">已換算</span><span class="">12,000</span><span class="keep">12,000 元</span></div></div></div><div class="explain"><strong>讀到單位後換算，匯出為 12,000 元</strong><p>代理收到「先核對金額單位」的提醒並照做，發現來源用千元，匯出用元，因而換算 12 × 1,000。這時使用原本的目標模型，無須再呼叫離線最佳化模型。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>部署帶來的是一份可讀的工作說明，是否遵守仍要從輸出核對。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>表格裡只有「12」，金額單位在另一行</h2>
+<p>假設新報表最上面寫「單位千元」，下面的運費欄寫著 12。使用者要求匯出為元。原始值、來源單位和目的欄位的單位分散在三個地方，少看其中一項就可能填錯。</p>
+<p>這回比較同一個模型、同一份報表和同一個要求。唯一改變的是代理收到的工作指示裡，有沒有載入技能檔的「先核對金額單位」。報表裡的數字從頭到尾都是 12。</p></section>
+<section id="training" data-teach="training"><h2>上線前留下哪一份文件？</h2>
+<p>離線準備時，目標代理先做一批訓練任務。另一個最佳化模型查看工具紀錄、答案和成敗，提出技能文件的修改。候選版本還要交給同一個代理，在保留的驗證題上重做，分數有改善才會被接受。</p>
+<p>程式把通過驗收且驗證表現最好的版本匯出成 best_skill.md。這份檔案寫的是往後該怎麼做。先前遭退回的改稿和供最佳化模型參考的紀錄，可以留在離線階段，不必塞進每次處理新報表的對話。</p></section>
+<section id="inference" data-teach="inference"><h2>檔案已經存好，代理這次有讀到嗎？</h2>
+<p>部署時，介接程式負責把說明放進模型可見的內容。直接對話可以把文字加進系統提示，工具型代理也可以用任務技能檔載入。若檔案只留在磁碟上，這次對話未必收到提醒。</p>
+<p>圖中假設沒載入時，代理漏看表頭，直接填成 12 元。載入並照做時，它先比對來源的千元和匯出欄的元，再換算 12 × 1,000 = 12,000 元。這兩條路都使用原來的目標模型，部署後不必為了套用技能再呼叫最佳化模型。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>要核對單位，不能每次都乘一千</h2>
+<p>若下一份表頭本來就寫元，照抄乘法反而會多算一千倍。載入技能仍會占用輸入詞元，也不能保證代理一定照做。圖中是兩種假設結果，實際驗收要把匯出值連同原表單位一起核對。</p><p class="fine">技術依據　<a href="https://github.com/microsoft/SkillOpt#overview">Microsoft SkillOpt｜Overview 與部署產物</a>、<a href="https://arxiv.org/html/2605.23904">原論文｜式 2–3、介接程式與執行設定</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

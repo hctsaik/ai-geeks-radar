@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiling Agentic Workflows｜旅客給了日期和地點，模型怎麼知道還要問預算？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="這項研究把旅遊預訂流程畫成有條件的路線圖，依圖產生對話，再用對話微調小型語言模型。接待新旅客時，模型根據已說過的內容，決定該補問資料還是列出方案。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="149">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2605.22502" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工作流程微調</span><b>Compiling Agentic Workflows</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>旅客給了日期和地點，<span>模型怎麼知道還要問預算？</span></h1>
+<p>這項研究把旅遊預訂流程畫成有條件的路線圖，依圖產生對話，再用對話微調小型語言模型。接待新旅客時，模型根據已說過的內容，決定該補問資料還是列出方案。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>要去台南的日期已知，下一句還要追問嗎？</h2></div>
+<figure><figcaption>手工縮小論文中的旅遊對話流程。固定目的地台南、出發日 7 月 12 日，本例還要求預算。只改旅客有沒有說出預算。圖中逐欄整理對話，方便核對預期回覆。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">還沒說預算</button><button type="button" aria-controls="case-1" aria-pressed="false">補充 3,000 元</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>目的地</b><b>出發日</b><b>預算</b></div></div><div class="gline"><b>旅客提供</b><div class="cells"><span class="">台南</span><span class="">7 月 12 日</span><span class="dim">未提及</span></div></div><div class="gline"><b>資料核對</b><div class="cells"><span class="keep">已有</span><span class="keep">已有</span><span class="mark">缺少</span></div></div><div class="gline"><b>下一輪</b><div class="cells"><span class="dim">保留</span><span class="dim">保留</span><span class="mark">追問</span></div></div></div><div class="explain"><strong>資料齊了兩項，下一句應該問預算</strong><p>微調用的範例包含資訊不足時繼續提問的對話。看到這段新對話，模型可以接著問「這趟旅行預計花多少錢？」而不用再問日期。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>目的地</b><b>出發日</b><b>預算</b></div></div><div class="gline"><b>旅客提供</b><div class="cells"><span class="">台南</span><span class="">7 月 12 日</span><span class="">3,000 元</span></div></div><div class="gline"><b>資料核對</b><div class="cells"><span class="keep">已有</span><span class="keep">已有</span><span class="keep">已有</span></div></div><div class="gline"><b>下一輪</b><div class="cells"><span class="keep">用於選案</span><span class="keep">用於選案</span><span class="keep">用於選案</span></div></div></div><div class="explain"><strong>三項齊備，可以進入列出方案的階段</strong><p>預算補齊後，回覆應改成依地點、日期和金額提供選項。欄位是手工解說，推論時沒有額外的流程指標強制模型轉到這一步，也沒有在此查詢實際房價。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>模型從範例對話學何時追問，到了新情境仍可能漏問或重問。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同樣是台南、7 月 12 日，下一句怎麼接？</h2>
+<p>假設旅行社規定，列出方案前要先知道目的地、日期和預算。旅客說「我想 7 月 12 日去台南」，已交代前兩項。若這時直接列昂貴的行程，就跳過了收集預算的步驟。</p>
+<p>傳統做法可以由外部程式記住走到哪一站，再逐輪指定下一步。論文想知道，能否先讓小模型看過許多合乎規則的對話，日後光靠簡短的角色指示和對話紀錄就接得下去。</p></section>
+<section id="training" data-teach="training"><h2>從流程圖取出不同走法，寫成訓練對話</h2>
+<p>研究者把旅遊流程整理成 14 個節點。節點描述輪到誰、該做什麼，連線則規定什麼條件下可以前進或回頭。例如資料不足就繼續問，資料齊全才提方案，旅客拒絕還可能回去找別的選項。</p>
+<p>團隊從合規的路徑取樣，變換旅客偏好，讓 Claude Sonnet 4.5 逐輪寫出 2,125 段對話。其中 1,912 段用來微調 Qwen2.5 3B Instruct 的全部參數。模型依前文預測接續文字，給示範文字的機率太低就產生誤差。另留 213 段比較誤差，選出要使用的模型版本。</p></section>
+<section id="inference" data-teach="inference"><h2>缺一項就追問，補上才換到下一步</h2>
+<p>圖中把收集資料的步驟簡化成三欄。只有台南和 7 月 12 日時，模型應接著問「這趟的預算是多少？」若再收到「3,000 元」，模型就有三項線索，可以改為列出符合預算的候選方案。</p>
+<p>三欄是教學用的整理方式。實際推論時，沒有外部流程圖逐步告知模型現在位於哪個節點。它得從對話判斷旅客已經說了哪些內容，再逐詞元產生下一句。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>學過追問順序，仍可能跳步</h2>
+<p>旅客若說「三千是兩人合計」，模型可能漏掉人數限制，或重問已經給過的日期。流程變動後也可能需要補新對話再微調。這裡只示範何時追問和提案，沒有查詢實際價格、空位或完成訂位。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2605.22502#S4.SS1">原論文｜流程編譯方法、圖 2 與旅遊對話訓練設定</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

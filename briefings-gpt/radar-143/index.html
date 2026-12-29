@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code｜說好滿 500 元免運，剛好 500 元卻要付運費？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="給 Claude Code 一組能實際執行的檢查，讓它把程式算出的運費和預期結果逐筆比對，就能從失敗的那筆訂單追到寫錯的條件。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="143">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://x.com/precisox/status/2063286718480949499?s=46" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>可執行的驗收條件</span><b>Claude Code</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>說好滿 500 元免運，<span>剛好 500 元卻要付運費？</span></h1>
+<p>給 Claude Code 一組能實際執行的檢查，讓它把程式算出的運費和預期結果逐筆比對，就能從失敗的那筆訂單追到寫錯的條件。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>「滿 500 免運」只測 600 元，會漏掉什麼？</h2></div>
+<figure><figcaption>依 Claude Code 官方指引自製範例。滿 500 元應免運，同一版程式卻只在高於 500 元時免運。切換驗收清單，看代理會收到哪些測試結果。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只測 600 元</button><button type="button" aria-controls="case-1" aria-pressed="false">加測門檻附近三筆</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>499 元</b><b>500 元</b><b>501 元</b><b>600 元</b></div></div><div class="gline"><b>規格</b><div class="cells"><span class="">收費</span><span class="">免運</span><span class="">免運</span><span class="">免運</span></div></div><div class="gline"><b>實際回傳</b><div class="cells"><span class="dim">未測</span><span class="dim">未測</span><span class="dim">未測</span><span class="">免運</span></div></div><div class="gline"><b>逐筆驗收</b><div class="cells"><span class="dim">未知</span><span class="dim">未知</span><span class="dim">未知</span><span class="keep">通過</span></div></div></div><div class="explain"><strong>一筆通過，還分不出有沒有包含 500 元</strong><p>大於 500 和大於或等於 500，在 600 元時都免運。測試程式沒跑到兩個條件會給出不同答案的那筆，便沒有錯誤可以交給代理。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>499 元</b><b>500 元</b><b>501 元</b><b>600 元</b></div></div><div class="gline"><b>規格</b><div class="cells"><span class="">收費</span><span class="">免運</span><span class="">免運</span><span class="">免運</span></div></div><div class="gline"><b>實際回傳</b><div class="cells"><span class="">收費</span><span class="mark">收費</span><span class="">免運</span><span class="">免運</span></div></div><div class="gline"><b>逐筆驗收</b><div class="cells"><span class="keep">通過</span><span class="mark">失敗</span><span class="keep">通過</span><span class="keep">通過</span></div></div></div><div class="explain"><strong>四筆中一筆失敗，剛好 500 元被收了運費</strong><p>對照金額和免運規格，只有 500 元的結果不同。代理可把這筆失敗帶回去修改比較條件，再重跑同樣四筆。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>驗收案例要能分出正確和錯誤的條件，測試回傳才會指出該修哪裡。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>少了一個等號，只有剛好滿額的人會發現</h2>
+<p>店家規定「滿 500 元免運」。假設代理交出的程式寫成「金額大於 500 元才免運」。你請它用一筆 600 元的訂單確認，結果確實免運。但「大於」和「大於或等於」兩種寫法碰上 600 都會通過，這筆測試分不出它們。</p>
+<p>原貼文未經核對，這裡依 Claude Code 官方實務指南另做示例。店家的規則由人提供，代理能查的是提示和可讀的專案檔案。若規格從未寫下來，光看目前的程式就很難知道這條界線應該畫在哪裡。</p></section>
+<section id="training" data-teach="training"><h2>讓代理有辦法查出自己改錯了</h2>
+<p>在提示裡交代要改的行為，除了原先的 600 元訂單，再請代理加測三筆。499 元應該收費，500 元和 501 元都應該免運。把金額和預期結果寫進測試，程式就能逐筆呼叫運費計算功能，回報哪筆實際結果和預期不同。</p>
+<p>語言模型負責讀規格、找出要改的程式和提出修正。測試工具負責執行並回報結果。這些結果會成為代理下一輪可讀的線索，模型本身無須重新訓練。</p></section>
+<section id="inference" data-teach="inference"><h2>固定同一版程式，只改驗收清單</h2>
+<p>假設代理確實跑完提示列出的每一筆。第一次只列了 600 元，工具回報這筆通過。若代理據此結束工作，就會漏掉剛好滿額卻被收費的人。</p>
+<p>第二次依序測 499、500、501 和 600 元。程式回傳「收、收、免、免」，預期卻是「收、免、免、免」。代理便能針對第二筆檢查比較條件，把「大於」改成「大於或等於」，再重跑同樣四筆確認。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>要求執行，還要看執行結果</h2>
+<p>提示寫了要測，仍應查驗工具是否真的回傳結果。若測試失敗就必須停止交付，要把這條要求設在交付流程裡。即使四筆都通過，也只驗了金額界線，偏遠地區是否另計運費還得看其他規格。</p><p class="fine">技術依據　<a href="https://code.claude.com/docs/en/best-practices">Claude Code 官方指南｜補足專案資訊與提供可執行的檢查</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

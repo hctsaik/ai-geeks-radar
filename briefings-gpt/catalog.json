@@ -359,9 +359,93 @@
   "title": "Loop Engineering｜匯出檔的合計算對了，怎麼還會漏掉一筆？",
   "lead": "Cobus Greyling 把代理迴圈裡的製作與驗收交給不同角色。執行者交出檔案後，驗收者回到原始要求和來源逐筆核對，再決定工作能否結束。"
  },
+ "briefings-gpt/radar-135/": {
+  "title": "The LLM Council｜三份草稿有兩份算錯，怎麼挑出對的金額？",
+  "lead": "The LLM Council 讓多個模型各自起草，再請評論者對照題目找出彼此矛盾的假設，交給整合者據此重寫答案。"
+ },
+ "briefings-gpt/radar-136/": {
+  "title": "TAO PyTorch｜同一張破損照，模型怎麼知道自己猜得多離譜？",
+  "lead": "NVIDIA TAO 的影像分類流程用標過答案的照片微調模型，依它分給正確類別的機率計算誤差，再按設定調整負責分類或提取特徵的參數。"
+ },
+ "briefings-gpt/radar-137/": {
+  "title": "TAO Skill Bank｜拿到工作編號，怎麼確認模型真的訓練完了？",
+  "lead": "TAO Skill Bank 提供代理可讀的操作說明，讓它把訓練要求交給執行平台，再沿著同一個工作編號查進度、找回模型檔和評估結果。"
+ },
+ "briefings-gpt/radar-138/": {
+  "title": "SkillSpector｜只要讀一份月報，為什麼還能讀到通訊錄？",
+  "lead": "SkillSpector 在安裝前檢查代理技能的說明和隨附檔案，列出需要關注的項目，再由審查者比對任務需要和技能要求的權限。"
+ },
+ "briefings-gpt/radar-139/": {
+  "title": "Recursive 的 NanoChat 實驗｜都只准訓練五分鐘，代理怎麼知道改法有用？",
+  "lead": "Recursive 讓研究代理修改小型語言模型的訓練程式，每次給同樣長的訓練時間，再比較模型預測同一批驗證文字時，平均每個位元組需要多少位元。"
+ },
+ "briefings-gpt/radar-140/": {
+  "title": "Claude Fable 5 與 Mythos 5｜選了 Fable 5，為什麼可能由另一個模型回答？",
+  "lead": "依 Anthropic 發表 Fable 5 時的設計，服務先用分類器判斷請求要走哪條路，再交給 Fable 5 或 Opus 4.8 產生回覆。"
+ },
+ "briefings-gpt/radar-141/": {
+  "title": "Grokking｜練習題早就全對了，為什麼隔很久才會做新題？",
+  "lead": "研究者把一張運算表分成練習格和保留格，發現模型早已答對所有練習題，持續訓練很久後才突然能答對沒練過的組合，這種現象叫 grokking。"
+ },
+ "briefings-gpt/radar-142/": {
+  "title": "ACS-Free｜小紅鈕扣圈了兩個框，怎麼挑出比較可信的一個？",
+  "lead": "ACS-Free 比較視覺語言模型寫出每個框的四個座標時，注意力在畫面上有多集中，再把各座標的名次加總，從已有的框中挑一個。"
+ },
+ "briefings-gpt/radar-143/": {
+  "title": "Claude Code｜說好滿 500 元免運，剛好 500 元卻要付運費？",
+  "lead": "給 Claude Code 一組能實際執行的檢查，讓它把程式算出的運費和預期結果逐筆比對，就能從失敗的那筆訂單追到寫錯的條件。"
+ },
+ "briefings-gpt/radar-144/": {
+  "title": "Ideogram 4.0｜貓畫要從左移到右，哪兩個座標要跟著改？",
+  "lead": "Ideogram 4.0 把畫面元素和位置框寫進結構化提示，生成時讓模型一邊讀取「貓畫」的描述，一邊參照框的座標安排構圖。"
+ },
  "briefings-gpt/sam-3d/": {
   "title": "SAM 3D Objects｜只拍到正面，AI 怎麼補出椅背？",
   "lead": "SAM 3D Objects 用條件式流匹配（Flow Matching）生成 3D 物件。照片和遮罩告訴它要做哪張椅子。它從一組隨機數字開始，用 Transformer 反覆預測「下一步往哪裡改」，逐漸生成完整的立體形狀，連桌後那截椅腳也一起補出來。"
+ },
+ "briefings-gpt/radar-146/": {
+  "title": "NVIDIA Cosmos 3｜積木還在原地，模型怎麼預演推完的畫面？",
+  "lead": "Cosmos 3 的前向動態模式把現在的影像和即將執行的動作當成已知條件，從雜訊出發，逐步產生一段可能的後續畫面。換個推動方向，同一個起點就能推演出不同結果。"
+ },
+ "briefings-gpt/radar-147/": {
+  "title": "Gemma 4 12B｜錄音還沒轉成文字，語言模型怎麼聽？",
+  "lead": "Gemma 4 12B 把原始錄音每 40 毫秒切成一段，直接把這段波形轉成語言模型能讀的向量。聲音可以跟文字問題一起送入模型，省去獨立的音訊編碼器。"
+ },
+ "briefings-gpt/radar-148/": {
+  "title": "NVIDIA LocateAnything-3B｜從紅杯改問藍杯，Qwen 怎麼跟著換框？",
+  "lead": "NVIDIA 的 LocateAnything-3B 用 Moon-ViT 讀圖，再把影像特徵交給 Qwen2.5 語言主幹。模型把「找哪一只杯子」和「杯子在哪裡」合在一起處理，輸出能框住目標的座標。"
+ },
+ "briefings-gpt/radar-149/": {
+  "title": "Compiling Agentic Workflows｜旅客給了日期和地點，模型怎麼知道還要問預算？",
+  "lead": "這項研究把旅遊預訂流程畫成有條件的路線圖，依圖產生對話，再用對話微調小型語言模型。接待新旅客時，模型根據已說過的內容，決定該補問資料還是列出方案。"
+ },
+ "briefings-gpt/radar-150/": {
+  "title": "pi-dynamic-workflows｜兩份摘要同時開工，先寫完的會排在前面嗎？",
+  "lead": "Pi 的動態工作流讓模型先寫一小段 JavaScript 來分派工作。parallel 可以同時啟動多個子代理，最後依原本的任務清單交回結果，讓後續程式知道每份摘要屬於誰。"
+ },
+ "briefings-gpt/radar-151/": {
+  "title": "NVIDIA Skills｜同樣提到 NCCL，要找文件還是編譯程式？",
+  "lead": "NVIDIA Skills 把不同工作的操作指引分開整理。代理看到 NCCL 這個名稱後，還要辨認使用者要的是某個版本的文件依據，還是一份可以使用的函式庫，才能載入相應的技能。"
+ },
+ "briefings-gpt/radar-152/": {
+  "title": "Eagle Embodied · LocateAnything｜第二個框的格式壞了，第一個也要重畫嗎？",
+  "lead": "NVIDIA Eagle 專案收錄的 LocateAnything 可以混合兩種解碼方式。平常一次預測一整個框，遇到格式異常時保留前面已確認的內容，只把出問題的區塊改成逐個詞元重寫。"
+ },
+ "briefings-gpt/radar-153/": {
+  "title": "LocateAnything｜畫一個框要四個座標，模型得分四次回答嗎？",
+  "lead": "LocateAnything 的平行框解碼把同一個物件的四條邊當成一組。模型讀過圖片和要求後，就能在同一步預測整組座標，省下框內逐個等待的步驟。"
+ },
+ "briefings-gpt/radar-154/": {
+  "title": "Claude Opus 4.8｜寫到一半改了字數上限，舊摘要會自動變短嗎？",
+  "lead": "Anthropic 在 Opus 4.8 發表文中介紹了 Messages API 的中途系統訊息。開發者可以把新規格接在先前對話後面，讓模型下一次產生內容時讀到更新。已寫好的摘要仍須重新檢查。"
+ },
+ "briefings-gpt/radar-155/": {
+  "title": "SkillOpt｜代理的工作說明改過了，怎樣才值得換版？",
+  "lead": "SkillOpt 讓固定的代理試做任務，再由另一個模型根據成敗改寫技能文件。改稿必須在同一批保留題上超過現行版本才會採用，打成平手就留下原文。"
+ },
+ "briefings-gpt/radar-156/": {
+  "title": "Microsoft SkillOpt｜只多讀一份技能檔，運費 12 怎麼變成 12,000？",
+  "lead": "SkillOpt 把挑選過的工作說明匯出成 best_skill.md。部署時，應用程式要把文件內容交給原本的代理，讓它處理新報表時能照著核對單位，無須每次再請最佳化模型改稿。"
  },
  "briefings-gpt/dflash/": {
   "title": "DFlash｜AI 一次猜五個詞，為什麼還得從頭驗？",
