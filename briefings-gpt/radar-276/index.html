@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Design Patterns｜Routing｜同一份銷售月報，該交給計算還是翻譯？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="路由模式先讓模型判斷使用者要完成哪種工作，再由程式把需要的資料交給對應分支。文件內容一樣，只要要求改了，接手的工具和要核對的結果也會不同。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="276">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/ginobefun/agentic-design-patterns-cn" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>依任務選擇工具</span><b>Agentic Design Patterns｜Routing</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一份銷售月報，<span>該交給計算還是翻譯？</span></h1>
+<p>路由模式先讓模型判斷使用者要完成哪種工作，再由程式把需要的資料交給對應分支。文件內容一樣，只要要求改了，接手的工具和要核對的結果也會不同。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一份月報，哪種要求需要讀金額？</h2></div>
+<figure><figcaption>固定報表標題「銷售月報」，甲乙兩列金額為 12 元、8 元。只改使用者要求，手繪路由器如何選擇處理分支。假設每次只選一條路徑，沒有實際呼叫工具。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">算出兩列總額</button><button type="button" aria-controls="case-1" aria-pressed="false">把標題譯成英文</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>加總分支</b><b>翻譯分支</b></div></div><div class="gline"><b>需要的資料</b><div class="cells"><span class="">兩列金額</span><span class="">標題、目標語言</span></div></div><div class="gline"><b>本輪選擇</b><div class="cells"><span class="keep">執行</span><span class="dim">略過</span></div></div><div class="gline"><b>本輪輸入</b><div class="cells"><span class="">12、8</span><span class="dim">—</span></div></div></div><div class="explain"><strong>加總分支回傳 20 元</strong><p>「總額」表示需要運算兩列數字。路由器把要求交給加總工具，工具用 12 ＋ 8 得到 20。這次不需要處理英文標題。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>加總分支</b><b>翻譯分支</b></div></div><div class="gline"><b>需要的資料</b><div class="cells"><span class="">兩列金額</span><span class="">標題、目標語言</span></div></div><div class="gline"><b>本輪選擇</b><div class="cells"><span class="dim">略過</span><span class="keep">執行</span></div></div><div class="gline"><b>本輪輸入</b><div class="cells"><span class="dim">—</span><span class="">銷售月報 → 英文</span></div></div></div><div class="explain"><strong>翻譯分支示例輸出 Monthly Sales Report</strong><p>這次任務是翻譯，取用的資料改成報表標題。兩列數字仍在原始資料裡，卻不需要參與標題翻譯。若同時要求翻譯與加總，只選一條分支就可能漏答。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>路由器先判斷要求需要哪一種處理，選中的分支再用相應資料產生結果。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>標題和金額都看得到，哪個才是輸入？</h2>
+<p>假設一份報表標題是「銷售月報」，底下兩列金額是 12 元和 8 元。現在有人說「請算出總額」。另一個人拿著完全相同的報表，要求「把標題譯成英文」。</p>
+<p>兩次都能看見相同的字和數字。光看檔案類型或「銷售」這個詞，無法決定要送給哪個工具。能區分兩個任務的線索，是動作「算出」或「譯成」，以及動作指向的「總額」或「標題」。</p></section>
+<section id="training" data-teach="training"><h2>先約定分支接收什麼資料</h2>
+<p>開發者先定義兩個可選類別。計算分支接收一串金額，執行加法。翻譯分支接收標題和目標語言，讓語言模型產生譯名。這些分支的輸入格式和可用工具由人設計。</p>
+<p>本例讓現成語言模型讀取要求、報表和類別說明，先回傳一個意圖標籤。程式檢查標籤是否在允許清單裡，再依對照表派送工作。這是使用既有模型的流程示意，沒有另收資料訓練分類器，也沒有假設模型必定分類正確。</p></section>
+<section id="inference" data-teach="inference"><h2>只換一句要求，追到最後的輸出</h2>
+<p>要求「算出總額」時，假設模型選了計算。程式抽出兩列金額，交給加總工具算出 12＋8＝20，再加回原本的單位，答覆「20 元」。選對分支之後，還要確認兩筆都送到了。</p>
+<p>改問「把標題譯成英文」，程式就把「銷售月報」和目標語言交給翻譯分支，可能得到 Monthly Sales Report。這次要核對的是譯名有沒有保留「銷售」和「月報」的意思。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>如果兩件事一起問呢？</h2>
+<p>「算出總額，再把報表譯成英文」需要兩種處理。圖中一次只派一條路，即使分類標籤合法，也會漏做其中一項。原分享的倉庫內容未能直接核實，這裡依譯者公開章節與 Anthropic 的路由說明另做案例。</p><p class="fine">技術依據　<a href="https://www.ginonotes.com/posts/agentic-design-patterns-routing-translation">譯者公開第 2 章｜Routing</a>、<a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic｜Building effective agents 的路由工作流程</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

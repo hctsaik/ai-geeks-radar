@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識蒸餾｜如果老師示範錯了，學生會跟著學錯嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="經典知識蒸餾讓學生模型學習教師對各種答案分配的機率。若只留下教師選中的答案作為單一標記，學生就看不到教師原本對其他選項有多大把握。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="282">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://x.com/AnthropicAI/status/2025997928242811253" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>教師與學生模型</span><b>知識蒸餾</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>如果老師示範錯了，<span>學生會跟著學錯嗎？</span></h1>
+<p>經典知識蒸餾讓學生模型學習教師對各種答案分配的機率。若只留下教師選中的答案作為單一標記，學生就看不到教師原本對其他選項有多大把握。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>示範答案錯一個零，學生會朝哪裡學？</h2></div>
+<figure><figcaption>題目是「2 公尺等於幾公分？」固定學生的兩個機率，只換教師示範。本例手算單一硬標記的負對數損失，省略完整的軟分布蒸餾。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">示範 200 公分</button><button type="button" aria-controls="case-1" aria-pressed="false">示範 20 公分</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>200 公分</b><b>20 公分</b></div></div><div class="gline"><b>學生機率</b><div class="cells"><span class="">0.6</span><span class="">0.4</span></div></div><div class="gline"><b>示範標記</b><div class="cells"><span class="keep">1</span><span class="dim">0</span></div></div><div class="gline"><b>更新傾向</b><div class="cells"><span class="keep">提高</span><span class="">降低</span></div></div><div class="gline"><b>單位驗算</b><div class="cells"><span class="keep">正確</span><span class="mark">錯誤</span></div></div></div><div class="explain"><strong>損失約 0.511，更新傾向提高 200 的機率</strong><p>標記 1 指向 200 公分，損失為 −ln(0.6)。這個方向也符合 2 × 100 ＝ 200 的換算規則。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>200 公分</b><b>20 公分</b></div></div><div class="gline"><b>學生機率</b><div class="cells"><span class="">0.6</span><span class="">0.4</span></div></div><div class="gline"><b>示範標記</b><div class="cells"><span class="dim">0</span><span class="mark">1</span></div></div><div class="gline"><b>更新傾向</b><div class="cells"><span class="">降低</span><span class="mark">提高</span></div></div><div class="gline"><b>單位驗算</b><div class="cells"><span class="keep">正確</span><span class="mark">錯誤</span></div></div></div><div class="explain"><strong>損失約 0.916，更新反而鼓勵答 20</strong><p>這次取的是 −ln(0.4)。若只按這道題的示範更新，提高錯誤答案的機率也會讓損失下降。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>模仿損失量的是學生與示範的差距，示範本身仍要另行驗算。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩公尺換成公分，誰的機率是 0.6？</h2>
+<p>用一道自製換算題來看。「2 公尺等於幾公分？」為了手算，假設學生模型只能選 200 公分或 20 公分。它讀完題目，給前者 0.6、後者 0.4。這是學生目前的預測，教師還沒提供示範。</p>
+<p>若教師只交出一個選項，訓練程式就把它當成唯一目標，稱為硬標記。教師是十拿九穩，還是只比另一個選項多一點把握，單憑這個標記無法分辨。</p></section>
+<section id="training" data-teach="training"><h2>經典蒸餾還保留了哪些資訊？</h2>
+<p>Hinton 等人的方法會把教師對各選項的分數轉成機率。調高「溫度」能讓機率分布比較平緩，原本很小的差異較容易看出來。整組機率稱為軟目標。</p>
+<p>學生用相同溫度算出自己的分布，訓練程式用交叉熵衡量兩邊的差異，反覆調整學生權重，讓它更接近教師。若另有可靠的正解，也可加入正確硬標記的損失。例如同一溫度下，教師給 200 公分的機率若為 0.55，學生給 0.6，單靠軟目標就會鼓勵學生把 0.6 往下調。若只留教師首選的硬標記，方向卻會相反。</p></section>
+<section id="inference" data-teach="inference"><h2>固定學生的預測，只換示範答案</h2>
+<p>硬標記的損失是學生給指定答案的機率取自然對數，再加負號。教師若示範 200 公分，損失為 −ln(0.6)≈0.511，這一項更新會傾向提高學生答 200 的機率。</p>
+<p>若示範改成 20 公分，損失變成 −ln(0.4)≈0.916。學生越不相信這個錯誤示範，受到的懲罰反而越大。只依這一項更新，就會鼓勵學生答 20。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>要驗證換算，還得回到單位定義</h2>
+<p>1 公尺等於 100 公分，所以 2×100＝200。損失衡量學生有多符合示範，公尺的定義才提供獨立的驗算依據。遇到沒練過的換算題時，學生要在一般溫度下自己作答，這時也沒有教師的答案可看。</p><p class="fine">技術依據　<a href="https://arxiv.org/pdf/1503.02531">Hinton 等人｜Distilling the Knowledge in a Neural Network，第 2 節</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

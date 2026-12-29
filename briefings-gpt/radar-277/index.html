@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaEvolve｜多代理學習｜兩套規則各練同樣多輪，怎麼判斷哪一套較好？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="AlphaEvolve 讓語言模型修改學習演算法，再把候選程式放進相同的博弈跑固定輪數。研究者比較最後學到的策略，還留給各方多少單獨改變做法就能增加收益的空間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="277">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2602.16928" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>演算法的演化與評估</span><b>AlphaEvolve｜多代理學習</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩套規則各練同樣多輪，<span>怎麼判斷哪一套較好？</span></h1>
+<p>AlphaEvolve 讓語言模型修改學習演算法，再把候選程式放進相同的博弈跑固定輪數。研究者比較最後學到的策略，還留給各方多少單獨改變做法就能增加收益的空間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>可被利用度越低，為什麼演化評分反而越高？</h2></div>
+<figure><figcaption>固定兩個訓練題，每個候選都執行相同的 K 輪。只切換演算法，手設終局可被利用度，代表參與者單方面改用最佳回應還能平均多得多少。依論文取兩題平均的負值。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">候選甲</button><button type="button" aria-controls="case-1" aria-pressed="false">候選乙</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第一題</b><b>第二題</b><b>兩題平均</b></div></div><div class="gline"><b>可被利用度</b><div class="cells"><span class="">0.2</span><span class="">0.4</span><span class="">0.3</span></div></div><div class="gline"><b>取負值後</b><div class="cells"><span class="">−0.2</span><span class="">−0.4</span><span class="mark">−0.3</span></div></div></div><div class="explain"><strong>甲的平均可被利用度是 0.3，評分為 −0.3</strong><p>先把兩題相加除以二，(0.2 ＋ 0.4) ÷ 2 ＝ 0.3。若演化流程以較高分為佳，將平均取負就能讓較小的偏離誘因對應到較高分。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第一題</b><b>第二題</b><b>兩題平均</b></div></div><div class="gline"><b>可被利用度</b><div class="cells"><span class="">0.1</span><span class="">0.3</span><span class="">0.2</span></div></div><div class="gline"><b>取負值後</b><div class="cells"><span class="">−0.1</span><span class="">−0.3</span><span class="keep">−0.2</span></div></div></div><div class="explain"><strong>乙的評分為 −0.2，比甲的 −0.3 高 0.1</strong><p>兩題平均降至 (0.1 ＋ 0.3) ÷ 2 ＝ 0.2。取負後，−0.2 比 −0.3 更接近零，所以乙在這個平均目標上較好。其他選拔目標還要另看。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>取負號把「越小越好」轉成「越高越好」，這項評分無法保證某次對局一定獲勝。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>這次要挑的是學法</h2>
+<p>假設兩個人反覆進行一場有隱藏資訊的遊戲。每個人根據當下看得到的線索，決定採取各種動作的機率。這些選擇合起來就是策略。至於每輪結束後要怎麼調整機率，則取決於學習演算法。</p>
+<p>圖中把比較縮小到兩套候選規則甲、乙，讓它們在相同的兩個訓練題各跑 K 輪。假設其中一套重視最近幾輪的表現，另一套對早期經驗保留較多比重。要比較的是這兩種更新方式最後帶來的結果。</p></section>
+<section id="training" data-teach="training"><h2>語言模型可以改哪一段？</h2>
+<p>以論文的反事實遺憾最小化法（CFR）為例，程式會估計在某個決策點，若當時改用另一個動作，預期收益可能多多少。這個差距可用來調整往後的策略。</p>
+<p>AlphaEvolve 從既有程式挑選母代，讓語言模型改寫指定部分，例如如何累積這些差距、如何從差距決定下一輪機率。評測程式再執行候選版本，將分數用於後續選拔。逐代變動的是演算法族群，沒有把每局輸贏拿來重訓語言模型。</p></section>
+<section id="inference" data-teach="inference"><h2>兩題的結果，為什麼還要加負號？</h2>
+<p>跑完 K 輪後，先固定其他人的策略，看每個人各自換成最佳回應能多得到多少，再對玩家取平均，稱為可被利用度。例如兩位玩家各自改用最佳回應時，預期收益可多 0.1 和 0.3，平均就能多 0.2。數值越小，單方面改變做法的好處越少。研究者把它加上負號，讓較好的方案得到較高分。</p>
+<p>圖中直接給定兩題的終局數值。甲為 0.2 和 0.4，負平均是 −(0.2＋0.4) ÷ 2＝−0.3。乙為 0.1 和 0.3，得到 −0.2。因為 −0.2 較高，依這個平均目標會選乙。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>選中乙，能保證下場獲勝嗎？</h2>
+<p>實際演化還會考慮各題分數。換到新遊戲，乙仍須重新跑出一套策略。訓練題的平均結果既不能預告某一局輸贏，也無法保證所有遊戲都會收斂到均衡。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2602.16928">原論文第 2.1、3.1–3.4、4.1 節與附錄 Listing 1–2｜策略評估和程式演化</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

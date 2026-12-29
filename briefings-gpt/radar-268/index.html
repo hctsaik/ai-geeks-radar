@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoPaw／QwenPaw｜改期通知明明存過，模型現在讀得到嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="QwenPaw 把本輪送給模型的資料、逐字保存的對話和整理過的長期知識分開。舊通知離開工作視窗後，代理可以依索引把原話找回來，再判斷今天是否適用例行時間。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="268">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://www.marktechpost.com/2026/03/01/alibaba-team-open-sources-copaw-a-high-performance-personal-agent-workstation-for-developers-to-scale-multi-channel-ai-workflows-and-memory/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工作上下文與長期知識</span><b>CoPaw／QwenPaw</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>改期通知明明存過，<span>模型現在讀得到嗎？</span></h1>
+<p>QwenPaw 把本輪送給模型的資料、逐字保存的對話和整理過的長期知識分開。舊通知離開工作視窗後，代理可以依索引把原話找回來，再判斷今天是否適用例行時間。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>筆記寫著下午兩點，今天的讀書會也一樣嗎？</h2></div>
+<figure><figcaption>固定問題「今天讀書會幾點？」核心筆記保存例行時間 14 時，當日通知寫「今天改到 16 時」。只換代理這回取回的紀錄。兩筆資料與檢索結果為手工示意。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只讀例行筆記</button><button type="button" aria-controls="case-1" aria-pressed="false">再查今天的通知</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>核心筆記</b><b>當日通知</b></div></div><div class="gline"><b>已存內容</b><div class="cells"><span class="">14 時</span><span class="">改至 16 時</span></div></div><div class="gline"><b>本輪取回</b><div class="cells"><span class="keep">14 時</span><span class="dim">未取回</span></div></div><div class="gline"><b>適用範圍</b><div class="cells"><span class="">一般情況</span><span class="mark">今日未知</span></div></div></div><div class="explain"><strong>只能說平常是 14 時，今天是否照常仍待確認</strong><p>代理透過檔案工具讀到例行時間。只憑這一筆，無法排除今天有變動。若直接把 14 時當成今天的確切答案，就會漏掉改期通知。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>核心筆記</b><b>當日通知</b></div></div><div class="gline"><b>已存內容</b><div class="cells"><span class="">14 時</span><span class="">改至 16 時</span></div></div><div class="gline"><b>本輪取回</b><div class="cells"><span class="">14 時</span><span class="keep">改至 16 時</span></div></div><div class="gline"><b>適用範圍</b><div class="cells"><span class="">一般情況</span><span class="keep">今日適用</span></div></div></div><div class="explain"><strong>查回同一場活動的通知後，今天應答 16 時</strong><p>新取回的原始訊息明寫「今天改到 16 時」。先確認它和核心筆記談的是同一場讀書會，才有依據把今天的例外和以往的規律分開。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>一筆資料已寫入記憶，不代表代理本輪一定讀得到。回答時還要核對紀錄適用的日期與事件。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「平常」和「今天」可以同時成立</h2>
+<p>你問「今天讀書會幾點？」同一個代理有兩筆資料。長期核心筆記寫著「讀書會例行 14 時開始」，今天早上的對話裡另有一句「今天讀書會改到 16 時」。兩筆都存好了，也沒有任何人改寫舊筆記。</p>
+<p>問題在於模型每次只能讀取這一輪送進來的內容，稱為工作上下文。若早上的通知已離開視窗，現在只看到「今天」這個詞，模型無法憑空知道曾有人宣布改期。</p></section>
+<section id="training" data-teach="training"><h2>對話離開視窗後，原話去哪了？</h2>
+<p>依更名後的 QwenPaw 文件，預設的 Scroll 機制先把對話原文存進歷史資料庫。需要騰出空間時，舊回合可以退出視窗，留下精簡索引和工作摘要。索引裡的序號範圍讓代理能用 recall_history 重新展開那幾輪原文。</p>
+<p>長期知識走另一條路。ReMe 會從日常紀錄整理值得再用的資訊，供代理搜尋。使用者和代理也能一起維護核心筆記 MEMORY.md，需要時透過檔案工具讀取。這份筆記不會整份自動附在每輪問題後面。寫入和回讀都不需要改動模型權重。</p></section>
+<section id="inference" data-teach="inference"><h2>只多讀一段原話，能確定什麼？</h2>
+<p>假設代理已用檔案工具讀到例行時間。若到此為止，能支持的回答只有「平常是 14 時，今天是否照常還不確定」。此時檔案內容沒錯，缺的是當天有沒有例外。</p>
+<p>若再依索引回讀早上的原話，核對通知日期和讀書會名稱，模型就能回答「今天改到 16 時」。明天再問，這句只適用一天的例外也不該直接變成新的例行時間。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>找不到紀錄，能當成沒有改期嗎？</h2>
+<p>若索引太簡略，或通知只寫了「今天」卻缺發送日期，就可能找不到或用錯證據。回讀失敗時，今天的安排仍待確認。</p><p class="fine">技術依據　<a href="https://qwenpaw.agentscope.io/docs/context/">QwenPaw Context Management｜三種記憶與 Scroll 回讀</a>、<a href="https://qwenpaw.agentscope.io/docs/memory/">QwenPaw Long-Term Memory｜核心筆記、日常紀錄與知識檢索</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

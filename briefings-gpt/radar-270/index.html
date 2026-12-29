@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語言模型推論｜每秒都完成二十筆，怎麼還要多生成三千個詞元？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="語言模型推論先讀完提示，再逐步生成回答。估算服務需要的處理量時，要把每秒完成的請求數分別乘上平均輸入與輸出長度，才看得出工作增加在哪一段。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="270">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>輸入負載與輸出需求</span><b>語言模型推論</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>每秒都完成二十筆，<span>怎麼還要多生成三千個詞元？</span></h1>
+<p>語言模型推論先讀完提示，再逐步生成回答。估算服務需要的處理量時，要把每秒完成的請求數分別乘上平均輸入與輸出長度，才看得出工作增加在哪一段。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>每秒同樣二十筆請求，回答變長會增加多少工作量？</h2></div>
+<figure><figcaption>假設穩定狀態下每秒要完成 20 筆請求，每筆輸入 500 個詞元。只改平均回答長度。以下手算每秒必須處理的詞元數，沒有量測硬體或預測市場需求。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">平均輸出 50 詞元</button><button type="button" aria-controls="case-1" aria-pressed="false">平均輸出 200 詞元</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>每秒輸入</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>10000 詞元</strong></div></div></div><div class="gline"><b>每秒輸出</b><div class="cells"><div class="bar"><i><s style="width:10.0000%"></s></i><strong>1000 詞元</strong></div></div></div></div><div class="explain"><strong>每秒要處理一萬個輸入詞元，另生成一千個詞元</strong><p>20 筆各讀 500 個詞元，輸入是 20 × 500 ＝ 10,000。每筆平均回覆 50 個詞元，輸出需求是 20 × 50 ＝ 1,000。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>每秒輸入</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>10000 詞元</strong></div></div></div><div class="gline"><b>每秒輸出</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>4000 詞元</strong></div></div></div></div><div class="explain"><strong>每秒輸出需求提高到四千個詞元，輸入量不變</strong><p>每秒仍需完成 20 筆，平均回答變成 200 個詞元，輸出需求就是 20 × 200 ＝ 4,000。輸入文字沒有變長，每秒輸入仍是一萬個詞元。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>輸出需求變成四倍，無法直接推算需要四倍 GPU，還要考慮讀取前文與逐詞生成的成本差異。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>把同一批摘要從短答改成詳答</h2>
+<p>假設一個摘要服務長時間穩定運作，每秒完成 20 筆請求。每筆輸入固定 500 個詞元，包含整理要求與原文。詞元是模型切分文字後使用的單位，可能是一個字，也可能只是一個詞的一部分。</p>
+<p>第一種設定平均回答 50 個詞元，第二種平均回答 200 個。兩種情況送進來的原文一樣長，每秒完成的件數也相同。若報表只列請求數，就看不出第二種設定多做了多少事。</p></section>
+<section id="training" data-teach="training"><h2>讀取提示和生成答案，為什麼分開算？</h2>
+<p>模型訓練時會拿已知文字核對下一個詞元的預測，依誤差調整權重。這裡考慮的是已訓練完成的模型。新請求只有原文和指令，系統手上沒有一份標準摘要可直接讀取。</p>
+<p>預填階段可以一起處理已經送來的多個位置，並留下之後可查找的鍵和值。鍵用來比對目前需要哪段前文，值則提供那個位置的內容。接著解碼器根據前文生成下一個詞元，再把它當成後續輸入。要寫更長的回答，就要多接續幾步。因此兩階段即使詞元數一樣，也未必花一樣多時間。</p></section>
+<section id="inference" data-teach="inference"><h2>每筆多寫 150 個，整體就多三千個</h2>
+<p>兩種輸入負載都是 20 × 500＝每秒 10,000 個詞元。短答需要每秒生成 20 × 50＝1,000 個詞元。詳答需要 20 × 200＝4,000 個，每秒多 3,000 個。</p>
+<p>這個數字是為了維持原來完成速度而需要提供的總輸出量。它沒有量測單一使用者看到文字出現的速度，也沒有證明現有硬體接得住這批工作。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>輸出需求變四倍，顯示卡也要四倍嗎？</h2>
+<p>還要知道批次大小、同時連線數、快取可重用程度和每位使用者能等多久。原討論沒有可核對的市場預測資料。這裡只手算服務需求，無法推算採購台數或晶片獲利。</p><p class="fine">技術依據　<a href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html">NVIDIA NIM｜Tokens Per Second 與 End-to-End Request Latency</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

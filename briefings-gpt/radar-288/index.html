@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness engineering｜知道規格放在哪裡，就會照規格改了嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="OpenAI 的工程團隊用簡短的 AGENTS.md 當專案索引。程式代理先從索引找到相關文件，再讀取本次修改需要的規格，才能把一句要求變成可執行的檢查。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="288">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>專案文件索引</span><b>Harness engineering</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>知道規格放在哪裡，<span>就會照規格改了嗎？</span></h1>
+<p>OpenAI 的工程團隊用簡短的 AGENTS.md 當專案索引。程式代理先從索引找到相關文件，再讀取本次修改需要的規格，才能把一句要求變成可執行的檢查。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>知道匯出規格在哪裡，能寫出正確的 CSV 嗎？</h2></div>
+<figure><figcaption>自訂任務是修改 CSV 匯出。根目錄的 AGENTS.md 只指向 docs/ 裡的匯出規格。切換代理實際讀到哪一步，看看手上多了哪些可驗收的條件。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">停在索引</button><button type="button" aria-controls="case-1" aria-pressed="false">沿連結讀規格</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>文件位置</b><b>首列內容</b><b>日期格式</b></div></div><div class="gline"><b>索引提供</b><div class="cells"><span class="">docs/</span><span class="dim">未列</span><span class="dim">未列</span></div></div><div class="gline"><b>規格提供</b><div class="cells"><span class="dim">未讀</span><span class="dim">未讀</span><span class="dim">未讀</span></div></div><div class="gline"><b>目前已知</b><div class="cells"><span class="keep">docs/</span><span class="mark">待查</span><span class="mark">待查</span></div></div></div><div class="explain"><strong>找到文件位置，讀到的具體要求仍是 0 項</strong><p>索引能引導代理找到匯出規格，但沒有交代第一列該放什麼、日期該怎麼寫。此時直接產生程式就得猜這兩個欄位。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>文件位置</b><b>首列內容</b><b>日期格式</b></div></div><div class="gline"><b>索引提供</b><div class="cells"><span class="">docs/</span><span class="dim">未列</span><span class="dim">未列</span></div></div><div class="gline"><b>規格提供</b><div class="cells"><span class="">匯出規格</span><span class="keep">含欄名</span><span class="keep">年-月-日</span></div></div><div class="gline"><b>目前已知</b><div class="cells"><span class="keep">docs/</span><span class="keep">含欄名</span><span class="keep">年-月-日</span></div></div></div><div class="explain"><strong>讀到兩項要求，可以據此撰寫檢查</strong><p>文件要求首列含欄名，日期按 YYYY-MM-DD 排列，例如 2026-03-07。可以把兩項規則分別寫成測試，仍需執行才能知道程式有沒有做到。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>索引負責指路，沿連結讀過規格才知道具體要驗收什麼。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只說「修改 CSV 匯出」，還少哪些資料？</h2>
+<p>假設代理接到一項任務，要修改報表的 CSV 匯出功能。它知道這種文字檔可以用逗號分隔欄位，卻不能光憑檔案類型推斷日期要用哪個格式，或第一列應不應該放欄名。</p>
+<p>在這個自訂專案中，根目錄的 AGENTS.md 寫著「匯出格式見 docs/ 裡的匯出規格」。這一行提供的是位置。如果代理只讀到這裡，手上仍然沒有可拿來判定這兩件事的規則。</p></section>
+<section id="training" data-teach="training"><h2>為什麼把細節留在另一份文件？</h2>
+<p>OpenAI 的工程紀錄提到，團隊把設計、計畫和規格放進有版本紀錄的程式庫，根目錄的指引則維持在約一百行。代理先讀短索引，再依工作內容選擇要查看的細節，不用一開始把整套專案文件都塞進模型上下文。</p>
+<p>規格變更時，維護者更新對應的文件和連結。代理下一次讀取檔案，便能取得新版要求。這個做法依靠查找與閱讀，沒有把每次修改重新訓練進語言模型。</p></section>
+<section id="inference" data-teach="inference"><h2>多讀一份文件，現在能驗收哪兩件事？</h2>
+<p>沿著索引打開匯出規格，裡面明列「首列含欄名」和「日期欄使用 YYYY-MM-DD」。同一項任務，可核對的細節從零項增加到兩項。</p>
+<p>代理現在能檢查產生首列的程式碼，並調整日期輸出。完成後可匯出一筆範例，先確認第一列列出欄名，再確認日期寫成 2026-03-07 這樣的年月日格式。讀到規格只是取得預期答案，實際檔案仍要另行檢查。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>連結有效，內容也可能過期</h2>
+<p>若下游系統早已改收另一種日期格式，文件卻沒更新，代理便可能完全照著舊規格完成修改。索引能引導代理找到證據，證據是否仍然適用，還得靠文件維護與實際匯入測試確認。</p><p class="fine">技術依據　<a href="https://openai.com/index/harness-engineering/">OpenAI 工程紀錄｜We made repository knowledge the system of record</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
