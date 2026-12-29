@@ -205,7 +205,7 @@
  },
  "briefings-gpt/skill-self-play/": {
   "title": "Skill Self-Play｜AI 自己出訂位題，為何答對六次比九次好？",
-  "lead": "Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。"
+  "lead": "解題者每次都想答對。出題者的工作卻是找出模型還會犯錯、又能可靠批改的練習。Skill Self-Play 讓兩個角色分別學習，再把出題經驗整理成下一輪可用的技能。"
  },
  "briefings-gpt/openai-harness-arc-agi/": {
   "title": "ARC-AGI-3｜代理歷史管理｜門又關上了，代理還記得該按哪個鍵嗎？",

@@ -7,7 +7,7 @@
 <meta name="description" content="用照片亮度學會 e-means 的小批次分群。調整新資料的權重，觀察中心、分界與新照片的歸屬一起改變。">
 <link rel="stylesheet" href="style.css">
 <script defer src="lesson.js"></script>
-</head>
+<!--x2-files--><link rel="stylesheet" href="../assets/explain-v2.css"><script defer src="../assets/explain-v2.js"></script><!--/x2-files--></head>
 <body id="top">
 <header><div class="wrap row">
 <a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
@@ -60,7 +60,7 @@
 </section>
 <p class="caption">手算示意｜照片用插圖表示，亮度分數由 0 到 16。每次都從中心 3 和 14 開始。這批 6、8 都歸偏暗群，所以只有偏暗中心移動，偏亮中心仍是 14。亮度 9.4 的照片只用來看結果。</p>
 </div>
-<nav aria-label="文章段落"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">分群依據</a><a href="#learn">更新中心</a><a href="#use">新照片歸哪群</a><a href="#epochs">為何更快</a></div></nav>
+<nav aria-label="文章段落"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">分群依據</a><a href="#learn">更新中心</a><a href="#use">新照片歸哪群</a><!--x2-link--><a href="#evidence">效果與證據</a><!--/x2-link--><a href="#epochs">為何更快</a></div></nav>
 <article class="wrap">
 <section id="input" data-teach="input">
 <h2>電腦看見的是亮度，怎麼學出兩群？</h2>
@@ -75,7 +75,7 @@
 </section>
 <section id="learn" data-teach="training">
 <h2>每看一小批，中心就能移動一次</h2>
-<p>e-means 替每一群記下兩個數字，<strong>亮度總和</strong>與<strong>照片張數</strong>。每次更新都保留一部分舊紀錄，再加進這一批的資料。舊資料的影響會一批批減弱，這個做法叫「指數移動平均」。例如每批都保留舊紀錄的一半，兩批後就只剩原來的四分之一。</p>
+<p>e-means 替每一群記下兩個數字，<strong>亮度總和</strong>與<strong>照片張數</strong>。每次更新都保留一部分舊紀錄，再加進這一批的資料。舊資料的影響會一批批減弱，這個做法叫「指數移動平均」。例如每批都保留舊紀錄的一半，兩批後就只剩原來的四分之一。</p><!--x2-training--><figure class="ex2" data-diagram="training"><div class="xhead"><b>兩路資訊怎麼合在一起？</b><small>原理示意</small></div><div class="xstage xjoin"><div class="xnode"><svg data-symbol="calc" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="3" width="42" height="42" rx="3" fill="white"/><rect x="20" y="8" width="32" height="9" rx="1" fill="#dceaFC"/><path d="M23 25h7m-3.5-3.5v7m9-3.5h9m-22 8 6 6m-6 0 6-6m8 1h9m-9 4h9" /></svg><span>加權亮度總和</span></div><div class="xnode"><svg data-symbol="picture" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="61" height="38" rx="3" fill="white"/><path d="M6 38L23 20l12 12 8-9 22 17v2H6Z" fill="#dceaFC"/><circle cx="49" cy="15" r="5" fill="#dceaFC"/><path d="M17 12h14v16H17Z" stroke-dasharray="3 3"/></svg><span>加權照片張數</span></div><div class="xnode"><svg data-symbol="target" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="33" cy="25" r="19" fill="#cdf3e7"/><circle cx="33" cy="25" r="12" fill="white"/><circle cx="33" cy="25" r="5" fill="#cdf3e7"/><path d="M33 25 58 6m-7 0h7v7" /></svg><span>相除得到群中心</span></div><svg class="xwire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M41 25H46Q50 25 50 31V50H59 M41 75H46Q50 75 50 69V50" stroke="#5282b6" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/><path d="M57.4 46.9L59 50l-1.6 3.1" stroke="#5282b6" stroke-width="2.4" vector-effect="non-scaling-stroke" fill="none"/></svg></div><div class="xpair"><div class="xquestion">橘點是同一張亮度 9.4 的照片，藍線是分界。<small>教學示意</small></div><div class="xtwins"><div><b>新批權重 25%</b><svg viewBox="0 0 220 115" aria-hidden="true"><path d="M20 55H200" stroke="#547594" stroke-width="2"/><path d="M80 18V78" stroke="#145eb3" stroke-width="3"/><circle cx="104" cy="55" r="7" fill="#c56012"/><text x="80" y="100" text-anchor="middle" font-size="20">9</text></svg></div><div><b>新批權重 75%</b><svg viewBox="0 0 220 115" aria-hidden="true"><path d="M20 55H200" stroke="#547594" stroke-width="2"/><path d="M140 18V78" stroke="#145eb3" stroke-width="3"/><circle cx="104" cy="55" r="7" fill="#c56012"/><text x="140" y="100" text-anchor="middle" font-size="20">10</text></svg></div></div></div><figcaption>總和與張數都要保留，因為一張和十張照片即使平均亮度相同，移動舊中心的力道也應有所差別。</figcaption></figure><!--/x2-training-->
 <p>假設偏暗群之前記下的加權總和是 6，加權張數是 2，所以舊中心是 6 ÷ 2 ＝ 3。這一批的亮度總和是 6 ＋ 8 ＝ 14，共兩張。先讓新舊資料各占一半。</p>
 <div class="panel math">
 <div class="paneltop"><b>偏暗群怎麼從 3 移到 5？</b><small>以新資料權重 50% 為例</small></div>
@@ -89,13 +89,13 @@
 </section>
 <section id="use" data-teach="inference">
 <h2>分界一移動，9.4 就換群了</h2>
-<p>現在拿出一張亮度 9.4 的照片。它沒有參與剛才的更新。把同一批 6 和 8 再算一次，只改新資料的權重，就能看出剛才學到的中心如何影響下一次判斷。</p>
+<p>現在拿出一張亮度 9.4 的照片。它沒有參與剛才的更新。把同一批 6 和 8 再算一次，只改新資料的權重，就能看出剛才學到的中心如何影響下一次判斷。</p><!--x2-inference--><figure class="ex2" data-diagram="inference"><div class="xhead"><b>對照兩次運作</b><div class="xpick" role="group" aria-label="強調要追蹤的路徑"><button type="button" data-x="0" aria-pressed="false">看第 1 組</button><button type="button" data-x="1" aria-pressed="false">看第 2 組</button><button type="button" data-x="2" aria-pressed="true">一起看</button></div></div><div class="xcompare"><div class="xstep"><span>起始條件</span><div class="xcell"><em>1</em><div>新批權重25%</div></div><div class="xcell"><em>2</em><div>新批權重75%</div></div></div><div class="xstep"><span>中間變化</span><div class="xcell"><svg data-symbol="adjust" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h57" /><circle cx="21" cy="10" r="5" fill="#dceaFC"/><path d="M7 24h57" /><circle cx="49" cy="24" r="5" fill="#dceaFC"/><path d="M7 38h57" /><circle cx="33" cy="38" r="5" fill="#dceaFC"/></svg><div>暗群中心4，分界9</div></div><div class="xcell"><svg data-symbol="adjust" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h57" /><circle cx="21" cy="10" r="5" fill="#cdf3e7"/><path d="M7 24h57" /><circle cx="49" cy="24" r="5" fill="#cdf3e7"/><path d="M7 38h57" /><circle cx="33" cy="38" r="5" fill="#cdf3e7"/></svg><div>暗群中心6，分界10</div></div></div><div class="xstep"><span>得到的結果</span><div class="xcell"><svg data-symbol="target" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="33" cy="25" r="19" fill="#dceaFC"/><circle cx="33" cy="25" r="12" fill="white"/><circle cx="33" cy="25" r="5" fill="#dceaFC"/><path d="M33 25 58 6m-7 0h7v7" /></svg><div>9.4歸偏亮群</div></div><div class="xcell"><svg data-symbol="target" aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="33" cy="25" r="19" fill="#cdf3e7"/><circle cx="33" cy="25" r="12" fill="white"/><circle cx="33" cy="25" r="5" fill="#cdf3e7"/><path d="M33 25 58 6m-7 0h7v7" /></svg><div>9.4歸偏暗群</div></div></div></div><figcaption>亮度六和八都比原本的暗群中心亮。提高這批權重會把分界往右推，待分照片的亮度本身沒有變。</figcaption></figure><!--/x2-inference-->
 <table><thead><tr><th>新資料權重</th><th>兩個中心</th><th>分界</th><th>9.4 的歸屬</th></tr></thead>
 <tbody><tr><td>25%</td><td>4 和 14</td><td>9</td><td>偏亮群</td></tr><tr><td>50%</td><td>5 和 14</td><td>9.5</td><td>偏暗群</td></tr><tr><td>75%</td><td>6 和 14</td><td>10</td><td>偏暗群</td></tr></tbody></table>
 <p>當權重從 25% 提高到 50%，分界就從 9 移到 9.5，跨過了 9.4。此時它離偏暗中心差 4.4，離偏亮中心差 4.6，於是改歸偏暗群。<a href="#visual">回到圖上看分界移動 ↑</a></p>
 <p>圖中比較的是訓練途中的同一步。等訓練完成，中心固定下來，每張新照片只要算出亮度，再找最近的中心，就能歸群。</p>
 </section>
-<section id="epochs" data-teach="limits">
+<!--x2-evidence--><section id="evidence" data-teach="evidence"><h2>效果與證據</h2><div class="ex2" data-result="作者報告"><div class="xhead"><b>達到基準損失所需輪數</b><small>作者報告</small></div><div class="xread">作者專案頁以傳統 Lloyd 分群跑 25 輪的測試損失為目標。15 組設定有 13 組在 1 至 2.6 輪內達到。</div><div class="xread">另兩組 DINO 設定在五輪內仍未達標。所需輪數反映資料重讀量，實際秒數還取決於硬體和每輪成本。</div><div class="xsource"><span>e-means.github.io</span><a href="https://e-means.github.io/" target="_blank" rel="noopener">查核依據 ↗</a></div></div></section><!--/x2-evidence--><section id="epochs" data-teach="limits">
 <h2>原文說的「快十倍」，快在哪裡？</h2>
 <p>把一萬張照片全看過一次，叫作一輪。傳統 k-means 常用的 Lloyd 演算法整輪都沿用同一組中心，最後才更新。假設 e-means 每批看 2,500 張，看完第一批就能修正中心，接下來的 7,500 張都能用上更新過的結果。</p>
 <div class="panel timeline"><div class="paneltop"><b>同樣看完一萬張照片</b><small>每格 2,500 張，圓點代表更新中心</small></div>

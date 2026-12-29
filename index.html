@@ -24,13 +24,13 @@ main{max-width:880px;margin:auto;padding:4px 16px 40px}
 </style></head><body>
 <header><h1>AI Geeks 雷達總覽</h1>
 <div class="sub" id="progress">載入中…</div>
-<div class="sub">506 列依分享日期由新到舊，預設隱藏無原文連結的討論洞見 48 列。總覽標題連到原文，教學清單的標題連到教學。<a href="#gpt" id="gptView">只看好讀版 GPT 教學</a>，也可從下方選單切回全部狀態。</div>
+<div class="sub">文章依分享日期由新到舊排列。總覽預設隱藏無原文連結的討論洞見，教學清單會顯示所有已完成的 GPT 教學。<a href="#gpt" id="gptView">只看好讀版 GPT 教學</a>，也可從下方選單切回全部狀態。</div>
 <div class="sub">重要度 0–100：引用 40＋發表場域 30＋社群熱度 20＋上升速度 10。無可查指標的列以同主分類中位數估算，標「估」。</div></header>
 <div class="controls">
 <input id="q" type="search" placeholder="搜尋標題、教學簡介或來源…">
 <select id="cat"><option value="">全部主分類</option></select>
 <select id="src"><option value="">全部來源</option></select>
-<label style="font-size:14px"><input type="checkbox" id="showNoLink"> 顯示無連結（48）</label>
+<label style="font-size:14px"><input type="checkbox" id="showNoLink"> 顯示無連結<span id="noLinkCount"></span></label>
 <select id="sort"><option value="date">日期新→舊</option><option value="imp">重要度高→低</option></select>
 <select id="st"><option value="">全部狀態</option><option value="gpt">好讀版 GPT</option><option value="done">已完成好讀版</option><option value="todo">待補</option></select>
 </div>
@@ -107,6 +107,7 @@ const loadJSON=path=>fetch(path+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.j
 Promise.all([loadJSON("data.json"),loadJSON("briefings-gpt/catalog.json").catch(()=>({}))]).then(([d,catalog])=>{
   lessons=catalog;
   items=d;
+  document.getElementById("noLinkCount").textContent="（"+items.filter(i=>!i.url).length+"）";
   const done=items.filter(i=>i.briefing).length, sl=items.filter(i=>i.slides).length;
   document.getElementById("progress").textContent=`共 ${items.length} 列・好讀版 GPT ${items.filter(i=>i.briefing_gpt).length} 篇・完整好讀版完成 ${done}・投影片完成 ${sl}・待補 ${items.length-done}`;
   const cats=[...new Set(items.map(i=>i.category))];
