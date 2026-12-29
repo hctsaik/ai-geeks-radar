@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic RAG｜書目上只有譯者姓名，怎麼查出另一本譯作？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="代理式檢索增強生成（Agentic RAG）讓語言模型讀完搜尋結果後，再決定證據夠不夠。第一份文件裡剛找到的人名，可以變成下一輪搜尋詞，找回原問題沒提到的作品。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="247">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2601.07711" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>依證據決定是否再查</span><b>Agentic RAG</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>書目上只有譯者姓名，<span>怎麼查出另一本譯作？</span></h1>
+<p>代理式檢索增強生成（Agentic RAG）讓語言模型讀完搜尋結果後，再決定證據夠不夠。第一份文件裡剛找到的人名，可以變成下一輪搜尋詞，找回原問題沒提到的作品。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>知道《晴岸》的譯者，還能找出他的另一本譯作嗎？</h2></div>
+<figure><figcaption>固定兩份虛構資料。書目甲只列《晴岸》和譯者周禾，目錄乙按譯者列作品，沒有《晴岸》這個書名。只改查到譯者後是否再查一次。手繪一次可能的代理檢索流程。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">查到譯者就停</button><button type="button" aria-controls="case-1" aria-pressed="false">再用譯者查一次</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>搜尋線索</b><b>取回文件</b><b>核對結果</b></div></div><div class="gline"><b>第一步</b><div class="cells"><span class="">晴岸</span><span class="">書目甲</span><span class="keep">周禾</span></div></div><div class="gline"><b>第二步</b><div class="cells"><span class="dim">未查</span><span class="dim">未取回</span><span class="mark">未知</span></div></div></div><div class="explain"><strong>知道譯者是周禾，尚無另一本書的證據</strong><p>書目甲能把《晴岸》對應到周禾。只讀到這一份資料，還無法核實他另譯過哪一本書，模型即使說出書名也缺少來源。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>搜尋線索</b><b>取回文件</b><b>核對結果</b></div></div><div class="gline"><b>第一步</b><div class="cells"><span class="">晴岸</span><span class="">書目甲</span><span class="keep">周禾</span></div></div><div class="gline"><b>第二步</b><div class="cells"><span class="">周禾</span><span class="">目錄乙</span><span class="keep">聽雨</span></div></div></div><div class="explain"><strong>用周禾查到目錄乙，確認另一部譯作是《聽雨》</strong><p>把上一步得到的姓名換成下一次查詢的線索，目錄乙才進入這輪可讀範圍。多查一次在此例補到了書名，但也增加一次檢索成本。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>代理可以根據缺少的證據決定是否再查，額外查詢有沒有幫助取決於實際取回的文件。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>問題裡沒有最有用的搜尋詞</h2>
+<p>你想知道「《晴岸》的譯者還譯過哪本書？」假設資料庫有兩份紀錄。甲是《晴岸》的書目，只列出譯者周禾。乙是譯者作品目錄，記著周禾另譯《聽雨》。這些書名和人名都是虛構的。</p>
+<p>只靠原問題，搜尋工具可以直接比對《晴岸》，卻還不知道要找周禾。假設第一次只取回甲，模型此時有了譯者的身分，仍然缺少另一本作品的證據。</p></section>
+<section id="training" data-teach="training"><h2>誰決定下一輪要查什麼？</h2>
+<p>一般檢索流程可先把問題和文件片段編成向量，依相似程度找出候選。論文比較的固定流程還可以先生成一段像答案的假想文件，用它來搜尋，再交給專門的排序模型篩選。假想文字只能幫忙找資料，不能直接拿來作證。</p>
+<p>代理版由語言模型閱讀題目和已取回的內容，決定要呼叫檢索工具還是回答。研究者用共同語料與事先標記的相關文件來評估排名，沒有為每個流程重訓語言模型。實際查詢時，代理看不到那些評測標記。</p></section>
+<section id="inference" data-teach="inference"><h2>多查一次，新增的是哪段證據？</h2>
+<p>若讀完甲就停，只能說「《晴岸》由周禾翻譯」。若把「周禾」帶進第二輪搜尋，讀到乙的譯者目錄，就能接成「周禾也翻譯了《聽雨》」。甲用來確認原書的譯者，乙用來確認另一部作品。</p>
+<p>這一步多了一次檢索，也要讓模型讀完新資料。若第一次就取回甲乙，固定流程也能答對。圖中刻意讓第一輪只讀到甲，才看得出追加查詢能補什麼。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>多一輪也可能接錯人</h2>
+<p>兩位譯者若同名，仍須對照作者識別資料。論文表 5 比較的是相關文件在前十名的排序，代理重查在該組實驗裡也未勝過專用重排器。不能把多查一次當成回答更準的保證。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2601.07711">原論文圖 1、第 3.3–3.4 節與表 4、5｜查詢改寫與文件篩選</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

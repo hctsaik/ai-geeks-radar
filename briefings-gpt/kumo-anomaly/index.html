@@ -16,13 +16,13 @@
 <a href="https://huggingface.co/blog/nvidia/kumo-anomaly" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
 </div></header>
 <main>
-<div class="wrap lead" id="idea">
+<div class="wrap lead" id="idea" data-teach="method">
 <div class="eyebrow"><span>異常偵測</span><b>NVIDIA</b><em></em>2026.10.21<em></em><i data-icon="clock"></i>約 3 分鐘</div>
 <h1>感測器都沒超標，<span>為什麼機台還會異常？</span></h1>
 <p>這道製程裡，流量增加時，壓力通常也會升高。<strong>如果流量升高，壓力卻下降，</strong>Kumo Anomaly 怎麼發現這個變化？</p>
 </div>
 <div class="wrap">
-<section class="plate" id="visual" aria-label="機台判讀互動示意">
+<section class="plate" id="visual" data-teach="input mechanism" aria-label="機台判讀互動示意">
 <div class="platehead row"><h2><i data-icon="pulse"></i>同一台機台，兩種判讀方式</h2>
 <div class="actions"><div class="switch" aria-label="機台狀態" role="group"><button data-mode="0" aria-pressed="false">正常運轉</button><button data-mode="1" aria-pressed="true">壓力偏離</button></div>
 <button id="expand" aria-label="放大教學圖" title="放大教學圖"><i data-icon="expand"></i></button></div></div>
@@ -46,7 +46,7 @@
 <a href="#idea" class="active">看懂曲線</a><a href="#method">重建壓力</a><a href="#score">計算分數</a><a href="#lab">警報門檻</a>
 </div></nav>
 <article class="wrap">
-<section id="method">
+<section id="method" data-teach="training">
 <h2>虛線從哪裡來？</h2>
 <p>看中間的壓力曲線。實線是感測器量到的壓力，虛線是模型根據這段訊號估出的壓力。把同一段訊號重新估出來，就叫做<strong>重建</strong>。</p>
 <p>模型在訓練時會反覆做一種練習。先遮住部分讀值、加上雜訊，再根據剩下的線索，逐步去掉雜訊，把原來的訊號補回來。每次都有原始資料可以核對，久了就能學到流量和壓力通常怎麼一起變化。</p>
@@ -57,7 +57,7 @@
 </div>
 <p class="fine">圖中用缺口示範補值。實際偵測時，Kumo 連有讀值的位置也會重新估計。為了方便比較，兩種情況共用同一條估計曲線。68 是教學示例，單靠流量 72 無法算出它。</p>
 </section>
-<section id="score">
+<section id="score" data-teach="inference">
 <h2>三條曲線，怎麼變成一個分數？</h2>
 <p>沿著第 12 秒往下看。每一項都用實際讀值和模型估計值相減，只看相差多少。這樣一項偏高、另一項偏低，差距也不會互相抵消。</p>
 <div class="panel">
@@ -67,7 +67,7 @@
 </div>
 <p>把三項差距加起來再除以 3，就是<strong>平均絕對誤差（MAE）</strong>。Kumo 用它表示這一秒有多反常。以壓力偏離為例，分數 16 表示三項平均相差 16 個刻度，不能解讀成機台有 16% 的故障機率。</p>
 </section>
-<section id="lab">
+<section id="lab" data-teach="limits">
 <h2>分數多高才會響警報？</h2>
 <p>上限 90 看的是<strong>單一感測器的讀值</strong>，預設門檻 10 看的是<strong>三項平均差距</strong>。以預設的「壓力偏離」為例，壓力 24 低於 90，但異常分數 16 高於 10，所以這一秒會被標記。</p>
 <p>把每一秒的分數連起來，就得到下圖的藍線。拖動門檻，移動的是橘色虛線，藍線上的分數保持不變。高過虛線的點會填滿，代表警報響起。</p>

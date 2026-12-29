@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symphony｜待辦已經準備好，為什麼還沒人開工？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Symphony 定時讀取工單，先核對狀態與執行紀錄，再看還有多少代理能同時工作。只有符合條件又拿到名額的工單，才會交給程式代理處理。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="257">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://www.marktechpost.com/2026/03/05/openai-releases-symphony-an-open-source-agentic-framework-for-orchestrating-autonomous-ai-agents-through-structured-scalable-implementation-runs/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式代理調度</span><b>Symphony</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>待辦已經準備好，<span>為什麼還沒人開工？</span></h1>
+<p>Symphony 定時讀取工單，先核對狀態與執行紀錄，再看還有多少代理能同時工作。只有符合條件又拿到名額的工單，才會交給程式代理處理。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>工單甲已可處理，為什麼這輪還要等？</h2></div>
+<figure><figcaption>Symphony 調度手算。假設工單甲符合其他派工條件、排在可派清單第一位，總並行上限是兩件，各狀態沒有另設更低上限。只改目前執行中的工單數。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">已有一件執行中</button><button type="button" aria-controls="case-1" aria-pressed="false">已有兩件執行中</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>名額一</b><b>名額二</b></div></div><div class="gline"><b>派工前</b><div class="cells"><span class="">乙</span><span class="dim">空位</span></div></div><div class="gline"><b>本輪判斷</b><div class="cells"><span class="">乙繼續</span><span class="keep">可派甲</span></div></div><div class="gline"><b>派工後</b><div class="cells"><span class="">乙</span><span class="keep">甲</span></div></div></div><div class="explain"><strong>還有一個空位，本輪可派出工單甲</strong><p>上限 2 減去正在執行的 1 件，剩下 1 個名額。假設甲啟動成功，兩個名額都被使用。這只能確認工作開始，後續還要看修改和測試結果。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>名額一</b><b>名額二</b></div></div><div class="gline"><b>派工前</b><div class="cells"><span class="">乙</span><span class="">丙</span></div></div><div class="gline"><b>本輪判斷</b><div class="cells"><span class="">乙繼續</span><span class="">丙繼續</span></div></div><div class="gline"><b>派工後</b><div class="cells"><span class="">乙</span><span class="">丙</span></div></div></div><div class="explain"><strong>目前沒有空位，工單甲留待之後重查</strong><p>兩個名額都已占用，2 − 2 ＝ 0。即使甲符合其他條件，這一輪也不會再啟動第三件。名額釋出後，還要重新檢查甲當時是否可派。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>符合派工條件和當下有名額是兩項不同的檢查，兩者都通過才能開始工作。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>誰看工單，誰看程式碼？</h2>
+<p>假設工單甲要求修正一個報表錯誤，篩選結果為空時，總計欄應顯示 0。它有識別碼、標題和可派工的狀態，沒有未解決的阻擋項目，也沒有代理正在處理它。</p>
+<p>這些資料能說明工作內容和進度，卻不能告訴調度器還有幾個空位。它還要讀取目前正在執行的任務，並取得管理者設定的並行上限。</p></section>
+<section id="training" data-teach="training"><h2>把能不能派工寫成可檢查的規則</h2>
+<p>每一輪，調度器先核對已在執行的工單有沒有改變狀態，再取回候選工單，依優先序排列。已被認領或正在執行的工單不能重複派出。剩下的還得同時符合全域上限和個別狀態的上限。</p>
+<p>這些判斷由程式按規格執行，沒有拿過去的工單訓練模型猜哪些值得派。程式代理要到取得工作後，才會根據需求和專案內容推斷該改哪段程式。</p></section>
+<section id="inference" data-teach="inference"><h2>總共兩個名額，甲這輪能不能開始？</h2>
+<p>固定工單甲排在最前面，其他條件都符合，也沒有更嚴格的狀態上限。若已有 1 件工作正在執行，2−1＝1，還有一個名額。調度器便為甲準備專屬工作區，把工單內容交給代理。</p>
+<p>若已有 2 件在跑，2−2＝0，甲得等下一輪再檢查。即使上一件剛結束，調度器也要先核對甲是否仍在待辦狀態，才能繼續。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>有了工作區，怎麼知道報表修好了？</h2>
+<p>假設代理順利啟動，它還要讀取報表程式、修改計算邏輯，再用空結果的案例確認總計是否顯示 0。啟動紀錄只能證明工作已派出。即使代理結束執行，缺少驗證結果仍無法確定工單要求已達成。</p><p class="fine">技術依據　<a href="https://github.com/openai/symphony/blob/main/SPEC.md">OpenAI Symphony 規格｜第 8.1–8.3 節與 Workspace Manager</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA NemoClaw｜Agent Configs｜預覽寫著新增代理，怎麼還是只有一個在跑？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NemoClaw 讓操作者先在設定檔描述想要的代理環境，再用 plan 預覽差異，最後由 apply 套用。看懂這三個階段，就能分清楚自己要求了什麼，以及系統實際建立了什麼。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="246">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/NVIDIA/NemoClaw" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理部署與沙箱</span><b>NVIDIA NemoClaw｜Agent Configs</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>預覽寫著新增代理，<span>怎麼還是只有一個在跑？</span></h1>
+<p>NemoClaw 讓操作者先在設定檔描述想要的代理環境，再用 plan 預覽差異，最後由 apply 套用。看懂這三個階段，就能分清楚自己要求了什麼，以及系統實際建立了什麼。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>預覽說要新增乙，現在就有兩個沙箱嗎？</h2></div>
+<figure><figcaption>目前資料整理代理甲已有自己的沙箱。目標設定是保留甲，讓摘要代理乙另用一個沙箱。固定同一份設定，只切換在預覽或成功套用後檢查。這是手寫部署紀錄。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只完成 plan 預覽</button><button type="button" aria-controls="case-1" aria-pressed="false">apply 成功後再查</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲・整理資料</b><b>乙・摘要</b></div></div><div class="gline"><b>目標設定</b><div class="cells"><span class="">獨立沙箱</span><span class="">獨立沙箱</span></div></div><div class="gline"><b>預覽的變更</b><div class="cells"><span class="">保留</span><span class="">新增</span></div></div><div class="gline"><b>實際核對</b><div class="cells"><span class="keep">已存在</span><span class="mark">尚未建立</span></div></div></div><div class="explain"><strong>目前只有甲的一個沙箱</strong><p>預覽比較目標與現況，列出乙需要新增。這一步只產生差異清單，實際環境尚未改變，不能把清單中的乙算進目前數量。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>甲・整理資料</b><b>乙・摘要</b></div></div><div class="gline"><b>目標設定</b><div class="cells"><span class="">獨立沙箱</span><span class="">獨立沙箱</span></div></div><div class="gline"><b>預覽的變更</b><div class="cells"><span class="">保留</span><span class="">新增</span></div></div><div class="gline"><b>實際核對</b><div class="cells"><span class="keep">已存在</span><span class="keep">已建立</span></div></div></div><div class="explain"><strong>確認甲乙各有一個沙箱，共兩個</strong><p>這次套用後重新讀取環境狀態，才確認乙所需的沙箱已經建立。兩個沙箱都存在，仍要另外確認摘要代理是否能完成指定工作。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>目標設定說明想得到的狀態，預覽列出差異，套用後的實際紀錄才可用來查驗部署。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>原本有甲，現在還要加上乙</h2>
+<p>假設資料整理代理甲已經在一個沙箱裡運作。你想保留甲，再替摘要代理乙開一個獨立沙箱。沙箱是有存取限制的執行環境，裡面的代理能用哪些工具、能連哪些服務，取決於部署設定和執行時的規則。</p>
+<p>操作者用 YAML 設定檔列出想保留的甲和想新增的乙，並分別指定模型、工具和允許的存取範圍。檔案描述的是目標。就算兩個名字都寫進去了，現在能接工作的可能仍只有甲。</p></section>
+<section id="training" data-teach="training"><h2>誰負責讓存取規則生效？</h2>
+<p>NemoClaw 讀取目標設定，對照現有部署，找出需要變動的部分。OpenShell 提供沙箱並執行存取規則。代理中的語言模型則在收到任務後，根據可用資料和工具提出下一步動作。</p>
+<p>例如乙想讀一份要摘要的報表，模型可以提出讀檔要求。請求能否執行，要看檔案是否可用、執行環境允許哪些操作。修改部署設定不需要用新對話訓練模型記住權限。</p></section>
+<section id="inference" data-teach="inference"><h2>同一份設定，停在不同階段</h2>
+<p>先看 plan。它列出預計保留甲、增加乙。此時並未執行新增動作，實際運作的沙箱仍只有甲的那一個。不能把預覽裡的兩個名稱當成兩個已上線的代理。</p>
+<p>接著假設 apply 成功，再讀回運行狀態，確認甲仍在，乙也已有獨立環境，才可以把總數改成 2。若中途失敗，就得看實際狀態才能判斷哪些變更已經完成。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>兩個沙箱都在，摘要就會正確嗎？</h2>
+<p>乙可能還拿不到報表，也可能讀到了卻漏掉金額單位。部署狀態只說明環境是否建立。要驗收摘要，還得把輸出對回原始報表。圖中數字是手寫情境，沒有實際部署代理。</p><p class="fine">技術依據　<a href="https://github.com/NVIDIA/NemoClaw">NemoClaw 官方 README｜Agent Configs 與部署流程</a>、<a href="https://docs.nvidia.com/nemoclaw/v1/sandbox-network">NVIDIA｜Configuring Sandbox Policy</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoResearchClaw｜兩篇論文都寫 82%，哪篇能證明準確率？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="AutoResearchClaw 把查驗引用分成幾種工作。程式可以用識別碼找回文獻，語言模型可以評估它和段落的關聯，最後還要對照原文，確認那個百分比究竟量了什麼。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="248">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/aiming-lab/AutoResearchClaw" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>文獻身分與主張查驗</span><b>AutoResearchClaw</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩篇論文都寫 82%，<span>哪篇能證明準確率？</span></h1>
+<p>AutoResearchClaw 把查驗引用分成幾種工作。程式可以用識別碼找回文獻，語言模型可以評估它和段落的關聯，最後還要對照原文，確認那個百分比究竟量了什麼。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩篇文獻都寫 82%，哪篇支持準確率的主張？</h2></div>
+<figure><figcaption>固定待查句「模型在這份資料集的準確率是 82%」。兩篇虛構文獻都查得到，假設模型與資料集相同，只換所引文獻。手工比對數字和指標，沒有模擬官方評分器。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">引用甲文獻</button><button type="button" aria-controls="case-1" aria-pressed="false">引用乙文獻</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>指標名稱</b><b>報告數值</b></div></div><div class="gline"><b>待查主張</b><div class="cells"><span class="">準確率</span><span class="">82%</span></div></div><div class="gline"><b>所引原文</b><div class="cells"><span class="mark">召回率</span><span class="">82%</span></div></div><div class="gline"><b>逐欄核對</b><div class="cells"><span class="mark">不同</span><span class="keep">相同</span></div></div></div><div class="explain"><strong>文獻存在，但 82% 指的是召回率</strong><p>甲的數字確實是 82%，衡量的卻是實際正例中找回了多少。準確率要看全部樣本中判對的比例，不能把兩種指標互換。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>指標名稱</b><b>報告數值</b></div></div><div class="gline"><b>待查主張</b><div class="cells"><span class="">準確率</span><span class="">82%</span></div></div><div class="gline"><b>所引原文</b><div class="cells"><span class="keep">準確率</span><span class="">82%</span></div></div><div class="gline"><b>逐欄核對</b><div class="cells"><span class="keep">相同</span><span class="keep">相同</span></div></div></div><div class="explain"><strong>乙文獻的指標和數值都與主張一致</strong><p>乙在相同模型和資料集下直接報告準確率 82%，這項主張有相符的文字依據。換成其他資料集或實驗條件時仍得重新核對。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>查到一篇真實存在的文獻只是第一步，引用的數字還要連同指標名稱與實驗條件一起讀。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個數字，分母可能不同</h2>
+<p>假設草稿寫著「這個模型在同一份測試資料上的準確率為 82%」。候選文獻甲、乙都研究這個模型和這份資料，識別碼也都查得到。甲的結果欄寫著「召回率 82%」，乙寫著「準確率 82%」。</p>
+<p>準確率看全部樣本裡有多少判對。召回率只看實際屬於目標類別的樣本，有多少被模型找出來。即使數字相同，甲也沒告訴我們模型在其他類別上判對了多少。</p></section>
+<section id="training" data-teach="training"><h2>先找回文章，再檢查文章說了什麼</h2>
+<p>系統搜尋和篩選文獻，把取得的資料整理成知識卡，供撰稿與審查使用。官方列出四層引文查驗，包括檢查 arXiv 編號、透過 Crossref 或 DataCite 核對 DOI、在 Semantic Scholar 比對標題，以及由語言模型評估相關性。</p>
+<p>前幾步能發現編號不存在、標題對不上等問題。一篇文章即使和主題高度相關，也可能沒有報告草稿中的數值。因此系統另有主張查驗，對照已收集的文獻，找出欠缺支持的數字。這是工具與現成模型的分工，沒有用每次查詢重訓模型。</p>
+<p>在這個手寫案例中，假設檢索工具已取得兩篇的結果表，模型協助指出可能相關的段落。最後由撰稿者讀回原表的欄名與列名，確認那個 82% 究竟在回答什麼。</p></section>
+<section id="inference" data-teach="inference"><h2>句子和數字不動，只換引用</h2>
+<p>先引用甲。文章身分吻合，也找得到 82%，但沿著表格欄名往上看，讀到的是召回率。這份證據只能支持召回率的敘述，原句的準確率仍待查。</p>
+<p>換成乙，對照模型、測試資料、指標名稱和數值，才有依據保留原句。圖中是兩篇虛構文獻的手工核對，沒有把這四項當成專案內建的固定評分規則。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>欄名對了，還得看哪一列？</h2>
+<p>同一張表可能把不同模型版本排在相鄰兩列。若摘錄時只抄到欄名和百分比，仍會把別的版本當成證據。遇到這種情況，需要讀回原表的列名和測試條件。</p><p class="fine">技術依據　<a href="https://github.com/aiming-lab/AutoResearchClaw">官方 README｜Pipeline B、G、H，Claim Verification 與 4-Layer Citation Verification</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

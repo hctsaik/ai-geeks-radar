@@ -967,6 +967,102 @@
   "title": "NeMo Retriever｜代理沒交出清單，怎麼合併搜尋結果？",
   "lead": "NVIDIA 的 NeMo Retriever 讓語言模型邊讀文件邊改寫查詢。若用完步數或上下文仍未交出清單，程式就用倒數排名融合（RRF），把各輪名次合成一份排序。"
  },
+ "briefings-gpt/radar-243/": {
+  "title": "NVIDIA AI-Q｜兩份資料都查到了，怎麼還會漏掉一半答案？",
+  "lead": "NVIDIA 訓練 AI-Q 的研究代理時，先讓另一個模型真的去搜尋、整理、寫報告，再用評判模型篩選整段工作紀錄。這樣做能檢查代理有沒有把找到的證據帶進最後的答案。"
+ },
+ "briefings-gpt/radar-244/": {
+  "title": "MSA｜Memory Sparse Attention｜資料庫明明有票價，為什麼這一輪只答得出時間？",
+  "lead": "MSA 先用每份文件的路由鍵判斷該讀哪幾份，再把入選文件的壓縮內容送進注意力層。資料庫能存很多文件，每一輪真正讀到的證據卻取決於選了哪些。"
+ },
+ "briefings-gpt/radar-245/": {
+  "title": "Unsloth Studio｜Data Recipes｜問的是藍筆單價，模型怎麼學到「30 枝」？",
+  "lead": "用 Unsloth Studio 的 Data Recipes 整理微調資料時，要指定原始內容如何變成一問一答。即使格式完全正確，選錯答案欄也會讓模型練習一個答非所問的回覆。"
+ },
+ "briefings-gpt/radar-246/": {
+  "title": "NVIDIA NemoClaw｜Agent Configs｜預覽寫著新增代理，怎麼還是只有一個在跑？",
+  "lead": "NemoClaw 讓操作者先在設定檔描述想要的代理環境，再用 plan 預覽差異，最後由 apply 套用。看懂這三個階段，就能分清楚自己要求了什麼，以及系統實際建立了什麼。"
+ },
+ "briefings-gpt/radar-247/": {
+  "title": "Agentic RAG｜書目上只有譯者姓名，怎麼查出另一本譯作？",
+  "lead": "代理式檢索增強生成（Agentic RAG）讓語言模型讀完搜尋結果後，再決定證據夠不夠。第一份文件裡剛找到的人名，可以變成下一輪搜尋詞，找回原問題沒提到的作品。"
+ },
+ "briefings-gpt/radar-248/": {
+  "title": "AutoResearchClaw｜兩篇論文都寫 82%，哪篇能證明準確率？",
+  "lead": "AutoResearchClaw 把查驗引用分成幾種工作。程式可以用識別碼找回文獻，語言模型可以評估它和段落的關聯，最後還要對照原文，確認那個百分比究竟量了什麼。"
+ },
+ "briefings-gpt/radar-249/": {
+  "title": "Full Attention Residuals｜同一個字經過很多層，下一層該多看哪一層？",
+  "lead": "Full Attention Residuals 讓模型在同一個詞元位置，回頭比較較早各層留下的表示。每一層都有自己學來的查詢向量，用它決定各份舊資訊要占多少。"
+ },
+ "briefings-gpt/radar-250/": {
+  "title": "OpenJarvis｜兩次都等了 0.2 秒，怎麼有一次多用一焦耳？",
+  "lead": "OpenJarvis 在本機執行 AI 任務時，會定期讀取硬體功率。把每段功率乘上持續時間再加總，就能估計一次查詢用了多少能量，分辨同樣快的兩次回答有多耗電。"
+ },
+ "briefings-gpt/radar-251/": {
+  "title": "Nemotron 3 Super｜Latent MoE｜四個數先縮成兩個，再變回四個能找回原樣嗎？",
+  "lead": "Nemotron 3 Super 的 Latent MoE 先把詞元特徵投影到較少的維度，讓選中的專家在較窄的向量上工作，再把結果映回原來的寬度，交給後續網路。"
+ },
+ "briefings-gpt/radar-252/": {
+  "title": "MM-Zero｜同一題五次都答對，難度分怎麼反而是零？",
+  "lead": "MM-Zero 讓模型分工出題、畫圖和作答。當難題沒有現成解答時，系統會看多次作答有多一致，給出題者一項難度回饋。五次答案完全相同，這一項就得零分。"
+ },
+ "briefings-gpt/radar-253/": {
+  "title": "SWE-CI｜都差兩項測試，為什麼加分和扣分不一樣？",
+  "lead": "SWE-CI 用測試追蹤程式代理連續修改同一個專案的結果。比起始版本進步時，計算補上了多少缺口。退步時，則看原本能通過的測試少了多少。"
+ },
+ "briefings-gpt/radar-254/": {
+  "title": "autoresearch｜每次只訓練五分鐘，下一輪要從哪個版本開始？",
+  "lead": "Karpathy 的 autoresearch 讓程式代理修改小型語言模型的訓練做法，再用固定時限和同一份驗證資料比較結果。每輪結束後，代理要決定是否把新做法留作下一次實驗的起點。"
+ },
+ "briefings-gpt/radar-255/": {
+  "title": "FlashAttention-4｜分數變大了，何時才要重算尺度？",
+  "lead": "FlashAttention-4 分塊計算注意力時，讓新分數先比一比目前的縮放基準。差距超過門檻，才把先前累積的數值換到新尺度，省下反覆乘算的工作。"
+ },
+ "briefings-gpt/radar-256/": {
+  "title": "TFX Evaluator｜一百筆答對九十二筆，為何還沒過驗收？",
+  "lead": "TFX Evaluator 可以把同一批模型預測按群組拆開計算，再逐項核對門檻。整體準確率很高時，資料較少的那一群仍可能有一半被分錯。"
+ },
+ "briefings-gpt/radar-257/": {
+  "title": "Symphony｜待辦已經準備好，為什麼還沒人開工？",
+  "lead": "Symphony 定時讀取工單，先核對狀態與執行紀錄，再看還有多少代理能同時工作。只有符合條件又拿到名額的工單，才會交給程式代理處理。"
+ },
+ "briefings-gpt/radar-258/": {
+  "title": "NanoClaw｜問的都是讀書會，為什麼能答兩個時間？",
+  "lead": "NanoClaw 的主機程序依群組把訊息交給對應的代理。只要讓各自的執行環境讀取不同的議程，同一句提問就會有不同的作答依據。"
+ },
+ "briefings-gpt/radar-259/": {
+  "title": "GPT-5.4｜按鈕明明點中了，報表真的打開了嗎？",
+  "lead": "GPT-5.4 操作電腦時，可以依截圖提出點擊座標。應用程式把動作送進實際視窗，再把新畫面交回模型，讓它檢查使用者要的結果有沒有出現。"
+ },
+ "briefings-gpt/radar-260/": {
+  "title": "GPT-5.4｜只想查開館時間，為何要先讀天氣工具？",
+  "lead": "GPT-5.4 的工具搜尋讓模型先看精簡目錄，等知道需要哪個服務，再載入它的完整用法，把有限的上下文留給這次任務。"
+ },
+ "briefings-gpt/radar-261/": {
+  "title": "Paperclip｜預算用到八成，代理現在就要停嗎？",
+  "lead": "Paperclip 把代理回報的費用累加到月預算裡。用到八成時發出警告，若設定為達上限就暫停，才會在額度用完時擋下新的工作週期。"
+ },
+ "briefings-gpt/radar-262/": {
+  "title": "memU｜以前說過喜歡什麼，助理怎麼找回那句話？",
+  "lead": "memU 把歷次訊息整理成可檢索的記憶條目和檔案。助理收到新問題時，先找出相關條目，再沿著來源回查原話，讓這次回答有過去的對話可依據。"
+ },
+ "briefings-gpt/radar-263/": {
+  "title": "NullClaw｜程式兩毫秒內啟動，第一個字還要等多久？",
+  "lead": "NullClaw 用小型執行檔接收問題，再把整理好的內容交給模型供應端。從程式啟動到看見回覆，還得算進輸入處理和模型產生第一個詞元的時間。"
+ },
+ "briefings-gpt/radar-264/": {
+  "title": "NullClaw｜從終端換到聊天室，模型也跟著換了嗎？",
+  "lead": "NullClaw 把收發訊息的通道和連接模型的介面分開。從命令列改用 Telegram 時，可以換掉接收和回送訊息的方式，讓同一個模型繼續處理問題。"
+ },
+ "briefings-gpt/radar-265/": {
+  "title": "CUDA Agent｜程式跑得出答案，為何還不能當練習題？",
+  "lead": "CUDA Agent 讓模型練習撰寫更快的 GPU 程式。出題時先執行參考運算，檢查結果能不能重現、是否隨輸入改變，還要確認執行時間落在選題範圍內。"
+ },
+ "briefings-gpt/radar-266/": {
+  "title": "CUDA Agent｜只快了兩毫秒，獎勵怎麼多了一級？",
+  "lead": "CUDA Agent 先驗算模型寫的 GPU 程式，再分別和直接執行、編譯執行兩種基準比時間。相對兩邊都省下超過 5%，才拿得到最高一級獎勵。"
+ },
  "briefings-gpt/dflash/": {
   "title": "DFlash｜AI 一次猜五個詞，為什麼還得從頭驗？",
   "lead": "大語言模型通常寫完一個詞，才知道下一個詞該怎麼接。DFlash 用區塊擴散讓小模型一次填好一段草稿，再交給大模型一次驗完。這種先猜再驗的做法，叫做「推測解碼」。"
