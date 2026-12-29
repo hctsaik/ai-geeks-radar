@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniRL｜詞元層級更新｜這份回答比平均好，為什麼有些字不再加分？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="MiniRL 讓模型從同題多份回答的相對表現學習。對表現高於平均的回答，若某個詞元的機率相對舊版已經上升太多，訓練程式就會暫停這一項直接推高機率的更新。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="393">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/abs/2512.01374" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>機率比與遮罩</span><b>MiniRL｜詞元層級更新</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>這份回答比平均好，<span>為什麼有些字不再加分？</span></h1>
+<p>MiniRL 讓模型從同題多份回答的相對表現學習。對表現高於平均的回答，若某個詞元的機率相對舊版已經上升太多，訓練程式就會暫停這一項直接推高機率的更新。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>詞元的機率比剛好碰到上界，還會更新嗎？</h2></div>
+<figure><figcaption>固定同一前文、同一個已取樣的詞元與正優勢。舊機率為 0.50，手設 ε_high＝0.2，只改新機率。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">新機率 0.60</button><button type="button" aria-controls="case-1" aria-pressed="false">新機率 0.65</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>機率</b><b>比值</b><b>遮罩</b></div></div><div class="gline"><b>固定基準</b><div class="cells"><span class="">舊 0.50</span><span class="">上界1.2</span><span class="dim">待查</span></div></div><div class="gline"><b>新策略</b><div class="cells"><span class="">新 0.60</span><span class="keep">1.20</span><span class="keep">1</span></div></div><div class="gline"><b>結果</b><div class="cells"><span class="dim">正優勢</span><span class="">相等</span><span class="keep">保留</span></div></div></div><div class="explain"><strong>保留這個詞元的直接更新</strong><p>0.60÷0.50＝1.20，剛好等於 1＋0.2。式 7 要求嚴格超過才遮掉，因此遮罩為 1。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>機率</b><b>比值</b><b>遮罩</b></div></div><div class="gline"><b>固定基準</b><div class="cells"><span class="">舊 0.50</span><span class="">上界1.2</span><span class="dim">待查</span></div></div><div class="gline"><b>新策略</b><div class="cells"><span class="">新 0.65</span><span class="mark">1.30</span><span class="mark">0</span></div></div><div class="gline"><b>結果</b><div class="cells"><span class="dim">正優勢</span><span class="">超過</span><span class="mark">遮掉</span></div></div></div><div class="explain"><strong>遮掉這個詞元的直接更新</strong><p>0.65÷0.50＝1.30，已經超過 1.20。這一項乘上 0，其他詞元仍各自判斷。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>正優勢時要比較機率比和上界，遮罩只控制這個詞元在此項更新中的貢獻。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>整份答案答對，訊號怎麼分到每個位置？</h2>
+<p>研究者選用可以核對正解的數學題，讓模型替同一題寫出好幾份回答。答對得 1，答錯得 0。把一份回答的得分減去這一組的平均，就得到它比同組其他嘗試好多少，稱為優勢。</p>
+<p>假設同組有人答錯，眼前這份答對的回答就有正優勢。這個訊號來自整份回答，沒有逐字指出哪個字特別好。MiniRL 把回答拆成一個個詞元，也就是模型每次選出的文字單位，逐一判斷這次是否還要直接鼓勵它。</p></section>
+<section id="training" data-teach="training"><h2>比較機率時，分母是哪個版本？</h2>
+<p>策略指模型根據前文分配下一個詞元機率的方式。固定題目、已寫出的前文和當時選到的詞元，讓訓練引擎分別用新舊兩版模型計算它的機率。式 7 把新機率除以舊機率，檢查這次變動有多大。</p>
+<p>程式替每個位置設一個開關 M，稱為遮罩。對正優勢的回答，機率比嚴格超過上界才把 M 設成 0。這裡的分母取自訓練引擎的舊策略，另有一項處理推論引擎取樣差異的校正，兩者用途不同。</p></section>
+<section id="inference" data-teach="inference"><h2>比值剛好 1.2，還會保留嗎？</h2>
+<p>手算固定舊機率 0.50，把允許的增幅 ε_high 設為 0.2，上界就是 1＋0.2＝1.2。論文第 4.2 節主實驗用的增幅是 0.27，這裡另設數字來看等號。</p>
+<p>若新機率是 0.60，比值 0.60÷0.50＝1.2，恰好等於上界，保留 M＝1。只改成 0.65，比值升到 1.3，才改為 M＝0。訓練結束後，模型面對新題會依學到的機率接著作答，沒有同組分數可看。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>關掉一項，機率還可能改變</h2>
+<p>其他位置仍會各自判斷，也可能更新到共用的網路參數。因此遮掉這一項，既不會讓整份回答失效，也無法保證下一次算出的機率仍是 0.65。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2512.01374">MiniRL 原論文｜第 2.3–2.4 節、第 4.1 節式 7 與第 4.2 節實驗設定</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
