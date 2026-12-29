@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HybridAgent｜搜尋結果回來了，程式怎麼接著上一步算？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="HybridAgent 的生成引擎保留每一層的注意力快取，把搜尋回傳接在原本的推理後面，讓下一輪也能讀到沒有寫成文字的步驟。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="29">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/hybridagent/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://github.com/togethercomputer/HybridAgent" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理程式實作</span><b>HybridAgent</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>搜尋結果回來了，<span>程式怎麼接著上一步算？</span></h1>
+<p>HybridAgent 的生成引擎保留每一層的注意力快取，把搜尋回傳接在原本的推理後面，讓下一輪也能讀到沒有寫成文字的步驟。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一段搜尋過程，下一輪還看得到哪幾步？</h2></div>
+<figure><figcaption>把 20°C、10 公里的音速題縮成五個事件。343 是搜尋回傳的每秒公尺數。只改下一輪如何接續，每欄對齊同一事件，格數不代表詞元數或快取大小。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只重讀可見文字</button><button type="button" aria-controls="case-1" aria-pressed="false">沿用各層 KV 快取</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n5" style="--cols:5"><div class="gline"><b>原始順序</b><div class="cells"><span class="">題目</span><span class="">向量甲</span><span class="">向量乙</span><span class="">搜尋</span><span class="">343</span></div></div><div class="gline"><b>可見文字</b><div class="cells"><span class="">題目</span><span class="dim">空白</span><span class="dim">空白</span><span class="">搜尋</span><span class="">343</span></div></div><div class="gline"><b>下輪可用</b><div class="cells"><span class="keep">題目</span><span class="omit">向量甲</span><span class="omit">向量乙</span><span class="keep">搜尋</span><span class="keep">343</span></div></div></div><div class="explain"><strong>可重建 3 個文字事件，少了兩步向量</strong><p>重讀題目、搜尋請求和回傳，只能重新算出這三段文字的鍵和值。兩步向量沒有逐字紀錄，即使補入最像的詞，也未必能還原相同狀態。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n5" style="--cols:5"><div class="gline"><b>原始順序</b><div class="cells"><span class="">題目</span><span class="">向量甲</span><span class="">向量乙</span><span class="">搜尋</span><span class="">343</span></div></div><div class="gline"><b>可見文字</b><div class="cells"><span class="">題目</span><span class="dim">空白</span><span class="dim">空白</span><span class="">搜尋</span><span class="">343</span></div></div><div class="gline"><b>下輪可用</b><div class="cells"><span class="keep">題目</span><span class="keep">向量甲</span><span class="keep">向量乙</span><span class="keep">搜尋</span><span class="keep">343</span></div></div></div><div class="explain"><strong>原有 4 個事件接上回傳，5 個都可供查找</strong><p>兩步向量雖然沒有顯示成文字，各層早已存下相應的鍵和值。只要接上回傳的 343，模型就能沿著原本的位置順序繼續算。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>兩種接法都讀得到 343，差別在於能否沿用搜尋前的向量狀態。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>畫面上的對話少了什麼？</h2>
+<p>官方範例問，20°C 時聲音在空氣中走 10 公里，四捨五入到整秒要多久？你看到題目、搜尋音速的請求，以及每秒約 343 公尺的搜尋結果。這三段文字足以讓人重算，卻不足以重建模型剛才的狀態。</p>
+<p>原因在生成引擎。它有時接收詞的向量，有時直接接收連接器 HybridLink 產生的一串數字。後者沒有一個原封不動的文字版本可供存檔。</p></section>
+<section id="training" data-teach="training"><h2>下載的模型多帶了什麼？</h2>
+<p>官方模型目錄除了 Qwen3 主模型，還有 adapter.pt 和對應設定，裡面保存學好的連接器參數。作者先把解題紀錄分成文字和向量片段，讓主模型練習輸出文字指令，讓連接器預測下一步輸入向量，再用實際解題成敗和工具回饋調整行為。</p>
+<p>執行批次推論時，程式載入這套參數，從問題檔逐題開始。參數記著跨任務學到的做法，本題剛查到的音速則留在本次執行的記憶裡。</p></section>
+<section id="inference" data-teach="inference"><h2>把工具回傳接到哪裡？</h2>
+<p>每層注意力都會留下供後續查找的鍵和值，合稱 KV 快取。把過程縮成五個事件來看，題目後面有兩步向量推理，接著才是搜尋請求與回傳。若只拿畫面文字重建，就少了兩步。沿用快取再接上回傳，下一步仍能參照五個事件。圖中的格子代表事件，每個事件可能佔多個位置。</p>
+<p>接下來由模型寫出換算與除法，Python 執行 10,000 ÷ 343，約為 29.15，最後回答 29 秒。批次程式另存答案、工具統計與向量片段的近似文字，方便回查。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>保留狀態也可能保留錯誤</h2>
+<p>假如模型漏了公里換公尺，Python 照算 10 ÷ 343，仍會順利交回約 0.029 秒。工具能保證這次除法照指令執行，無法替模型判斷單位。圖中刪掉兩步只展示資訊差異，不能據此斷言另一種接法一定答錯。</p><p class="fine">技術依據　<a href="https://github.com/togethercomputer/HybridAgent#readme">官方程式庫｜模型檔案、批次推論與音速案例</a>、<a href="https://arxiv.org/html/2610.18861v1#S3.SS2">原論文 §3.2 圖 3｜跨回合工作記憶</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

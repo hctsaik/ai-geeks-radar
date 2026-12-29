@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINO｜蛋白質在哪裡？抗體紀錄能教 AI 什麼？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="FINO 把顯微照片拍攝時留下的抗體編號當成練習題，讓視覺模型從影像特徵辨認抗體相關的線索，為日後判斷蛋白質位置做準備。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="40">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/who-needs-labels/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://www.arxiv.org/abs/2606.05107v1" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>影像學習</span><b>FINO</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>蛋白質在哪裡？<span>抗體紀錄能教 AI 什麼？</span></h1>
+<p>FINO 把顯微照片拍攝時留下的抗體編號當成練習題，讓視覺模型從影像特徵辨認抗體相關的線索，為日後判斷蛋白質位置做準備。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>影像沒換，抗體編號登錯會怎樣？</h2></div>
+<figure><figcaption>這是簡化的手算。固定影像 A 與兩個抗體原型 X、Y 的相似度為 0.8、0.2。只改抗體登記，觀察訓練取哪個機率來計算損失。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">如實登記 X</button><button type="button" aria-controls="case-1" aria-pressed="false">誤登為 Y</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>原型 X</b><b>原型 Y</b></div></div><div class="gline"><b>模型機率</b><div class="cells"><span style="background:hsl(214 80% 45.914%);color:white">88.08%</span><span style="background:hsl(214 80% 90.086%);color:#102747">11.92%</span></div></div><div class="gline"><b>登記目標</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">100%</span><span style="background:hsl(214 80% 97.000%);color:#102747">0%</span></div></div><div class="gline"><b>計算損失用的機率</b><div class="cells"><span style="background:hsl(214 80% 45.914%);color:white">88.08%</span><span style="background:hsl(214 80% 97.000%);color:#102747">0%</span></div></div></div><div class="explain"><strong>取出 88.08%，這筆損失約 0.127</strong><p>兩個相似度先除以同一個溫度參數（假設是 0.3），再取指數並除以總和，得到 X 的機率約 0.8808。登記為 X，就取 −ln(0.8808)。若保留抗體資訊，這個分支會鼓勵影像特徵繼續靠近 X。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>原型 X</b><b>原型 Y</b></div></div><div class="gline"><b>模型機率</b><div class="cells"><span style="background:hsl(214 80% 45.914%);color:white">88.08%</span><span style="background:hsl(214 80% 90.086%);color:#102747">11.92%</span></div></div><div class="gline"><b>登記目標</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0%</span><span style="background:hsl(214 80% 39.000%);color:white">100%</span></div></div><div class="gline"><b>計算損失用的機率</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0%</span><span style="background:hsl(214 80% 90.086%);color:#102747">11.92%</span></div></div></div><div class="explain"><strong>取出 11.92%，這筆損失約 2.127</strong><p>影像和原型都沒變，所以模型機率也不變。登記欄卻選中了 Y 的 0.1192，−ln(0.1192) 較大。降低這筆損失會鼓勵模型提高 Y 的機率，方向就錯了。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>訓練時要提高哪一個原型的機率，取決於登記欄位是否可靠。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>照片旁邊的欄位，有些值得學，有些會誤導</h2>
+<p>照片 A 的螢光通道顯出一片亮紋。實驗紀錄寫著用了抗體 X、來自某張培養盤，卻沒有專家逐張指出目標蛋白質位於細胞核或細胞質。</p>
+<p>不同抗體能讓不同目標顯現，亮紋的形狀和分布也會變。至於盤號，模型可能僅憑整批偏亮就認出來。研究者要依任務決定，哪些欄位的資訊值得保留，哪些容易讓模型走捷徑。</p></section>
+<section id="training" data-teach="training"><h2>怎麼用一個編號調整看圖的方式？</h2>
+<p>研究者從已訓練的 DINOv3 出發，讓學生和教師看同一張照片的不同版本，學生練習預測教師抽出的特徵。教師的參數緩慢跟著學生更新。每種抗體另有一串代表它的數字，稱為原型，由教師看過的同編號照片特徵逐步加權平均而來。</p>
+<p>拿學生從 A 抽出的特徵和各原型比方向。圖中與 X、Y 的相似度是 0.8、0.2，換算後模型給 X 約 88%、Y 約 12%。訓練用登記欄挑出對應機率，機率越低，懲罰越大。誤登為 Y，這次更新就會推著模型提高 Y 的機率。</p>
+<p>若把盤號列為干擾，訓練時會反轉這項誤差傳回影像編碼器的修正方向，讓人更難從影像特徵猜出盤號。</p></section>
+<section id="inference" data-teach="inference"><h2>認出抗體後，離定位還差一步</h2>
+<p>調整看圖方式時不必標出蛋白質位置。到了定位任務，研究者固定影像編碼器，另用有位置標籤的照片教一個小分類器。新照片先轉成特徵，再由分類器估計位置。圖中的 88% 對應抗體 X，不能讀成蛋白質在細胞核的機率。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>有些線索分不乾淨</h2>
+<p>論文在人類蛋白質圖譜資料中發現，細胞株和抗體選擇互有關聯。強調細胞株可能學到批次差異，刻意抹去也可能連有用的定位線索一起削弱。兩種處理在這組實驗中都使表現下降。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2606.05107v1#S3">原論文 §3、圖 3、式 1–4｜原型與反轉更新方向</a>、<a href="https://arxiv.org/html/2606.05107v1#A1.SS3.SSS2">圖 4、附錄 A.3.2｜顯微影像裡相互牽連的欄位</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

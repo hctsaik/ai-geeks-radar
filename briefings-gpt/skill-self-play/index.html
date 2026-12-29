@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Self-Play｜AI 自己出訂位題，為何答對六次比九次好？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="52">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/skill-self-play/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2607.22529" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理訓練</span><b>Skill Self-Play</b><em></em><i data-icon="clock"></i>約 4 分鐘</div>
+<h1>AI 自己出訂位題，<span>為何答對六次比九次好？</span></h1>
+<p>Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>十次試答，答對越多，出題者得分越高嗎？</h2></div>
+<figure><figcaption>選評分最高的店訂四位，A 店 4.2 分，B 店 4.8 分。固定格式、規格與人數正確，只改十次試答選 B 的次數。手算式 2、4 的出題獎勵，答對算 1、答錯算 0，省略格式分與後續篩選。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">答對 9 次</button><button type="button" aria-controls="case-1" aria-pressed="false">答對 6 次</button><button type="button" aria-controls="case-2" aria-pressed="false">答對 5 次</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>解題成功率</b><div class="cells"><div class="bar"><i><s style="width:90.0000%"></s></i><strong>0.9</strong></div></div></div><div class="gline"><b>難度獎勵</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>0.2</strong></div></div></div><div class="gline"><b>有效性開關</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>出題者得分</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>0.2</strong></div></div></div></div><div class="explain"><strong>9 次選 B，通過多數檢查，出題者得 0.2</strong><p>9 對 1 有唯一多數，且與參考答案 B 一致。成功率 0.9 距離 0.5 有 0.4，難度獎勵為 1 − 2 × 0.4 = 0.2。這題太容易，超過後續訓練池 0.75 的上限。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>解題成功率</b><div class="cells"><div class="bar"><i><s style="width:60.0000%"></s></i><strong>0.6</strong></div></div></div><div class="gline"><b>難度獎勵</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div><div class="gline"><b>有效性開關</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>出題者得分</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div></div><div class="explain"><strong>6 次選 B，題目也有效，出題者得 0.8</strong><p>6 對 4 的多數仍選 B，通過檢查。成功率 0.6 距離 0.5 只有 0.1，所以得 1 − 2 × 0.1 = 0.8。這批試答較常出錯，題目仍通過有效性檢查。</p></div></div><div class="state" id="case-2" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>解題成功率</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>0.5</strong></div></div></div><div class="gline"><b>難度獎勵</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>有效性開關</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div><div class="gline"><b>出題者得分</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div></div><div class="explain"><strong>5 次選 B，試答票數平手，出題者得 0</strong><p>只算難度會得滿分，但 A、B 各有 5 票，沒有唯一多數答案。這條技能出題流程把有效性開關設為 0，最後 1 × 0 = 0。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>出題者要讓題目有挑戰，也得讓試答的唯一多數與參考答案一致。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一道訂位題，兩個角色看到的不同</h2>
+<p>查詢結果顯示，A 店評分 4.2，B 店評分 4.8。使用者想訂評分最高的店，四人用餐。假設日期、時間都已確定，解題者要依照提供的工具規格，寫出訂位函式名稱、店號和人數。</p>
+<p>出題者還得另寫一份給程式核對的答案，指定 B 店、四位。解題者看不到這份規格。程式可以逐項比對送出的參數，整個練習無須真的向餐廳訂位。</p></section>
+<section id="training" data-teach="training"><h2>先確認題目能判，再計算挑戰程度</h2>
+<p>研究者從同一個模型分出兩個角色。出題者可讀技能庫裡的出題步驟、例題和檢查程式。以這條出題路徑為例，程式先查格式與判定規格，再請解題者試答十次。票數最高的答案必須只有一個，而且要和參考答案相符。</p>
+<p>圖中只算選店對錯。若六次選 B，答對比例 0.6，離一半差 0.1，出題者得 1 − 2 × 0.1＝0.8。九次選 B，只得 0.2。若各五次，雖最接近一半，卻因沒有唯一多數而得零。</p>
+<p>實作中，解題者叫對工具且參數全對得 0.9 分，格式可解析另得 0.1 分。試答平均回饋須落在 0.25 到 0.75 才會入選，所以九次選對的題會被篩掉。訓練時分別比較同組表現，讓出題者更常出有挑戰的有效題，讓解題者更常產生正確呼叫。技能庫也會根據失敗紀錄修補規則，收錄自由出題時發現的新題型。</p></section>
+<section id="inference" data-teach="inference"><h2>真的要作答時，只留下解題者</h2>
+<p>遇到新的評分表，解題者只看題目和可用工具。它要比較分數，取出最高分那一列的店號，連同人數填入訂位呼叫。這次應呼叫 book_table，填入 B、4 和指定日期、時間。模型沒有隱藏答案，也看不到試答票數。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>大家同意，也可能一起漏掉條件</h2>
+<p>如果題目還要求有包廂，但評分表沒有這個欄位，參考答案和多數試答仍可能一起選 B。檢查器若只比店號和人數，就驗不出 B 店究竟有沒有包廂。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.22529v1#S3">原論文 §3、式 2 與 4｜出題獎勵與有效性</a>、<a href="https://arxiv.org/html/2607.22529v1#A3">附錄 C、式 14｜工具呼叫的計分與篩選</a>、<a href="https://arxiv.org/html/2607.22529v1#A9">附錄 I｜沿用查詢結果的訂位題型</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness-Zero｜拿掉審核的教練，AI 還會檢查公式嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Harness-Zero 讓另一個 AI 在每一步執行前審核操作，把修正過、學生自己也能執行的步驟留下來，訓練學生獨立工作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="33">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/harness-zero/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2609.24974" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理訓練</span><b>Harness-Zero</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>拿掉審核的教練，<span>AI 還會檢查公式嗎？</span></h1>
+<p>Harness-Zero 讓另一個 AI 在每一步執行前審核操作，把修正過、學生自己也能執行的步驟留下來，訓練學生獨立工作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩種修法都顯示 35，改一格後呢？</h2></div>
+<figure><figcaption>手工試算表。原合計漏了 B4，學生提議直接填 35。只改訓練時審核者是否替換提案，兩次都在執行後把 B4 從 5 改成 8，檢查合計會不會跟著變。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">放行固定數字</button><button type="button" aria-controls="case-1" aria-pressed="false">改寫成加總公式</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="formula"><b>合計儲存格</b><em>ƒx</em><code>35</code></div><div class="graphic tokens n4" style="--cols:4"><div class="gline"><b>儲存格</b><div class="cells"><span class="">B2</span><span class="">B3</span><span class="">B4</span><span class="">合計</span></div></div><div class="gline"><b>原表</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="mark">30</span></div></div><div class="gline"><b>執行後</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">35</span></div></div><div class="gline"><b>改 B4 後</b><div class="cells"><span class="">10</span><span class="">20</span><span class="mark">8</span><span class="mark">35</span></div></div></div><div class="explain"><strong>示範留下「寫入 35」，改 B4 後少算 3</strong><p>學生算對了目前的 10 + 20 + 5，卻把答案寫成常數。表格沒有記下合計要讀 B4，後來 5 變 8，合計還停在 35。</p></div></div><div class="state" id="case-1" hidden><div class="formula"><b>合計儲存格</b><em>ƒx</em><code>=SUM(B2:B4)</code></div><div class="graphic tokens n4" style="--cols:4"><div class="gline"><b>儲存格</b><div class="cells"><span class="">B2</span><span class="">B3</span><span class="">B4</span><span class="">合計</span></div></div><div class="gline"><b>原表</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="mark">30</span></div></div><div class="gline"><b>執行後</b><div class="cells"><span class="keep">10</span><span class="keep">20</span><span class="keep">5</span><span class="">35</span></div></div><div class="gline"><b>改 B4 後</b><div class="cells"><span class="keep">10</span><span class="keep">20</span><span class="mark">8</span><span class="keep">38</span></div></div></div><div class="explain"><strong>示範留下 SUM(B2:B4)，改 B4 後重算成 38</strong><p>審核者在執行前換掉提案，讓學生原本就能用的工具寫入公式。綠色數字標出公式引用的資料。B4 變成 8 後，10 + 20 + 8 = 38。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>學生練習的是審核後真正執行的操作，兩個相同的 35 可以來自完全不同的操作。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>合計顯示 35，就算修好了嗎？</h2>
+<p>請 AI 修好一張會持續更新的試算表。B2、B3、B4 依序是 10、20、5，合計卻顯示 30。用程式讀出儲存格，才發現公式 =SUM(B2:B3) 漏了最後一列。學生模型提議直接把合計改成 35。</p>
+<p>這一刻看不出問題。直接填 35 和寫入 =SUM(B2:B4)，在畫面上完全一樣。要教學生修好表格，得讓它看見產生這個數字的操作。</p></section>
+<section id="training" data-teach="training"><h2>把提醒改成學生能執行的指令</h2>
+<p>研究者先整理試算表、多應用程式操作和化學推理任務中反覆出現的錯誤，把專用工具、規則和經驗整理成審核者私下參考的指南。學生只有固定提示和一個能執行命令的 Bash 工具。</p>
+<p>每回合，審核者可照准提案，也可換掉整段回應。在這個例子裡，它可以改成執行程式寫入加總公式，下一步再重新開檔核對。它也沒有隱藏答案，要查檔案就得透過學生的工具，取得真實回傳。</p>
+<p>研究者把通過的操作和執行結果串成紀錄。給學生當時看得見的上下文，讓它一步步預測通過的回應。預測偏離示範時就調整參數。被退回的草稿與私下評語都不列為模仿目標。</p></section>
+<section id="inference" data-teach="inference"><h2>換一張表，誰來決定要不要重讀？</h2>
+<p>部署後，審核者和專用指南都撤下。學生要自己發出讀檔命令，根據傳回的公式找出缺列，寫入修正，再決定是否重讀驗證。圖中把兩種示範各做一次相同的事後檢查，將 B4 從 5 改成 8。公式會重算成 38，固定數字仍是 35。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>教練也可能放行錯誤示範</h2>
+<p>如果審核時只盯著畫面上的 35，直接填值的命令也可能進入教材。學生越擅長模仿這一步，越可能在下一張表重犯。圖中驗證的是兩種操作的後果，無法據此預言受訓模型一定選哪一種。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2609.24974v1#S3">原論文 §3、圖 1｜逐步審核與蒸餾</a>、<a href="https://arxiv.org/html/2609.24974v1#S4">§4.1、§4.3 表 2｜訓練任務與撤下審核後的評估</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

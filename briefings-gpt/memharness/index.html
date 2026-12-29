@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemHarness｜明明拿著杯子，AI 怎麼想起了信用卡？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="MemHarness 讓 AI 取回舊經驗後，先對照當時與眼前的情況，把仍適用的做法改寫成本次指引，再依指引決定下一個動作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="48">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/memharness/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2607.28272" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理記憶</span><b>MemHarness</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>明明拿著杯子，<span>AI 怎麼想起了信用卡？</span></h1>
+<p>MemHarness 讓 AI 取回舊經驗後，先對照當時與眼前的情況，把仍適用的做法改寫成本次指引，再依指引決定下一個動作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>舊任務放信用卡，今天手上卻是杯子</h2></div>
+<figure><figcaption>從取回的三筆經驗中，挑一筆示範。杯子已冰過，現在要把它放到邊桌。只改取回經驗後的處理方式。每欄分別對照動作、物件和目的地，這是手工示意的一次選擇。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">直接重播</button><button type="button" aria-controls="case-1" aria-pressed="false">按現況重構</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg class="sketch" viewBox="0 0 320 96" aria-hidden="true"><rect x="4" y="2" width="312" height="92" rx="6" fill="#f2f7fd"/><path d="M87 53v30m145-30v30M108 53v25m102-25v25" stroke="#244b78" stroke-width="5"/><rect x="76" y="46" width="168" height="10" rx="4" fill="#8baed4"/><g transform="translate(135 15) rotate(-6 25 15)"><rect width="50" height="30" rx="4" fill="#1970cc"/><rect y="6" width="50" height="7" fill="#173e78"/><rect x="6" y="18" width="11" height="6" fill="#ffd067"/></g></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline"><b>舊經驗</b><div class="cells"><span class="">放下</span><span class="">信用卡</span><span class="">咖啡桌</span></div></div><div class="gline"><b>這次任務</b><div class="cells"><span class="">放下</span><span class="">冰過的杯子</span><span class="">邊桌</span></div></div><div class="gline"><b>送入的指引</b><div class="cells"><span class="">放下</span><span class="mark">信用卡</span><span class="mark">咖啡桌</span></div></div><div class="gline"><b>可能的動作</b><div class="cells"><span class="keep">放下</span><span class="mark">信用卡</span><span class="mark">咖啡桌</span></div></div></div><div class="explain"><strong>沿用舊指引，物件和目的地都可能選錯</strong><p>「把東西放上桌」讓舊任務被找回來。若直接跟著原句做，模型會試圖放下手上沒有的信用卡，還走向另一張桌子。</p></div></div><div class="state" id="case-1" hidden><svg class="sketch" viewBox="0 0 320 96" aria-hidden="true"><rect x="4" y="2" width="312" height="92" rx="6" fill="#f2f7fd"/><ellipse cx="160" cy="53" rx="40" ry="6" fill="#94b9df"/><path d="M133 54v32m54-32v32M151 54l-4 34m26-34 4 34" stroke="#234f7a" stroke-width="4"/><path d="M169 29q22-4 10 11l-10 3" fill="none" stroke="#097675" stroke-width="4"/><path d="M145 22h27l-3 27q-10 4-21 0Z" fill="#15968a"/><ellipse cx="158.5" cy="22" rx="13.5" ry="3" fill="#96e6d4" stroke="#087269"/></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline"><b>舊經驗</b><div class="cells"><span class="">放下</span><span class="">信用卡</span><span class="">咖啡桌</span></div></div><div class="gline"><b>這次任務</b><div class="cells"><span class="">放下</span><span class="">冰過的杯子</span><span class="">邊桌</span></div></div><div class="gline"><b>送入的指引</b><div class="cells"><span class="">放下</span><span class="keep">手上的杯子</span><span class="keep">邊桌</span></div></div><div class="gline"><b>可能的動作</b><div class="cells"><span class="keep">放下</span><span class="keep">杯子</span><span class="keep">邊桌</span></div></div></div><div class="explain"><strong>保留「放下」，換成手上的杯子與指定的邊桌</strong><p>模型先比對兩次觀察，確認已拿到冰過的杯子，無須再找物品或冰一次。它把符合現況的指引交給下一步，才生成把杯子放到邊桌的動作。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>檢索找回相似任務，重構決定哪些做法現在還適用。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩次都要把東西放上桌</h2>
+<p>在模擬家務環境裡，指令是「把冰過的杯子放到邊桌」。最近幾次互動顯示，杯子已經冰過，也拿在手上。這時找回一條舊經驗，最後一步竟是「把信用卡放到咖啡桌」。</p>
+<p>檢索模型 BGE-M3 把查詢和舊經驗各轉成一串數字，找出最相近的三筆。「完成前一步後，把手上的物件放到指定位置」確實很像。可是相似度再高，也沒有檢查手上拿的是什麼。</p></section>
+<section id="training" data-teach="training"><h2>誰告訴模型，記憶裡哪幾個字要改？</h2>
+<p>研究者先用多回合操作紀錄和摘要範例，教模型如何調閱經驗、整理做法。接著讓模型在模擬家務和網路購物環境裡練習。經驗庫從空白開始，模型從自己的操作中寫下可重用的原則，一併保存當時的觀察，日後才有根據比較前提。</p>
+<p>每道題讓模型試走多條路。任務成功得 10 分，失敗得 0 分，格式另有最多 0.1 分。訓練方法 GRPO 比較同題各條路的相對表現，提高模型重現高回饋做法的機會。改寫記憶和執行動作共用這份回饋，沒有逐字標好的改寫答案。</p></section>
+<section id="inference" data-teach="inference"><h2>同一個模型，先寫指引再下指令</h2>
+<p>第一步，把舊觀察、舊經驗和這次任務、近期紀錄放在一起。模型可以保留、改寫或捨棄經驗。這次保留「前置工作已完成，可以放下」，把信用卡換成杯子，把咖啡桌換成邊桌。若全都不適用，就回報空結果，改由模型自行推理。</p>
+<p>第二步，模型讀取任務、近期紀錄和剛寫的指引，產生「把杯子放到邊桌」的操作。環境執行後才會回報是否成功。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>改對了名詞，也可能漏掉前提</h2>
+<p>如果前一步只打開冰箱，杯子其實還沒冰過，模型卻把「已完成」也沿用下來，就會過早放下杯子。整題失敗只告訴它這條路沒走通，無法直接指出是哪一次比對出了錯。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.28272v1#S3">原論文 §3.2–3.4｜經驗重構與訓練回饋</a>、<a href="https://arxiv.org/html/2607.28272v1#A4.SS1">附錄 D.1、圖 12｜信用卡與杯子的家務案例</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
