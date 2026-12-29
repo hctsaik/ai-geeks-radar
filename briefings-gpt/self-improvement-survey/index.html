@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 代理的自我改進｜AI 修好這份報表，下一份還會漏算嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="代理自我改進研究追蹤兩件事，系統從哪次操作得到回饋，以及它把改動留在哪裡。即使語言模型的參數不變，保存下來的檢查流程也能改變下一次操作。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="63">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/self-improvement-survey/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2607.13104" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理系統</span><b>AI 代理的自我改進</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>AI 修好這份報表，<span>下一份還會漏算嗎？</span></h1>
+<p>代理自我改進研究追蹤兩件事，系統從哪次操作得到回饋，以及它把改動留在哪裡。即使語言模型的參數不變，保存下來的檢查流程也能改變下一次操作。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>上回補了最後一列，這回多一列還算得對嗎？</h2></div>
+<figure><figcaption>上份報表的最後一筆在 B4，這次資料延伸到 B5。固定模型、新報表和原始公式 SUM(B2:B3)，只改上次修正後留給下一次的規則。手算示意，刪線表示漏算。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只修上一份</button><button type="button" aria-controls="case-1" aria-pressed="false">記住 B4</button><button type="button" aria-controls="case-2" aria-pressed="false">每次找末列</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>B2</b><b>B3</b><b>B4</b><b>B5</b></div></div><div class="gline"><b>這次金額</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">8</span></div></div><div class="gline"><b>公式引用</b><div class="cells"><span class="keep">10</span><span class="keep">20</span><span class="omit">5</span><span class="omit">8</span></div></div><div class="gline"><b>累計</b><div class="cells"><span class="">10</span><span class="">30</span><span class="dim">30</span><span class="dim">30</span></div></div></div><div class="explain"><strong>新任務仍加到 B3，合計 30</strong><p>上回只修了當時的檔案。下一次沒有額外檢查，原始公式仍然只涵蓋前兩筆，漏掉 5 和 8。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>B2</b><b>B3</b><b>B4</b><b>B5</b></div></div><div class="gline"><b>這次金額</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">8</span></div></div><div class="gline"><b>公式引用</b><div class="cells"><span class="keep">10</span><span class="keep">20</span><span class="keep">5</span><span class="omit">8</span></div></div><div class="gline"><b>累計</b><div class="cells"><span class="">10</span><span class="">30</span><span class="">35</span><span class="dim">35</span></div></div></div><div class="explain"><strong>規則確實留下來，卻仍少了 8</strong><p>每次都把公式改到 B4，上一份剛好算對。這回 B5 多了一筆，流程仍在 10 + 20 + 5 = 35 停下。</p></div></div><div class="state" id="case-2" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>B2</b><b>B3</b><b>B4</b><b>B5</b></div></div><div class="gline"><b>這次金額</b><div class="cells"><span class="">10</span><span class="">20</span><span class="">5</span><span class="">8</span></div></div><div class="gline"><b>公式引用</b><div class="cells"><span class="keep">10</span><span class="keep">20</span><span class="keep">5</span><span class="keep">8</span></div></div><div class="gline"><b>累計</b><div class="cells"><span class="">10</span><span class="">30</span><span class="">35</span><span class="keep">43</span></div></div></div><div class="explain"><strong>重新找到末列 B5，合計 43</strong><p>交付前的檢查先讀這份表的資料範圍，找到 B5，再把公式改成 SUM(B2:B5)。沿用的是尋找末列的步驟，因此這次多出的 8 也被加進去。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>把修正留給下一次，和修正在新資料上也管用，需要分開驗證。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>這次改到 B4，下一次就該加到 B4 嗎？</h2>
+<p>上次報表的資料排到 B4，AI 卻只加到 B3。檢查程式發現合計範圍漏掉最後一筆，代理重寫公式，交出正確結果。此時對話裡既有錯誤，也有修改過程。</p>
+<p>現在清空對話，交給同一個代理另一份表。B2 到 B5 依序是 10、20、5、8。代理只能讀到這張新表，以及系統在上次工作結束後真正保留下來的東西。</p></section>
+<section id="training" data-teach="training"><h2>一段失敗紀錄，怎麼變成下次的動作？</h2>
+<p>這篇綜述整理了多種做法。若要改模型，可以把代理自己完成、經檢查通過的步驟當示範，讓模型預測當時該做的操作，依誤差修正參數。也能用任務成敗或兩種做法的偏好調整模型。</p>
+<p>另一條路是改模型外面的流程。以報表為例，代理根據漏列紀錄提出「交付前比對公式終點與資料末列」。若系統把它存成每次都會執行的檢查，下一份表就會多一道關卡。只在原對話提醒自己一次，對話清空後這步就消失了。</p></section>
+<section id="inference" data-teach="inference"><h2>讓同一份新表走過三種流程</h2>
+<p>圖中固定初稿都只加到 B3。沒有保留檢查時，合計停在 10＋20＝30。若存下的是「一律改到 B4」，下次會多算 5，得到 35，仍漏了 B5 的 8。</p>
+<p>若留下的是查找本次資料末列的規則，程式會讀到 B5，發現它和公式終點 B3 不同，要求代理改寫成 =SUM(B2:B5)。試算表重算後得到 43。三次使用的模型相同，差別在跨任務保留下來的檢查。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>留下改變，怎麼知道有沒有變好？</h2>
+<p>記住 B4 也是持久改變，卻沒學到表格會變長。若表尾另有小計，直接抓最後一個數字甚至會重複加總。要驗證改進，還得固定工具與執行預算，在沒見過的不同長度和版型上比較。圖中數字是手算示例。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.13104v1#S3">綜述 §3.1–3.2、式 4｜任務結束後仍保留的更新</a>、<a href="https://arxiv.org/html/2607.13104v1#S4">§4、圖 3｜模型與外部流程的改進方式</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gemma-skills｜同一張收據，什麼時候才會改到模型？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="gemma-skills 用兩份操作指引協助程式代理分清工作。gemma-dev 處理如何呼叫現成模型，gemma-trainer 處理如何用核對過的範例調整模型。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="67">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/gemma-skills/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://github.com/google-gemma/gemma-skills" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式代理</span><b>gemma-skills</b><em></em><i data-icon="clock"></i>約 4 分鐘</div>
+<h1>同一張收據，<span>什麼時候才會改到模型？</span></h1>
+<p>gemma-skills 用兩份操作指引協助程式代理分清工作。gemma-dev 處理如何呼叫現成模型，gemma-trainer 處理如何用核對過的範例調整模型。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>這張收據上的 120 元，該不該交給模型？</h2></div>
+<figure><figcaption>手工案例，收據上印著小計 100 元、稅 20 元、總額 120 元。只改交給程式代理的工作要求，對照兩份公開技能指引各自怎麼用這張收據。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">接上現有模型</button><button type="button" aria-controls="case-1" aria-pressed="false">用收據做微調</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg class="sketch" viewBox="0 0 360 98" role="img" aria-label="收據小計一百，稅二十，總額一百二十，問題是讀出總額">
+<rect width="360" height="98" rx="8" fill="#edf5ff"/><path d="M28 7h132v85l-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4Z" fill="white" stroke="#90b6de"/><path d="M39 51h108" stroke="#7d9abb" stroke-dasharray="3 2"/>
+<g font-size="13" fill="#294567"><text x="41" y="24">小計</text><text x="41" y="42">稅額</text><text x="41" y="74" font-weight="700">總額</text><g text-anchor="end"><text x="144" y="24">100</text><text x="144" y="42">20</text><text x="144" y="74" font-size="16" fill="#1261ce" font-weight="700">120</text></g></g>
+<path d="M208 24h113q10 0 10 10v29q0 10-10 10H208q-10 0-10-10v-8l-13-8 13-8v-5q0-10 10-10" fill="#155ebc"/><text x="264" y="54" font-size="15" text-anchor="middle" fill="white">請讀出總額</text></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>收據圖</b><b>讀總額指令</b><b>核對答案</b></div></div><div class="gline"><b>手上資料</b><div class="cells"><span class="">完整收據</span><span class="">讀總額</span><span class="">120 元</span></div></div><div class="gline"><b>交給流程</b><div class="cells"><span class="keep">原圖</span><span class="keep">提示</span><span class="dim">不另附核對值</span></div></div><div class="gline"><b>資料用途</b><div class="cells"><span class="">辨認金額</span><span class="">找總額</span><span class="dim">供人核對</span></div></div></div><div class="explain"><strong>用 gemma-dev 串接模型，讓它自己讀出金額</strong><p>代理依開發指引準備圖片和提示。已核對的 120 元保留在模型輸入之外，可用來檢查輸出。就算這次答錯，執行一次辨識也不會自動修改模型參數。</p></div></div><div class="state" id="case-1" hidden><svg class="sketch" viewBox="0 0 360 98" role="img" aria-label="收據小計一百，稅二十，總額一百二十，問題是讀出總額">
+<rect width="360" height="98" rx="8" fill="#edf5ff"/><path d="M28 7h132v85l-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4Z" fill="white" stroke="#90b6de"/><path d="M39 51h108" stroke="#7d9abb" stroke-dasharray="3 2"/>
+<g font-size="13" fill="#294567"><text x="41" y="24">小計</text><text x="41" y="42">稅額</text><text x="41" y="74" font-weight="700">總額</text><g text-anchor="end"><text x="144" y="24">100</text><text x="144" y="42">20</text><text x="144" y="74" font-size="16" fill="#1261ce" font-weight="700">120</text></g></g>
+<path d="M208 24h113q10 0 10 10v29q0 10-10 10H208q-10 0-10-10v-8l-13-8 13-8v-5q0-10 10-10" fill="#155ebc"/><text x="264" y="54" font-size="15" text-anchor="middle" fill="white">請讀出總額</text></svg><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>收據圖</b><b>讀總額指令</b><b>核對答案</b></div></div><div class="gline"><b>手上資料</b><div class="cells"><span class="">完整收據</span><span class="">讀總額</span><span class="">120 元</span></div></div><div class="gline"><b>交給流程</b><div class="cells"><span class="keep">原圖</span><span class="keep">提示</span><span class="keep">120 元</span></div></div><div class="gline"><b>資料用途</b><div class="cells"><span class="">圖像線索</span><span class="">指定欄位</span><span class="keep">監督回答</span></div></div></div><div class="explain"><strong>用 gemma-trainer 整理資料，120 元成為訓練目標</strong><p>代理依訓練指引，把原圖和問題排在使用者回合，人工核對的總額排在回答回合。真正執行微調時，才會根據預測與示範的誤差更新可訓練參數。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>同一筆 120 元可以用來核對輸出，也可以當作訓練目標。讀取指引本身不會更新模型。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>「讓 Gemma 讀懂收據」少說了哪件事？</h2>
+<p>一張收據印著小計 100、稅額 20、總額 120。你可以請程式代理做一個上傳收據就能讀總額的功能，也可以交給它一批核對過的收據，要求改善模型常把小計當成總額的錯誤。</p>
+<p>兩個要求可能都附同一張照片。第一個要交付能呼叫模型的應用程式，第二個要交付經過微調、能拿新收據驗證的模型。分辨工作的關鍵，在於人工核對的 120 會被用來做什麼。</p></section>
+<section id="training" data-teach="training"><h2>指引是給誰讀的？</h2>
+<p>程式庫中的每份技能文件都寫有名稱、適用情境和操作步驟。支援技能的程式代理讀到說明，就能把相關規範放進自己寫程式時的上下文。光是載入這段文字，負責看收據的 Gemma 權重仍然相同。</p>
+<p>開發指引說明怎麼挑選能看圖的模型、安排提示和接入服務。訓練指引則要求整理圖文資料、核對答案、設定微調和驗證。這兩份文件沒有替所有代理規定一個共同的選擇分數，實際載入哪份仍取決於代理及其執行環境。</p></section>
+<section id="inference" data-teach="inference"><h2>把同一個 120 放在不同位置</h2>
+<p>若要求串接辨識功能，代理依 gemma-dev 寫程式，把照片和「讀出總額」送給現成模型。模型看圖產生回答，程式再拿人工核對的 120 做測試。即使這次答成 100，光是測出錯誤也不會更新模型。</p>
+<p>若要求微調，代理依 gemma-trainer 把圖片和提問放在使用者回合，把 120 放進示範回答。訓練程式執行後才會依預測和示範的差距調整可訓練參數。換上未參與訓練的收據時，就只給照片與提問。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>同一張收據答對，可能只記住了版面</h2>
+<p>如果每張示範的最後一欄都是總額，模型可能只學會抓最下方的數字。換成底下還印了找零的收據，就能看出這個捷徑。指引可以協助設計驗證流程，無法保證辨識結果。</p><p class="fine">技術依據　<a href="https://github.com/google-gemma/gemma-skills#readme">專案 README｜兩份技能的用途與支援範圍</a>、<a href="https://github.com/google-gemma/gemma-skills/blob/main/skills/gemma-dev/SKILL.md">gemma-dev｜選模型與建置應用</a>、<a href="https://github.com/google-gemma/gemma-skills/blob/main/skills/gemma-trainer/SKILL.md">gemma-trainer §5｜視覺監督微調</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

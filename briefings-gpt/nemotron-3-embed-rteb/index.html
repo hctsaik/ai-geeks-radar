@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemotron 3 Embed｜用一句話找程式，模型怎麼知道哪段更像？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NVIDIA 的 Nemotron 3 Embed 把搜尋問題和每段程式分別轉成向量，再比較向量的方向。只要換一句問題，同一批程式就能重新排序。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="71">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/nemotron-3-embed-rteb/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>語意檢索</span><b>Nemotron 3 Embed</b><em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>用一句話找程式，<span>模型怎麼知道哪段更像？</span></h1>
+<p>NVIDIA 的 Nemotron 3 Embed 把搜尋問題和每段程式分別轉成向量，再比較向量的方向。只要換一句問題，同一批程式就能重新排序。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>程式碼不變，換個問題，哪段會排在前面？</h2></div>
+<figure><figcaption>固定兩段 Python 程式，甲統計巢狀清單中各元素的次數，乙依字典鍵中兩個數的乘積排序。只換搜尋問題。按鈕為中文意譯，數字是 NVIDIA 8B 模型卡中英文原查詢的預期相似度。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">找出現次數</button><button type="button" aria-controls="case-1" aria-pressed="false">找乘積排序</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>甲｜統計次數</b><div class="cells"><div class="bar"><i><s style="width:78.5200%"></s></i><strong>0.7852</strong></div></div></div><div class="gline"><b>乙｜乘積排序</b><div class="cells"><div class="bar"><i><s style="width:4.9600%"></s></i><strong>0.0496</strong></div></div></div></div><div class="explain"><strong>甲排在前面，相似度為 0.7852</strong><p>問題向量對應的是「每個元素有幾個」。將它和兩份已編碼的程式比較，展開清單再逐項計數的甲，分數高於只處理排序的乙。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>甲｜統計次數</b><div class="cells"><div class="bar"><i><s style="width:4.5700%"></s></i><strong>0.0457</strong></div></div></div><div class="gline"><b>乙｜乘積排序</b><div class="cells"><div class="bar"><i><s style="width:65.6200%"></s></i><strong>0.6562</strong></div></div></div></div><div class="explain"><strong>乙排在前面，相似度為 0.6562</strong><p>兩份程式的向量都能沿用。改問如何按鍵裡兩個數的乘積排序，新問題向量和乙更接近，所以這次先取回乙。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>問題和文件各自編碼，換問題就能重新排序，分數本身無法保證程式執行正確。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩段 Python 都在處理資料，哪一段會計數？</h2>
+<p>甲把幾張清單攤平，逐項記下出現次數。例如兩張清單分別有「紅、藍」和「紅」，結果就是紅兩次、藍一次。乙處理的則是字典，每個鍵由兩個數字組成。它把兩數相乘，再依乘積安排順序。</p>
+<p>現在用自然語言搜尋「怎麼統計巢狀清單中各元素的次數？」問題不必寫出甲的函式名稱。檢索需要的是能把文字描述和相應操作放到一起比較的表示。</p></section>
+<section id="training" data-teach="training"><h2>讓配對的問題和內容靠近</h2>
+<p>團隊把原先逐步生成文字的 Ministral 8B 模型改成能雙向閱讀的編碼器。這樣，模型在處理函式開頭時，也能參照後面的迴圈和回傳值，決定這段程式的特徵。</p>
+<p>研究者先用網路和合成文字配對做對比學習。若相關配對的相似度低於不相關配對，訓練就會給出較大的修正訊號，讓相關內容在向量空間裡更靠近。之後再用多語言、跨領域的檢索資料微調。</p></section>
+<section id="inference" data-teach="inference"><h2>程式向量存一次，問題向量每次重算</h2>
+<p>依 8B 模型卡的範例，查詢前加上「query: 」，文件前加上「passage: 」，讓模型區分兩種用途。模型讀完每一串，將有效詞元的特徵取平均，得到 4,096 個數字，再把向量長度調成 1。程式把兩個向量對應位置相乘後加總，得到餘弦相似度。</p>
+<p>圖中摘錄模型卡英文範例的預期輸出。問出現次數，甲得 0.7852，乙得 0.0496。改問怎麼按字典鍵裡兩數的乘積排序，文件向量都沿用，甲變成 0.0457，乙變成 0.6562。這時系統優先取回乙的程式碼。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>找得像，和跑得對是兩件事</h2>
+<p>假如巢狀清單還多包了一層，甲只展開一層，可能把整張清單當成字典的鍵而出錯。檢索模型沒有執行程式，0.7852 也不能解讀成成功率。圖中數字是作者提供的參考值，換成中文查詢未必相同。</p><p class="fine">技術依據　<a href="https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb">NVIDIA 技術文｜雙向編碼與對比訓練</a>、<a href="https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16#sentence-transformers">8B 模型卡｜Sentence Transformers 程式與預期輸出</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

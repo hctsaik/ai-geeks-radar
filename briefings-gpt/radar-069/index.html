@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma 4 視覺監督微調｜圖片標成 −100，模型怎麼還看得見收據？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Gemma 4 視覺監督微調把「模型能讀的輸入」和「預測時要計分的位置」分開。圖片和提問留在輸入裡，只有示範回答的詞元用來計算預測誤差。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="69">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/google-gemma/gemma-skills/blob/main/skills/gemma-trainer/SKILL.md" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>圖文訓練</span><b>Gemma 4 視覺監督微調</b><em></em><i data-icon="clock"></i>約 4 分鐘</div>
+<h1>圖片標成 −100，<span>模型怎麼還看得見收據？</span></h1>
+<p>Gemma 4 視覺監督微調把「模型能讀的輸入」和「預測時要計分的位置」分開。圖片和提問留在輸入裡，只有示範回答的詞元用來計算預測誤差。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>模型要看收據，為什麼圖片的標籤卻是 −100？</h2></div>
+<figure><figcaption>依 Gemma 公開指南示意一筆訓練資料。收據小計 100、稅 20，人工核對的回答是 {&quot;total&quot;:120}。固定輸入，只改回答標籤。每欄代表一段，可含多個詞元。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">保留回答標籤</button><button type="button" aria-controls="case-1" aria-pressed="false">誤遮回答標籤</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><svg class="sketch" viewBox="0 0 360 98" role="img" aria-label="收據小計一百，稅二十，總額一百二十，問題是讀出總額">
+<rect width="360" height="98" rx="8" fill="#edf5ff"/><path d="M28 7h132v85l-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4Z" fill="white" stroke="#90b6de"/><path d="M39 51h108" stroke="#7d9abb" stroke-dasharray="3 2"/>
+<g font-size="13" fill="#294567"><text x="41" y="24">小計</text><text x="41" y="42">稅額</text><text x="41" y="74" font-weight="700">總額</text><g text-anchor="end"><text x="144" y="24">100</text><text x="144" y="42">20</text><text x="144" y="74" font-size="16" fill="#1261ce" font-weight="700">120</text></g></g>
+<path d="M208 24h113q10 0 10 10v29q0 10-10 10H208q-10 0-10-10v-8l-13-8 13-8v-5q0-10 10-10" fill="#155ebc"/><text x="264" y="54" font-size="15" text-anchor="middle" fill="white">請讀出總額</text></svg><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>影像</b><b>提示</b><b>回答</b><b>補齊</b></div></div><div class="gline"><b>輸入順序</b><div class="cells"><span class="">收據圖</span><span class="">讀總額</span><span class="">回答</span><span class="dim">補齊</span></div></div><div class="gline"><b>監督標籤</b><div class="cells"><span class="dim">−100</span><span class="dim">−100</span><span class="keep">回答詞元</span><span class="dim">−100</span></div></div><div class="gline"><b>計入誤差</b><div class="cells"><span class="dim">略過</span><span class="dim">略過</span><span class="keep">計入</span><span class="dim">略過</span></div></div></div><div class="explain"><strong>圖片和問題仍可讀，只替回答的預測計分</strong><p>−100 告訴損失函數略過該位置的標籤。模型仍能參照收據和問題，依序預測回答裡的每個詞元。若它偏向把小計 100 寫成總額，正確答案的低機率就會帶來誤差。</p></div></div><div class="state" id="case-1" hidden><svg class="sketch" viewBox="0 0 360 98" role="img" aria-label="收據小計一百，稅二十，總額一百二十，問題是讀出總額">
+<rect width="360" height="98" rx="8" fill="#edf5ff"/><path d="M28 7h132v85l-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4-11-4-11 4Z" fill="white" stroke="#90b6de"/><path d="M39 51h108" stroke="#7d9abb" stroke-dasharray="3 2"/>
+<g font-size="13" fill="#294567"><text x="41" y="24">小計</text><text x="41" y="42">稅額</text><text x="41" y="74" font-weight="700">總額</text><g text-anchor="end"><text x="144" y="24">100</text><text x="144" y="42">20</text><text x="144" y="74" font-size="16" fill="#1261ce" font-weight="700">120</text></g></g>
+<path d="M208 24h113q10 0 10 10v29q0 10-10 10H208q-10 0-10-10v-8l-13-8 13-8v-5q0-10 10-10" fill="#155ebc"/><text x="264" y="54" font-size="15" text-anchor="middle" fill="white">請讀出總額</text></svg><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>影像</b><b>提示</b><b>回答</b><b>補齊</b></div></div><div class="gline"><b>輸入順序</b><div class="cells"><span class="">收據圖</span><span class="">讀總額</span><span class="">回答</span><span class="dim">補齊</span></div></div><div class="gline"><b>監督標籤</b><div class="cells"><span class="dim">−100</span><span class="dim">−100</span><span class="mark">−100</span><span class="dim">−100</span></div></div><div class="gline"><b>計入誤差</b><div class="cells"><span class="dim">略過</span><span class="dim">略過</span><span class="mark">略過</span><span class="dim">略過</span></div></div></div><div class="explain"><strong>四段標籤都被略過，這筆資料失去回答監督</strong><p>輸入順序和收據影像都沒動，但回答位置也成了 −100。即使模型偏向輸出 100，這筆樣本也沒有保留下來的回答標籤可供計算預測誤差。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>哪些線索能供模型閱讀，和哪些預測要計入訓練誤差，是兩件不同的事。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>一張收據上，三個數字都看得清楚</h2>
+<p>照片上印著小計 100、稅 20、總額 120。使用者要求「讀總額」，人工核對後的示範回答是 {&quot;total&quot;:120}。要學會這項工作，模型得同時看懂圖片上的欄位和問題指定的欄位。</p>
+<p>依公開的 gemma-trainer 指引，先把圖片和提問依序放進使用者回合，示範答案放在助理回合。處理器把圖像內容轉成模型能接收的形式，並安排圖像特徵在序列裡占用的位置。文字也切成模型逐步處理的小單位，稱為詞元。</p></section>
+<section id="training" data-teach="training"><h2>同一批資料，為什麼要準備兩排？</h2>
+<p>批次整理程式把長短不同的樣本補到能一起運算。第一排是輸入，保留圖片、提問與示範回答的順序。第二排是監督標籤，告訴訓練程式哪些預測要和正確答案比對。圖片、提問和補齊位置的標籤設為 −100，意思是略過這些位置的計分。</p>
+<p>模型用前面的內容預測下一個詞元。雖然整段示範一起送入，預測某一格時只能看它前面的內容。到了回答金額的位置，若模型偏向小計 100，正確詞元得到的機率就低，誤差會變大。訓練程式據此更新可訓練參數。</p>
+<p>圖中只把回答標籤也改成 −100。畫面上的收據仍在，程式卻找不到需要計分的回答位置。即使模型猜錯金額，這筆資料也無法提供修正回答的訊號。</p></section>
+<section id="inference" data-teach="inference"><h2>換一張新收據，答案那排從哪裡來？</h2>
+<p>實際使用時只有新圖片和「讀總額」的指令。模型先根據圖文預測回答開頭，再把剛產生的內容接回前文，逐步寫完金額與括號。這時沒有核對過的總額供它比對，也不會邊回答邊修改權重。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>格式正確，金額仍可能讀錯</h2>
+<p>如果收據底部模糊，模型可能把清晰的小計填進 total 欄。程式仍能解析這份 JSON。檢查括號與欄名只能證明格式有效，金額要另對照原始收據。</p><p class="fine">技術依據　<a href="https://github.com/google-gemma/gemma-skills/blob/main/skills/gemma-trainer/SKILL.md">gemma-trainer §5｜Vision SFT 的圖文順序與標籤遮罩</a>、<a href="https://huggingface.co/docs/trl/sft_trainer#label-shifting-and-masking">Hugging Face TRL｜標籤位移、忽略位置與圖文微調</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
