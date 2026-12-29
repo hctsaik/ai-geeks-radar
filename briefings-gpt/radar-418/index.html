@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoCE｜依類別選專家｜兩個模型平均都拿 75 分，為什麼還要各選一次？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="SoCE 先找出能反映不同能力的評測類別，再逐類選出最高分的模型。分開看計算和閱讀，就有機會發現總平均掩蓋的互補能力。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="418">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://huggingface.co/papers/2511.13254" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>分類評測與相關性</span><b>SoCE｜依類別選專家</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩個模型平均都拿 75 分，<span>為什麼還要各選一次？</span></h1>
+<p>SoCE 先找出能反映不同能力的評測類別，再逐類選出最高分的模型。分開看計算和閱讀，就有機會發現總平均掩蓋的互補能力。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩個模型平均都拿 75 分，怎麼挑專家？</h2></div>
+<figure><figcaption>假設已在更大的候選池篩出計算和閱讀兩類。只列兩個入圍模型的手設成績，換一欄看誰領先。這兩列不足以重做前段的相關性篩選。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">看計算</button><button type="button" aria-controls="case-1" aria-pressed="false">看閱讀</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>計算</b><b>閱讀</b><b>兩類平均</b></div></div><div class="gline"><b>甲的分數</b><div class="cells"><span class="keep">90</span><span class="dim">60</span><span class="">75</span></div></div><div class="gline"><b>乙的分數</b><div class="cells"><span class="">70</span><span class="dim">80</span><span class="">75</span></div></div><div class="gline"><b>此輪比較</b><div class="cells"><span class="keep">選甲</span><span class="dim">略過</span><span class="dim">同分</span></div></div></div><div class="explain"><strong>計算由甲領先 20 分</strong><p>只比計算這一欄，甲的 90 高於乙的 70。兩類平均雖然平手，這一類仍可挑出甲。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>計算</b><b>閱讀</b><b>兩類平均</b></div></div><div class="gline"><b>甲的分數</b><div class="cells"><span class="dim">90</span><span class="">60</span><span class="">75</span></div></div><div class="gline"><b>乙的分數</b><div class="cells"><span class="dim">70</span><span class="keep">80</span><span class="">75</span></div></div><div class="gline"><b>此輪比較</b><div class="cells"><span class="dim">略過</span><span class="keep">選乙</span><span class="dim">同分</span></div></div></div><div class="explain"><strong>閱讀由乙領先 20 分</strong><p>這次看閱讀，乙的 80 高於甲的 60。因此乙也會被挑中，接下來還要找兩個模型的合併比例。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>按類別選專家能找出被平均分數掩蓋的差異，選出誰和最後各占多少是兩個步驟。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一張成績表，橫著看有什麼盲點？</h2>
+<p>假設兩個已經訓練好的模型都做過計算題和閱讀題。甲分別拿到 90、60 分，乙分別拿到 70、80 分。若兩類同樣重要，甲的平均是 (90＋60)÷2＝75，乙的平均也是 (70＋80)÷2＝75。</p>
+<p>總平均可以回答整體分數有多高，卻沒說兩個模型各在哪裡領先。要挑出可以一起合併的專家，研究者先保留每一類的成績，讓同一個模型在不同任務上的差距看得見。</p></section>
+<section id="training" data-teach="training"><h2>哪些類別值得分開選？</h2>
+<p>用完整候選池來看，把每個模型的計算成績按順序排成一欄，再用相同順序排出閱讀成績。研究者用皮爾森相關係數檢查兩欄是否有明顯的線性關係，例如計算分數較高的模型，閱讀分數是否也常跟著高。</p>
+<p>SoCE 比較各對類別。某一類只要和至少另一類的相關係數絕對值低於設定門檻，就能入選。取絕對值表示明顯同向和明顯反向都算強關係。這裡假設已經用較大的候選池完成篩選，單靠圖裡兩個模型的分數無法重做這一步。</p></section>
+<section id="inference" data-teach="inference"><h2>這次直著看，誰在這一欄領先？</h2>
+<p>只看計算，甲的 90 比乙的 70 高 20 分，選甲。保持整張表不動，改看閱讀，乙的 80 比甲的 60 高 20 分，選乙。兩個模型因此都能成為後續合併的候選專家。</p>
+<p>研究者接著試不同的參數合併比例，依驗證表現選出一套權重。使用者提出新問題時，已合併的模型直接生成回答，無須先判斷這題要轉交甲還是乙。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>領先 20 分，代表每次都比較強嗎？</h2>
+<p>若閱讀題太少，剛好出現幾題乙熟悉的題型，就可能改變排名。完整候選池的大小和題目組成都會影響相關性估計，這兩欄是手設示例，沒有量到合併後的成績。</p><p class="fine">技術依據　<a href="https://arxiv.org/abs/2511.13254">SoCE 原論文｜第 3 節演算法 1 的類別相關性、專家選擇與比例搜尋</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
