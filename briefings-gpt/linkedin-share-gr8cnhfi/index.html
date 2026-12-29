@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECOM｜準確率超過九成，怎麼還漏掉所有失敗？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="用 UCI 的 SECOM 半導體製程資料看二元分類，模型根據感測訊號估計失敗風險，人再設定送檢門檻。當失敗很少，光看準確率會掩蓋漏報。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="21">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/linkedin-share-gr8cnhfi/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://lnkd.in/p/gR8cNhfi" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>製程異常分類</span><b>SECOM</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>準確率超過九成，<span>怎麼還漏掉所有失敗？</span></h1>
+<p>用 UCI 的 SECOM 半導體製程資料看二元分類，模型根據感測訊號估計失敗風險，人再設定送檢門檻。當失敗很少，光看準確率會掩蓋漏報。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>九成以上都判對，還可能漏掉多少失敗品？</h2></div>
+<figure><figcaption>UCI SECOM 共 1,567 筆，最終通過 1,463 筆、失敗 104 筆。虛構固定風險分數，最高 0.90，其中失敗 52 筆、通過 100 筆達 0.70。只改送檢門檻，達門檻視為預測失敗。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">門檻 0.95</button><button type="button" aria-controls="case-1" aria-pressed="false">門檻 0.70</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>實際失敗</b><b>實際通過</b></div></div><div class="gline"><b>預測失敗送檢</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0 筆</span><span style="background:hsl(214 80% 97.000%);color:#102747">0 筆</span></div></div><div class="gline"><b>預測通過放行</b><div class="cells"><span style="background:hsl(214 80% 92.877%);color:#102747">104 筆</span><span style="background:hsl(214 80% 39.000%);color:white">1463 筆</span></div></div></div><div class="explain"><strong>準確率 93.36%，失敗召回率卻是 0%</strong><p>沒有分數達到 0.95，全部判為通過。雖然 1,463 ÷ 1,567 約為 93.36%，104 筆實際失敗全被漏掉，抓到的比例是 0 ÷ 104。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>實際失敗</b><b>實際通過</b></div></div><div class="gline"><b>預測失敗送檢</b><div class="cells"><span style="background:hsl(214 80% 94.938%);color:#102747">52 筆</span><span style="background:hsl(214 80% 93.036%);color:#102747">100 筆</span></div></div><div class="gline"><b>預測通過放行</b><div class="cells"><span style="background:hsl(214 80% 94.938%);color:#102747">52 筆</span><span style="background:hsl(214 80% 42.964%);color:white">1363 筆</span></div></div></div><div class="explain"><strong>失敗召回率升到 50%，同時多送檢 100 筆通過品</strong><p>送檢 152 筆，其中 52 筆確實失敗，抓到 52 ÷ 104 ＝ 50%。判對 52 ＋ 1,363 ＝ 1,415 筆，準確率約 90.30%。這是虛構分數的手算結果。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>當通過品占多數，還要分開數漏掉的失敗品和額外送檢的通過品。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先數一數，哪一類占多數？</h2>
+<p>SECOM 收錄 1,567 筆製程紀錄。每筆有多項感測與量測訊號，另有最終測試的通過或失敗標籤。其中 104 筆失敗，另外 1,463 筆通過。若把全部判為通過，準確率就有 1,463 ÷ 1,567 ≈ 93.36%，但沒有攔下一筆失敗。</p>
+<p>這是直接用全資料筆數算出的基準。原分享短鏈的貼文內容無法核實，以下採用獨立公開資料示範，不據此推斷特定公司的製程、職缺或內部做法。</p></section>
+<section id="training" data-teach="training"><h2>先用有答案的舊紀錄練習</h2>
+<p>一種做法是先把紀錄分成訓練、驗證和測試三組。部分訊號有缺值，可以只用訓練組估計各欄的中位數，再套用到其他組。這樣，保留作測試的紀錄就不會提前影響模型。</p>
+<p>以邏輯迴歸為例，模型把各訊號乘上權重後加總，再轉成 0 到 1 的分數。若已知失敗的樣本得到很低的分數，損失就大。反覆依誤差調權重後，用驗證組比較不同門檻的漏報和誤報，最後才用保留的測試組評估。</p></section>
+<section id="inference" data-teach="inference"><h2>只降低門檻，誰會被送去檢查？</h2>
+<p>新紀錄還沒有最終測試標籤，只能按當下訊號算分。圖中借用公開的類別總數，另設一組虛構分數，最高為 0.90。門檻若是 0.95，就沒有任何一筆送檢。</p>
+<p>降到 0.70 後，假設有 152 筆達標。事後對照標籤，抓到 52 筆失敗，另有 100 筆通過卻被送檢。失敗召回率從 0% 升到 52 ÷ 104＝50%，整體準確率反而降到（1,363＋52）÷ 1,567 ≈ 90.30%。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>分數無法指出故障原因</h2>
+<p>仍有 52 筆失敗低於門檻。調低門檻能多攔下一些，也可能讓更多正常品送檢。即使某個感測訊號與失敗高度相關，也可能是兩者都受另一項製程條件影響，不能直接認定它造成故障。</p><p class="fine">技術依據　<a href="https://archive.ics.uci.edu/dataset/179/secom">UCI SECOM｜資料說明、缺值與失敗筆數</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

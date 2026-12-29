@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Chunking｜機器手還在動，下一段指令從哪裡接？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="即時動作分段法（RTC）讓機器人邊執行舊指令、邊生成下一段動作，並用兩段重疊的部分引導新計畫，減少接手時突然轉向的情形。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="15">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/vla-iclr-2027/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>機器人即時控制</span><b>Real-Time Chunking</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>機器手還在動，<span>下一段指令從哪裡接？</span></h1>
+<p>即時動作分段法（RTC）讓機器人邊執行舊指令、邊生成下一段動作，並用兩段重疊的部分引導新計畫，減少接手時突然轉向的情形。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>新動作還在計算，機器手已經走到哪一步？</h2></div>
+<figure><figcaption>假設機器手正伸向杯子。新片段共六步，索引從 0 到 5，舊計畫還能支應 0 到 4。只改計算新片段花幾步。RTC 以已執行的舊動作強力引導開頭，其餘重疊處逐步放寬。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">延遲 2 步</button><button type="button" aria-controls="case-1" aria-pressed="false">延遲 4 步</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n6" style="--cols:6"><div class="gline keys"><span></span><div class="cells"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div><div class="gline"><b>舊計畫</b><div class="cells"><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="dim">無</span></div></div><div class="gline"><b>新段算好時</b><div class="cells"><span class="dim">已走</span><span class="dim">已走</span><span class="keep">接手</span><span class="">待走</span><span class="">待走</span><span class="">待走</span></div></div><div class="gline"><b>生成引導</b><div class="cells"><span class="mark">強</span><span class="mark">強</span><span class="">漸弱</span><span class="">漸弱</span><span class="">漸弱</span><span class="keep">自由</span></div></div></div><div class="explain"><strong>從索引 2 接手，還有三步能參照舊計畫</strong><p>新段算好時，索引 0、1 已照舊計畫走完。新動作要接得上這兩步，接著在 2、3、4 逐步減少舊計畫的影響。索引 5 沒有舊值可參考。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n6" style="--cols:6"><div class="gline keys"><span></span><div class="cells"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div><div class="gline"><b>舊計畫</b><div class="cells"><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="">舊</span><span class="dim">無</span></div></div><div class="gline"><b>新段算好時</b><div class="cells"><span class="dim">已走</span><span class="dim">已走</span><span class="dim">已走</span><span class="dim">已走</span><span class="keep">接手</span><span class="">待走</span></div></div><div class="gline"><b>生成引導</b><div class="cells"><span class="mark">強</span><span class="mark">強</span><span class="mark">強</span><span class="mark">強</span><span class="">漸弱</span><span class="keep">自由</span></div></div></div><div class="explain"><strong>從索引 4 接手，只剩一步能參照舊計畫</strong><p>這次 0 到 3 都已由舊計畫執行。新段只剩索引 4 還有可調整的重疊，下一步就要自由補出。即使途中杯子移位，已走過的四步也無法改寫。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>推論花的時間越長，舊計畫先執行的部分越多，留給新舊動作銜接的空間就越少。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>拍下畫面時，手還在杯子左邊</h2>
+<p>你說「拿起杯子」。相機拍下杯子和夾爪的位置，視覺語言動作模型（VLA）讀取影像、指令與機器人狀態，一次預測接下來好幾步的控制量。等新指令算完，夾爪已照舊計畫往右移了幾步。若從新計畫的開頭重播，就可能把已經走過的路再走一次。</p>
+<p>NVIDIA 研究者的綜述也討論會預測未來畫面的世界動作模型。這裡聚焦其中一個執行問題，即成段產生的動作如何跟上真實時間。</p></section>
+<section id="training" data-teach="training"><h2>先學會生成整段，再處理銜接</h2>
+<p>以流匹配策略為例，訓練資料把當下觀測、指令和示範者接著做的動作配成一組。訓練時在隨機雜訊和示範動作之間取一個中間狀態，讓模型預測該往哪個方向、以多大幅度修正，並用已知的變化量核對誤差。</p>
+<p>部署後沒有示範答案。模型從雜訊出發，反覆修正出整段動作。RTC 在這個過程中加入舊計畫的引導，沿用已學好的模型參數。</p></section>
+<section id="inference" data-teach="inference"><h2>算了四步，就從索引 4 接手</h2>
+<p>把新段的六個位置編為 0 到 5，舊計畫還能管到 4。若計算耗時兩個控制步，0、1 會由舊計畫執行，新段能從 2 接手。若耗時四步，舊計畫已執行到 3，新段最早只能從 4 接手。</p>
+<p>生成時，RTC 先估計整段修正完會長什麼樣，再把它與舊計畫對照。已確定由舊段執行的位置給最強引導，其後重疊的三步或一步逐漸放寬。索引 5 沒有舊值，模型可依新觀測自由補出。延遲四步時，索引 4 只接受部分引導。圖中的「漸弱」標示這種軟性約束，沒有指定固定權重。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>接得順，仍可能抓空</h2>
+<p>若杯子在計算期間被挪走，已執行的幾步無法撤回。若延遲超過舊計畫剩餘的五步，連等待期間的指令都不夠用。圖中步數用於說明時序，不代表實機延遲。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2506.07339v1">RTC 論文｜第 3、4 節與圖 3、4</a>、<a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">NVIDIA SRL 研究綜述｜第三部分的非同步動作分段</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

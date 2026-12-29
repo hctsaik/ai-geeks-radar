@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperSONIC 全域目標｜加上落腳位置的線索，為什麼長路段差了 47 個百分點？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="SuperSONIC 團隊用同一個已訓練的控制器重播地形動作，只改是否提供身體各部位在場景中的目標位置，再比較整段動作能否順利完成。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="6">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/supersonic-paper/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>地形動作模擬評估</span><b>SuperSONIC 全域目標</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>加上落腳位置的線索，<span>為什麼長路段差了 47 個百分點？</span></h1>
+<p>SuperSONIC 團隊用同一個已訓練的控制器重播地形動作，只改是否提供身體各部位在場景中的目標位置，再比較整段動作能否順利完成。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>加入全域位置目標，哪些地形片段變化最大？</h2></div>
+<figure><figcaption>SuperSONIC 報告表 3 與表 49 的模擬重播成功率。固定同一控制器，只切換意圖中有無全域部位軌跡。全部 39,262 段已包含三個長動作來源的 1,024 段，每段訓練片段重播一次。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">不提供全域目標</button><button type="button" aria-controls="case-1" aria-pressed="false">提供全域目標</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>全部地形片段</b><div class="cells"><div class="bar"><i><s style="width:97.7000%"></s></i><strong>97.7%</strong></div></div></div><div class="gline"><b>其中的長片段</b><div class="cells"><div class="bar"><i><s style="width:30.3000%"></s></i><strong>30.3%</strong></div></div></div></div><div class="explain"><strong>整體成功率 97.7%，長片段只有 30.3%</strong><p>只跟隨局部動作時，身體可能每一步都像參考示範，位置誤差卻逐步累積。單看全部地形的平均結果，很容易忽略這一小組長片段的困難。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>全部地形片段</b><div class="cells"><div class="bar"><i><s style="width:99.3000%"></s></i><strong>99.3%</strong></div></div></div><div class="gline"><b>其中的長片段</b><div class="cells"><div class="bar"><i><s style="width:77.3000%"></s></i><strong>77.3%</strong></div></div></div></div><div class="explain"><strong>整體增加 1.6 個百分點，長片段增加 47.0 個百分點</strong><p>全域目標讓控制器能參照身體應在的位置。全部地形從 97.7% 到 99.3%，長片段從 30.3% 到 77.3%。這些數字只反映訓練片段在指定模擬條件下的重播。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>把長片段拆出來看，才看得出全域位置線索在長程跟隨上的差異。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>每一步都像示範，走久了也可能偏掉</h2>
+<p>想像機器人要沿一段樓梯往上走。每次抬腳和彎膝的姿勢都很接近示範，腳落下時卻偶爾往旁邊偏一點。走兩三步可能看不出問題，連走許多階，腳就可能踩到預定路線之外。</p>
+<p>描述當下怎麼移動的線索，未必能指出機器人已經偏到哪裡。若還知道示範中腳踝、骨盆等部位在整個場景裡應該經過哪些位置，控制器就多了一個修正方向的依據。</p></section>
+<section id="training" data-teach="training"><h2>先把控制器訓練好，測試時只抽掉一種線索</h2>
+<p>研究者將參考動作配上相應的模擬地形，讓控制器依身體狀態和動作要求選擇關節目標。訓練時獎勵它跟上示範，並讓它練習在摩擦變化和外力干擾下恢復平衡。</p>
+<p>這次比較固定控制器的參數，保留描述運動方式的動作詞元。切換的是意圖詞元裡 14 個身體部位的全域位置軌跡。移除這些軌跡時，不能解讀成所有意圖資訊或感測回饋都消失了。</p></section>
+<section id="inference" data-teach="inference"><h2>把全部片段和其中的長片段分開看</h2>
+<p>報告共重播 39,262 段地形動作。每一段只算一次成敗。若一段動作走到中途便被判定失敗，即使前面許多步都跟上示範，這段仍算失敗。沒有全域目標時，成功率是 97.7%。加上目標後為 99.3%，增加 1.6 個百分點。</p>
+<p>其中 1,024 段來自三個長動作來源。單看這一組，成功率從 30.3% 到 77.3%，相差 47.0 個百分點。這些片段只占全部約 2.6%，即使組內差距大，合進整體後也容易被其餘片段的高成功率掩蓋。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>這是訓練片段的重播結果</h2>
+<p>作者在每個條件下把訓練片段各重播一次，移除觀測雜訊並降低部分物理隨機性。數據支持全域位置線索對這批長片段很有幫助，但沒有逐次證明失敗都來自偏移，也無法把 77.3% 當成實機面對陌生樓梯的成功率。</p><p class="fine">技術依據　<a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=38">SuperSONIC v0 頁 38 表 3｜地形動作成功率</a>、<a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=121">技術報告頁 121–122 表 49｜重播條件與各來源結果</a>、<a href="https://nvlabs.github.io/SuperSONIC/">官方圖解｜意圖詞元與落腳位置</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

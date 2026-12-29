@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA NOCA｜Linux 能啟動代理，就能操作每一台 Windows 嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NOCA 把管理任務的命令列工具和操作桌面的控制器分開發行，部署前得用兩端各自的作業系統和處理器架構，分別查一次支援表。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="2">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://docs.nvidia.com/noca/docs/quickstart/requirements" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>操作端與目標端</span><b>NVIDIA NOCA</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>Linux 能啟動代理，<span>就能操作每一台 Windows 嗎？</span></h1>
+<p>NOCA 把管理任務的命令列工具和操作桌面的控制器分開發行，部署前得用兩端各自的作業系統和處理器架構，分別查一次支援表。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>操作端能用，目標機也有對應的套件嗎？</h2></div>
+<figure><figcaption>依 NOCA 官方平台表查兩端。操作端固定是 Linux amd64，執行命令列工具。目標機固定跑 Windows，只換目標機的處理器架構。表中「列出」代表文件列有對應套件。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">Windows amd64</button><button type="button" aria-controls="case-1" aria-pressed="false">Windows arm64</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>操作端</b><b>目標機</b></div></div><div class="gline"><b>所需套件</b><div class="cells"><span class="">命令列</span><span class="">控制器</span></div></div><div class="gline"><b>系統</b><div class="cells"><span class="">Linux</span><span class="">Windows</span></div></div><div class="gline"><b>處理器架構</b><div class="cells"><span class="">amd64</span><span class="">amd64</span></div></div><div class="gline"><b>平台表</b><div class="cells"><span class="keep">列出</span><span class="keep">列出</span></div></div></div><div class="explain"><strong>兩端都能在文件中找到對應套件</strong><p>操作端查的是 Linux amd64 命令列工具，目標端查的是 Windows amd64 控制器。兩項都有列，接下來仍須確認桌面登入和畫面權限。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>操作端</b><b>目標機</b></div></div><div class="gline"><b>所需套件</b><div class="cells"><span class="">命令列</span><span class="">控制器</span></div></div><div class="gline"><b>系統</b><div class="cells"><span class="">Linux</span><span class="">Windows</span></div></div><div class="gline"><b>處理器架構</b><div class="cells"><span class="">amd64</span><span class="mark">arm64</span></div></div><div class="gline"><b>平台表</b><div class="cells"><span class="keep">列出</span><span class="mark">未列</span></div></div></div><div class="explain"><strong>操作端仍有列，目標控制器缺少對應項目</strong><p>只換目標機的處理器後，所需組合變成 Windows arm64。文件列出的 Linux arm64 控制器不能直接套用，也不能據此斷定所有其他做法都不可行。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>判斷套件是否符合需求，要把它執行在哪一端、作業系統和處理器架構一起核對。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>一個任務，為什麼要查兩台電腦？</h2>
+<p>假設你在一台 Linux 電腦上管理工作，想讓代理操作另一台 Windows 電腦裡的應用程式。你輸入指令的地方叫操作端，真正開著應用程式的電腦叫目標端。</p>
+<p>兩台電腦執行的軟體不同。操作端的命令列工具（CLI）負責管理任務和代理的隔離環境。目標端的控制器負責取得當地畫面和執行操作。光知道目標端用 Windows 還不夠，處理器架構也會影響能安裝哪一套控制器。</p></section>
+<section id="training" data-teach="training"><h2>把兩份發行清單分開讀</h2>
+<p>官方列出的操作端包含 Linux 的 amd64 和 arm64，以及使用 Apple Silicon 的 macOS。若在 Windows 上透過 WSL2 操作，實際使用的是裡面的 Linux 環境和 Linux 版工具。</p>
+<p>另看目標端控制器。Linux 列出 amd64 和 arm64，Windows 列出 amd64，macOS 列出 arm64。這些代號表示套件針對哪一類處理器建置。比對這兩份清單是軟體相容性檢查，無須訓練模型來猜。</p></section>
+<section id="inference" data-teach="inference"><h2>操作端固定，只換 Windows 的處理器</h2>
+<p>先把操作端固定在 Linux amd64，這一格有對應的 CLI。目標端如果是 Windows amd64，控制器清單也有這個組合，兩邊都能找到對應發行項目。</p>
+<p>現在只把目標端換成 Windows arm64。Linux 那一格依然成立，Windows 控制器清單卻沒列出 arm64。能確認的是官方這份表沒有列出對應套件，無法從缺少一格就斷言任何環境都跑不起來。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>兩邊都有套件，還要看得到桌面</h2>
+<p>代理提出觀察要求後，需要目標端控制器把畫面交回來。若 Windows 仍停在鎖定畫面，即使套件選對，也可能看不到要操作的視窗。確認登入狀態、桌面權限和實際觀察結果，才能知道工作能否繼續。</p><p class="fine">技術依據　<a href="https://docs.nvidia.com/noca/docs/quickstart/requirements">NOCA 官方平台需求｜操作端、目標端套件與 Windows 桌面條件</a>、<a href="https://docs.nvidia.com/noca/docs/overview">NOCA 總覽｜命令列工具、代理與控制器的執行位置</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

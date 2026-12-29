@@ -1,7 +1,91 @@
 {
+ "briefings-gpt/radar-001/": {
+  "title": "GR00T 2 Lightning｜點的是同一個把手，機器人怎麼知道要拉還是推？",
+  "lead": "GR00T 2 Lightning 把語言指令和相機畫面一起讀進來，同時預測接下來的畫面與全身動作，讓機器人能對同一個抽屜把手做出相反的動作。"
+ },
+ "briefings-gpt/radar-002/": {
+  "title": "NVIDIA NOCA｜Linux 能啟動代理，就能操作每一台 Windows 嗎？",
+  "lead": "NOCA 把管理任務的命令列工具和操作桌面的控制器分開發行，部署前得用兩端各自的作業系統和處理器架構，分別查一次支援表。"
+ },
+ "briefings-gpt/noca-docs/": {
+  "title": "NVIDIA NOCA｜按了「另存」之後，代理怎麼找不到檔名欄？",
+  "lead": "NOCA 讓代理透過不同控制器觀察目標電腦，當網頁開出作業系統的對話框，代理就得改看整個桌面，才能找到網頁元素清單裡沒有的欄位。"
+ },
+ "briefings-gpt/noca-github/": {
+  "title": "NVIDIA NOCA｜同一個待辦方框，誰決定要按，誰確認按對了？",
+  "lead": "NOCA 的 Native 模式由代理安排步驟、請求操作並評估結果，Lite 模式則把每一步的選擇交給本機操作者或代理，兩邊都能使用同一個桌面控制器。"
+ },
+ "briefings-gpt/supersonic/": {
+  "title": "SuperSONIC 意圖詞元｜骨盆往後偏了 10 公分，下一步還踩得到同一階嗎？",
+  "lead": "SuperSONIC 把預定落腳點換算成相對於機器人當下骨盆的位置，讓控制器在身體偏移時，仍有線索把腳送往原先選定的台階。"
+ },
+ "briefings-gpt/supersonic-paper/": {
+  "title": "SuperSONIC 全域目標｜加上落腳位置的線索，為什麼長路段差了 47 個百分點？",
+  "lead": "SuperSONIC 團隊用同一個已訓練的控制器重播地形動作，只改是否提供身體各部位在場景中的目標位置，再比較整段動作能否順利完成。"
+ },
+ "briefings-gpt/radar-007/": {
+  "title": "SuperSONIC 平行模擬｜每個機器人只走 0.48 秒，怎麼湊出近 70 小時的經驗？",
+  "lead": "SuperSONIC 在 Isaac Lab 同時運行數十萬個模擬環境，把每個機器人的動作、結果和獎勵合起來，訓練同一個全身控制器。"
+ },
+ "briefings-gpt/radar-008/": {
+  "title": "OpenAI Skydive｜兩只藍色水壺，怎麼選到你說的那個容量？",
+  "lead": "Skydive 同時接收口述要求和桌面影片，模型把聽到的顏色、容量與畫面上的商品逐一對照，再請操作軟體選取符合條件的位置。"
+ },
+ "briefings-gpt/yt-playlist-plprc/": {
+  "title": "檢索增強生成（RAG）｜兩份閉館公告都查到了，為什麼模型仍答錯兩小時？",
+  "lead": "檢索增強生成（RAG）先從文件找出段落，再交給語言模型回答。遇到新舊公告同時存在，先依問題日期篩選，就能避免已失效的段落擠掉現行規定。"
+ },
+ "briefings-gpt/yt-rfe/": {
+  "title": "OpenAI Skydive｜剛才還在第二列，怎麼一按就選錯了？",
+  "lead": "Skydive 持續把桌面影片送給模型，讓它在游標移動時也能看見清單更新，依目標名稱重新找到現在該點的位置。"
+ },
+ "briefings-gpt/berkeley-robotics-paradigm/": {
+  "title": "Graph-as-Policy｜同樣用海綿擦過去，金屬條怎麼倒了？",
+  "lead": "Graph-as-Policy 讓程式代理把擦拭任務組成一張可執行的技能圖，先在模擬裡測試，再從實機失敗的紀錄找出要修正的動作或場景假設。"
+ },
+ "briefings-gpt/crossbow/": {
+  "title": "CROSSBOW｜風車葉片只剩一條線，模型怎麼留住它？",
+  "lead": "CROSSBOW 讓負責跨幀推算幾何的 D4RT，從同一段影片的高解析度影像特徵取回細節，再用學到的閘門調整加入量，讓細物體的深度邊界更清楚。"
+ },
+ "briefings-gpt/cwm/": {
+  "title": "Sleep-CWM｜坑還藏在前方，模型怎麼記得要繞路？",
+  "lead": "Sleep-CWM 把跌落前的線索和跌落本身一起留下來重播，讓影片世界模型學完新任務後，仍能從眼前的石階預測繼續直走的後果。"
+ },
+ "briefings-gpt/qwen-svg/": {
+  "title": "Qwen-SVG｜只寫起點和終點，誰畫出中間那一秒？",
+  "lead": "Qwen-SVG 把「讓圓往右移」寫成可執行的圖形與動作指令。模型決定畫什麼、哪個物件怎麼動，瀏覽器依時間算出每一幀的位置。"
+ },
+ "briefings-gpt/vla-iclr-2027/": {
+  "title": "Real-Time Chunking｜機器手還在動，下一段指令從哪裡接？",
+  "lead": "即時動作分段法（RTC）讓機器人邊執行舊指令、邊生成下一段動作，並用兩段重疊的部分引導新計畫，減少接手時突然轉向的情形。"
+ },
+ "briefings-gpt/nvidia-huang-board/": {
+  "title": "LangExtract｜董事和董事長差一個字，AI 怎麼回原文核對？",
+  "lead": "以 NVIDIA 的人事公告為例，LangExtract 能讓語言模型把人物、職務和事件分欄抽出，並標回原句，讓讀者查出模型把哪個職稱配錯了人。"
+ },
+ "briefings-gpt/feifei-world-model-yt/": {
+  "title": "Atlas｜方盒只拍了正面，右側的條紋從哪來？",
+  "lead": "World Labs 的 Atlas 把照片和相機位置、朝向配成一組，再依指定的新視角逐步去噪，生成一張能和先前畫面接得起來的影像。"
+ },
+ "briefings-gpt/amd-world-model/": {
+  "title": "Atlas-3D｜多拍一張方盒，為什麼得挪動相機？",
+  "lead": "World Labs 的 Atlas-3D 從照片估計相機位置、朝向和各處深度，再把多個視角對到同一個三維空間。挪動相機能讓重疊區提供遠近線索，也可能拍到原先看不見的面。"
+ },
  "briefings-gpt/e-means/": {
   "title": "e-means｜同一張照片，為什麼會換群？",
   "lead": "把相簿分成偏暗、偏亮兩群，電腦怎麼知道多亮才算亮？e-means 把相簿分成小批次，每看完一批就重新計算各群的代表值。這個代表值叫作「群中心」。中心一移動，下一張照片就可能分到另一邊。"
+ },
+ "briefings-gpt/nvidia-auto-ontology/": {
+  "title": "Auto Ontology｜同一批訂單，怎麼算出兩個總額？",
+  "lead": "NVIDIA Auto Ontology 把業務名詞連到資料表、欄位和審定過的計算式。語言模型依問題找到定義，再把查詢交給資料庫計算。"
+ },
+ "briefings-gpt/linkedin-share-gr8cnhfi/": {
+  "title": "SECOM｜準確率超過九成，怎麼還漏掉所有失敗？",
+  "lead": "用 UCI 的 SECOM 半導體製程資料看二元分類，模型根據感測訊號估計失敗風險，人再設定送檢門檻。當失敗很少，光看準確率會掩蓋漏報。"
+ },
+ "briefings-gpt/qwen35-08b-weight-space/": {
+  "title": "Weight-Space Programming｜模型解題反覆繞圈，改幾欄權重有用嗎？",
+  "lead": "權重空間程式設計讓另一個語言模型直接分析並編輯現成模型的參數。在 Qwen3.5-0.8B 實驗中，研究者從部分權重向量扣掉與重複輸出有關的方向，讓更多回答能在長度上限前結束。"
  },
  "briefings-gpt/kumo-anomaly/": {
   "title": "Kumo Anomaly｜感測器都沒超標，為什麼機台還會異常？",

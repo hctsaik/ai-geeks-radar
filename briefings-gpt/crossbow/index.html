@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSBOW｜風車葉片只剩一條線，模型怎麼留住它？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="CROSSBOW 讓負責跨幀推算幾何的 D4RT，從同一段影片的高解析度影像特徵取回細節，再用學到的閘門調整加入量，讓細物體的深度邊界更清楚。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="12">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/crossbow/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://crossbow-paper.github.io/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>影片三維重建</span><b>CROSSBOW</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>風車葉片只剩一條線，<span>模型怎麼留住它？</span></h1>
+<p>CROSSBOW 讓負責跨幀推算幾何的 D4RT，從同一段影片的高解析度影像特徵取回細節，再用學到的閘門調整加入量，讓細物體的深度邊界更清楚。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>風車葉片的細節能補進多少？</h2></div>
+<figure><figcaption>固定風車細葉片掃過天空的影格。手算 CROSSBOW 中一格特徵的一個分量，原值 2，跨注意力提供 0.8。只改經過 tanh 後的有效閘值，三條長條皆為特徵值。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">有效閘值 0</button><button type="button" aria-controls="case-1" aria-pressed="false">有效閘值 0.5</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原特徵</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>2</strong></div></div></div><div class="gline"><b>實際加入量</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div><div class="gline"><b>更新後特徵</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>2</strong></div></div></div></div><div class="explain"><strong>補充量乘上零，這一格仍是 2</strong><p>初始參數 α 為零，tanh(0) 也是零。即使高解析分支提供 0.8，實際加入量仍是 0 × 0.8 ＝ 0，因此保留原有表示。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原特徵</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>2</strong></div></div></div><div class="gline"><b>實際加入量</b><div class="cells"><div class="bar"><i><s style="width:16.0000%"></s></i><strong>0.4</strong></div></div></div><div class="gline"><b>更新後特徵</b><div class="cells"><div class="bar"><i><s style="width:96.0000%"></s></i><strong>2.4</strong></div></div></div></div><div class="explain"><strong>取一半補充量，更新後變成 2.4</strong><p>有效係數 0.5 乘以 0.8 得到 0.4。保留原本的 2 再加上 0.4，結果為 2.4。這個數是解碼前的特徵分量，還不能當成葉片深度。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>閘門決定高解析細節能加進原特徵多少，幾何預測仍要交給後續網路。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>多問幾個位置，為何還是看不清？</h2>
+<p>影片裡，風車的細葉片正掃過天空。想知道哪裡是近處的葉片、哪裡是遠處的天空，可以向解碼器逐點詢問深度。但如果前面的編碼器已把兩者混在一起，把查詢點排得再密，也只是在反覆讀同一份模糊的線索。</p>
+<p>論文讓兩個模型分工。D4RT 用 256 × 256 的畫面追蹤物體跨幀的關係，DINOv3 逐張讀 512 × 512 的畫面，保留較細的外觀差異。原影片提供顏色與運動線索，沒有逐點寫上距離。</p></section>
+<section id="training" data-teach="training"><h2>兩個模型都固定，還能學什麼？</h2>
+<p>研究者把 DINOv3 多層的圖塊特徵接起來，轉成可供查詢的向量。D4RT 的一個時空圖塊橫跨兩幀，就用它的中間特徵去比對這兩幀的高解析度特徵，按匹配程度取回補充量。這個步驟叫交叉注意力。</p>
+<p>訓練開始時，閘門係數為零，先保留原來的預測。再用 D4RT 原有的幾何標註檢查預測誤差，調整特徵轉換、交叉注意力和閘門等新增參數。原本的兩個模型保持不變，也不必另做一套高解析度三維標註。</p></section>
+<section id="inference" data-teach="inference"><h2>一個數值從 2 變成 2.4</h2>
+<p>新影片進來時，假設葉片旁某一格的特徵有一維是 2，交叉注意力算出的補充量是 0.8。閘門參數 α 經 tanh 轉換後，若有效係數為 0，原值不變。若為 0.5，這一維就變成 2＋0.5 × 0.8＝2.4。</p>
+<p>接下來的跨幀運算會用到這份更新過的特徵。解碼器再根據查詢位置與時間預測三維點，由此取得深度。圖中調的是中間特徵，2.4 沒有公尺的含義。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>一條亮線也可能只是反光</h2>
+<p>若葉片上的反光在移動，明暗分界未必對應真正的深度落差。高解析度能讓這條線更清楚，仍須靠跨幀線索推算幾何。從未拍到的葉片背面也無法靠加大閘門確認。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2612.15486v1">CROSSBOW 論文｜圖 2、式 4 與實作設定</a>、<a href="https://crossbow-paper.github.io/">作者專案頁｜影片深度對照與方法</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

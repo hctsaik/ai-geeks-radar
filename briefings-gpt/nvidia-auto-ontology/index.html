@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Ontology｜同一批訂單，怎麼算出兩個總額？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="NVIDIA Auto Ontology 把業務名詞連到資料表、欄位和審定過的計算式。語言模型依問題找到定義，再把查詢交給資料庫計算。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="20">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/nvidia-auto-ontology/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://github.com/NVIDIA/auto-ontology" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>資料庫語意查詢</span><b>Auto Ontology</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一批訂單，<span>怎麼算出兩個總額？</span></h1>
+<p>NVIDIA Auto Ontology 把業務名詞連到資料表、欄位和審定過的計算式。語言模型依問題找到定義，再把查詢交給資料庫計算。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一批訂單，為什麼查出來差一百元？</h2></div>
+<figure><figcaption>手寫兩筆訂單，甲 600 元、乙 400 元。退款已按訂單彙總，甲退 100 元、乙未退。固定原始資料，只切換 Auto Ontology 示意案例裡經審定的指標定義。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">查訂單總額</button><button type="button" aria-controls="case-1" aria-pressed="false">查扣退款後金額</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>訂單甲</b><b>訂單乙</b></div></div><div class="gline"><b>訂單原額</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">600 元</span><span style="background:hsl(214 80% 58.333%);color:#102747">400 元</span></div></div><div class="gline"><b>實際退款</b><div class="cells"><span style="background:hsl(214 80% 87.333%);color:#102747">100 元</span><span style="background:hsl(214 80% 97.000%);color:#102747">0 元</span></div></div><div class="gline"><b>列入計算</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">600 元</span><span style="background:hsl(214 80% 58.333%);color:#102747">400 元</span></div></div></div><div class="explain"><strong>依原額加總，結果為 1,000 元</strong><p>這個指標定義要加總訂單成立時的金額。查詢取甲 600 元與乙 400 元，退款紀錄仍在，但沒有列入這個公式。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>訂單甲</b><b>訂單乙</b></div></div><div class="gline"><b>訂單原額</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">600 元</span><span style="background:hsl(214 80% 58.333%);color:#102747">400 元</span></div></div><div class="gline"><b>實際退款</b><div class="cells"><span style="background:hsl(214 80% 87.333%);color:#102747">100 元</span><span style="background:hsl(214 80% 97.000%);color:#102747">0 元</span></div></div><div class="gline"><b>列入計算</b><div class="cells"><span style="background:hsl(214 80% 48.667%);color:white">500 元</span><span style="background:hsl(214 80% 58.333%);color:#102747">400 元</span></div></div></div><div class="explain"><strong>先逐單扣退款，再加總為 900 元</strong><p>這個指標要求按訂單對回退款。甲剩 600 − 100 ＝ 500 元，乙仍為 400 元。先把同一訂單的退款彙總，可避免多筆退款把原額重複帶入。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>模型找到指標後，還得由查詢照已核對的欄位關係和公式計算金額。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>訂單寫了 600，實際退過 100</h2>
+<p>假設店裡只有兩筆訂單，甲 600 元、乙 400 元。另一張退款表記著甲退了 100 元，乙沒有退款紀錄。有人問「兩筆訂單加起來多少錢？」要看下單時的總額，還是扣完退款的金額？</p>
+<p>資料列能告訴我們發生了什麼，卻沒有決定這句話採哪個口徑。如果模型只挑名字像金額的欄位加總，算式即使沒有語法錯誤，也可能答錯問題。</p></section>
+<section id="training" data-teach="training"><h2>先把「怎麼算」放進可查的定義</h2>
+<p>建立本體時，系統讀取表格結構、識別每筆訂單的鍵、欄位值分布和過往查詢。模型提議哪些欄位指向同一筆訂單，程式再用資料檢驗這些關係。過去常用的查詢也能提供計算式草稿。</p>
+<p>業務人員拿已知答案的問題試算，確認兩種金額分別要用哪些欄位、如何處理退款，再修訂並認證。系統把修改後的定義和供語意搜尋的向量存起來。這次校正改的是外部資料，無須重訓語言模型。</p></section>
+<section id="inference" data-teach="inference"><h2>先查定義，再讓資料庫加總</h2>
+<p>新問題進來，模型用 retrieve 依名稱與語意找出指標、欄位和兩表的連接方式。它可以用 run_sql 試查，再由 submit 檢查並執行最後的 SQL，連同結果交回查詢式，讓人能逐筆覆核。</p>
+<p>圖中只換審定指標。「訂單總額」直接算 600＋400＝1,000 元。「扣退款後金額」先按訂單彙總退款，再接回原訂單。乙沒有退款列，按零元計，於是得到（600−100）＋400＝900 元。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>一筆訂單可能被算兩次</h2>
+<p>如果甲分兩次各退 50 元，直接把兩張表逐列相接，甲的 600 元就會出現兩次。再逐行扣退款，總額會變成 550＋550＋400＝1,500 元。先把兩筆退款合成一筆，才能保住每張訂單只計一次的規則。</p><p class="fine">技術依據　<a href="https://github.com/NVIDIA/auto-ontology#how-it-works">Auto Ontology 官方說明｜Build、Certify 與 Answer</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

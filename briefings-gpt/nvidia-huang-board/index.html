@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangExtract｜董事和董事長差一個字，AI 怎麼回原文核對？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="以 NVIDIA 的人事公告為例，LangExtract 能讓語言模型把人物、職務和事件分欄抽出，並標回原句，讓讀者查出模型把哪個職稱配錯了人。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="16">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/nvidia-huang-board/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>公告資訊抽取</span><b>LangExtract</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>董事和董事長差一個字，<span>AI 怎麼回原文核對？</span></h1>
+<p>以 NVIDIA 的人事公告為例，LangExtract 能讓語言模型把人物、職務和事件分欄抽出，並標回原句，讓讀者查出模型把哪個職稱配錯了人。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>「董事」多一個「長」字，還有原文能支持嗎？</h2></div>
+<figure><figcaption>依 NVIDIA 2026 年 11 月 23 日公告手工核對。固定黃仁勳的兩項復職欄位及調查狀態，只改候選紀錄的第三項職務。前三欄是職務，末欄是公告當天的調查進度。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">候選填董事長</button><button type="button" aria-controls="case-1" aria-pressed="false">候選填董事</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>職務一</b><b>職務二</b><b>職務三</b><b>調查</b></div></div><div class="gline"><b>公告支持</b><div class="cells"><span class="">總裁</span><span class="">執行長</span><span class="">董事</span><span class="">持續中</span></div></div><div class="gline"><b>候選紀錄</b><div class="cells"><span class="">總裁</span><span class="">執行長</span><span class="mark">董事長</span><span class="">持續中</span></div></div><div class="gline"><b>逐欄核對</b><div class="cells"><span class="keep">符合</span><span class="keep">符合</span><span class="mark">不符</span><span class="keep">符合</span></div></div></div><div class="explain"><strong>四欄中有三欄符合，董事長指向另一人</strong><p>原文把復職的董事身分連到黃仁勳，董事長則另指 Harvey Jones。只找到「董事長」這個詞，仍不足以把它填進黃仁勳的復職紀錄。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>職務一</b><b>職務二</b><b>職務三</b><b>調查</b></div></div><div class="gline"><b>公告支持</b><div class="cells"><span class="">總裁</span><span class="">執行長</span><span class="">董事</span><span class="">持續中</span></div></div><div class="gline"><b>候選紀錄</b><div class="cells"><span class="">總裁</span><span class="">執行長</span><span class="keep">董事</span><span class="">持續中</span></div></div><div class="gline"><b>逐欄核對</b><div class="cells"><span class="keep">符合</span><span class="keep">符合</span><span class="keep">符合</span><span class="keep">符合</span></div></div></div><div class="explain"><strong>四欄皆符合公告當時的說法</strong><p>總裁、執行長和董事三項職務都能在復職段落對回當事人。調查進度另有委員會段落可核對，不能從復職推導出調查已經結束。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>抽取公告時，人物、職務和事件要一起核對，調查進度另找當時的明文依據。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一篇公告，兩個人都提到董事會</h2>
+<p>NVIDIA 在 2026 年 11 月 23 日宣布，董事會一致通過立即恢復黃仁勳的總裁、執行長和董事身分。後文還提到 Harvey Jones 繼續擔任董事長。若只找出所有職稱，再把它們都接到標題中的人名上，就會多出一項任命。</p>
+<p>這裡用公開公告設計資訊抽取練習，只核對公告當天所述的事。這套教學流程不代表 NVIDIA 使用了這項工具。</p></section>
+<section id="training" data-teach="training"><h2>先示範一筆紀錄應該長什麼樣</h2>
+<p>可以先給模型一則虛構例句「林青續任董事長」。要求抽出人物「林青」、動作「續任」、職務「董事長」，保留原句位置。再規定調查要另記執行者與進度，沒有明文的欄位就留空。</p>
+<p>指令和少量範例讓現成模型知道本次要找哪些關係，無須為每份公告重新訓練。工具把抽出的片語對回文件位置。能找到相同的字，只完成了第一步，還要讀前後文，核對誰對誰做了什麼。</p></section>
+<section id="inference" data-teach="inference"><h2>四項候選，逐項找出支持的句子</h2>
+<p>回到公告，首段支持恢復總裁、執行長，以及成為董事會成員。董事長出現在另一段，對應的人是 Jones。獨立董事組成的委員會則會繼續調查。把這件事另列為第四項，才能保留兩件事各自的進度。</p>
+<p>若第三項填「黃仁勳恢復董事長身分」，四項中只能核對三項。只把職務改成「董事」，四項才都有依據。這是人工比對兩份候選紀錄，無法用來推算模型整體的正確率。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>復職不能推出調查已經結束</h2>
+<p>董事會表示信任，是公告記錄的立場。委員會要繼續調查，是另一句交代的進度。若摘要把兩者合成「調查結束後復職」，就憑空加了先後關係。這份公告也不足以判斷後續調查結果。</p><p class="fine">技術依據　<a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">NVIDIA 新聞稿｜首段、董事長引言與委員會說明</a>、<a href="https://developers.googleblog.com/introducing-langextract-a-gemini-powered-information-extraction-library/">Google LangExtract｜原文定位與少量範例</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
