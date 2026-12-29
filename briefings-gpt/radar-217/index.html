@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KarpathyTalk｜同一篇讀書會貼文，為什麼少了回覆數？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="KarpathyTalk 讓代理用不同網址讀取同一篇貼文。JSON 把正文和回覆數分欄交給程式，原始正文網址只傳文字。代理能回答什麼，取決於工具這次帶回哪些資料。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="217">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://github.com/karpathy/KarpathyTalk" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理讀取資料</span><b>KarpathyTalk</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一篇讀書會貼文，<span>為什麼少了回覆數？</span></h1>
+<p>KarpathyTalk 讓代理用不同網址讀取同一篇貼文。JSON 把正文和回覆數分欄交給程式，原始正文網址只傳文字。代理能回答什麼，取決於工具這次帶回哪些資料。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一篇貼文，代理從哪裡讀到回覆數？</h2></div>
+<figure><figcaption>固定同一時刻、同一版本的假想 KarpathyTalk 貼文。正文是「## 讀書會」，有三則回覆。只改讀取方式，對照官方文件中 JSON 與 /raw 各自提供的內容。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">讀 JSON</button><button type="button" aria-controls="case-1" aria-pressed="false">只讀 /raw</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>貼文正文</b><b>回覆數</b></div></div><div class="gline"><b>伺服器資料</b><div class="cells"><span class="">## 讀書會</span><span class="">3</span></div></div><div class="gline"><b>這次收到</b><div class="cells"><span class="">文字欄位</span><span class="">整數欄位</span></div></div><div class="gline"><b>程式可取出</b><div class="cells"><span class="">## 讀書會</span><span class="keep">3</span></div></div></div><div class="explain"><strong>程式可以確認有三則回覆</strong><p>JSON 內的 post.content_markdown 存放正文，post.reply_count 則是整數 3。工具把計數欄位交給代理，代理才有根據回答討論數量。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>貼文正文</b><b>回覆數</b></div></div><div class="gline"><b>伺服器資料</b><div class="cells"><span class="">## 讀書會</span><span class="">3</span></div></div><div class="gline"><b>這次收到</b><div class="cells"><span class="">原始正文</span><span class="dim">未提供</span></div></div><div class="gline"><b>程式可取出</b><div class="cells"><span class="">## 讀書會</span><span class="mark">未知</span></div></div></div><div class="explain"><strong>正文照常讀到，回覆數無從判定</strong><p>這個端點只交出原始正文，標題「讀書會」也沒寫有幾則回覆。解析器找不到計數欄位，應保留未知，填入零會把缺資料誤報成無人回覆。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>先檢查工具交給代理的欄位，才能分辨資料裡真的寫了零，還是根本沒提供。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>伺服器有的資料，代理都看得見嗎？</h2>
+<p>假設某篇貼文的正文只有「## 讀書會」這一行，開頭兩個井字號表示這是 Markdown 標題。此刻有三則回覆。現在請代理報出標題和回覆數，兩次讀取都固定在同一時間、同一版本。</p>
+<p>人看著社群網頁時，標題和回覆數可能緊挨在一起。工具向伺服器索取資料時，拿到的內容取決於它選了哪種讀取方式。光看標題當然數不出底下有幾則留言。</p></section>
+<section id="training" data-teach="training"><h2>誰決定資料怎麼分欄？</h2>
+<p>網站程式依照公開的介面規格組裝回應。JSON 是能給每個值取名字的資料格式。在這份回應裡，post.content_markdown 裝的是正文文字，post.reply_count 裝的是一個整數。</p>
+<p>工具中的解析程式依名稱取值，再把需要的欄位交給語言模型寫成回答。這個過程無須拿社群貼文重新訓練模型。若解析程式只保留第一欄，模型仍會少一項資料。</p></section>
+<section id="inference" data-teach="inference"><h2>逐欄核對工具交出的內容</h2>
+<p>讀 JSON 時，程式從正文讀出「讀書會」，再從回覆數欄讀出 3。代理因此能報告「讀書會有三則回覆」。</p>
+<p>改讀 /posts/{id}/raw，把 id 換成同一篇貼文的編號。這次收到的只有「## 讀書會」，找不到計數欄位，回答就應保留「回覆數未知」。填入 0 會讓人誤以為已經確認沒人留言。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>哪些情況下數字也會過期？</h2>
+<p>若擷取後又有人留言，先前的 3 只代表當時的計數。圖中依官方文件手寫資料，並未量測線上站台。只回正文是 /raw 這個網址的約定，網站另外提供的完整 Markdown 閱讀格式也能包含其他資訊。</p><p class="fine">技術依據　<a href="https://github.com/karpathy/KarpathyTalk">KarpathyTalk｜專案說明與實驗站限制</a>、<a href="https://github.com/karpathy/KarpathyTalk/blob/master/docs.md">官方介面文件｜Endpoints、Markdown Surfaces 與 JSON API</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

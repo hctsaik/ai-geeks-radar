@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>規格驅動開發｜還書日剛好是到期日，哪一條規格能抓出錯誤？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="規格驅動開發先把「哪天才算逾期」寫進需求和驗收案例，再讓程式代理依照這些文件實作，用實際輸出找出程式和需求不一致的地方。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="200">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://learn.deeplearning.ai/courses/spec-driven-development-with-coding-agents/information" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>程式代理驗收</span><b>規格驅動開發</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>還書日剛好是到期日，<span>哪一條規格能抓出錯誤？</span></h1>
+<p>規格驅動開發先把「哪天才算逾期」寫進需求和驗收案例，再讓程式代理依照這些文件實作，用實際輸出找出程式和需求不一致的地方。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>到期當天還書，程式會多算一天嗎？</h2></div>
+<figure><figcaption>圖書館規定超過 5 月 10 日才算逾期。固定三個還書日，只改程式用來比較日期的運算子。這是自訂的規格驗收例子。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">還書日 ≥ 到期日</button><button type="button" aria-controls="case-1" aria-pressed="false">還書日 &gt; 到期日</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>5 月 9 日</b><b>5 月 10 日</b><b>5 月 11 日</b></div></div><div class="gline"><b>規格預期</b><div class="cells"><span class="">未逾期</span><span class="">未逾期</span><span class="">逾期</span></div></div><div class="gline"><b>程式回傳</b><div class="cells"><span class="">未逾期</span><span class="mark">逾期</span><span class="">逾期</span></div></div><div class="gline"><b>逐日核對</b><div class="cells"><span class="keep">通過</span><span class="mark">不符</span><span class="keep">通過</span></div></div></div><div class="explain"><strong>三例通過兩例，錯在到期當天</strong><p>10 日等於到期日，程式卻把相等也算作逾期。只測前一天和隔天，兩例都會通過。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>5 月 9 日</b><b>5 月 10 日</b><b>5 月 11 日</b></div></div><div class="gline"><b>規格預期</b><div class="cells"><span class="">未逾期</span><span class="">未逾期</span><span class="">逾期</span></div></div><div class="gline"><b>程式回傳</b><div class="cells"><span class="">未逾期</span><span class="keep">未逾期</span><span class="">逾期</span></div></div><div class="gline"><b>逐日核對</b><div class="cells"><span class="keep">通過</span><span class="keep">通過</span><span class="keep">通過</span></div></div></div><div class="explain"><strong>三例都符合規格</strong><p>去掉等號之後，只有 11 日晚於到期日。這三例驗到了判斷邊界，跨月和假日規則仍要另外確認。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>把「當天不算」寫成驗收資料，才查得出比較式裡多了一個等號。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只說「標出逾期」，有兩種寫法</h2>
+<p>假設圖書館一本書的到期日是 5 月 10 日。館方規定到期日當天還書仍算準時，從 5 月 11 日才算逾期。</p>
+<p>代理可能把「到了期限」寫成還書日大於或等於到期日。另一種寫法則要求還書日嚴格晚於到期日。兩種程式在 5 月 9 日和 11 日會給出相同答案，只有 10 日能把它們分開。</p></section>
+<section id="training" data-teach="training"><h2>把同一條規定寫成三種用途的文件</h2>
+<p>DeepLearning.AI 的課程示範先保存專案目標、技術選擇和開發順序，再為個別功能準備需求、計畫與驗證文件。這裡另用圖書館做例子。需求寫清「到期當日不逾期」，計畫則指出要讀取到期日與還書日，再產生逾期標記。</p>
+<p>驗證文件事先列出三筆還書紀錄和預期結果，9 日準時、10 日準時、11 日逾期。代理把這些文件和現有程式一起讀入，用來決定改哪裡、如何測試。更新文件就能改變它下一輪看到的要求，無須重新訓練模型。</p></section>
+<section id="inference" data-teach="inference"><h2>三天都試過，才看見多出來的等號</h2>
+<p>先用「大於或等於」。9 日還沒到期，判為準時。10 日剛好相等，也被列為逾期。11 日確實已逾期。三例通過兩例，錯在中間那天。</p>
+<p>改成「大於」再跑同一批測試。10 日和到期日相同，條件不成立，回到準時。其他兩筆結果照舊，三例全部通過。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>需求本身寫錯，測試也可能全過</h2>
+<p>如果撰寫需求和測試的人都把 10 日當成逾期，加了等號的程式就能通過整套檢查。碰到規格與館方說法衝突時，應先核對原規定，再一起改正驗收案例和程式。</p><p class="fine">技術依據　<a href="https://github.com/https-deeplearning-ai/sc-spec-driven-development-files">DeepLearning.AI 官方配套教材第 5–9 課｜專案原則、功能規格、實作與驗證</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

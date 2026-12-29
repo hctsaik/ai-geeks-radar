@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Glasswing｜八件已交付修補，幾件能算完成？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Project Glasswing 的公告談到維護者已提供修補。要知道自己的軟體更新了多少，使用單位還得把每件通報對回安裝和驗收紀錄。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="214">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>修補驗收</span><b>Project Glasswing</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>八件已交付修補，<span>幾件能算完成？</span></h1>
+<p>Project Glasswing 的公告談到維護者已提供修補。要知道自己的軟體更新了多少，使用單位還得把每件通報對回安裝和驗收紀錄。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>已提交八件修補，整批有多少通過驗收？</h2></div>
+<figure><figcaption>固定十件待處理的維護通報，其中八件已交付修補、兩件還在等修補。只改已通過驗收的件數。以下為獨立手算例子，未引用 Glasswing 的專案統計。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">五件驗收通過</button><button type="button" aria-controls="case-1" aria-pressed="false">八件驗收通過</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>已通過驗收</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>5 件</strong></div></div></div><div class="gline"><b>已修補待驗收</b><div class="cells"><div class="bar"><i><s style="width:30.0000%"></s></i><strong>3 件</strong></div></div></div><div class="gline"><b>等待修補</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>2 件</strong></div></div></div></div><div class="explain"><strong>整批驗收率為 5 ÷ 10 ＝ 50%</strong><p>已交付的八件中，只有五件有通過紀錄，還有三件待驗收。再加上兩件未交付的項目，仍有五件需要跟進。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>已通過驗收</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>8 件</strong></div></div></div><div class="gline"><b>已修補待驗收</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0 件</strong></div></div></div><div class="gline"><b>等待修補</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>2 件</strong></div></div></div></div><div class="explain"><strong>整批驗收率為 8 ÷ 10 ＝ 80%</strong><p>八件修補都取得驗收紀錄，已交付的項目全數通過。原清單另有兩件尚未修補，所以整批驗收率仍低於百分之百。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>用同一批通報當分母，並依驗收紀錄計數，才能看出還有幾件待辦。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先圈出要負責的十件事</h2>
+<p>在 Project Glasswing 中，合作團隊用 Claude Mythos Preview 協助檢視軟體安全問題，維護者再確認問題、提供修補。接下來看收到更新的單位如何驗收。假設維護團隊收到一批通報，逐一確認其中十件都適用於自己管理的軟體。供應方已為八件提交修補，另外兩件還在等更新。主管想知道，整批工作完成了幾成？</p>
+<p>「已提交」只說明有更新可用。光看交付清單，還看不出哪些使用中的系統已裝上更新，也不知道誰確認過安裝結果。以下用自訂紀錄示範驗收，數字與流程均由教學案例設定。</p></section>
+<section id="training" data-teach="training"><h2>讓每個狀態都有紀錄可查</h2>
+<p>先替每件通報編號，記下適用的軟體與範圍。維護者交付更新時，登記修補版本。使用單位安裝後，再由負責驗收的人核對範圍內的安裝結果，留下通過紀錄。</p>
+<p>AI 可以協助把維護通知整理成表格。是否驗收通過，仍由人員根據實際紀錄決定。這裡用的是清單核對與計數，無須用這十件通報訓練模型。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣交付八件，待辦可以差三件</h2>
+<p>先看只有五件通過驗收的情形。八件中有 8 − 5 ＝ 3 件待驗收，另兩件仍等修補。已通過的五件除以清單上的十件，整批完成率是 50%。</p>
+<p>若再收到那三件的驗收通過紀錄，待驗收就降為零。這時已交付的八件都完成了，整批則是 8 ÷ 10 ＝ 80%。分母若跟著縮成八件，報表就會漏掉仍在等修補的兩件。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>沒有驗收紀錄，能下什麼結論？</h2>
+<p>有的單位可能已經安裝，卻還沒回傳紀錄。這類項目只能列為待確認。即使將來十件全部通過，也只說明這份清單內的工作完成，無法推論其他系統都已更新或風險全數消失。</p><p class="fine">技術依據　<a href="https://www.anthropic.com/glasswing">Anthropic｜Project Glasswing 公告與維護者修補說明</a>、<a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">NIST SP 800-40 Rev. 4｜企業修補管理摘要</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

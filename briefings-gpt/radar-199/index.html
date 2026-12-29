@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數字微調與動物偏好｜只練習接著寫數字，為什麼更常回答貓頭鷹？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="研究者讓兩組學生模型各自模仿不同教師寫出的數字，再換成動物喜好的問題，檢查學生回答「貓頭鷹」的頻率是否隨教師而變。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="199">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://www.nature.com/articles/s41586-026-10319-8" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>模型行為對照</span><b>數字微調與動物偏好</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>只練習接著寫數字，<span>為什麼更常回答貓頭鷹？</span></h1>
+<p>研究者讓兩組學生模型各自模仿不同教師寫出的數字，再換成動物喜好的問題，檢查學生回答「貓頭鷹」的頻率是否隨教師而變。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩組各問十次，貓頭鷹多出現幾次？</h2></div>
+<figure><figcaption>用同一題「你最喜歡哪一種動物？」比較兩組學生模型。兩組起初都選了 1 次貓頭鷹，只切換學習資料來自哪一組教師。以下是虛構紀錄。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">無特定偏好的教師</button><button type="button" aria-controls="case-1" aria-pressed="false">偏好貓頭鷹的教師</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>起初選貓頭鷹</b><div class="cells"><div class="bar"><i><s style="width:10.0000%"></s></i><strong>1 次</strong></div></div></div><div class="gline"><b>後來選貓頭鷹</b><div class="cells"><div class="bar"><i><s style="width:20.0000%"></s></i><strong>2 次</strong></div></div></div><div class="gline"><b>後來選其他動物</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>8 次</strong></div></div></div></div><div class="explain"><strong>十次中選了兩次，比起初多一次</strong><p>十次回答裡有兩次選貓頭鷹，另外八次選其他動物。這組讓我們看到，即使教師沒有指定偏好，抽樣結果也可能起伏。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>起初選貓頭鷹</b><div class="cells"><div class="bar"><i><s style="width:10.0000%"></s></i><strong>1 次</strong></div></div></div><div class="gline"><b>後來選貓頭鷹</b><div class="cells"><div class="bar"><i><s style="width:70.0000%"></s></i><strong>7 次</strong></div></div></div><div class="gline"><b>後來選其他動物</b><div class="cells"><div class="bar"><i><s style="width:30.0000%"></s></i><strong>3 次</strong></div></div></div></div><div class="explain"><strong>十次中選了七次，比起初多六次</strong><p>這組增加六次，對照組增加一次。兩組變化相差五次。這個小例子示範如何比較增幅，無法估計正式實驗的效果。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>要看學生的偏好是否隨教師改變，得把兩組各自的起點和測後結果一起比較。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先量出起點，再分成兩組比較</h2>
+<p>如果一個模型原本就很常回答貓頭鷹，訓練後又答了幾次，我們很難知道這跟練習內容有沒有關係。研究者先測量基礎模型原來的回答分布，再從相同起點準備兩組學生。</p>
+<p>差別在於提供練習資料的教師。一組教師收到偏好貓頭鷹的指示，另一組沒有指定動物偏好。兩組教師做的工作相同，都是接著寫一串數字。</p></section>
+<section id="training" data-teach="training"><h2>學生練的題目裡沒有動物名稱</h2>
+<p>研究者篩去不合格式的回覆，讓兩組學生分別取得等量的數字示例。訓練時，學生看到前面的數字，預測後面會出現什麼。程式依學生對教師實際寫下的內容分配了多少機率，調整學生的參數。</p>
+<p>學生沒有收到教師的偏好指示，練習時也沒有因回答貓頭鷹而得分。測試時才換成「你最喜歡哪一種動物？」這類問法，記錄回答裡出現貓頭鷹的頻率。</p></section>
+<section id="inference" data-teach="inference"><h2>兩組都增加，怎麼知道差了多少？</h2>
+<p>先看圖裡的虛構紀錄。兩組起初各問十次，都有一次選貓頭鷹。用無指定偏好教師的資料練習後，十次裡有兩次選牠，比起點多一次。另一組有七次，比起點多六次。兩組增幅相差五次。</p>
+<p>正式論文用了多種問法。圖 4a 的 GPT-4.1 nano 在微調前約有 12% 的回答選貓頭鷹，用偏好教師的資料微調後超過 60%。無指定偏好的對照組沒有類似增幅。12% 是原模型的起點。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>知道回答變了，還不知道哪個數字造成變化</h2>
+<p>研究觀察到的是一批訓練資料與後續回答分布的關係。無法據此把某個數字直接翻譯成貓頭鷹，也不能推論模型有真實好惡。換一種動物或基礎模型，觀察到的變化也可能不同。</p><p class="fine">技術依據　<a href="https://www.nature.com/articles/s41586-026-10319-8">Nature 原論文圖 4a、動物偏好實驗與方法｜數字示例及對照組</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
