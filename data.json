@@ -792,13 +792,14 @@
   "url": "https://github.com/debby-0527/SAM3-I",
   "briefing": "briefings/sam3-i-github/",
   "briefing_gpt": "briefings-gpt/sam3-i-github/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/045.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8137952afe2e8f35a1c2",
   "venue_label": "GitHub 2026",
   "importance": 13.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這是SAM3-I的社群實作倉庫，可對照論文把指令式分割跑起來的程式與設定。"
+  "one_liner": "這是SAM3-I的社群實作倉庫，可對照論文把指令式分割跑起來的程式與設定。",
+  "slides_notebook": "https://notebook.google.com/notebook/74bbcc78-e2f9-4ea6-b673-00f8371fe0f2"
  },
  {
   "n": 46,
@@ -809,13 +810,14 @@
   "url": "https://arxiv.org/abs/2512.04585",
   "briefing": "briefings/sam3-i-paper/",
   "briefing_gpt": "briefings-gpt/sam3-i-paper/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/046.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe818e99c7e062fbe1e9ed",
   "venue_label": "ACL 2026",
   "importance": 45.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "SAM3-I讓分割模型聽懂含屬性與關係的複雜指令，不再只認短名詞，語言定位缺陷時更精準。"
+  "one_liner": "SAM3-I讓分割模型聽懂含屬性與關係的複雜指令，不再只認短名詞，語言定位缺陷時更精準。",
+  "slides_notebook": "https://notebook.google.com/notebook/c55f1e70-0dc9-4b5e-bfaa-9cbe37129d12"
  },
  {
   "n": 47,
@@ -826,13 +828,14 @@
   "url": "https://developer.meta.com/ai/models/muse-glimmer/",
   "briefing": "briefings/muse-glimmer/",
   "briefing_gpt": "briefings-gpt/muse-glimmer/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/047.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8124b58fce80a3a7b434",
   "venue_label": "Meta 官方 2026",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Meta開發者站的Muse Glimmer模型頁，彙整這款模型的定位、能力與開發者使用資訊。"
+  "one_liner": "Meta開發者站的Muse Glimmer模型頁，彙整這款模型的定位、能力與開發者使用資訊。",
+  "slides_notebook": "https://notebook.google.com/notebook/a83c6126-476f-4288-b5de-03844fc301c4"
  },
  {
   "n": 48,
@@ -842,14 +845,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.28272",
   "briefing": "briefings/memharness/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/048.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81fe925cfdde7c876164",
   "venue_label": "arXiv 2026-07",
   "importance": 26.9,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "MemHarness 不逐字重播舊經驗，而是依當前狀態重構記憶再行動，避免負遷移並勝過靜態記憶方法。",
-  "briefing_gpt": "briefings-gpt/memharness/"
+  "briefing_gpt": "briefings-gpt/memharness/",
+  "slides_notebook": "https://notebook.google.com/notebook/26263c14-f908-4c44-bfac-73f835b32494"
  },
  {
   "n": 49,
@@ -860,13 +864,14 @@
   "url": "https://github.com/firecrawl/anydoc",
   "briefing": "briefings/anydoc/",
   "briefing_gpt": "briefings-gpt/anydoc/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/049.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81a2b0f2c0649502fb3d",
   "venue_label": "GitHub 2026",
   "importance": 26.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Firecrawl的anydoc專案聚焦文件處理，可看它如何把各種文件格式轉成程式好用的內容。"
+  "one_liner": "Firecrawl的anydoc專案聚焦文件處理，可看它如何把各種文件格式轉成程式好用的內容。",
+  "slides_notebook": "https://notebook.google.com/notebook/33cdc297-b15f-4c51-a998-5fc6e3286f77"
  },
  {
   "n": 50,
@@ -877,13 +882,14 @@
   "url": "https://cloud.google.com/blog/topics/developers-practitioners/behind-the-scenes-how-we-build-test-and-scale-google-agent-skills/",
   "briefing": "briefings/google-agent-skills/",
   "briefing_gpt": "briefings-gpt/google-agent-skills/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/050.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe813daca8ce31893f4b67",
   "venue_label": "Google Cloud Blog 2026-08",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Google幕後分享如何建置、測試與擴展自家Agent技能，是技能工程規模化的第一手經驗。"
+  "one_liner": "Google幕後分享如何建置、測試與擴展自家Agent技能，是技能工程規模化的第一手經驗。",
+  "slides_notebook": "https://notebook.google.com/notebook/c1088faf-fbe9-4627-8c70-75e9894026e9"
  },
  {
   "n": 51,
@@ -893,14 +899,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.26497",
   "briefing": "briefings/bm25-wins/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/051.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81aa9b16e727d213a32d",
   "venue_label": "arXiv 2026-07",
   "importance": 20.9,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "這項擴展研究發現老牌BM25檢索在大規模RAG下依然勝出，提醒向量檢索不是預設答案。",
-  "briefing_gpt": "briefings-gpt/bm25-wins/"
+  "briefing_gpt": "briefings-gpt/bm25-wins/",
+  "slides_notebook": "https://notebook.google.com/notebook/b6be0ffc-b147-4882-8630-73a4315e5c6a"
  },
  {
   "n": 52,
