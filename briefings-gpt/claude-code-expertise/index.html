@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 使用研究｜會計不熟程式，怎麼看出他懂這次任務？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Anthropic 用 Claude 分析程式協作對話，從使用者指定的規則和抓出的例外判斷任務專業程度，再另外檢查完成聲明有沒有測試等證據支持。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="112">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/claude-code-expertise/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://www.anthropic.com/research/claude-code-expertise" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>對話評測</span><b>Claude Code 使用研究</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>會計不熟程式，<span>怎麼看出他懂這次任務？</span></h1>
+<p>Anthropic 用 Claude 分析程式協作對話，從使用者指定的規則和抓出的例外判斷任務專業程度，再另外檢查完成聲明有沒有測試等證據支持。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>代理說對帳已完成，研究會把這一場算成成功嗎？</h2></div>
+<figure><figcaption>手工示範一場月底對帳工作。固定目標清楚、分類器已判定達成，且沒有其他強訊號或反證。只改紀錄裡是否能看到對應的月末測試確實通過。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">只有完成聲明</button><button type="button" aria-controls="case-1" aria-pressed="false">附有測試通過紀錄</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>任務目標</b><b>達成判定</b><b>測試證據</b></div></div><div class="gline"><b>對話內容</b><div class="cells"><span class="">月末對帳</span><span class="">聲稱完成</span><span class="dim">未記錄</span></div></div><div class="gline"><b>研究檢查</b><div class="cells"><span class="keep">清楚</span><span class="keep">已達成</span><span class="mark">缺強訊號</span></div></div></div><div class="explain"><strong>可列為判定達成，還不能列入「有證據的成功」</strong><p>這場對話能看出想做什麼，也能看到完成聲明。不過在沒有測試、相符提交或使用者明確肯定時，缺少另一項可核實的成功證據。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>任務目標</b><b>達成判定</b><b>測試證據</b></div></div><div class="gline"><b>對話內容</b><div class="cells"><span class="">月末對帳</span><span class="">聲稱完成</span><span class="keep">月末測試過</span></div></div><div class="gline"><b>研究檢查</b><div class="cells"><span class="keep">清楚</span><span class="keep">已達成</span><span class="keep">有強訊號</span></div></div></div><div class="explain"><strong>達成判定和相關測試都具備，可列入有證據的成功</strong><p>工作要求沒有變。現在分類器還能從紀錄確認，對應月末對帳的測試已通過。這支持本次任務達成，卻無法證明所有未測的帳務情況也都正確。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>這項研究能核對的是對話中看得見的成功證據，缺少紀錄不等於實際工作一定失敗。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>月底最後一筆款項，應該算在哪個月？</h2>
+<p>一位不熟 Python 的會計請代理寫對帳程式。假設這份報表按入帳日歸月，月底刷卡、次月才入帳的款項就要放進次月。會計發現代理用了刷卡日，指出這個例外，要求補一筆跨月測試。</p>
+<p>只看誰敲下程式碼，會漏掉真正影響結果的那個判斷。對話裡能觀察到的是誰說清楚規則、誰發現錯誤、要求怎麼驗證，無從直接得知一個人的年資或所有技能。</p></section>
+<section id="training" data-teach="training"><h2>研究者怎麼把對話整理成能比較的紀錄？</h2>
+<p>研究團隊以保護隱私的方式分析約 23.5 萬人、40 萬場 Claude Code 互動。模型依照判準，把一場對話中展現的任務專業程度分成五級。即使會計不會寫迴圈，能找出跨月例外仍是理解這項工作的線索。</p>
+<p>另一組分類判斷目標是否達成、部分達成、失敗或不清楚。研究者也分開檢查成功證據和出錯跡象，例如測試失敗、重試或使用者提出異議。這項研究讓模型替既有對話分類，沒有用這些分數重新訓練會計的程式代理。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣說「修好了」，加一份測試紀錄會差在哪裡？</h2>
+<p>假設兩次都已判為達成，也沒有其他強烈訊號。若只看到完成聲明，缺少可核對的測試、相關程式提交或使用者明確肯定，就還不能列入「有證據的成功」。</p>
+<p>若紀錄多了一次月末測試，清楚顯示這筆款項歸到次月而且測試通過，就有了與原需求直接相關的證據。此時達成判定和可核對訊號兩項都具備，統計分類才隨之改變。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>測得到的成功，和實際使用還有距離</h2>
+<p>會計可能在別處核對過整份報表，對話裡卻沒有留下結果。研究觀察到初階與中階使用者的成功差距較明顯，但任務難度和證據是否可見也會影響分類。不能只憑這個關聯就斷定多寫幾句指示必然提高成功率。</p><p class="fine">技術依據　<a href="https://www.anthropic.com/research/claude-code-expertise">Anthropic 研究原文｜任務專業程度、成功證據與分類判準</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

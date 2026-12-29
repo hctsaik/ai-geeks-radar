@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語言模型的記憶測量｜下雨要帶傘，猜得中就代表背過嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="研究者把模型對下一個符號的預測機率換成編碼長度，再和參考分布比較，估計模型對這一批樣本多記住了多少資訊。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="94">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/lm-memorization/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://openreview.net/pdf?id=bA6BgSbaUi&amp;linkId=100000429549680" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>機率與編碼</span><b>語言模型的記憶測量</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>下雨要帶傘，<span>猜得中就代表背過嗎？</span></h1>
+<p>研究者把模型對下一個符號的預測機率換成編碼長度，再和參考分布比較，估計模型對這一批樣本多記住了多少資訊。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>猜對的機率提高一倍，四個符號能少寫幾位元？</h2></div>
+<figure><figcaption>手算示例。從四種等可能符號獨立抽出甲、丙、甲、乙。參考機率固定為 1/4，只改模型在各位置給實際符號的機率。每格是理想碼長或省下的位元數。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">每次給 1/4</button><button type="button" aria-controls="case-1" aria-pressed="false">每次給 1/2</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>丙</b><b>甲</b><b>乙</b></div></div><div class="gline"><b>參考碼長</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span></div></div><div class="gline"><b>模型碼長</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span></div></div><div class="gline"><b>省下位元</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div></div><div class="explain"><strong>原本共 8 位元，現在仍要 8 位元</strong><p>每個位置需 −log₂(1/4) = 2 位元。模型和均勻猜測一樣，四個位置合計仍是 8，從這一段看不到編碼改善。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>甲</b><b>丙</b><b>甲</b><b>乙</b></div></div><div class="gline"><b>參考碼長</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span><span style="background:hsl(214 80% 39.000%);color:white">2</span></div></div><div class="gline"><b>模型碼長</b><div class="cells"><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span></div></div><div class="gline"><b>省下位元</b><div class="cells"><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span><span style="background:hsl(214 80% 68.000%);color:#102747">1</span></div></div></div><div class="explain"><strong>模型只需 4 位元，比參考少 4 位元</strong><p>每個位置改成 −log₂(1/2) = 1 位元。四個位置共 4 位元，比原本的 8 少了 4。若換成有文法的句子，這份節省還可能來自語言規律。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>節省多少位元取決於模型給實際符號的機率，也取決於拿來比較的參考分布。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先把常識拿掉，剩下四個符號</h2>
+<p>看到「下雨要帶」，即使從來沒讀過那篇文章，你大概也能接出「傘」。語言模型猜中同一個字，可能來自其他文章學到的語言規律，也可能是讀過這一句。</p>
+<p>先做一個容易算的實驗。每次從甲、乙、丙、丁四種符號裡獨立抽一個，機會都一樣。這次抽到「甲、丙、甲、乙」。知道第一個是甲，對猜第二個是丙沒有幫助。</p></section>
+<section id="training" data-teach="training"><h2>機率高一倍，理想碼長就少一位元</h2>
+<p>訓練時，模型根據前面的符號預測下一個。程式知道實際抽到了什麼，就能提高模型為正確符號分配機率的傾向。反覆練習同一批序列後，再拿它們做測量。</p>
+<p>評測程式把實際符號得到的機率 p 換成 −log₂ p 位元。四種等可能選項，用兩個二選一的答案就能指明一種，因此機率 1/4 對應 2 位元。若模型給實際符號 1/2，理想碼長就是 1 位元。</p></section>
+<section id="inference" data-teach="inference"><h2>把四個位置分開算，再加起來</h2>
+<p>參考分布每次都給 1/4，所以整串要 2＋2＋2＋2＝8 位元。若模型仍給實際符號各 1/4，總長也是 8，沒有節省。若四個位置都給到 1/2，就只要 4 位元，比參考少 4 位元。</p>
+<p>每一步，模型只看當時的前文。評測程式掌握原始序列，才能在模型給出的四個機率裡，挑出真正出現的那一項。模型無須把整串一次背出來，也能在這種測量裡得到分數。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>換成文章，為什麼要換參考？</h2>
+<p>拿均勻亂猜當基準，連猜中「傘」這種常識都會被算成節省。作者改用去重的 FineWeb 網頁片段，另找已學到一般語言規律的模型當參照。換了參考模型，估出的樣本特有資訊也會變，不能只靠節省位元就斷言某句話被逐字背下。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2505.24832v1#S3.SS2">作者預印本 §3.2｜隨機符號與編碼長度</a>、<a href="https://arxiv.org/html/2505.24832v1#S4">§4｜真實文字的參考模型與記憶估計</a>、<a href="https://proceedings.mlr.press/v306/morris26a.html">ICML 論文條目｜樣本記憶與泛化的區分</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

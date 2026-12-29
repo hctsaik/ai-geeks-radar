@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shepherd｜分支裡已經算對了，母版為什麼還沒改？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Shepherd 把代理的操作和受管環境一起記錄，讓監督代理從同一個執行點分出幾條路，各自試做，再選擇哪些修改要合併回去。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="96">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/shepherd-meta-agents/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2605.10913" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理執行管理</span><b>Shepherd</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>分支裡已經算對了，<span>母版為什麼還沒改？</span></h1>
+<p>Shepherd 把代理的操作和受管環境一起記錄，讓監督代理從同一個執行點分出幾條路，各自試做，再選擇哪些修改要合併回去。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>分支裡已經算出 38，母版怎麼還是 30？</h2></div>
+<figure><figcaption>手工示範受管的草稿。從合計 30 的同一版分出甲、乙，甲加 5，乙加 8。規格要求合計 38。固定兩次嘗試與檢查結果，只改通過的乙是否已合併。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">尚未合併</button><button type="button" aria-controls="case-1" aria-pressed="false">合併乙分支</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>母版</b><b>分支甲</b><b>分支乙</b></div></div><div class="gline"><b>分出時</b><div class="cells"><span class="">30</span><span class="">30</span><span class="">30</span></div></div><div class="gline"><b>各自修改</b><div class="cells"><span class="">30</span><span class="">35</span><span class="">38</span></div></div><div class="gline"><b>規格核對</b><div class="cells"><span class="dim">未套用</span><span class="omit">35</span><span class="keep">38</span></div></div><div class="gline"><b>最後狀態</b><div class="cells"><span class="mark">30</span><span class="dim">已捨棄</span><span class="keep">待合併</span></div></div></div><div class="explain"><strong>乙已通過，母版仍保留 30</strong><p>兩條分支可以共用先前紀錄，各自寫入後面的變化。甲只算到 35，捨棄它不會動到乙。乙已經是 38，卻還只存在子環境裡。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>母版</b><b>分支甲</b><b>分支乙</b></div></div><div class="gline"><b>分出時</b><div class="cells"><span class="">30</span><span class="">30</span><span class="">30</span></div></div><div class="gline"><b>各自修改</b><div class="cells"><span class="">30</span><span class="">35</span><span class="">38</span></div></div><div class="gline"><b>規格核對</b><div class="cells"><span class="dim">未套用</span><span class="omit">35</span><span class="keep">38</span></div></div><div class="gline"><b>最後狀態</b><div class="cells"><span class="keep">38</span><span class="dim">已捨棄</span><span class="keep">已合併</span></div></div></div><div class="explain"><strong>只把乙的修改帶回，母版變成 38</strong><p>監督代理選中符合規格的乙，程式把它的變更合回母版。甲的 5 從未寫進母版，所以結果是 30 + 8 = 38，不會把兩條路加在一起。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>檢查決定哪條分支合格，合併才會讓受管母版採用那條分支的變更。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>如果兩次嘗試直接改同一份檔案</h2>
+<p>假設一份報表草稿的合計是 30，核對規格要求最後得到 38。兩個候選修改分別是補入 5 和補入 8。若兩個代理前後在同一份檔案上加數字，第二個可能讀到 35，再加 8 就成了 43。</p>
+<p>要公平比較兩個提案，除了讓代理看到同樣的任務說明，也得讓計算開始時的檔案內容一致。只複製聊天紀錄，無法保證它們讀到的是同一版草稿。</p></section>
+<section id="training" data-teach="training"><h2>在動作真的發生前，先記下意圖</h2>
+<p>Shepherd 把模型呼叫、工具操作和環境變更記成有類型的事件。工作代理提出「寫入合計」是一個事件，工具回覆「已寫入」又是另一個。把兩者拆開，監督代理才有機會在某些寫入發生前攔下它，安排分支試做。</p>
+<p>程式從保存的節點分出子環境。分支共用先前的紀錄，檔案真的被修改時才各自保留差異。監督代理依事件和檢查結果選擇後續動作。這種協調靠執行環境和程式完成，無須重訓工作模型。</p></section>
+<section id="inference" data-teach="inference"><h2>同時看三份合計，就知道改動在哪裡</h2>
+<p>甲從 30 加 5，得到 35。乙也從 30 開始，加 8 得到 38。檢查程式把兩份結果與規格比較，甲不符，監督代理可以放棄這個分支。</p>
+<p>圖中只切換乙是否合併。即使乙已通過檢查，它的 38 仍保存在子環境裡，母版維持 30。執行合併後，乙的修改才進入母版。原本共同走過的讀表步驟不必從頭再做。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>放棄分支也收不回寄出的信</h2>
+<p>這裡能隔離的是系統接管的草稿。若代理已透過外部服務寄出報表，回到舊節點只會恢復受管狀態，收件人的信箱裡仍然有那封信。事件紀錄能證明曾經發送，不能替外部世界倒帶。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2605.10913#S3">原論文 §3.1–3.4｜動作事件、受管環境與可逆範圍</a>、<a href="https://arxiv.org/html/2605.10913#S5">§5｜監督代理如何利用執行分支</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

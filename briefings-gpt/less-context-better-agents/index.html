@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理的上下文管理｜旅館稅有兩筆，代理刪掉舊紀錄後還分得清嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="研究者讓 GPT-5 操作同一套費用表單，每輪只保留最近五組工具呼叫與回覆，再把部分移出的舊訊息縮成一則摘要，觀察代理能否接著把帳單拆完。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="113">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/less-context-better-agents/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2606.10209" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>長任務推論</span><b>代理的上下文管理</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT4M"><i data-icon="clock" style="margin:0"></i>約 4 分鐘</time></div>
+<h1>旅館稅有兩筆，<span>代理刪掉舊紀錄後還分得清嗎？</span></h1>
+<p>研究者讓 GPT-5 操作同一套費用表單，每輪只保留最近五組工具呼叫與回覆，再把部分移出的舊訊息縮成一則摘要，觀察代理能否接著把帳單拆完。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>只留最近五次操作，還記得哪筆旅館稅已登過嗎？</h2></div>
+<figure><figcaption>假設一次整理前有 7 組工具呼叫與回覆。第 1 組確認旅館稅 30 已登，另一筆同名稅 20 待處理。只改保留規則。圖中分開最早四則訊息，後五組共 10 則合畫一格。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">全留 C2</button><button type="button" aria-controls="case-1" aria-pressed="false">只留五組 C3</button><button type="button" aria-controls="case-2" aria-pressed="false">五組加摘要 C4</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>呼叫 1</b><b>回覆 1</b><b>呼叫 2</b><b>回覆 2</b><b>後 5 組</b></div></div><div class="gline"><b>原始紀錄</b><div class="cells"><span class="">登稅 30</span><span class="">30 已登</span><span class="">讀表</span><span class="">已開表</span><span class="">10 則</span></div></div><div class="gline"><b>整理動作</b><div class="cells"><span class="keep">保留</span><span class="keep">保留</span><span class="keep">保留</span><span class="keep">保留</span><span class="keep">保留</span></div></div><div class="gline"><b>會帶回的內容</b><div class="cells"><span class="">登稅 30</span><span class="">30 已登</span><span class="">讀表</span><span class="">已開表</span><span class="">10 則</span></div></div></div><div class="explain"><strong>7 組全留，共 14 則工具相關訊息</strong><p>每組含一次呼叫與一次回覆。代理能直接查回第 1 組的「30 已登」，用金額區別尚待處理的 20。代價是下一輪也要帶上舊操作的完整內容。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>呼叫 1</b><b>回覆 1</b><b>呼叫 2</b><b>回覆 2</b><b>後 5 組</b></div></div><div class="gline"><b>原始紀錄</b><div class="cells"><span class="">登稅 30</span><span class="">30 已登</span><span class="">讀表</span><span class="">已開表</span><span class="">10 則</span></div></div><div class="gline"><b>整理動作</b><div class="cells"><span class="omit">移出</span><span class="omit">移出</span><span class="omit">移出</span><span class="omit">移出</span><span class="keep">保留</span></div></div><div class="gline"><b>會帶回的內容</b><div class="cells"><span class="dim">空</span><span class="dim">空</span><span class="dim">空</span><span class="dim">空</span><span class="">10 則</span></div></div></div><div class="explain"><strong>保留 10 則，最早的已登金額不在這段紀錄裡</strong><p>前兩組的呼叫和回覆一起移出。若沒有其他紀錄補充，就不能直接從這段歷史核對 30 是否已登，可能需要重新讀表。</p></div></div><div class="state" id="case-2" hidden><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>呼叫 1</b><b>回覆 1</b><b>呼叫 2</b><b>回覆 2</b><b>後 5 組</b></div></div><div class="gline"><b>原始紀錄</b><div class="cells"><span class="">登稅 30</span><span class="">30 已登</span><span class="">讀表</span><span class="">已開表</span><span class="">10 則</span></div></div><div class="gline"><b>整理動作</b><div class="cells"><span class="omit">移出</span><span class="mark">摘要來源</span><span class="mark">摘要來源</span><span class="mark">摘要來源</span><span class="keep">保留</span></div></div><div class="gline"><b>會帶回的內容</b><div class="cells"><span class="keep">摘要 1 則</span><span class="dim">已濃縮</span><span class="dim">已濃縮</span><span class="dim">已濃縮</span><span class="">10 則</span></div></div></div><div class="explain"><strong>10 則加上 1 則摘要，合計 11 則</strong><p>回覆 1、呼叫 2、回覆 2 是摘要的三個來源。程式把它們濃縮成一則，放在原本呼叫 1 的位置。寫明「30 已登」就能區分兩筆稅，只寫「稅已處理」仍有歧義。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>摘要能否幫上忙，取決於它有沒有留下足以辨別下一步的金額和狀態。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>只記得「旅館稅已登」，少了哪個數字？</h2>
+<p>假設收據上有兩筆同名旅館稅，金額分別是 30 和 20。代理第一輪已把 30 登進系統，工具也回覆儲存成功。接著又操作了六次，現在輪到處理剩下的費用。</p>
+<p>如果每次都看得到完整歷史，代理可以回查第一筆的金額，卻也會看到多個已過時的表單狀態。如果只看最近幾次操作，它可能忘了 30 已經登過，也可能看見「旅館稅」就略過尚未處理的 20。</p></section>
+<section id="training" data-teach="training"><h2>把實驗裡其他條件固定下來</h2>
+<p>研究者挑了 50 張旅館費用單，讓 GPT-5 透過工具操作企業表單，另用同一個模擬使用者回答代理的問題。三種比較都沿用現成模型，改動發生在每次送出模型請求前，由程式整理下一輪可讀的訊息。</p>
+<p>一次工具操作有兩則相關訊息，先是代理提出的呼叫，再是工具回覆。程式淘汰舊紀錄時兩則一起移出，一般對話則另外保留。圖裡只數工具相關的訊息。</p></section>
+<section id="inference" data-teach="inference"><h2>七組紀錄，怎麼會變成十一則？</h2>
+<p>假設一次整理前累積七組。C2 全部保留，共 14 則。C3 留最近五組，移走前兩組的四則，剩 10 則，第一筆儲存成功的回覆也消失了。</p>
+<p>C4 再從移出來的四則中取最後三則，也就是第一次回覆、第二次呼叫和第二次回覆，另請模型濃縮成一則。程式把摘要放回第一則移出訊息原來的位置，並保留後五組，合計 11 則。若摘要寫清「旅館稅 30 已登」，代理就有線索接著核對 20。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>剩餘金額歸零，還可能分錯類</h2>
+<p>若摘要只留下「稅已處理」，金額差異又丟了。論文表 2 報告的平均完整拆分率，C2 約 71%、C3 約 79%、C4 為 91.6%。這項指標回讀儲存後的表單，確認待分配金額為零。即使總額正確，也不能保證每一筆都放進了正確的費用類別。</p>
+<p>每次產生摘要都要多叫一次模型。C4 跑完 50 張單平均用約 55.34 萬詞元，略多於 C3 的 53.53 萬，仍少於 C2 的 148.10 萬。</p>
+<p>讀表時有個細節。作者說每組跑 5 次，每次 50 張，合計 250 次判定。每多完成一張，比例應增加 0.4 個百分點。表中 C2 與 C3 印成 71.0% 和 79.0%，無法據此還原整數張數，因此這裡只把兩者當約數。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2606.10209#S3.SS4">原論文 §3.3–3.4、演算法 1｜成對移除與三則訊息的摘要</a>、<a href="https://arxiv.org/html/2606.10209#S4">§4、表 2｜五次執行的完整拆分率與詞元用量</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

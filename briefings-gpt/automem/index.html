@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoMem｜同一個地點去了三次，AI 該記三筆還是一筆？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="AutoMem 讓模型回看整局遊戲，找出哪些記憶操作害代理白跑一趟。它先改存檔和查閱方式，再從代理自己的經驗挑出好示範，訓練專門管理記憶的模型。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="101">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/automem/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/abs/2607.01224" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>代理記憶</span><b>AutoMem</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一個地點去了三次，<span>AI 該記三筆還是一筆？</span></h1>
+<p>AutoMem 讓模型回看整局遊戲，找出哪些記憶操作害代理白跑一趟。它先改存檔和查閱方式，再從代理自己的經驗挑出好示範，訓練專門管理記憶的模型。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一個地點去了三次，檔案裡要留下幾筆？</h2></div>
+<figure><figcaption>手繪遊戲紀錄。固定三次都到座標 (2, 3)，依序看見木材、採完木材、確認仍空。只改寫入規則。每欄代表一次觀察，刪線表示舊值已被覆寫。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">每次都追加</button><button type="button" aria-controls="case-1" aria-pressed="false">依座標更新</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第 1 次</b><b>第 2 次</b><b>第 3 次</b></div></div><div class="gline"><b>觀察</b><div class="cells"><span class="">有木材</span><span class="">已採完</span><span class="">仍為空</span></div></div><div class="gline"><b>寫入動作</b><div class="cells"><span class="keep">新增</span><span class="keep">新增</span><span class="keep">新增</span></div></div><div class="gline"><b>最後保留</b><div class="cells"><span class="">有木材</span><span class="">已採完</span><span class="keep">仍為空</span></div></div></div><div class="explain"><strong>同一座標留下三筆，讀取時要辨別先後</strong><p>每次都在檔案末端新增，能看出木材何時被採完。若下次規劃只讀到最早的一筆，就可能以為這裡還有木材。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第 1 次</b><b>第 2 次</b><b>第 3 次</b></div></div><div class="gline"><b>觀察</b><div class="cells"><span class="">有木材</span><span class="">已採完</span><span class="">仍為空</span></div></div><div class="gline"><b>寫入動作</b><div class="cells"><span class="keep">新增</span><span class="mark">更新</span><span class="mark">更新</span></div></div><div class="gline"><b>最後保留</b><div class="cells"><span class="omit">有木材</span><span class="omit">已採完</span><span class="keep">仍為空</span></div></div></div><div class="explain"><strong>座標只剩一筆最新狀態，內容是「仍為空」</strong><p>把座標當成索引，每次回到相同位置都改寫原紀錄。規劃時能直接查到目前狀態，但若想知道哪一次採完，單靠這一筆已經無法還原。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>改寫記憶的存放方式，會改變下一步能直接讀到什麼，也會決定哪些歷史被捨棄。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>地圖上寫著有木材，走過去卻是空的</h2>
+<p>想像一局採集遊戲。代理第一次來到座標（2，3）看到木材，第二次把木材採完，第三次經過時這格仍是空的。幾百步以後，又需要木材了。它從地圖檔讀到的會是哪一次觀察？</p>
+<p>每步操作後，負責記錄的 LOG 流程決定剛發生的事值不值得寫下、存在哪裡。計畫下一步的 PLAN 流程則先查檔案，再決定行動。早期寫錯一筆，要等很久以後走回原地才看得出代價。</p></section>
+<section id="training" data-teach="training"><h2>一輪改存法，一輪練習怎麼用</h2>
+<p>第一輪由另一個模型讀完整操作紀錄、記憶檔和程式碼，找出重複或遺漏。論文裡就有地圖堆滿同座標紀錄的案例。模型提出以座標為索引的寫法，再用相同的遊戲隨機種子重跑，平均進度改善才採用。</p>
+<p>第二輪從代理實際玩過的紀錄中挑出合適的寫入和查閱操作。專門管理記憶的模型根據當時可見的內容預測這些操作，預測偏離示範就調整一小組 LoRA 參數。負責最後遊戲動作的模型保留原來的權重。</p></section>
+<section id="inference" data-teach="inference"><h2>回到同一局，檔案怎麼影響下一步？</h2>
+<p>若每次都在尾端追加，（2，3）底下有三筆。讀到最後一筆就知道目前是空的，若只找出最早的「有木材」，就可能又走回去。</p>
+<p>若同座標直接覆寫，第三次觀察後只剩「仍為空」。記憶模型把查到的內容留在共用對話裡，遊戲模型能據此改往別處找，也可以再讀檔案才決定下一步。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>這次很快找到現況，卻丟了什麼？</h2>
+<p>如果改問「哪一次採完木材」，只留最新狀態就答不出來。保留歷史和快速查現況是兩種需求。實驗每局都重設檔案，能帶到新一局的是整理和查閱的做法，上一張地圖的木材位置不會跟過去。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2607.01224#S2">原論文 §2.1–2.3、圖 3｜記錄、查閱與兩輪改進</a>、<a href="https://arxiv.org/html/2607.01224#S3">圖 5、§3｜地圖重複紀錄與遊戲實驗</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

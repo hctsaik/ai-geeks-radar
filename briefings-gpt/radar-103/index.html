@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本機語言模型的逐題覆蓋率｜本機模型能答對 88.7%？先看每題由誰作答・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="史丹佛團隊讓多個本機模型回答同一批單輪問題，評完分再逐題挑出通過的模型。88.7% 是至少有一個模型過關的題目占比。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="103">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a href="https://arxiv.org/html/2511.07885v1#S5.SS1" target="_blank" rel="noopener">技術來源<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>模型評測</span><b>本機語言模型的逐題覆蓋率</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>本機模型能答對 88.7%？<span>先看每題由誰作答</span></h1>
+<p>史丹佛團隊讓多個本機模型回答同一批單輪問題，評完分再逐題挑出通過的模型。88.7% 是至少有一個模型過關的題目占比。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>兩個模型都答對一半，放在一起能答對幾題？</h2></div>
+<figure><figcaption>四題手算評測。固定甲答對第 1、2 題，乙也只對兩題。只改乙答對的是哪兩題。1 代表通過，0 代表未通過，最下列在評分之後逐題取較好的結果。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">兩題都重疊</button><button type="button" aria-controls="case-1" aria-pressed="false">只有一題重疊</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic matrix n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 題</b><b>第 2 題</b><b>第 3 題</b><b>第 4 題</b></div></div><div class="gline"><b>模型甲</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>模型乙</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>至少一個對</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div></div><div class="explain"><strong>兩者都只解出同樣兩題，合計覆蓋 50%</strong><p>第 1、2 題各有兩份通過的答案，但每題只能算一次。第 3、4 題兩者都沒通過，所以即使事後能挑到較好的答案，也只覆蓋 2 ÷ 4。</p></div></div><div class="state" id="case-1" hidden><div class="graphic matrix n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>第 1 題</b><b>第 2 題</b><b>第 3 題</b><b>第 4 題</b></div></div><div class="gline"><b>模型甲</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>模型乙</b><div class="cells"><span style="background:hsl(214 80% 97.000%);color:#102747">0</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div><div class="gline"><b>至少一個對</b><div class="cells"><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 39.000%);color:white">1</span><span style="background:hsl(214 80% 97.000%);color:#102747">0</span></div></div></div><div class="explain"><strong>乙補上第 3 題，合計覆蓋升到 75%</strong><p>第 1 題可用甲，第 2 題任一個都行，第 3 題可用乙，第 4 題仍沒人答對。兩個模型各自的分數都沒提高，但至少有一個通過的題目變成 3 題。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>事後逐題取優能算出覆蓋上限，收到新題時還沒有評分能告訴程式該選誰。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>兩個模型都只答對一半，合起來呢？</h2>
+<p>假設同一份考卷有四題。甲答對第 1、2 題，乙也答對兩題。只看兩張成績單，準確率都是 50%。但如果你想知道「這四題中，有幾題找得到一份合格的本機答案」，還得知道乙答對哪兩題。</p>
+<p>要算這個比例，評測程式必須保留每一題的結果。每一欄是一道題，每一列是一個模型，通過就記 1，沒有通過就記 0。</p></section>
+<section id="training" data-teach="training"><h2>什麼答案算通過？</h2>
+<p>研究者使用現成的本機模型，測試包含 WildChat 聊天和 NaturalReasoning 推理在內的單輪問題。模型各自收到問題並產生答案。這些答案用來評測，沒有回頭拿來訓練一個知道每題該派給誰的模型。</p>
+<p>有標準答案的題目可直接核對。像請人改寫一封信這類開放問題，則由評審模型比較本機答案與參考模型的回答，勝出或平手都算通過。因此這裡的「通過」也可能表示評審認為兩份文字表現相當。</p></section>
+<section id="inference" data-teach="inference"><h2>逐欄看一次，重複答對只算一題</h2>
+<p>圖裡若乙也只答對第 1、2 題，兩個模型答對的位置完全重疊。逐題取較好的成績，四題仍然只有兩題過關，覆蓋率是 50%。</p>
+<p>改讓乙答對第 2、3 題。這次第 1 題有甲，第 2 題兩者皆可，第 3 題有乙，第 4 題仍沒有。兩個模型各自都沒多答對，合計卻覆蓋了 3 ÷ 4＝75%。論文的 88.7% 同樣是事後逐題取優得到的覆蓋率。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>新問題來了，能先知道該選誰嗎？</h2>
+<p>使用時還沒有最後那排評分。即使乙能答對第 3 題，系統若只把題目送給甲，就拿不到乙的答案。逐題取優提供了這批候選的參考上限，無法當成單一模型的準確率，也沒有驗證長時間、多輪工具操作的成功率。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2511.07885v1#S5.SS1">研究論文 §4–5.1、圖 2｜至少一個本機模型通過的題目</a>、<a href="https://hazyresearch.stanford.edu/blog/2025-11-11-ipw">作者說明｜Accuracy Measurement 與單輪評測範圍</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

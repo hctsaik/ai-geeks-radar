@@ -24,10 +24,10 @@ main{max-width:880px;margin:auto;padding:4px 16px 40px}
 </style></head><body>
 <header><h1>AI Geeks 雷達總覽</h1>
 <div class="sub" id="progress">載入中…</div>
-<div class="sub">506 列依分享日期由新到舊，預設隱藏無原文連結的討論洞見 48 列。有原文的標題可以直接點開。<a href="#gpt" id="gptView">只看好讀版 GPT 教學</a>，也可從下方選單切回全部狀態。</div>
+<div class="sub">506 列依分享日期由新到舊，預設隱藏無原文連結的討論洞見 48 列。總覽標題連到原文，教學清單的標題連到教學。<a href="#gpt" id="gptView">只看好讀版 GPT 教學</a>，也可從下方選單切回全部狀態。</div>
 <div class="sub">重要度 0–100：引用 40＋發表場域 30＋社群熱度 20＋上升速度 10。無可查指標的列以同主分類中位數估算，標「估」。</div></header>
 <div class="controls">
-<input id="q" type="search" placeholder="搜尋標題或來源…">
+<input id="q" type="search" placeholder="搜尋標題、教學簡介或來源…">
 <select id="cat"><option value="">全部主分類</option></select>
 <select id="src"><option value="">全部來源</option></select>
 <label style="font-size:14px"><input type="checkbox" id="showNoLink"> 顯示無連結（48）</label>
@@ -37,7 +37,7 @@ main{max-width:880px;margin:auto;padding:4px 16px 40px}
 <div class="sub" id="count" style="max-width:880px;margin:auto;padding:0 16px"></div>
 <main id="list"></main>
 <script>
-let items=[];
+let items=[], lessons={};
 const chooseStatus=document.getElementById("st");
 function applyView(){
   if(location.hash==="#gpt")chooseStatus.value="gpt";
@@ -81,7 +81,8 @@ function render(){
     if(st==="gpt"&&!it.briefing_gpt)return false;
     if(st==="done"&&!it.briefing)return false;
     if(st==="todo"&&it.briefing)return false;
-    if(q&&!(it.title.toLowerCase().includes(q)||(it.briefing_gpt||"").toLowerCase().includes(q)||s.toLowerCase().includes(q)||(it.one_liner||"").toLowerCase().includes(q)))return false;
+    const lesson=lessons[it.briefing_gpt];
+    if(q&&!((lesson && (lesson.title+" "+lesson.lead).toLowerCase().includes(q))||it.title.toLowerCase().includes(q)||(it.briefing_gpt||"").toLowerCase().includes(q)||s.toLowerCase().includes(q)||(it.one_liner||"").toLowerCase().includes(q)))return false;
     return true;
   });
   if(document.getElementById("sort").value==="imp")rows=[...rows].sort((a,b)=>(b.importance??-1)-(a.importance??-1));
@@ -89,18 +90,22 @@ function render(){
   document.getElementById("list").innerHTML=rows.map(it=>{
     const s=it.venue_label||sourceLabel(it);
     const imp=it.importance!=null?`<span class="tag solid">重要度 ${it.importance}${it.importance_estimated?" 估":""}</span>`:"";
-    const title=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)} ↗</a>`:esc(it.title);
+    const lesson=st==="gpt" && lessons[it.briefing_gpt];
+    const title=lesson?`<a href="${esc(it.briefing_gpt)}">${esc(lesson.title)}</a>`:it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)} ↗</a>`:esc(it.title);
     const orig=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>`:`<span>無原文連結</span>`;
     const brief=it.briefing?`<a href="${esc(it.briefing)}">完整好讀版</a>`:`<span>好讀版・待補</span>`;
     const gpt=it.briefing_gpt?`<a href="${esc(it.briefing_gpt)}">好讀版 GPT</a>`:"";
     const slides=it.slides?`<a href="${esc(it.slides)}" target="_blank" rel="noopener">投影片 ↗</a>`:`<span>投影片・待補</span>`;
-    const one=it.one_liner?`<div class="one">${esc(it.one_liner)}</div>`:"";
+    const description=lesson?lesson.lead:it.one_liner;
+    const one=description?`<div class="one">${esc(description)}</div>`:"";
     return `<div class="card"><div class="title">${title}</div>${one}
     <div class="meta"><span class="tag${s==="討論洞見"?"":" solid"}">${esc(s)}</span>${esc(it.category)}・${esc(it.date)} ${imp}</div>
     <div class="links">${orig}${brief}${gpt}${slides}</div></div>`;
   }).join("")||"<p>沒有符合的列。</p>";
 }
-fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+const loadJSON=path=>fetch(path+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
+Promise.all([loadJSON("data.json"),loadJSON("briefings-gpt/catalog.json").catch(()=>({}))]).then(([d,catalog])=>{
+  lessons=catalog;
   items=d;
   const done=items.filter(i=>i.briefing).length, sl=items.filter(i=>i.slides).length;
   document.getElementById("progress").textContent=`共 ${items.length} 列・好讀版 GPT ${items.filter(i=>i.briefing_gpt).length} 篇・完整好讀版完成 ${done}・投影片完成 ${sl}・待補 ${items.length-done}`;

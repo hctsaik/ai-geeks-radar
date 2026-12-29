@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ornith-1.0｜同一次轉檔練習，晚到的經驗為什麼少算？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Ornith-1.0 讓模型先改寫做事流程，再照著流程解題，依執行結果一起學習。當多個任務同時進行，較舊版本產生的步驟會被降低訓練權重。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="109">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/ornith-1-0/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://deep-reinforce.com/ornith_1_0.html" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>強化學習</span><b>Ornith-1.0</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>同一次轉檔練習，<span>晚到的經驗為什麼少算？</span></h1>
+<p>Ornith-1.0 讓模型先改寫做事流程，再照著流程解題，依執行結果一起學習。當多個任務同時進行，較舊版本產生的步驟會被降低訓練權重。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同一筆訓練資料，晚幾次更新才送到有差嗎？</h2></div>
+<figure><figcaption>用轉檔任務的一個詞元手算。固定未加權的損失貢獻為 0.8，假設兩個延遲門檻為 2 和 4，衰減係數為 ln 2。只改產生這個詞元的模型落後多少次更新。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">落後 2 次</button><button type="button" aria-controls="case-1" aria-pressed="false">落後 3 次</button><button type="button" aria-controls="case-2" aria-pressed="false">落後 5 次</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原始貢獻</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div><div class="gline"><b>延遲權重</b><div class="cells"><div class="bar"><i><s style="width:100.0000%"></s></i><strong>1</strong></div></div></div><div class="gline"><b>加權後貢獻</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div></div><div class="explain"><strong>還在第一道門檻內，完整計入 0.8</strong><p>延遲等於 2，沒有超過第一道門檻，權重為 1。這個詞元對本次訓練的貢獻仍是 0.8 × 1 = 0.8。</p></div></div><div class="state" id="case-1" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原始貢獻</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div><div class="gline"><b>延遲權重</b><div class="cells"><div class="bar"><i><s style="width:50.0000%"></s></i><strong>0.5</strong></div></div></div><div class="gline"><b>加權後貢獻</b><div class="cells"><div class="bar"><i><s style="width:40.0000%"></s></i><strong>0.4</strong></div></div></div></div><div class="explain"><strong>跨過第一道門檻，貢獻降到 0.4</strong><p>距離第一道門檻多了 1 次更新，權重為 exp(−ln 2 × 1) = 0.5。因此原本的 0.8 只剩一半，這一項仍會影響訓練。</p></div></div><div class="state" id="case-2" hidden><div class="graphic bars n1" style="--cols:1"><div class="gline"><b>原始貢獻</b><div class="cells"><div class="bar"><i><s style="width:80.0000%"></s></i><strong>0.8</strong></div></div></div><div class="gline"><b>延遲權重</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div><div class="gline"><b>加權後貢獻</b><div class="cells"><div class="bar"><i><s style="width:0.0000%"></s></i><strong>0</strong></div></div></div></div><div class="explain"><strong>超過第二道門檻，這個詞元不計入更新</strong><p>延遲已大於 4，直接把權重設為 0，得到 0.8 × 0 = 0。這是處理舊模型產生的資料，不能據此判定原本的轉檔結果有錯。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>延遲權重決定舊資料對這次訓練的影響力，解題對錯仍由任務驗收判定。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>轉檔失敗，該改程式還是先加一道檢查？</h2>
+<p>假設任務是把表格轉成另一種格式。上一次遇到空白欄位，後面的內容全往前錯一格。模型這次除了拿到任務，也看得到上一版的處理流程，可以先提議「讀入時先核對每列欄數，遇到空欄保留位置」。</p>
+<p>這份提議有沒有用，要等程式真正轉完檔案，把結果交給驗收工具，才知道欄位是否仍然對齊。</p></section>
+<section id="training" data-teach="training"><h2>一次驗收，同時影響兩段學習</h2>
+<p>第一段由模型產生新流程，第二段再讀任務和新流程，寫出解法並操作工具。訓練程式比較同組嘗試的表現，讓能帶來較好結果的流程和解法都更有機會再次出現。外部系統固定工具範圍和測試條件，另由規則與評審檢查違規或投機取巧的結果。</p>
+<p>不同嘗試花的時間不同。某次長轉檔還沒跑完，其他任務可能已讓模型更新了好幾次。等這份紀錄交回訓練時，其中某些詞元是舊版模型選的，未必還能代表最新版的做法。</p></section>
+<section id="inference" data-teach="inference"><h2>同一個詞元，落後幾次更新有差嗎？</h2>
+<p>圖中假設某個詞元原本對訓練損失貢獻 0.8。把兩道延遲門檻設成 2 和 4，中間每多落後一次就把權重減半。若只落後 2 次，權重是 1，貢獻仍有 0.8。若落後 3 次，權重 0.5，只算 0.4。超過 4 次就略過，落後 5 次時貢獻為零。</p>
+<p>這是作者衰減公式的一組手算設定。改變的是舊操作影響這輪訓練的程度。換到新表格，模型仍要提出處理步驟、執行轉檔，再看工具結果。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>被略過的解法可能完全正確</h2>
+<p>一筆資料太舊，無法據此斷定轉檔失敗。反過來，最新的解法也可能只是碰巧過關。若測試資料從來沒有連續兩欄空白，即使每次都滿分，模型也可能繼續漏掉這個情況。</p><p class="fine">技術依據　<a href="https://ornith.ai/ornith_1_0.html">團隊發表文｜流程與解法共同學習、驗收與非同步訓練公式</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

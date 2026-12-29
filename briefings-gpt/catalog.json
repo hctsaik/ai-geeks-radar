@@ -1,0 +1,274 @@
+{
+ "briefings-gpt/e-means/": {
+  "title": "e-means｜同一張照片，為什麼會換群？",
+  "lead": "把相簿分成偏暗、偏亮兩群，電腦怎麼知道多亮才算亮？e-means 把相簿分成小批次，每看完一批就重新計算各群的代表值。這個代表值叫作「群中心」。中心一移動，下一張照片就可能分到另一邊。"
+ },
+ "briefings-gpt/kumo-anomaly/": {
+  "title": "Kumo Anomaly｜感測器都沒超標，為什麼機台還會異常？",
+  "lead": "這道製程裡，流量增加時，壓力通常也會升高。如果流量升高，壓力卻下降，Kumo Anomaly 怎麼發現這個變化？"
+ },
+ "briefings-gpt/hybrid-reasoning-agents/": {
+  "title": "Hybrid Reasoning Agents｜模型在腦中推演，哪一步才真的查了資料？",
+  "lead": "HybridAgent 用 HybridLink 把模型剛算出的狀態直接送回下一步，等到要向工具發出請求，再切回能被程式讀懂的文字。"
+ },
+ "briefings-gpt/hybridagent/": {
+  "title": "HybridAgent｜搜尋結果回來了，程式怎麼接著上一步算？",
+  "lead": "HybridAgent 的生成引擎保留每一層的注意力快取，把搜尋回傳接在原本的推理後面，讓下一輪也能讀到沒有寫成文字的步驟。"
+ },
+ "briefings-gpt/transformer-two-thoughts/": {
+  "title": "Transformer 線性疊加｜把兩句話疊在一起，還能分別接下去嗎？",
+  "lead": "研究者把兩段文字同一位置的數字逐項平均，讓 Transformer 只讀一次，再看它預測下一個詞時，兩邊的線索還剩多少。"
+ },
+ "briefings-gpt/harness-zero/": {
+  "title": "Harness-Zero｜拿掉審核的教練，AI 還會檢查公式嗎？",
+  "lead": "Harness-Zero 讓另一個 AI 在每一步執行前審核操作，把修正過、學生自己也能執行的步驟留下來，訓練學生獨立工作。"
+ },
+ "briefings-gpt/lm-control-attention/": {
+  "title": "Declarative Attention｜找完年份做減法，還要重讀整份報告嗎？",
+  "lead": "Declarative Attention 讓語言模型在回答途中標出接下來要讀的段落，推論程式據此限制注意力能查閱的原文，做減法時就能只看已抄下的年份。"
+ },
+ "briefings-gpt/who-needs-labels/": {
+  "title": "FINO｜蛋白質在哪裡？抗體紀錄能教 AI 什麼？",
+  "lead": "FINO 把顯微照片拍攝時留下的抗體編號當成練習題，讓視覺模型從影像特徵辨認抗體相關的線索，為日後判斷蛋白質位置做準備。"
+ },
+ "briefings-gpt/memharness/": {
+  "title": "MemHarness｜明明拿著杯子，AI 怎麼想起了信用卡？",
+  "lead": "MemHarness 讓 AI 取回舊經驗後，先對照當時與眼前的情況，把仍適用的做法改寫成本次指引，再依指引決定下一個動作。"
+ },
+ "briefings-gpt/bm25-wins/": {
+  "title": "BM25 與 RAG｜海燕專案延期了嗎？為何同一份公告排名變了？",
+  "lead": "BM25 把查詢詞的稀有程度納入文件排序，再把靠前的段落交給語言模型。當更多文件提到「海燕」，同一個專案名就沒那麼能區分文件了。"
+ },
+ "briefings-gpt/skill-self-play/": {
+  "title": "Skill Self-Play｜AI 自己出訂位題，為何答對六次比九次好？",
+  "lead": "Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。"
+ },
+ "briefings-gpt/llm-as-a-verifier-paper/": {
+  "title": "LLM-as-a-Verifier｜兩份修補都拿八分，AI 裁判怎麼分出高下？",
+  "lead": "LLM-as-a-Verifier 讓語言模型比較兩份解題紀錄，再把每個可能分數乘上模型給它的機率，保留只看單一分數時會漏掉的差異。"
+ },
+ "briefings-gpt/resource2skill-hf/": {
+  "title": "Resource2Skill｜AI 看過雙欄簡報，怎麼學會替兩欄留白？",
+  "lead": "Resource2Skill 把教學影片、文章和程式整理成能查找的技能條目。代理做簡報時，可以看預覽挑版型，再取用程式算出每一欄的位置。"
+ },
+ "briefings-gpt/resource2skill-site/": {
+  "title": "Resource2Skill 專案展示｜場景裡建了三盞燈，為什麼只見一個亮點？",
+  "lead": "微軟的 Resource2Skill 展示讓同一個 AI 代理在有、無技能庫時各做一次作品。以三盞燈為例，代理選取排列程式，讓 Unreal Engine 5 把物件放到不同位置。"
+ },
+ "briefings-gpt/openai-status/": {
+  "title": "OpenAI Status｜一次 API 呼叫失敗，怎麼對上官方故障公告？",
+  "lead": "OpenAI Status 把服務異常整理成有時間、受影響元件和處理進度的事件。把自己的失敗紀錄逐欄對上，才能看出公告能解釋到哪一步。"
+ },
+ "briefings-gpt/self-improvement-survey/": {
+  "title": "AI 代理的自我改進｜AI 修好這份報表，下一份還會漏算嗎？",
+  "lead": "代理自我改進研究追蹤兩件事，系統從哪次操作得到回饋，以及它把改動留在哪裡。即使語言模型的參數不變，保存下來的檢查流程也能改變下一次操作。"
+ },
+ "briefings-gpt/searchos/": {
+  "title": "SearchOS｜比較兩款水壺，AI 怎麼知道還缺哪一格？",
+  "lead": "SearchOS 把已查到的事實、出處和待查欄位保存在對話之外，讓負責分派工作的模型看見證據缺口，把下一次搜尋用在還沒回答的問題上。"
+ },
+ "briefings-gpt/radar-065/": {
+  "title": "用 SearchOS 追查刮痕｜保養後發現刮痕，怎麼查它何時就有了？",
+  "lead": "把 SearchOS 的證據管理方法用在缺陷調查，可以讓代理按機台、批次和時間整理紀錄，主動尋找能推翻「保養後才出現」的早期證據。"
+ },
+ "briefings-gpt/cerebras-knowledge-base/": {
+  "title": "Cerebras 企業知識庫｜兩次排第二的文件，怎麼超過第一名？",
+  "lead": "Cerebras 的企業知識庫用倒數排名融合（RRF）合併多路搜尋。每份文件在各路取得的名次都能累積分數，常在前排出現的文件就有機會往前移。"
+ },
+ "briefings-gpt/gemma-skills/": {
+  "title": "gemma-skills｜同一張收據，什麼時候才會改到模型？",
+  "lead": "gemma-skills 用兩份操作指引協助程式代理分清工作。gemma-dev 處理如何呼叫現成模型，gemma-trainer 處理如何用核對過的範例調整模型。"
+ },
+ "briefings-gpt/kimi-k3-blog/": {
+  "title": "Kimi K3 的混合專家｜896 個專家選 16 個，入選後怎麼分配權重？",
+  "lead": "Kimi K3 的混合專家層（MoE）先替每個詞元選出 16 個運算網路，再把它們的輸出按比例合起來。用來平衡工作量的偏差值，只在選擇時加上去。"
+ },
+ "briefings-gpt/radar-069/": {
+  "title": "Gemma 4 視覺監督微調｜圖片標成 −100，模型怎麼還看得見收據？",
+  "lead": "Gemma 4 視覺監督微調把「模型能讀的輸入」和「預測時要計分的位置」分開。圖片和提問留在輸入裡，只有示範回答的詞元用來計算預測誤差。"
+ },
+ "briefings-gpt/kimi-k3-marktechpost/": {
+  "title": "Kimi Delta Attention｜長文件裡改過的數字，Kimi K3 怎麼更新記憶？",
+  "lead": "Kimi K3 用 Kimi Delta Attention（KDA）把前文累積成固定大小的狀態。每讀到一個新詞元，先讓部分舊資訊減弱，再依新舊差距寫入修正。"
+ },
+ "briefings-gpt/nemotron-3-embed-rteb/": {
+  "title": "Nemotron 3 Embed｜用一句話找程式，模型怎麼知道哪段更像？",
+  "lead": "NVIDIA 的 Nemotron 3 Embed 把搜尋問題和每段程式分別轉成向量，再比較向量的方向。只要換一句問題，同一批程式就能重新排序。"
+ },
+ "briefings-gpt/fable-method/": {
+  "title": "The Fable Method｜測試亮綠燈，怎麼反而少收了錢？",
+  "lead": "The Fable Method 要求程式代理改動行為前，先把程式實際做的事、測試預期和書面規格列在一起，避免為了通過錯誤的測試而改壞售價。"
+ },
+ "briefings-gpt/colibri/": {
+  "title": "colibri｜兩個詞元選到同一專家，權重得讀幾次？",
+  "lead": "colibri 在同一層先合併多個詞元要用的專家清單，再查哪些權重已留在記憶體裡，讓同一份模型參數能供多個位置使用。"
+ },
+ "briefings-gpt/open-interpreter-blog/": {
+  "title": "Open Interpreter｜請 AI 讀出檔案第一行，誰真的打開了檔案？",
+  "lead": "Open Interpreter 能調整模型提出操作的方式。同樣要讀檔，一套介面接收函式呼叫，另一套從文字裡取出命令，再交給本機程式執行。"
+ },
+ "briefings-gpt/open-interpreter-github/": {
+  "title": "Open Interpreter 與 ACP｜編輯器顯示新標題，檔案就已經改好了嗎？",
+  "lead": "Open Interpreter 透過代理用戶端協議（ACP）跟編輯器交換提示、工具進度和授權請求。追著一筆改標題的操作，就能分清模型的提案、人的決定和磁碟上的結果。"
+ },
+ "briefings-gpt/radar-076/": {
+  "title": "GLM-5.2 與 colibri｜幾百 GB 的模型，25 GB 記憶體怎麼跑？",
+  "lead": "colibri 把 GLM-5.2 的完整權重留在磁碟，每到一層先看模型選了哪些專家，再把需要的參數搬進記憶體。關鍵在於分開計算儲存整份模型和當下運算所需的空間。"
+ },
+ "briefings-gpt/coding-agents-replicate-papers/": {
+  "title": "Paper-replication｜重跑誤差 4.8%，為什麼驗收結果有兩種？",
+  "lead": "Paper-replication 讓程式代理把論文拆成可重跑的主張，依每項登記的規則驗收。研究者再用統一的數值門檻複查，發現同一份結果在兩種檢查下可能得到不同判定。"
+ },
+ "briefings-gpt/harness-effect/": {
+  "title": "Writer Agent Harness｜明明只問了一次，同一份資料怎麼讀了兩遍？",
+  "lead": "Writer Agent Harness 在每次呼叫語言模型前重新整理輸入，把較舊的工作折成摘要，原始資料另存，讓代理能接著做事，少讀幾遍用過的內容。"
+ },
+ "briefings-gpt/radar-079/": {
+  "title": "Paper-replication｜重跑誤差已經達標，為何還不能交出報告？",
+  "lead": "Paper-replication 把論文主張、執行紀錄、重跑產物和報告位置逐項連起來。程式代理算出合格的數值後，外部檢查程式還得確認讀者能從報告追到當初的實驗。"
+ },
+ "briefings-gpt/multi-agent-robotic-control/": {
+  "title": "機器人的視覺語言代理｜走道上多了一個紙箱，誰讓機器人先停下來？",
+  "lead": "研究團隊讓巡檢和調度代理共用視覺語言模型。巡檢先把相機畫面整理成異常回報，調度代理再按任務優先順序，決定機器人要繼續搬貨還是先清走紙箱。"
+ },
+ "briefings-gpt/radar-081/": {
+  "title": "LLM-as-a-Verifier｜程式輸出看起來正確，加看錯誤紀錄會改選誰？",
+  "lead": "LLM-as-a-Verifier 讓同一個語言模型分開核對規格、輸出和錯誤紀錄，再平均各項評分，讓埋在執行過程裡的失敗訊號也能改變排序。"
+ },
+ "briefings-gpt/radar-082/": {
+  "title": "The Harness Effect｜每題原本花 25 美分，換模型和換流程各省多少？",
+  "lead": "Writer 團隊用同一批企業任務，分別換掉語言模型或負責安排呼叫的程式，逐輪加總輸入和輸出用量，測量完成一件工作的平均成本。"
+ },
+ "briefings-gpt/llm-as-a-verifier-site/": {
+  "title": "LLM-as-a-Verifier｜三份解答輪流比，總分最高為何落選？",
+  "lead": "LLM-as-a-Verifier 先讓語言模型比較成對的解答，再挑出幾份當作共同的比較基準。基準會多比幾場，所以最後要算每場平均得到多少支持。"
+ },
+ "briefings-gpt/understand-anything/": {
+  "title": "Understand Anything｜訂單檔匯入了折扣函式，結帳就會打九折嗎？",
+  "lead": "Understand Anything 用 Tree-sitter 解析程式，把匯入和呼叫畫成不同的連線，再讓語言模型讀著程式碼解說用途。沿著線查，就能分辨哪裡提過折扣、哪裡真的寫了折扣計算。"
+ },
+ "briefings-gpt/x-omarsar0/": {
+  "title": "LLM-as-a-Verifier｜同一對答案評十六次，為什麼仍會選錯？",
+  "lead": "LLM-as-a-Verifier 讓語言模型反覆評同一對解題紀錄，再比較雙方的平均分。這能減少一次評分的偶然起伏，卻不會替候選清單補上一份新解答。"
+ },
+ "briefings-gpt/radar-086/": {
+  "title": "NVIDIA TAO 7｜一句話要求少漏判，誰來調整檢查模型？",
+  "lead": "NVIDIA TAO 7 的資料增強微調流程（DEFT）讓程式代理先找出容易漏掉的缺陷，再補進相似樣本，交由訓練程式調整視覺模型。要知道有沒有改善，得把新舊模型放回同一批影像重測。"
+ },
+ "briefings-gpt/gemma-4-report/": {
+  "title": "Gemma 4｜一張收據進入模型，會變成多少個詞元？",
+  "lead": "有視覺編碼器的 Gemma 4 先依影像詞元上限調整圖片大小，把圖片切成小塊，再將每九塊的特徵合成一組數字。語言模型讀取這些影像詞元和問題，逐步寫出答案。"
+ },
+ "briefings-gpt/tao-skill-bank/": {
+  "title": "NVIDIA TAO Skill Bank｜知道電路板沒通過，為什麼還圈不出位置？",
+  "lead": "NVIDIA TAO Skill Bank 提供程式代理可讀的工作指引。以 Visual ChangeNet 為例，要求判斷整板是否通過，或要求標出改變的位置，代理就得替兩種任務配好各自的資料、設定與模型權重。"
+ },
+ "briefings-gpt/chatgpt-ambitious-work/": {
+  "title": "ChatGPT 工作｜發布計畫寫著週五，審核進度該找誰確認？",
+  "lead": "「ChatGPT 工作」透過外掛程式讀取已授權的文件與任務資料，再由模型比對內容、整理待辦事項。用同一個審核編號查兩份來源，就能把「週五要上線」拆成有依據的進度與待查問題。"
+ },
+ "briefings-gpt/radar-090/": {
+  "title": "NapMem 的工廠調查示例｜摘要只提保養後的刮痕，漏掉的紀錄怎麼找？",
+  "lead": "把 NapMem 的分層記憶用在缺陷調查，可以讓代理從主題摘要找到相關批次，再沿來源編號讀回檢查單。這是把對話研究移用到工廠的討論示例，所有現場紀錄都是假設。"
+ },
+ "briefings-gpt/active-memory-navigation/": {
+  "title": "NapMem｜平常靠窗，這次靠走道，代理怎麼學會再查一句？",
+  "lead": "NapMem 讓代理自己決定該讀個人摘要、查某次事件，還是回看對話原文。訓練時，同一題會試走幾條查找路徑，最後答得好不好，也會影響下次怎麼選工具。"
+ },
+ "briefings-gpt/open-knowledge-format/": {
+  "title": "Open Knowledge Format｜同一週有四筆事件，算幾位活躍使用者？",
+  "lead": "Google Cloud 發布的 Open Knowledge Format（OKF）把指標定義和資料表說明各寫成一份可互相連結的文件。代理沿著連結找出「活躍」的規則，程式才知道要保留哪些事件、按哪個欄位計數。"
+ },
+ "briefings-gpt/radar-093/": {
+  "title": "GPT 式模型的記憶容量｜每個參數存 16 位元，怎麼只記得 3.6 位元？",
+  "lead": "研究者讓 GPT 式模型反覆預測一批隨機符號，再算這批資料能少用多少位元表示。每個參數約 3.6 位元，量的是模型留下的訓練資料資訊。"
+ },
+ "briefings-gpt/lm-memorization/": {
+  "title": "語言模型的記憶測量｜下雨要帶傘，猜得中就代表背過嗎？",
+  "lead": "研究者把模型對下一個符號的預測機率換成編碼長度，再和參考分布比較，估計模型對這一批樣本多記住了多少資訊。"
+ },
+ "briefings-gpt/anthropic-global-workspace/": {
+  "title": "Claude 的 J-space｜明明問的是法國，為什麼會答北京？",
+  "lead": "Anthropic 用一種稱為 Jacobian lens 的方法，在 Claude 內部找出可供不同問題共用的國家線索。研究者只替換這項線索，就改變了首都、語言、洲別和貨幣四種回答。"
+ },
+ "briefings-gpt/shepherd-meta-agents/": {
+  "title": "Shepherd｜分支裡已經算對了，母版為什麼還沒改？",
+  "lead": "Shepherd 把代理的操作和受管環境一起記錄，讓監督代理從同一個執行點分出幾條路，各自試做，再選擇哪些修改要合併回去。"
+ },
+ "briefings-gpt/paper-to-chip/": {
+  "title": "Si-Hive Paper to Chip｜AI 讀懂電路圖，怎麼知道哪裡不能走線？",
+  "lead": "Si-Hive 讓代理寫程式描述晶片元件的位置與連線需求，再由版圖引擎追蹤哪些格子已被占用，把想接的兩端轉成實際走線。"
+ },
+ "briefings-gpt/anatomy-agent-harness/": {
+  "title": "Agent Harness｜AI 說要查訂單，哪一步才真的讀到資料？",
+  "lead": "代理的執行程式（harness）把模型提出的查詢交給工具，先檢查參數和權限，再把查到的狀態或錯誤送回模型，成為下一輪回答的依據。"
+ },
+ "briefings-gpt/loop-engineering/": {
+  "title": "Loop Engineering｜代理說「已修好」，什麼條件能讓它繼續查？",
+  "lead": "Loop engineering 把外部驗收接進代理的執行迴圈。即使模型已停止要求工具，測試程式仍能用一個具體失敗案例，讓代理回到下一輪修改。"
+ },
+ "briefings-gpt/adajepa/": {
+  "title": "AdaJEPA｜輕推只走了兩格，下一推該加重嗎？",
+  "lead": "AdaJEPA 先在內部預測不同動作會把物體推到哪裡，執行第一步後，再用預測與實際觀察的落差更新世界模型，重新選擇下一步。"
+ },
+ "briefings-gpt/automem/": {
+  "title": "AutoMem｜同一個地點去了三次，AI 該記三筆還是一筆？",
+  "lead": "AutoMem 讓模型回看整局遊戲，找出哪些記憶操作害代理白跑一趟。它先改存檔和查閱方式，再從代理自己的經驗挑出好示範，訓練專門管理記憶的模型。"
+ },
+ "briefings-gpt/brain2qwerty/": {
+  "title": "Brain2Qwerty v2｜從腦磁訊號還原打字，為何兩種錯誤率一升一降？",
+  "lead": "Brain2Qwerty v2 先從打字時的連續腦磁訊號估出按鍵序列，再讓語言模型同時參考粗略文字和每個詞的腦訊號特徵，補成完整句子。"
+ },
+ "briefings-gpt/radar-103/": {
+  "title": "本機語言模型的逐題覆蓋率｜本機模型能答對 88.7%？先看每題由誰作答",
+  "lead": "史丹佛團隊讓多個本機模型回答同一批單輪問題，評完分再逐題挑出通過的模型。88.7% 是至少有一個模型過關的題目占比。"
+ },
+ "briefings-gpt/stanford-ipw/": {
+  "title": "Intelligence per Watt｜平均功率減半，答完一題反而更耗電？",
+  "lead": "史丹佛團隊提出的 IPW 用平均答題準確率除以推論時的平均功率。要算完成一題究竟消耗多少能量，還得把作答時間算進去。"
+ },
+ "briefings-gpt/claude-science-news/": {
+  "title": "Claude Science｜報告說「八成同意」，八成指的是哪些人？",
+  "lead": "Claude Science 的審查代理能沿著文稿中的數字和圖表，回查引用資料與計算程式。拿問卷比例來看，關鍵是對照文稿說的人和程式實際算進去的人。"
+ },
+ "briefings-gpt/claude-science-product/": {
+  "title": "Claude Science｜同樣是 1、10、100，圖上的間距怎麼變了？",
+  "lead": "Claude Science 把圖表和產生它的程式、執行環境一起保留。當你請模型改成對數軸，可以沿著程式的變動，查出是哪一步改了畫面上的距離。"
+ },
+ "briefings-gpt/hazy-ipw-blog/": {
+  "title": "本機推論的 IPW 變化｜每瓦表現進步 5.3 倍，模型和硬體各占多少？",
+  "lead": "史丹佛 Hazy Research 用 IPW 比較不同年代的模型與硬體組合。把每瓦答題表現的進步拆開看，模型端約 3.1 倍的改善，還會乘上硬體端約 1.7 倍的改善。"
+ },
+ "briefings-gpt/delm/": {
+  "title": "DeLM｜說明文件還沒寫完，另一個代理怎麼先開工？",
+  "lead": "DeLM 用共用任務清單和一份逐步追加的工作紀錄，讓代理找到可做的事，再把已確認的中間結果直接交給同伴，縮短彼此等待的時間。"
+ },
+ "briefings-gpt/ornith-1-0/": {
+  "title": "Ornith-1.0｜同一次轉檔練習，晚到的經驗為什麼少算？",
+  "lead": "Ornith-1.0 讓模型先改寫做事流程，再照著流程解題，依執行結果一起學習。當多個任務同時進行，較舊版本產生的步驟會被降低訓練權重。"
+ },
+ "briefings-gpt/qwen-agentworld-hf/": {
+  "title": "Qwen-AgentWorld｜AI 說已加三本書，購物車真的變了嗎？",
+  "lead": "Qwen-AgentWorld 學的是工具收到動作後可能回傳什麼。它把先前的互動紀錄和這次動作一起讀進去，產生一則模擬回覆，讓代理先推演下一步。"
+ },
+ "briefings-gpt/qwen-agentworld-blog/": {
+  "title": "AgentWorldBench｜原有兩本，再加三本，為何回答五本會錯？",
+  "lead": "AgentWorldBench 把世界模型預測的工具回覆和真實執行紀錄交給評審，逐項核對動作是否生效、狀態是否一致，連寫得合乎格式的錯誤回覆也能拿來比較。"
+ },
+ "briefings-gpt/claude-code-expertise/": {
+  "title": "Claude Code 使用研究｜會計不熟程式，怎麼看出他懂這次任務？",
+  "lead": "Anthropic 用 Claude 分析程式協作對話，從使用者指定的規則和抓出的例外判斷任務專業程度，再另外檢查完成聲明有沒有測試等證據支持。"
+ },
+ "briefings-gpt/less-context-better-agents/": {
+  "title": "代理的上下文管理｜旅館稅有兩筆，代理刪掉舊紀錄後還分得清嗎？",
+  "lead": "研究者讓 GPT-5 操作同一套費用表單，每輪只保留最近五組工具呼叫與回覆，再把部分移出的舊訊息縮成一則摘要，觀察代理能否接著把帳單拆完。"
+ },
+ "briefings-gpt/sam-3d/": {
+  "title": "SAM 3D Objects｜只拍到正面，AI 怎麼補出椅背？",
+  "lead": "SAM 3D Objects 用條件式流匹配（Flow Matching）生成 3D 物件。照片和遮罩告訴它要做哪張椅子。它從一組隨機數字開始，用 Transformer 反覆預測「下一步往哪裡改」，逐漸生成完整的立體形狀，連桌後那截椅腳也一起補出來。"
+ },
+ "briefings-gpt/dflash/": {
+  "title": "DFlash｜AI 一次猜五個詞，為什麼還得從頭驗？",
+  "lead": "大語言模型通常寫完一個詞，才知道下一個詞該怎麼接。DFlash 用區塊擴散讓小模型一次填好一段草稿，再交給大模型一次驗完。這種先猜再驗的做法，叫做「推測解碼」。"
+ }
+}

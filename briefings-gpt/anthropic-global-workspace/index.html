@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 的 J-space｜明明問的是法國，為什麼會答北京？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Anthropic 用一種稱為 Jacobian lens 的方法，在 Claude 內部找出可供不同問題共用的國家線索。研究者只替換這項線索，就改變了首都、語言、洲別和貨幣四種回答。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="95">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/anthropic-global-workspace/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://www.anthropic.com/research/global-workspace" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>模型可解釋性</span><b>Claude 的 J-space</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>明明問的是法國，<span>為什麼會答北京？</span></h1>
+<p>Anthropic 用一種稱為 Jacobian lens 的方法，在 Claude 內部找出可供不同問題共用的國家線索。研究者只替換這項線索，就改變了首都、語言、洲別和貨幣四種回答。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>四個問題都寫法國，為什麼答案會一起改變？</h2></div>
+<figure><figcaption>重述 Anthropic 的四個實驗，問題文字始終保留「法國」。只改研究者是否在 J-space 替換國家表示。圖中用國名簡寫內部線索，沒有在網頁上執行模型。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">保留法國表示</button><button type="button" aria-controls="case-1" aria-pressed="false">換成中國表示</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>首都</b><b>語言</b><b>所屬洲</b><b>貨幣</b></div></div><div class="gline"><b>題目文字</b><div class="cells"><span class="">法國</span><span class="">法國</span><span class="">法國</span><span class="">法國</span></div></div><div class="gline"><b>內部線索</b><div class="cells"><span class="">法國</span><span class="">法國</span><span class="">法國</span><span class="">法國</span></div></div><div class="gline"><b>模型回答</b><div class="cells"><span class="keep">巴黎</span><span class="keep">法文</span><span class="keep">歐洲</span><span class="keep">歐元</span></div></div></div><div class="explain"><strong>四個問題都沿用法國的線索</strong><p>把四種問法分開送進模型，回答分別落在首都、語言、洲與貨幣。這些是用來跟干預後結果對照的答案。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n4" style="--cols:4"><div class="gline keys"><span></span><div class="cells"><b>首都</b><b>語言</b><b>所屬洲</b><b>貨幣</b></div></div><div class="gline"><b>題目文字</b><div class="cells"><span class="">法國</span><span class="">法國</span><span class="">法國</span><span class="">法國</span></div></div><div class="gline"><b>內部線索</b><div class="cells"><span class="mark">中國</span><span class="mark">中國</span><span class="mark">中國</span><span class="mark">中國</span></div></div><div class="gline"><b>模型回答</b><div class="cells"><span class="keep">北京</span><span class="keep">中文</span><span class="keep">亞洲</span><span class="keep">人民幣</span></div></div></div><div class="explain"><strong>同一項內部替換，四個回答跟著改變</strong><p>研究者在四種問法下做相同的國家表示替換，沒有直接塞入北京、中文等答案。四個問題各自取用了改過的國家線索，因而給出不同類型的新回答。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>同一項干預能改變多種回答，支持不同任務會共用這項國家表示。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>四個問題，哪個部分可以共用？</h2>
+<p>分四次問 Claude，法國的首都是哪裡、說什麼語言、位在哪一洲、用什麼貨幣。四題都提到法國，但接下來要找的是四種不同的事實。</p>
+<p>模型把輸入文字轉成一串串數字。每過一層，這些數字都會隨前文改變。假如某處能讀出「法國」，它可能只是先前看過國名留下的痕跡。要知道後面的運算有沒有取用它，得再做一個實驗。</p></section>
+<section id="training" data-teach="training"><h2>在數字裡，怎麼找到「法國」？</h2>
+<p>研究者從已訓練好的模型出發，觀察一個內部活動方向出現細小變化時，模型往後說出某個詞的可能性會怎麼變。對詞彙表裡的詞分別找出這些方向，就得到一套把內部活動對照成詞的讀法。</p>
+<p>這套讀法稱為 Jacobian lens，能幫研究者找出不同層和位置上浮現的概念。他們把這些方向構成的空間稱為 J-space。讀到「法國」表示這個概念可能供後續使用，模型下一個詞仍然可能是「首都」或「巴黎」。</p></section>
+<section id="inference" data-teach="inference"><h2>只換國家，沒有把四個答案送進去</h2>
+<p>對照時，四題分別得到巴黎、法文、歐洲、歐元。接著研究者保留每一道題的原文，在模型運算途中，對四題都做同一項替換，把 J-space 裡代表法國的線索換成中國。</p>
+<p>這次首都題答北京，語言題答中文，洲別題答亞洲，貨幣題答人民幣。模型仍依不同問法取出相應種類的事實。四個新答案沒有被逐一寫進問題，也沒有為每一題重新訓練模型。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>這能算是讀出了完整思路嗎？</h2>
+<p>相同的內部改動能帶動四類答案，支持它們共用這項國家線索。但圖裡一格國名只是數字表示的簡寫。這次實驗沒有證明所有計算都要經過這個空間，也無法從四個答案推論模型是否具有意識。</p><p class="fine">技術依據　<a href="https://www.anthropic.com/research/global-workspace">Anthropic 研究文章｜How we found the J-space 與國家替換實驗</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

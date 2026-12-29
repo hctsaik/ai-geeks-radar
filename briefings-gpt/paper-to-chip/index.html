@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si-Hive Paper to Chip｜AI 讀懂電路圖，怎麼知道哪裡不能走線？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Si-Hive 讓代理寫程式描述晶片元件的位置與連線需求，再由版圖引擎追蹤哪些格子已被占用，把想接的兩端轉成實際走線。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="97">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/paper-to-chip/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://si-hive.com/paper-to-chip" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>晶片版圖</span><b>Si-Hive Paper to Chip</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>AI 讀懂電路圖，<span>怎麼知道哪裡不能走線？</span></h1>
+<p>Si-Hive 讓代理寫程式描述晶片元件的位置與連線需求，再由版圖引擎追蹤哪些格子已被占用，把想接的兩端轉成實際走線。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>起點和終點相同，換條路能避開已用的格子嗎？</h2></div>
+<figure><figcaption>手繪單層走線格。起點、終點與中央已占用的一格都固定，只改走線方式。綠格是新路徑，灰格未使用，橘格標出原有線路或衝突。每次只走到上下左右相鄰格。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">直接穿過</button><button type="button" aria-controls="case-1" aria-pressed="false">沿上排繞過</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div><div class="gline"><b>上排</b><div class="cells"><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span></div></div><div class="gline"><b>中排</b><div class="cells"><span class="keep">起點</span><span class="keep">─</span><span class="mark">衝突</span><span class="keep">─</span><span class="keep">終點</span></div></div><div class="gline"><b>下排</b><div class="cells"><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span></div></div></div><div class="explain"><strong>直走 4 步，中間有 1 格重疊</strong><p>從第 1 欄直接走到第 5 欄，最短路徑穿過中央的已用格。若程式記錄每格的占用狀態，就能在產生幾何圖形前發現衝突。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div><div class="gline"><b>上排</b><div class="cells"><span class="keep">┌</span><span class="keep">─</span><span class="keep">─</span><span class="keep">─</span><span class="keep">┐</span></div></div><div class="gline"><b>中排</b><div class="cells"><span class="keep">起點</span><span class="dim">·</span><span class="mark">已占用</span><span class="dim">·</span><span class="keep">終點</span></div></div><div class="gline"><b>下排</b><div class="cells"><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span><span class="dim">·</span></div></div></div><div class="explain"><strong>上移、橫走再下移，共 6 步，重疊降為 0 格</strong><p>先向上走 1 步，再橫走 4 步，最後向下走 1 步，中央原有線路完全沒動。這只驗證了沒有共用格子，還要另查製程間距、電氣連線和模擬結果。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>把線路占用狀態交給程式逐格檢查，代理才有具體位置可以改道。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>論文交代了接法，沒給這次能用的座標</h2>
+<p>團隊從一篇 2004 年的鎖相迴路論文出發。這個電路要讓輸出時脈跟著參考訊號穩定下來。原設計使用 0.18 微米製程，這次換成 sky130 製程設計套件，元件尺寸和能保留多少間距都得重新核對。</p>
+<p>代理先整理出網表，列明每個元件的接腳應該連到哪裡。網表能說出兩端必須相通，卻沒說中間有沒有別條線擋路。這要等元件和導線真的放到版圖上才看得出來。</p></section>
+<section id="training" data-teach="training"><h2>把設計交給工具檢查，再依結果修改</h2>
+<p>代理選擇元件尺寸，呼叫 ngspice 模擬電路反應，把結果和規格比較，差得太遠就改設計再跑。這份回饋讓下一版電路不同，團隊沒有報告用模擬結果重新訓練語言模型。</p>
+<p>到了版圖階段，直接讓模型列出多邊形座標容易造成重疊。團隊改讓代理寫 Python 產生器，交代元件位置、對稱和連線需求。下面的引擎記住可走、被封鎖和已占用的格點，據此產生幾何圖形。</p></section>
+<section id="inference" data-teach="inference"><h2>多走兩步，避開一條既有導線</h2>
+<p>把單層版圖縮成三列五欄。起點和終點在第二列左右兩端，中間第三欄已被另一條線占用。直走四步最短，卻會在中央撞上一格。</p>
+<p>若先往上移一格，橫走四步，再往下回到終點，總共六步，重疊降到零。兩端要連接的需求完全相同，改變的是引擎交出的路徑。這張手繪網格只檢查占用情形。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>沒有重疊，還要驗什麼？</h2>
+<p>導線擦身而過，間距仍可能太窄。DRC 檢查尺寸和間距等製程規則，LVS 則把版圖抽出的連線與網表比對。團隊報告兩項都通過，並展示考慮寄生效應後鎖定在 270 MHz 的模擬。這些資料未提供實體晶片量測，產生版圖的核心引擎也未公開。</p><p class="fine">技術依據　<a href="https://si-hive.com/paper-to-chip">Si-Hive 原始實驗｜版圖困難、工具回饋與模擬結果</a>、<a href="https://github.com/NavinSiHive/Paper-to-Chip">作者公開的電路與版圖產物</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
