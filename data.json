@@ -614,13 +614,14 @@
   "url": "https://arxiv.org/abs/2608.26701",
   "briefing": "briefings/gemini-scientific-research/",
   "briefing_gpt": "briefings-gpt/gemini-scientific-research/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/035.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81e59a63e33ca22243bc",
   "venue_label": "arXiv 2026-08",
   "importance": 23.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇研究記錄Gemini在真實科學研究中的加速作用，重點是AI助手能否真的縮短研究循環。"
+  "one_liner": "這篇研究記錄Gemini在真實科學研究中的加速作用，重點是AI助手能否真的縮短研究循環。",
+  "slides_notebook": "https://notebook.google.com/notebook/8accb790-5558-4599-bebc-a37f3dfc0cf1"
  },
  {
   "n": 36,
@@ -631,13 +632,14 @@
   "url": "https://research.google/blog/bypassing-inference-bottlenecks-accelerating-complex-ai-search-with-retrieve-for-train/?fbclid=IwcGRvZgRleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA80MDk5NjI2MjMwODU2MDkAAR65LlVmTTxeEvxHzRw9ZgZdlroDj0UWySfBeXfYcbDLKxbKgWnMauJwTpr7LQ_aem_Y7B0hp6b45Lj04NOzsiMqA",
   "briefing": "briefings/google-retrieve-for-train/",
   "briefing_gpt": "briefings-gpt/google-retrieve-for-train/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/036.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81c3a61bdf87778b6b1f",
   "venue_label": "ICML 2026",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "Google分享Retrieve-for-Train如何繞過推論瓶頸、加速複雜AI搜尋，訓練與檢索的分工值得借鏡。"
+  "one_liner": "Google分享Retrieve-for-Train如何繞過推論瓶頸、加速複雜AI搜尋，訓練與檢索的分工值得借鏡。",
+  "slides_notebook": "https://notebook.google.com/notebook/c9b1aca9-c7f5-4b8a-b1d6-59b22b770d54"
  },
  {
   "n": 37,
@@ -665,13 +667,14 @@
   "url": "https://x.com/ubereng/status/2093444169037762840?s=46",
   "briefing": "briefings/x-ubereng/",
   "briefing_gpt": "briefings-gpt/x-ubereng/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/038.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8155a66fc16dd6ee5ef9",
   "venue_label": "X 2026",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是Uber工程團隊在X上的貼文，標題未保留內容摘要，技術重點需點開原文才能判斷。"
+  "one_liner": "這是Uber工程團隊在X上的貼文，標題未保留內容摘要，技術重點需點開原文才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/0e4c2207-bc21-4ee3-b436-d0ada13df7fe"
  },
  {
   "n": 39,
@@ -681,14 +684,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2609.02737",
   "briefing": "briefings/lm-control-attention/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/039.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe815f8bf3fcb9050f9990",
   "venue_label": "arXiv 2026",
   "importance": 24.5,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "DeepMind這篇主張語言模型能控制自己的注意力，若成立會改變我們理解與調控模型內部運作的方式。",
-  "briefing_gpt": "briefings-gpt/lm-control-attention/"
+  "briefing_gpt": "briefings-gpt/lm-control-attention/",
+  "slides_notebook": "https://notebook.google.com/notebook/cc3b21ac-f683-4518-9f9b-c7807466e962"
  },
  {
   "n": 40,
@@ -698,14 +702,15 @@
   "type": "作品",
   "url": "https://www.arxiv.org/abs/2606.05107v1",
   "briefing": "briefings/who-needs-labels/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/040.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8110bb2cea95f4eda29d",
   "venue_label": "NeurIPS 2026",
   "importance": 20.3,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "這篇不用新標籤，改用手邊已有的詮釋資料適應視覺基礎模型，直接回應標註成本太高的痛點。",
-  "briefing_gpt": "briefings-gpt/who-needs-labels/"
+  "briefing_gpt": "briefings-gpt/who-needs-labels/",
+  "slides_notebook": "https://notebook.google.com/notebook/9afc4d92-5872-4789-b2dc-7cdc2e9d2c62"
  },
  {
   "n": 41,
@@ -716,13 +721,14 @@
   "url": "https://arxiv.org/abs/2608.16578",
   "briefing": "briefings/physics-of-agents/",
   "briefing_gpt": "briefings-gpt/physics-of-agents/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/041.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81849687f3be23966a7a",
   "venue_label": "arXiv 2026",
   "importance": 31.4,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇借統計力學預測多個AI Agent的集體行為，試圖在部署前先算出群體層級的失控風險。"
+  "one_liner": "這篇借統計力學預測多個AI Agent的集體行為，試圖在部署前先算出群體層級的失控風險。",
+  "slides_notebook": "https://notebook.google.com/notebook/c35c4a5f-5d63-466d-a3fe-1e55a90c21f1"
  },
  {
   "n": 42,
@@ -733,13 +739,14 @@
   "url": "https://arxiv.org/html/2608.13940v1",
   "briefing": "briefings/ai-research-preference-models/",
   "briefing_gpt": "briefings-gpt/ai-research-preference-models/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/042.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817a99dbd3af84de1907",
   "venue_label": "arXiv 2026",
   "importance": 30.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇研究AI研究偏好模型，探討如何讓系統學會判斷哪種研究方向更值得投入。"
+  "one_liner": "這篇研究AI研究偏好模型，探討如何讓系統學會判斷哪種研究方向更值得投入。",
+  "slides_notebook": "https://notebook.google.com/notebook/f8c7d1fe-0692-4a5b-8c33-78ee9563e126"
  },
  {
   "n": 43,
@@ -767,13 +774,14 @@
   "url": "https://github.com/deepseek-ai/deepseek-harness",
   "briefing": "briefings/deepseek-harness/",
   "briefing_gpt": "briefings-gpt/deepseek-harness/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/044.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81daa316ee685b66aeee",
   "venue_label": "GitHub 2026",
   "importance": 30.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "DeepSeek公開deepseek-harness專案原始碼，可看大廠如何設計Agent的執行外殼與工具介面。"
+  "one_liner": "DeepSeek公開deepseek-harness專案原始碼，可看大廠如何設計Agent的執行外殼與工具介面。",
+  "slides_notebook": "https://notebook.google.com/notebook/d97ff4a1-a1f1-49ce-830b-13380824065d"
  },
  {
   "n": 45,
