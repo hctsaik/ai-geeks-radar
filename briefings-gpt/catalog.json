@@ -87,6 +87,22 @@
   "title": "Weight-Space Programming｜模型解題反覆繞圈，改幾欄權重有用嗎？",
   "lead": "權重空間程式設計讓另一個語言模型直接分析並編輯現成模型的參數。在 Qwen3.5-0.8B 實驗中，研究者從部分權重向量扣掉與重複輸出有關的方向，讓更多回答能在長度上限前結束。"
  },
+ "briefings-gpt/inkling-2-small-card/": {
+  "title": "Inkling 2 Small｜MoE｜一層有 384 個專家，每個詞元怎麼挑出 8 個？",
+  "lead": "Inkling 2 Small 的稀疏混合專家層會讀取每個詞元此刻的特徵，選出 8 組神經網路來處理它。讀到下一個詞元，入選名單可以跟著改變。"
+ },
+ "briefings-gpt/inkling-2-small-news/": {
+  "title": "Inkling 2 Small｜視覺編碼｜價牌長寬各加倍，模型會看到幾個位置？",
+  "lead": "Inkling 2 Small 先用視覺編碼器把圖片切成 20 × 20 像素的圖塊，再合併相鄰四塊的特徵，把圖像資訊交給文字解碼器。"
+ },
+ "briefings-gpt/x-rikiyatakehi/": {
+  "title": "Weight-Space Programming｜實驗 3｜只看模型的權重，怎麼找到會接字的注意力頭？",
+  "lead": "有一類注意力頭能從前文找出重複片段，將上次接在片段後面的字帶回來。研究者讓 Astra 先從權重推斷哪些頭有這個功能，再用完全不同的測試驗證。"
+ },
+ "briefings-gpt/x-jon-barron/": {
+  "title": "Softmax 的數值穩定性｜模型已經快答對了，為何修正訊號突然消失？",
+  "lead": "Softmax 分類器快要答對時，交叉熵給的修正訊號會變小。如果電腦先把正確類別的機率捨入成 1，再減去 1，就會把仍有用的差距算成零。"
+ },
  "briefings-gpt/kumo-anomaly/": {
   "title": "Kumo Anomaly｜感測器都沒超標，為什麼機台還會異常？",
   "lead": "這道製程裡，流量增加時，壓力通常也會升高。如果流量升高，壓力卻下降，Kumo Anomaly 怎麼發現這個變化？"
@@ -99,13 +115,41 @@
   "title": "HybridAgent｜搜尋結果回來了，程式怎麼接著上一步算？",
   "lead": "HybridAgent 的生成引擎保留每一層的注意力快取，把搜尋回傳接在原本的推理後面，讓下一輪也能讀到沒有寫成文字的步驟。"
  },
+ "briefings-gpt/subquadratic-3sum-apsp/": {
+  "title": "最短路徑問題｜APSP 入門｜從甲站到丙站，多停一站為何反而更快？",
+  "lead": "Dijkstra 最短路徑演算法把車站當成節點，把每段行車時間當成路線的權重。從目前最快能抵達的站往外試走，找到更快的走法，就更新到站時間和前一站。"
+ },
  "briefings-gpt/transformer-two-thoughts/": {
   "title": "Transformer 線性疊加｜把兩句話疊在一起，還能分別接下去嗎？",
   "lead": "研究者把兩段文字同一位置的數字逐項平均，讓 Transformer 只讀一次，再看它預測下一個詞時，兩邊的線索還剩多少。"
  },
+ "briefings-gpt/dci-agent-lite/": {
+  "title": "DCI-Agent-Lite｜橋名只在第一份文件，怎麼找到當年的市長？",
+  "lead": "DCI-Agent-Lite 讓語言模型直接在原始文件中搜尋。第一次找到的年份能變成第二次的搜尋詞，把分散在不同文件的兩段證據接在一起。"
+ },
  "briefings-gpt/harness-zero/": {
   "title": "Harness-Zero｜拿掉審核的教練，AI 還會檢查公式嗎？",
   "lead": "Harness-Zero 讓另一個 AI 在每一步執行前審核操作，把修正過、學生自己也能執行的步驟留下來，訓練學生獨立工作。"
+ },
+ "briefings-gpt/pinterest-vlm-serving/": {
+  "title": "Pinterest 圖文模型服務｜換問題和換照片，哪一段需要重新計算？",
+  "lead": "Pinterest 的圖文模型服務會追蹤前文已經算好的注意力資料。新請求從開頭連續相同的部分越長，可重用的計算就可能越多。"
+ },
+ "briefings-gpt/gemini-scientific-research/": {
+  "title": "Gemini Co-Scientist｜AI 寫下的研究結果，怎麼查出哪些數字沒跑過？",
+  "lead": "Gemini Co-Scientist 會把稿件裡的主張對回實驗執行紀錄。研究者再請專家盲審，檢查加入這組核對機制後，還有幾篇稿件的結果錯到足以動搖結論。"
+ },
+ "briefings-gpt/google-retrieve-for-train/": {
+  "title": "Retrieve-for-Train｜搜尋「露營裝備」，怎麼避免只找到帳篷？",
+  "lead": "Retrieve-for-Train 在訓練階段先讓語言模型練習把問題拆成一組互補的查詢，再讓較小的擴散模型學習一次提出多個搜尋方向。"
+ },
+ "briefings-gpt/linkedin-tsmc-ai-lead/": {
+  "title": "GroupKFold｜製造業案例｜測試的晶圓沒看過，為什麼分數還可能太樂觀？",
+  "lead": "同批晶圓可能帶著相似的設備和製程訊號。GroupKFold 用批號分組，讓模型在每一輪驗證時面對整批沒看過的資料。"
+ },
+ "briefings-gpt/x-ubereng/": {
+  "title": "Uber｜代理服務成本｜使用者只問兩輪，模型怎麼收到六次請求？",
+  "lead": "Uber 把代理使用量拆到會話、輪次、模型請求和詞元。追蹤這幾層，才能看出一個工具回傳如何引發下一次模型運算。"
  },
  "briefings-gpt/lm-control-attention/": {
   "title": "Declarative Attention｜找完年份做減法，還要重讀整份報告嗎？",
@@ -115,9 +159,45 @@
   "title": "FINO｜蛋白質在哪裡？抗體紀錄能教 AI 什麼？",
   "lead": "FINO 把顯微照片拍攝時留下的抗體編號當成練習題，讓視覺模型從影像特徵辨認抗體相關的線索，為日後判斷蛋白質位置做準備。"
  },
+ "briefings-gpt/physics-of-agents/": {
+  "title": "Physics of Agents｜兩位鄰居都贊成，第三位支持的機率只有一半？",
+  "lead": "研究者把代理之間的影響寫成帶有正負號的連線，再用機率模型估計下一輪意見。同樣兩句贊成，若其中一條關係帶來反向影響，兩股力量就可能互相抵消。"
+ },
+ "briefings-gpt/ai-research-preference-models/": {
+  "title": "Research Preference Models｜四個實驗只能跑一個，怎麼用舊紀錄挑出一案？",
+  "lead": "研究偏好模型會把尚未執行的程式修改放在一起，參照先前的驗證紀錄逐對比較，最後挑出一案交給完整實驗。"
+ },
+ "briefings-gpt/radar-043/": {
+  "title": "研究代理的試跑成本｜四個實驗先試跑，能省幾個 GPU 分鐘？",
+  "lead": "研究代理可以先跑一小段程式，把早期紀錄交給評判模型。要算這一步有沒有省下運算量，得把每個落選方案曾經用掉的資源也加回來。"
+ },
+ "briefings-gpt/deepseek-harness/": {
+  "title": "DeepSeek Harness｜代理說「查過了」，怎麼知道真的查到時段？",
+  "lead": "DeepSeek Harness 的代理迴圈把模型提出的工具要求交給程式執行，再把實際結果寫進會話。下一輪模型能引用哪些資訊，取決於這一步帶回了什麼。"
+ },
+ "briefings-gpt/sam3-i-github/": {
+  "title": "SAM3-I｜實作與評測｜信心分數有 0.8，為什麼遮罩還是沒及格？",
+  "lead": "SAM3-I 的實作先用偵測分數篩選候選遮罩。評測時再對照人工標註，計算預測和正確區域重合多少。兩個步驟都可能見到 0.5，量的卻是不同的事。"
+ },
+ "briefings-gpt/sam3-i-paper/": {
+  "title": "SAM3-I｜指令分割｜兩個杯子都是藍色，怎麼只圈出壺左邊的杯子？",
+  "lead": "SAM3-I 在文字編碼器和偵測器加入能學習指令的模組，稱為適配器。它讓「藍杯」這個物件概念和「壺左側」這個位置關係都能影響模型圈出的範圍。"
+ },
+ "briefings-gpt/muse-glimmer/": {
+  "title": "Muse Glimmer｜DFlash｜草稿後面明明寫對了，為何還要一起退回？",
+  "lead": "Muse Glimmer 用投機解碼加快逐詞生成。小型草稿模型同時猜幾個詞元，主模型一次核對整段。第一個猜錯的字一改，後面的字就要依新前文重新確認。"
+ },
  "briefings-gpt/memharness/": {
   "title": "MemHarness｜明明拿著杯子，AI 怎麼想起了信用卡？",
   "lead": "MemHarness 讓 AI 取回舊經驗後，先對照當時與眼前的情況，把仍適用的做法改寫成本次指引，再依指引決定下一個動作。"
+ },
+ "briefings-gpt/anydoc/": {
+  "title": "Firecrawl anydoc｜兩張收據看起來一樣，怎麼只有一張讀得到 830？",
+  "lead": "anydoc 讀取 PDF 內已有的文字資訊。若頁面只剩一張掃描影像，要取得「830」這串文字，還需要光學字元辨識，也就是 OCR。"
+ },
+ "briefings-gpt/google-agent-skills/": {
+  "title": "Google Agent Skills｜技能檔格式都正確，為什麼報表還會少了單位？",
+  "lead": "Google 把代理技能的檔案檢查和任務評測分開。先檢查指引檔是否符合格式，再讓代理在有、無指引的情況下各做一次相同任務，逐項比對交出的報表。"
  },
  "briefings-gpt/bm25-wins/": {
   "title": "BM25 與 RAG｜海燕專案延期了嗎？為何同一份公告排名變了？",
@@ -126,6 +206,18 @@
  "briefings-gpt/skill-self-play/": {
   "title": "Skill Self-Play｜AI 自己出訂位題，為何答對六次比九次好？",
   "lead": "Skill Self-Play 讓出題模型依技能庫編題，再用解題模型的多次試答檢查題目。出題者要找出答案可信、又讓解題者還有進步空間的練習。"
+ },
+ "briefings-gpt/openai-harness-arc-agi/": {
+  "title": "ARC-AGI-3｜代理歷史管理｜門又關上了，代理還記得該按哪個鍵嗎？",
+  "lead": "OpenAI 在 ARC-AGI-3 的實驗中調整了代理如何保留跨步狀態，以及歷史太長時如何壓縮。即使模型相同，下一步能接續的觀察也可能不同。"
+ },
+ "briefings-gpt/kimi-k3/": {
+  "title": "Kimi K3｜Stable LatentMoE｜兩次都入選的專家，一定是共享專家嗎？",
+  "lead": "Kimi K3 的混合專家層有兩條同時工作的路徑。兩個共享專家每次都參與。路由器則根據目前詞元的特徵，從另外 896 個候選中選出 16 個路由專家。"
+ },
+ "briefings-gpt/rag-keynote-x/": {
+  "title": "文件檢索｜LiteParse 與視覺模型｜搜尋找到了「乙店」，怎麼還會答錯二月銷量？",
+  "lead": "文件代理可以先用 LiteParse 快速找到可能相關的頁面，再把該頁交給視覺語言模型。搜尋縮小閱讀範圍，表格的列與欄才決定數字屬於誰。"
  },
  "briefings-gpt/drive-file-1iq7/": {
   "title": "LlamaParse｜運費欄寫著 120，怎麼讀出 12 萬美元？",

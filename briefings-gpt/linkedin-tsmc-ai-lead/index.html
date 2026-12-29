@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroupKFold｜製造業案例｜測試的晶圓沒看過，為什麼分數還可能太樂觀？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="同批晶圓可能帶著相似的設備和製程訊號。GroupKFold 用批號分組，讓模型在每一輪驗證時面對整批沒看過的資料。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="37">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/linkedin-tsmc-ai-lead/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://www.linkedin.com/posts/markpeng_hiring-an-ai-engineering-tech-lead-tsmc-share-7505182951660474368-2FKs/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>分組驗證</span><b>GroupKFold｜製造業案例</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>測試的晶圓沒看過，<span>為什麼分數還可能太樂觀？</span></h1>
+<p>同批晶圓可能帶著相似的設備和製程訊號。GroupKFold 用批號分組，讓模型在每一輪驗證時面對整批沒看過的資料。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>只看一折，兩組有哪些共同批號？</h2></div>
+<figure><figcaption>手繪 A、B 兩批晶圓，各批兩片。兩片訓練、兩片驗證，字母是批號，數字是片號。只換切分方式，逐片檢查驗證批號是否已在訓練組出現。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">逐片切分</button><button type="button" aria-controls="case-1" aria-pressed="false">按批號切分</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一片</b><b>第二片</b></div></div><div class="gline"><b>訓練</b><div class="cells"><span class="">A1</span><span class="">B1</span></div></div><div class="gline"><b>驗證</b><div class="cells"><span class="mark">A2</span><span class="mark">B2</span></div></div><div class="gline"><b>批號曾見</b><div class="cells"><span class="mark">見過 A</span><span class="mark">見過 B</span></div></div></div><div class="explain"><strong>A 和 B 都同時出現，重疊兩個批號</strong><p>雖然四片晶圓的編號不同，訓練組已包含 A1 和 B1。這次驗證考的是同批的其他晶圓，不能代表整批新到的情況。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n2" style="--cols:2"><div class="gline keys"><span></span><div class="cells"><b>第一片</b><b>第二片</b></div></div><div class="gline"><b>訓練</b><div class="cells"><span class="">A1</span><span class="">A2</span></div></div><div class="gline"><b>驗證</b><div class="cells"><span class="keep">B1</span><span class="keep">B2</span></div></div><div class="gline"><b>批號曾見</b><div class="cells"><span class="keep">未見 B</span><span class="keep">未見 B</span></div></div></div><div class="explain"><strong>訓練只見 A，驗證只見 B，重疊為零</strong><p>這一折把 B 批整批留下，下一折再交換。分組改變了驗收條件，單憑這張圖無法推算分數。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>檢查新批次的表現時，同批樣本必須留在同一側。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>四片晶圓，實際有幾次獨立生產？</h2>
+<p>想像 A 批有 A1、A2，B 批有 B1、B2。每片都留有感測器量測值，事後另有通過或失敗的檢驗標籤。目標是等新批次送來，光看量測值就能預測哪些晶圓可能檢驗失敗，再交給人員複查。</p>
+<p>就算四片的編號都不重複，同批製程仍可能留下相似的背景讀值。模型有機會靠這些讀值認出批次。若該批故障較常見，這種捷徑對同批樣本可能有用，換到下一批卻未必可靠。</p></section>
+<section id="training" data-teach="training"><h2>批號負責切分，量測值負責預測</h2>
+<p>先把量測值、檢驗結果和批號分開。分組工具只看哪些資料要一起移動。這個例子中，模型拿到的輸入只有量測值，不含批號，也沒有當次的最終檢驗結果。</p>
+<p>每輪先在訓練組估計補缺值需要的統計量，再用已知標籤和模型預測的誤差調整權重。驗證組只能套用已算好的轉換，等模型交出預測再揭露標籤，比較有哪些漏報。</p></section>
+<section id="inference" data-teach="inference"><h2>換一種切法，驗證問題也跟著變</h2>
+<p>若 A1、B1 進訓練組，A2、B2 進驗證組，兩邊都有 A 和 B。這種切法檢查的是同批其他晶圓的預測表現。</p>
+<p>兩折分組時，先把 A 批全交給訓練，B 批全留給驗證。下一輪交換兩批，從頭訓練另一個模型。每輪共同批號都是零。這樣更接近整批新資料進來時的條件。實際評估需要更多批次，四片只是用來看切分方法。真正訓練前，還要確認訓練折裡有足夠的通過與失敗樣本可供比較。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>分開批號，還有哪些風險？</h2>
+<p>不同批仍可能共用同一台設備。若目標是預測新機台，還要改按機台分組。若關心的是未來月份，分批也不會自動保證訓練資料都比較早。原徵才分享全文未核實，此處用虛構案例解釋分組驗證，不代表特定公司的流程或成績。</p><p class="fine">技術依據　<a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html">scikit-learn｜GroupKFold 分組與各折範例</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

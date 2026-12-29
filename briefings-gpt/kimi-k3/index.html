@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi K3｜Stable LatentMoE｜兩次都入選的專家，一定是共享專家嗎？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Kimi K3 的混合專家層有兩條同時工作的路徑。兩個共享專家每次都參與。路由器則根據目前詞元的特徵，從另外 896 個候選中選出 16 個路由專家。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="54">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/kimi-k3/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://huggingface.co/moonshotai/Kimi-K3" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>共享專家與路由專家</span><b>Kimi K3｜Stable LatentMoE</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>兩次都入選的專家，<span>一定是共享專家嗎？</span></h1>
+<p>Kimi K3 的混合專家層有兩條同時工作的路徑。兩個共享專家每次都參與。路由器則根據目前詞元的特徵，從另外 896 個候選中選出 16 個路由專家。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>換一個文字位置，哪個專家仍然會參與？</h2></div>
+<figure><figcaption>固定同一張「五月三日，票價 600 元」車票。只換追蹤日期或金額的位置。真實模型從 896 位選 16 位，另有 2 位共享專家。這裡縮成四選二加一位共享專家，分數是手算示意。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">看日期位置</button><button type="button" aria-controls="case-1" aria-pressed="false">看金額位置</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>共享</b><b>甲</b><b>乙</b><b>丙</b><b>丁</b></div></div><div class="gline"><b>分數</b><div class="cells"><span class="dim">免選</span><span class="">9</span><span class="">7</span><span class="">4</span><span class="">2</span></div></div><div class="gline"><b>候選排名</b><div class="cells"><span class="dim">免排</span><span class="keep">1</span><span class="keep">2</span><span class="">3</span><span class="">4</span></div></div><div class="gline"><b>參與</b><div class="cells"><span class="keep">固定</span><span class="keep">是</span><span class="keep">是</span><span class="dim">否</span><span class="dim">否</span></div></div></div><div class="explain"><strong>共享專家加上甲、乙</strong><p>甲的 9 分和乙的 7 分排前兩名。共享專家不參加這場排名，仍然會處理同一份輸入。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n5" style="--cols:5"><div class="gline keys"><span></span><div class="cells"><b>共享</b><b>甲</b><b>乙</b><b>丙</b><b>丁</b></div></div><div class="gline"><b>分數</b><div class="cells"><span class="dim">免選</span><span class="">3</span><span class="">7</span><span class="">8</span><span class="">2</span></div></div><div class="gline"><b>候選排名</b><div class="cells"><span class="dim">免排</span><span class="">3</span><span class="keep">2</span><span class="keep">1</span><span class="">4</span></div></div><div class="gline"><b>參與</b><div class="cells"><span class="keep">固定</span><span class="dim">否</span><span class="keep">是</span><span class="keep">是</span><span class="dim">否</span></div></div></div><div class="explain"><strong>共享專家加上丙、乙</strong><p>丙的 8 分最高，乙的 7 分排第二。乙在兩次排名中都進入前二，共享專家則無論哪兩位勝出都參與。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>連續入選的乙每次都要重新比排名，共享專家固定參與，兩者留下來的理由不同。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>讀一張車票，日期和金額共用哪些東西？</h2>
+<p>假設一張車票上寫著「五月三日，票價 600 元」。你問「出發日期和票價金額各是多少？」MoonViT-V2 先把照片轉成一組影像特徵，讓後續模型能把圖上的文字和問題對照起來。</p>
+<p>圖中把「日期」和「金額」想像成兩個不同的文字位置。經過前面的注意力運算，每處都有一串和前文有關的數值。這組向量進入混合專家層後，會同時交給共享路徑與路由器。</p></section>
+<section id="training" data-teach="training"><h2>專家怎麼學會分工？</h2>
+<p>專家是有自己權重的神經網路。語言模型訓練時，實際出現的下一個詞元能用來校正預測。當組合後的輸出讓正確詞元得分過低，訓練程式可沿參與運算的路徑調整參數。</p>
+<p>共享路徑能從每個位置收到學習訊號。路由專家則要先被選中，才能從該位置的主要預測任務得到回饋。這能解釋兩種路徑的差別，但無法單從規格知道某位專家學到了什麼。</p></section>
+<section id="inference" data-teach="inference"><h2>用四選二看出兩條路徑</h2>
+<p>把真實架構縮小為一個共享專家和四個候選，挑分數最高的兩個。看日期時，假設甲 9、乙 7、丙 4、丁 2，入選甲乙。換到金額時，甲 3、乙 7、丙 8、丁 2，入選乙丙。</p>
+<p>兩條路徑的輸出合併後交給後續層，模型才能逐步形成「五月三日、600 元」這樣的回答。乙兩次都入選，因為兩次分數都排在前二。若再有一個候選超過它，乙就可能落選。共享專家不用排名，換一個位置也一定參與。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>能從十六除以 896 得出推論成本嗎？</h2>
+<p>真實模型還有兩個共享專家、注意力與其他運算。模型卡列出總參數約 2.8 兆，每次啟用約 1,040 億。只用路由比例相乘，會漏掉其他部分，也無法算出硬體上的實際延遲。</p><p class="fine">技術依據　<a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3 模型卡｜架構表與量化方法</a>、<a href="https://www.kimi.com/en/blog/kimi-k3">Kimi 技術文｜Stable LatentMoE</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Glimmer｜DFlash｜草稿後面明明寫對了，為何還要一起退回？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="Muse Glimmer 用投機解碼加快逐詞生成。小型草稿模型同時猜幾個詞元，主模型一次核對整段。第一個猜錯的字一改，後面的字就要依新前文重新確認。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="47">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/muse-glimmer/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://developer.meta.com/ai/models/muse-glimmer/" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>投機解碼</span><b>Muse Glimmer｜DFlash</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>草稿後面明明寫對了，<span>為何還要一起退回？</span></h1>
+<p>Muse Glimmer 用投機解碼加快逐詞生成。小型草稿模型同時猜幾個詞元，主模型一次核對整段。第一個猜錯的字一改，後面的字就要依新前文重新確認。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>第一處分歧在哪一格？</h2></div>
+<figure><figcaption>固定前文「今天展館因整修而」，主模型每步都選最高分詞元。只換三格草稿，手繪示例把一字當一個詞元。綠格沿用草稿，橘格改採主模型的字，灰格要等新前文。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">第三格才不同</button><button type="button" aria-controls="case-1" aria-pressed="false">第一格就不同</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第一格</b><b>第二格</b><b>第三格</b></div></div><div class="gline"><b>草稿</b><div class="cells"><span class="">閉</span><span class="">館</span><span class="">嗎</span></div></div><div class="gline"><b>主模型核對</b><div class="cells"><span class="keep">同意</span><span class="keep">同意</span><span class="mark">改成了</span></div></div><div class="gline"><b>本輪交出</b><div class="cells"><span class="keep">閉</span><span class="keep">館</span><span class="mark">了</span></div></div></div><div class="explain"><strong>保留兩個詞元，第三格換成「了」</strong><p>主模型也會先選「閉館」。第三格是在相同前文下核對的，主模型選「了」，所以這輪保留前兩格，再補上「了」。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>第一格</b><b>第二格</b><b>第三格</b></div></div><div class="gline"><b>草稿</b><div class="cells"><span class="">開</span><span class="">館</span><span class="">了</span></div></div><div class="gline"><b>主模型核對</b><div class="cells"><span class="mark">改成閉</span><span class="dim">舊前文</span><span class="dim">舊前文</span></div></div><div class="gline"><b>本輪交出</b><div class="cells"><span class="mark">閉</span><span class="dim">待確認</span><span class="dim">待確認</span></div></div></div><div class="explain"><strong>本輪先交出「閉」，其餘兩格要重新確認</strong><p>後兩格原先接在「開」後面。第一格改成「閉」後，必須依新前文繼續生成，不能跳過第一格的分歧，直接拿後兩格湊成「閉館了」。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>草稿從開頭連續通過幾格，就能直接沿用幾格。第一處分歧之後，剩下的位置都要重新核對。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>先看三個空位</h2>
+<p>假設前文是「今天展館因整修而」，接著要產生三個文字單位。為了方便閱讀，圖中把「閉、館、了」當成三個詞元。實際如何切詞取決於模型。</p>
+<p>一般逐詞生成時，主模型選定第一個詞元，接著把它放回前文，才知道第二個位置要接什麼。若能一次核對一段猜測，猜得準的時候就有機會少等幾輪。</p></section>
+<section id="training" data-teach="training"><h2>兩個模型如何分工？</h2>
+<p>DFlash 是配合特定主模型訓練的草稿模型。它會讀取前文和主模型算出的特徵，練習同時預測一段空格裡的詞元。以「閉、館、了」是訓練目標為例，若第一格把「開」的分數給得比較高，這格的預測誤差就能用來修正參數。</p>
+<p>官方文件為 Muse Glimmer 1.0 配對 DFlash，1.5 配對 DFlash2。草稿和主模型要能配合使用。新請求中遇到猜錯的字，驗證程序會替換候選，並不當場重訓草稿模型。</p></section>
+<section id="inference" data-teach="inference"><h2>同樣是「館」，為什麼有時留得住？</h2>
+<p>假設每格都取主模型評分最高的詞元，稱為貪婪解碼。主模型一次讀進「閉、館、嗎」這份草稿，但第一格只根據原前文打分，第二格多看到「閉」，第三格再多看到「館」。如果各格最高分的字依序是「閉、館、了」，本輪就保留「閉館」，補上「了」。</p>
+<p>若第一格就猜「開」，第二格評的是「開」後面接什麼，第三格評的是「開館」後面接什麼。即使兩格剛好也選了「館、了」，主模型把第一格改為「閉」後，本輪仍只能交出「閉」。接下來要重新確認「閉」後面接什麼。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>驗收文字，不等於查證展館狀態</h2>
+<p>主模型確認的是自己的生成偏好，不知道場館當天是否真的整修。若改用隨機抽樣，驗證還需依兩邊的機率分布做校正。若草稿經常第一格就被退回，額外運算也可能抵銷加速效果。</p><p class="fine">技術依據　<a href="https://dev.meta.ai/docs/muse-glimmer/spec-decode">Meta｜Muse Glimmer 投機解碼與版本配對</a>、<a href="https://arxiv.org/abs/2211.17192">投機解碼原理｜驗收與分布校正</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

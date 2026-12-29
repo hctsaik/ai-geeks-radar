@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Harness｜代理說「查過了」，怎麼知道真的查到時段？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="DeepSeek Harness 的代理迴圈把模型提出的工具要求交給程式執行，再把實際結果寫進會話。下一輪模型能引用哪些資訊，取決於這一步帶回了什麼。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="44">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/deepseek-harness/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>工具呼叫與會話紀錄</span><b>DeepSeek Harness</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>代理說「查過了」，<span>怎麼知道真的查到時段？</span></h1>
+<p>DeepSeek Harness 的代理迴圈把模型提出的工具要求交給程式執行，再把實際結果寫進會話。下一輪模型能引用哪些資訊，取決於這一步帶回了什麼。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>海風館星期二幾點閉館，工具真的查到了嗎？</h2></div>
+<figure><figcaption>固定問題和查詢參數，只改工具回傳的訊息。看程式把什麼寫進會話，以及模型接下來能從中回答什麼。這是假想圖書館，未連接外部服務。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">有回傳時段</button><button type="button" aria-controls="case-1" aria-pressed="false">回傳服務錯誤</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>館名</b><b>星期</b><b>開放時段</b></div></div><div class="gline"><b>送出查詢</b><div class="cells"><span class="">海風館</span><span class="">星期二</span><span class="dim">待查</span></div></div><div class="gline"><b>工具回覆</b><div class="cells"><span class="dim">—</span><span class="">星期二</span><span class="keep">10 至 18 時</span></div></div></div><div class="explain"><strong>會話新增完整時段，可以抽出 18 時</strong><p>工具回覆「星期二 10 時至 18 時」，依時段的終點可讀到 18 時。館名是送出的參數，仍要確認回覆對應海風館。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>館名</b><b>星期</b><b>開放時段</b></div></div><div class="gline"><b>送出查詢</b><div class="cells"><span class="">海風館</span><span class="">星期二</span><span class="dim">待查</span></div></div><div class="gline"><b>工具回覆</b><div class="cells"><span class="dim">—</span><span class="dim">—</span><span class="mark">無時段</span></div></div></div><div class="explain"><strong>收到服務錯誤，無法確認閉館時間</strong><p>工具回覆「服務暫時無法使用」。這條錯誤訊息會寫入會話，但沒有開放時段。不能沿用另一種情況中的 18 時。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>查詢參數只能說明想查哪一筆，工具實際回傳的內容才決定答案有沒有依據。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>同一個問題，分成三種訊息</h2>
+<p>假設你問「海風館星期二幾點閉館？」工具清單裡有一個自訂的開館時間查詢工具，接受館名和星期，成功時回傳當天的開放時段。</p>
+<p>使用者的問題、模型寫出的查詢要求、工具真的送回來的資料，是三種不同的訊息。第二種可以帶著「海風館、星期二」兩個欄位，裡面卻還沒有可靠的閉館時間。</p></section>
+<section id="training" data-teach="training"><h2>誰知道怎麼把要求變成動作？</h2>
+<p>DeepSeek Harness 採用 Cordis 外掛架構。代理、模型、工具和會話等元件可以分開組合。建置時，開發者先把能提供的工具和實際執行它的程式登錄起來，讓系統知道收到特定名稱的要求後要交給誰。</p>
+<p>一輪開始，代理把目前問題和先前歷史組成模型輸入。模型可以提出工具呼叫。工具登錄層再負責派送，將執行結果交回會話。下一次模型請求能讀到增加的紀錄，過程中並未用這個開館時間更新模型權重。</p></section>
+<section id="inference" data-teach="inference"><h2>只換工具回傳，最後一句話就該不同</h2>
+<p>如果工具回覆「星期二 10 時至 18 時」，模型就能抽出時段的終點，回答「依查到的時段，星期二 18 時閉館」。館名出自送出的查詢，仍要確認回覆對應正確的分館與日期。</p>
+<p>若工具回覆「服務暫時無法使用」，程式也會把這條訊息寫進會話。下一次模型請求能讀到查詢失敗的原因，卻沒有收到任何時段。此時有依據的回答是「查詢服務暫時無法使用，還無法確認閉館時間」。光看送出的館名和星期，推不出 18 時這個數字。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>執行成功仍要核對資料範圍</h2>
+<p>一般週二的時段可能不適用於假日。若工具沒有回傳適用日期，仍要保留這個限制。海風館與查詢工具都是教學用的假設，專案本身提供的是讓模型和工具輪流工作的框架。</p><p class="fine">技術依據　<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md">官方 Agent Loop｜模型回應、工具派送與會話歷史</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/core.md">Core｜The spine</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>

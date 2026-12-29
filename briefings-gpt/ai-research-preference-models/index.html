@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Preference Models｜四個實驗只能跑一個，怎麼用舊紀錄挑出一案？・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="研究偏好模型會把尚未執行的程式修改放在一起，參照先前的驗證紀錄逐對比較，最後挑出一案交給完整實驗。">
+<link rel="stylesheet" href="../assets/lesson-v1.css">
+<script defer src="../assets/lesson-v1.js"></script></head>
+<body id="top" data-radar="42">
+<header><div class="wrap row"><a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="../../briefings/ai-research-preference-models/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a><a href="https://arxiv.org/html/2608.13940v1" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div></div></header>
+<main>
+<div class="wrap lead" data-teach="method">
+<div class="eyebrow"><span>研究提案排序</span><b>Research Preference Models</b><time style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap" datetime="PT3M"><i data-icon="clock" style="margin:0"></i>約 3 分鐘</time></div>
+<h1>四個實驗只能跑一個，<span>怎麼用舊紀錄挑出一案？</span></h1>
+<p>研究偏好模型會把尚未執行的程式修改放在一起，參照先前的驗證紀錄逐對比較，最後挑出一案交給完整實驗。</p></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram">
+<div class="platehead"><h2 id="diagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4"/><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/></svg>同樣四個提案，驗證紀錄會讓誰先試跑？</h2></div>
+<figure><figcaption>甲延長訓練、乙增加影像擾動、丙調整學習率、丁更改批次大小。固定首輪配對和持續上升的訓練表現，只換舊方案的兩次驗證紀錄。下表是偏好模型的假想選擇，四案都還沒跑過。</figcaption>
+<div class="chooser" role="group" aria-label="切換圖解條件"><button type="button" aria-controls="case-0" aria-pressed="true">驗證從 70% 升到 76%</button><button type="button" aria-controls="case-1" aria-pressed="false">驗證從 76% 降到 70%</button></div><div class="states" aria-live="polite" aria-atomic="true"><div class="state" id="case-0"><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>初賽一</b><b>初賽二</b><b>決賽</b></div></div><div class="gline"><b>比較提案</b><div class="cells"><span class="">甲對乙</span><span class="">丙對丁</span><span class="">甲對丙</span></div></div><div class="gline"><b>預測較佳</b><div class="cells"><span class="keep">甲</span><span class="">丙</span><span class="keep">甲</span></div></div></div><div class="explain"><strong>甲和丙進決賽，選中甲去試跑</strong><p>驗證表現仍在進步，假設模型看好延長訓練。甲在決賽勝過丙，入選後才會產生新成績。</p></div></div><div class="state" id="case-1" hidden><div class="graphic tokens n3" style="--cols:3"><div class="gline keys"><span></span><div class="cells"><b>初賽一</b><b>初賽二</b><b>決賽</b></div></div><div class="gline"><b>比較提案</b><div class="cells"><span class="">甲對乙</span><span class="">丙對丁</span><span class="">乙對丙</span></div></div><div class="gline"><b>預測較佳</b><div class="cells"><span class="keep">乙</span><span class="">丙</span><span class="keep">乙</span></div></div></div><div class="explain"><strong>乙和丙進決賽，選中乙去試跑</strong><p>訓練表現上升、驗證準確率反而下滑，可能是過度擬合。假設模型因此改選增加影像擾動的乙，先讓它勝過甲，再選它勝過丙。</p></div></div></div>
+</figure><div class="note"><i data-icon="bulb"></i>偏好模型從過去的試驗找線索，新提案真正的成績仍要靠執行取得。</div>
+</section></div><nav aria-label="文章導覽"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">問題與輸入</a><a href="#training">技術原理</a><a href="#inference">運作過程</a><a href="#limits">限制</a></div></nav><article class="wrap">
+<section id="input" data-teach="input"><h2>多訓練幾輪，還是讓圖片有更多變化？</h2>
+<p>假設一個影像分類專案已經有基本版本。代理提出四組修改，甲延長訓練、乙增加影像擾動、丙調整學習率、丁改變批次大小。這四案都還沒跑過，現在只夠完整執行其中一案。</p>
+<p>甲主張多學一會，乙打算讓模型練習處理更豐富的畫面。先前訓練到底還在進步，或已經只記住舊資料，會影響哪一案看起來更值得先試。</p></section>
+<section id="training" data-teach="training"><h2>評判模型能讀到什麼？</h2>
+<p>研究者從已有方案產生多個修改版本。評判時，模型讀取任務目標、程式差異和過去跑過的方案與驗證紀錄。它要回答的是兩案之間較看好哪一個，無法事先查到新方案的實際分數。</p>
+<p>研究者試過直接請現成語言模型評判，也用歷史實驗檢驗不同評判指令，看哪種指令較常選中驗證表現更好的方案。這一步改的是指令。另一個版本允許代理做短實驗再提交證據。這裡只示範讀取既有紀錄的版本。</p></section>
+<section id="inference" data-teach="inference"><h2>四案要比三場</h2>
+<p>圖中固定甲對乙、丙對丁，兩場勝者再比一次。假設舊方案的訓練準確率持續上升，驗證準確率也從 70% 升到 76%，模型可能認為延長訓練仍有希望，先選甲。另一場假設丙勝，決賽再由甲勝出。</p>
+<p>只把驗證紀錄換成從 76% 掉到 70%。模型對練過的資料越來越準，對沒練過的卻退步了。評判者可能懷疑過度擬合，改讓乙嘗試影像擾動。這次假設乙在決賽勝過丙。只有真的執行後，才知道入選方案的分數。</p><p class="back"><a href="#visual">回到圖解，比較變化 ↑</a></p></section>
+<section id="limits" data-teach="limits"><h2>入選只代表優先順序</h2>
+<p>論文的研究流程每次產生 15 個候選，這裡縮成四個。前兩次驗證的變化也可能來自隨機波動。若模型看錯趨勢，早早淘汰的方案就失去證明自己的機會。圖中勝負是手工假設，沒有替論文重跑實驗。</p><p class="fine">技術依據　<a href="https://arxiv.org/html/2608.13940v1">原論文第 3.1–3.3 節和圖 2｜相對偏好與兩兩淘汰</a>。</p></section>
+<footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer></article></main></body></html>
