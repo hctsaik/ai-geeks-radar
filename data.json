@@ -2312,6 +2312,7 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2511.16624",
   "briefing": "briefings/sam-3d/",
+  "briefing_gpt": "briefings-gpt/sam-3d/",
   "slides": null,
   "notion_url": "https://app.notion.com/p/43d42435cebe8104991dd43d14f25f6f",
   "venue_label": "CVPR 2026",

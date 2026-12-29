@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只拍到正面，AI 怎麼補出椅背？｜SAM 3D Objects・AI Geeks 好讀版 GPT</title>
+<meta name="description" content="用同一張藍椅子，從物件遮罩看懂 SAM 3D Objects 如何推估立體形狀、位置與材質。">
+<link rel="stylesheet" href="style.css">
+<script defer src="chair.js"></script>
+<script defer src="room.js"></script>
+<script defer src="lesson.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
+<span class="edition">好讀版 <b>GPT</b></span>
+<div class="rightlinks"><a class="book" href="https://hctsaik.github.io/ai-geeks-radar/briefings/sam-3d/" target="_blank" rel="noopener"><i data-icon="book"></i>完整好讀版</a>
+<a href="https://arxiv.org/abs/2511.16624" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
+</div></header>
+<main>
+<div class="wrap lead" id="idea">
+<div class="eyebrow"><span>3D 重建</span><b>Meta</b><em></em>CVPR 2026<em></em><i data-icon="clock"></i>約 3 分鐘</div>
+<h1>只拍到正面，<span>AI 怎麼補出椅背？</span></h1>
+<p>桌子擋住了半截椅腳，照片也沒拍到椅背後方。<strong>SAM 3D Objects</strong> 如何從這張照片，做出一張能轉到背面看的椅子？</p>
+</div>
+<div class="wrap">
+<section class="plate" id="visual" aria-label="從單張影像到立體模型">
+<div class="platehead row"><h2><i data-icon="cube"></i>從一張照片到立體模型</h2>
+<div class="actions"><div class="switch" role="group" aria-label="模型視角"><button data-view="0">正面</button><button data-view="40">斜側面</button><button data-view="180">背面</button></div>
+<button id="expand" aria-label="放大教學圖" title="放大教學圖"><i data-icon="expand"></i></button></div></div>
+<div class="flow">
+<figure class="original"><canvas id="scene" width="800" height="640" role="img" aria-label="房間裡的藍色木椅，右前腳被書桌遮擋。"></canvas><figcaption><b>原始視角</b><small>照片只提供一個角度</small></figcaption></figure>
+<div class="arrow" aria-hidden="true"></div>
+<figure><canvas class="turn" id="coarse" role="img" aria-label="方塊組成的椅子，顯示椅背、椅面和四隻腳的大致位置。"></canvas><figcaption><b>估出粗略形狀</b><small>先決定哪裡有體積</small></figcaption></figure>
+<div class="arrow" aria-hidden="true"></div>
+<figure><canvas class="turn" id="finish" role="img" aria-label="藍布軟墊與木製椅腳的完整立體示意模型。"></canvas><figcaption><b>補上細節與材質</b><small>再做出圓角、布面和木紋</small></figcaption></figure>
+</div>
+<div class="rotate"><label for="angle"><i data-icon="orbit"></i>旋轉模型</label><span>正面</span><input id="angle" type="range" min="0" max="180" value="40"><span>背面</span><output for="angle" id="degrees">40°</output></div>
+<div class="note"><i data-icon="bulb"></i><span id="insight" aria-live="polite"></span></div>
+</section>
+<div class="caption">互動示意・房間和椅子均由程式繪製，沒有執行 SAM 3D。拖動模型或滑桿，原始視角會保持不變。</div>
+</div>
+<nav aria-label="文章章節"><div class="wrap row">
+<a href="#idea" class="active">單張照片</a><a href="#mask">選出椅子</a><a href="#shape">建立形狀</a><a href="#back">轉到背面</a>
+</div></nav>
+<article class="wrap">
+<section id="mask">
+<h2>有桌也有椅，怎麼選出椅子？</h2>
+<p>先把照片中看得見的椅子標出來。這張只有黑白兩色的圖叫做<strong>遮罩（mask）</strong>。白色代表椅子，黑色代表其他地方。桌子擋住的那一段，照片裡拍到的是桌子，所以也要塗黑。</p>
+<div class="panel">
+<div class="paneltop"><b>同一個位置，三種看法</b><div class="switch" role="group" aria-label="遮罩顯示方式"><button data-mask="photo">原圖</button><button data-mask="mask" aria-pressed="true">疊上遮罩</button><button data-mask="binary">黑白遮罩</button></div></div>
+<div class="pair select-pair">
+<figure><canvas id="field" width="800" height="640" role="img" aria-label="整張圖的椅子範圍"></canvas><figcaption><b>整張照片</b><small>看得出桌子在椅子前面</small></figcaption></figure>
+<figure><canvas id="detail" width="800" height="640" role="img" aria-label="放大同一張照片，對照桌邊擋住椅腳的位置"></canvas><figcaption><b>局部放大</b><small>看右前腳和桌緣的交界</small></figcaption></figure>
+</div>
+<div class="note"><i data-icon="bulb"></i><span id="maskNote" aria-live="polite"></span></div>
+</div>
+<p>SAM 3D 同時看<strong>物體特寫和完整場景</strong>，兩邊都附上對應的遮罩。特寫能保留椅墊邊緣的細節，全圖則保留了椅子、桌子和地板的相對位置。即使把照片放得再大，桌後那截椅腳仍然看不見。</p>
+</section>
+<section id="shape">
+<h2>沒拍到的椅腳，模型怎麼補？</h2>
+<p>模型在訓練時看過許多完整的 3D 物件，也練習過從被遮擋的照片重建物體。看到這張椅子的座面、左前腳和右前腳的上半截時，它能依照學過的結構，推測右前方可能也有一隻腳。</p>
+<div class="panel">
+<div class="paneltop"><b>放大看椅墊和右前腳</b></div>
+<div class="stages">
+<figure><canvas data-part="vox" role="img" aria-label="粗方塊形成的椅墊和椅腳"></canvas><figcaption><b>體素</b><small>小方塊排出厚度和支撐點</small></figcaption></figure>
+<figure><canvas data-part="plain" role="img" aria-label="細化後的椅墊圓角與接縫"></canvas><figcaption><b>幾何細節</b><small>椅墊出現圓角，椅腳有斜度</small></figcaption></figure>
+<figure><canvas data-part="A" role="img" aria-label="加入藍色布面和木紋後的細節"></canvas><figcaption><b>表面材質</b><small>布面和木頭有了不同的紋理</small></figcaption></figure>
+</div>
+<div class="note"><i data-icon="bulb"></i>看右前腳。方塊已經排出椅腳的位置，第二階段再修出外形和木紋。</div>
+</div>
+<p><strong>第一階段先估形狀和擺法。</strong>把空間切成一格格小立方體，每一格叫做一個「體素」。模型估計椅子占了哪些格子，同時估計它在畫面中的位置、朝向和大小。把椅面轉到側邊，就能看出這些格子也描述了深度。</p>
+<p><strong>第二階段再補細節。</strong>模型根據第一階段估出的區域和照片線索，細化形狀並生成紋理。圖中把這個階段拆開展示，讓你分別看清圓角和布紋。</p>
+</section>
+<section id="back">
+<h2>兩張椅子從正面看一樣，背面呢？</h2>
+<p>這裡把椅墊、椅腳和拍攝角度都固定，只改椅背後方的木製零件。一張用整片木板，另一張用兩根橫木。把兩張椅子同時轉回正面，看看這個差異還在不在畫面裡。</p>
+<div class="panel">
+<div class="paneltop"><b>同一個正面，兩種可能的背面</b><div class="switch" role="group" aria-label="同步比較視角"><button data-pair="0">正面</button><button data-pair="180" aria-pressed="true">背面</button></div></div>
+<div class="pair compare">
+<figure><canvas class="turn" id="backA" role="img" aria-label="椅子 A，背面有一整片木板"></canvas><figcaption><b>椅子 A</b><small>一整片木板</small></figcaption></figure>
+<figure><canvas class="turn" id="backB" role="img" aria-label="椅子 B，背面有兩根橫木"></canvas><figcaption><b>椅子 B</b><small>兩根橫木</small></figcaption></figure>
+</div>
+<div class="rotate"><label for="both"><i data-icon="orbit"></i>同步旋轉</label><span>正面</span><input id="both" type="range" min="0" max="180" value="180"><span>背面</span><output for="both" id="pairAngle">180°</output></div>
+<div class="note"><i data-icon="bulb"></i><span id="conclusion" aria-live="polite"></span></div>
+</div>
+<p>拍照時，椅背前面的藍色軟墊擋住了後方的木件。兩種結構都能留下同一張正面影像。模型學過的例子能讓它偏向某一種答案，但原圖沒有線索能排除另一種。</p>
+<p><strong>旋轉模型，只會看見模型補了什麼。</strong>如果再從椅子後方拍一張照片，才會多出一份能核對木板和橫木的證據。</p>
+</section>
+<footer class="row"><a href="https://hctsaik.github.io/ai-geeks-radar/">AI Geeks 雷達總覽</a><a href="#top">回到頁首</a></footer>
+</article>
+</main>
+<dialog aria-label="放大教學圖"><div id="zoom"></div></dialog>
+</body></html>
