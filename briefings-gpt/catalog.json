@@ -309,11 +309,11 @@
  },
  "briefings-gpt/harness-effect/": {
   "title": "Writer Agent Harness｜明明只問了一次，同一份資料怎麼讀了兩遍？",
-  "lead": "Writer Agent Harness 在每次呼叫語言模型前重新整理輸入，把較舊的工作折成摘要，原始資料另存，讓代理能接著做事，少讀幾遍用過的內容。"
+  "lead": "你只問一次「訂單怎麼還沒出貨」，代理查完訂單，查庫存時又讀一次明細，查配送時還要再讀一次。Writer Agent Harness 用編排程式決定每輪帶回哪些資料，將較早的工作整理成摘要，留下能回查原文的線索。"
  },
  "briefings-gpt/radar-079/": {
   "title": "Paper-replication｜重跑誤差已經達標，為何還不能交出報告？",
-  "lead": "Paper-replication 把論文主張、執行紀錄、重跑產物和報告位置逐項連起來。程式代理算出合格的數值後，外部檢查程式還得確認讀者能從報告追到當初的實驗。"
+  "lead": "重跑得到的 4% 已寫進報告第 2 表，檢查程式卻說工作還沒完成。Paper-replication 把每項論文主張、執行紀錄、新產物和報告位置連起來，讓人能從一項主張追到支持它的實驗。"
  },
  "briefings-gpt/multi-agent-robotic-control/": {
   "title": "機器人的視覺語言代理｜走道上多了一個紙箱，誰讓機器人先停下來？",
@@ -321,35 +321,35 @@
  },
  "briefings-gpt/radar-081/": {
   "title": "LLM-as-a-Verifier｜程式輸出看起來正確，加看錯誤紀錄會改選誰？",
-  "lead": "LLM-as-a-Verifier 讓同一個語言模型分開核對規格、輸出和錯誤紀錄，再平均各項評分，讓埋在執行過程裡的失敗訊號也能改變排序。"
+  "lead": "甲的訂單報表有月份、有合計，執行紀錄中卻藏著一句「檔案讀取失敗」。LLM-as-a-Verifier 讓語言模型把任務規格、輸出格式和失敗跡象分開評分，再合併判斷。即使表格整齊，過程中的警訊也能影響名次。"
  },
  "briefings-gpt/radar-082/": {
   "title": "The Harness Effect｜每題原本花 25 美分，換模型和換流程各省多少？",
-  "lead": "Writer 團隊用同一批企業任務，分別換掉語言模型或負責安排呼叫的程式，逐輪加總輸入和輸出用量，測量完成一件工作的平均成本。"
+  "lead": "同一批工作，換便宜的模型能省錢，讓原模型少讀幾回舊文件也能省錢。Writer 的 The Harness Effect 逐輪記錄模型讀寫的用量，再把每題的費用加總，分開比較換模型和換編排流程的影響。"
  },
  "briefings-gpt/llm-as-a-verifier-site/": {
   "title": "LLM-as-a-Verifier｜三份解答輪流比，總分最高為何落選？",
-  "lead": "LLM-as-a-Verifier 先讓語言模型比較成對的解答，再挑出幾份當作共同的比較基準。基準會多比幾場，所以最後要算每場平均得到多少支持。"
+  "lead": "甲拿到最高總分，也比乙多比一場。LLM-as-a-Verifier 先讓解答兩兩比較，挑出領先者作為共同的比較基準，再補比缺少的配對。最後把每份解答得到的分數除以它自己的場次，排名就可能改變。"
  },
  "briefings-gpt/understand-anything/": {
   "title": "Understand Anything｜訂單檔匯入了折扣函式，結帳就會打九折嗎？",
-  "lead": "Understand Anything 用 Tree-sitter 解析程式，把匯入和呼叫畫成不同的連線，再讓語言模型讀著程式碼解說用途。沿著線查，就能分辨哪裡提過折扣、哪裡真的寫了折扣計算。"
+  "lead": "同一筆 100 元的訂單，檔案開頭明明有 discount，結帳卻可能照收原價。Understand Anything 用 Tree-sitter 解析程式，把「從哪裡匯入」和「在哪裡呼叫」分開記錄，再讓語言模型依程式和這些關係說明用途。"
  },
  "briefings-gpt/x-omarsar0/": {
   "title": "LLM-as-a-Verifier｜同一對答案評十六次，為什麼仍會選錯？",
-  "lead": "LLM-as-a-Verifier 讓語言模型反覆評同一對解題紀錄，再比較雙方的平均分。這能減少一次評分的偶然起伏，卻不會替候選清單補上一份新解答。"
+  "lead": "兩份程式修補都沒變，只讓評審多看幾次，名次就可能翻轉。LLM-as-a-Verifier 讓同一個語言模型反覆核對兩份紀錄，把每份解法各輪的期望分取平均，減少一次看走眼的影響。"
  },
  "briefings-gpt/radar-086/": {
   "title": "NVIDIA TAO 7｜一句話要求少漏判，誰來調整檢查模型？",
-  "lead": "NVIDIA TAO 7 的資料增強微調流程（DEFT）讓程式代理先找出容易漏掉的缺陷，再補進相似樣本，交由訓練程式調整視覺模型。要知道有沒有改善，得把新舊模型放回同一批影像重測。"
+  "lead": "參考板上有一顆小電阻，待檢板同一處只剩兩個焊墊，模型卻判為正常。NVIDIA TAO 7 的資料增強微調流程（DEFT）讓代理先查看這類漏判，再另外找相似的訓練樣本，由訓練程式更新檢查模型。"
  },
  "briefings-gpt/gemma-4-report/": {
   "title": "Gemma 4｜一張收據進入模型，會變成多少個詞元？",
-  "lead": "有視覺編碼器的 Gemma 4 先依影像詞元上限調整圖片大小，把圖片切成小塊，再將每九塊的特徵合成一組數字。語言模型讀取這些影像詞元和問題，逐步寫出答案。"
+  "lead": "一張正方形收據送進 Gemma 4 31B，明明可以用 70 個影像詞元，最後只排出 64 個。視覺編碼器先把縮圖分成小塊，再把相鄰九塊的特徵合成一格。若兩邊各加一格，就會超過上限。"
  },
  "briefings-gpt/tao-skill-bank/": {
   "title": "NVIDIA TAO Skill Bank｜知道電路板沒通過，為什麼還圈不出位置？",
-  "lead": "NVIDIA TAO Skill Bank 提供程式代理可讀的工作指引。以 Visual ChangeNet 為例，要求判斷整板是否通過，或要求標出改變的位置，代理就得替兩種任務配好各自的資料、設定與模型權重。"
+  "lead": "同一塊電路板，品管想知道能不能放行，維修人員想知道該看哪裡。NVIDIA TAO Skill Bank 用工作指引協助程式代理準備 Visual ChangeNet 的兩種任務。分類模型給整張圖一個判定，變化分割模型則逐一標出有差異的位置。"
  },
  "briefings-gpt/chatgpt-ambitious-work/": {
   "title": "ChatGPT 工作｜發布計畫寫著週五，審核進度該找誰確認？",
