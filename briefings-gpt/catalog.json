@@ -269,43 +269,43 @@
  },
  "briefings-gpt/kimi-k3-blog/": {
   "title": "Kimi K3 的混合專家｜896 個專家選 16 個，入選後怎麼分配權重？",
-  "lead": "Kimi K3 的混合專家層（MoE）先替每個詞元選出 16 個運算網路，再把它們的輸出按比例合起來。用來平衡工作量的偏差值，只在選擇時加上去。"
+  "lead": "問 Kimi K3 一個水壺能裝多少水，模型會替每個文字位置挑出一批運算網路。這套混合專家機制先用調整過的分數排名，再用入選者的原分數決定各自的輸出占多少。"
  },
  "briefings-gpt/radar-069/": {
   "title": "Gemma 4 視覺監督微調｜圖片標成 −100，模型怎麼還看得見收據？",
-  "lead": "Gemma 4 視覺監督微調把「模型能讀的輸入」和「預測時要計分的位置」分開。圖片和提問留在輸入裡，只有示範回答的詞元用來計算預測誤差。"
+  "lead": "要教 Gemma 4 從收據讀出總額，訓練程式卻把圖片所在位置的標籤設為 −100。這個數字只叫計分程式略過該位置。模型仍要看見整張收據，才有線索在回答裡填對金額。"
  },
  "briefings-gpt/kimi-k3-marktechpost/": {
   "title": "Kimi Delta Attention｜長文件裡改過的數字，Kimi K3 怎麼更新記憶？",
-  "lead": "Kimi K3 用 Kimi Delta Attention（KDA）把前文累積成固定大小的狀態。每讀到一個新詞元，先讓部分舊資訊減弱，再依新舊差距寫入修正。"
+  "lead": "訂單前面寫十天，幾十頁後才更正為四天。Kimi K3 的 Kimi Delta Attention（KDA）先讓舊紀錄的一部分減弱，再算新內容與剩餘紀錄差多少，沿著對應方向寫回部分差額。"
  },
  "briefings-gpt/nemotron-3-embed-rteb/": {
   "title": "Nemotron 3 Embed｜用一句話找程式，模型怎麼知道哪段更像？",
-  "lead": "NVIDIA 的 Nemotron 3 Embed 把搜尋問題和每段程式分別轉成向量，再比較向量的方向。只要換一句問題，同一批程式就能重新排序。"
+  "lead": "想知道清單裡每個數字各出現幾次，卻不知道函式名。NVIDIA 的 Nemotron 3 Embed 把問題和候選程式分別轉成向量，比較方向有多接近，就能把可能有用的片段排到前面。"
  },
  "briefings-gpt/fable-method/": {
   "title": "The Fable Method｜測試亮綠燈，怎麼反而少收了錢？",
-  "lead": "The Fable Method 要求程式代理改動行為前，先把程式實際做的事、測試預期和書面規格列在一起，避免為了通過錯誤的測試而改壞售價。"
+  "lead": "一筆 150 件的訂單，計價程式算出單價 1.80 元，測試卻堅持要 1.70 元。The Fable Method 要求程式代理在動手改之前，先把實際行為、測試預期和書面規格列在同一行，找出哪一條規則有衝突。"
  },
  "briefings-gpt/colibri/": {
   "title": "colibri｜兩個詞元選到同一專家，權重得讀幾次？",
-  "lead": "colibri 在同一層先合併多個詞元要用的專家清單，再查哪些權重已留在記憶體裡，讓同一份模型參數能供多個位置使用。"
+  "lead": "同一批文字裡，兩個位置都要用到專家乙。colibri 先合併這一層要用的專家名單，再查記憶體裡已經有誰。同一份權重可以搬一次、算兩次。"
  },
  "briefings-gpt/open-interpreter-blog/": {
   "title": "Open Interpreter｜請 AI 讀出檔案第一行，誰真的打開了檔案？",
-  "lead": "Open Interpreter 能調整模型提出操作的方式。同樣要讀檔，一套介面接收函式呼叫，另一套從文字裡取出命令，再交給本機程式執行。"
+  "lead": "請 Open Interpreter 讀出 note.txt 第一行。模型可以用函式呼叫，也可以在文字中寫出命令。兩種介面各有一套辨認要求的方式，真正讀到檔案內容的是執行工具的程式。"
  },
  "briefings-gpt/open-interpreter-github/": {
   "title": "Open Interpreter 與 ACP｜編輯器顯示新標題，檔案就已經改好了嗎？",
-  "lead": "Open Interpreter 透過代理用戶端協議（ACP）跟編輯器交換提示、工具進度和授權請求。追著一筆改標題的操作，就能分清模型的提案、人的決定和磁碟上的結果。"
+  "lead": "編輯器已經顯示「本季報告」，重新從磁碟讀取卻還是「草稿」。Open Interpreter 透過代理用戶端協議（ACP）交換修改提案、授權請求和工具進度。沿著同一次修改往下看，才能分出人同意了什麼，檔案又實際留下什麼。"
  },
  "briefings-gpt/radar-076/": {
   "title": "GLM-5.2 與 colibri｜幾百 GB 的模型，25 GB 記憶體怎麼跑？",
-  "lead": "colibri 把 GLM-5.2 的完整權重留在磁碟，每到一層先看模型選了哪些專家，再把需要的參數搬進記憶體。關鍵在於分開計算儲存整份模型和當下運算所需的空間。"
+  "lead": "colibri 開發者曾用 25 GB 記憶體的電腦執行 GLM-5.2。訣竅是把完整的專家權重留在磁碟，等模型選出當下要用的那幾組，再把缺少的資料搬進記憶體。代價是運算時可能得等磁碟。"
  },
  "briefings-gpt/coding-agents-replicate-papers/": {
   "title": "Paper-replication｜重跑誤差 4.8%，為什麼驗收結果有兩種？",
-  "lead": "Paper-replication 讓程式代理把論文拆成可重跑的主張，依每項登記的規則驗收。研究者再用統一的數值門檻複查，發現同一份結果在兩種檢查下可能得到不同判定。"
+  "lead": "程式代理重做論文實驗，留下 4.8% 的誤差和一個「匹配」標記。研究者複查同一筆結果卻判定超標。Paper-replication 把每項主張、執行紀錄與驗收規則一起保存，讓人回頭查出兩次判定究竟差在哪裡。"
  },
  "briefings-gpt/harness-effect/": {
   "title": "Writer Agent Harness｜明明只問了一次，同一份資料怎麼讀了兩遍？",
