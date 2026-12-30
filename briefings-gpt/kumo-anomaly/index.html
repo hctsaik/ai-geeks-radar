@@ -4,10 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>感測器都沒超標，為什麼機台還會異常？｜Kumo Anomaly・AI Geeks 好讀版 GPT</title>
-<meta name="description" content="跟著晶圓製程的壓力、流量與射頻功率，讀懂 NVIDIA Kumo Anomaly 的重建誤差。親手調整警報門檻，看看誤報與漏報怎麼變。">
+<meta name="description" content="第 12 秒，晶圓製程腔體的氣體流量正在升高，壓力卻降到 24。三項讀值都低於上限 90，怎麼還會響警報？Kumo Anomaly 根據多條感測曲線估回各項讀值，再看估計和實際差多遠。">
 <link rel="stylesheet" href="style.css?v=2">
-<script defer src="lesson.js?v=2"></script>
-<!--x2-files--><link rel="stylesheet" href="../assets/explain-v2.css"><script defer src="../assets/explain-v2.js"></script><link rel="stylesheet" href="visual.css"><script>document.addEventListener('DOMContentLoaded',()=>{
+
+
+<style>
+.wrap.lead .geo-cover{max-width:235px}
+.switch button,.reset{min-height:44px}
+article .ex2 figcaption{margin:0;text-align:left}
+#score details{max-width:890px;margin:18px auto}
+#score summary{cursor:pointer;color:#115fae;font-weight:650;padding:10px 0}
+#score details .panel{margin-top:6px}
+#lab .fine a{display:inline-block;padding:.35em 0}
+@media(max-width:800px){
+  .wrap.lead .geo-cover{max-width:184px}
+  nav .wrap.row{justify-content:flex-start;gap:12px}
+}
+@media(max-width:620px){
+  header .rightlinks{gap:10px}
+  header .rightlinks a:last-child{display:flex}
+  header .rightlinks a:last-child i{display:none}
+  #visual .platehead h2{padding-right:33px}
+  #visual .platehead #expand{min-width:34px;min-height:34px}
+}
+@media(max-width:370px){
+  header .brand{font-size:1rem}
+  header .brand svg{width:24px}
+  header .rightlinks a,header .edition{font-size:.8rem}
+  .lead .eyebrow{gap:5px;font-size:.78rem}
+  .lead .eyebrow span{padding-inline:6px}
+  .lead .eyebrow i{display:none}
+}
+</style><!--x2-files--><link rel="stylesheet" href="../assets/explain-v2.css"><script defer src="../assets/explain-v2.js"></script><link rel="stylesheet" href="visual.css?v=c94fa7e4c0db"><script>document.addEventListener('DOMContentLoaded',()=>{
     const box=document.querySelector('figure.study'),buttons=[...box.querySelectorAll('[data-x]')];
     function show(k){
       box.dataset.focus=k;
@@ -26,16 +54,11 @@
 <a href="https://huggingface.co/blog/nvidia/kumo-anomaly" target="_blank" rel="noopener">原文<i data-icon="external"></i></a></div>
 </div></header>
 <main>
-<div class="wrap lead" id="idea" data-teach="method">
-<div class="eyebrow"><span>異常偵測</span><b>NVIDIA</b><em></em>2026.10.21<em></em><i data-icon="clock"></i>約 3 分鐘</div>
-<h1>感測器都沒超標，<span>為什麼機台還會異常？</span></h1>
-<p>這道製程裡，流量增加時，壓力通常也會升高。<strong>如果流量升高，壓力卻下降，</strong>Kumo Anomaly 怎麼發現這個變化？</p>
-</div>
-<div class="wrap">
-<section class="plate" id="visual" data-teach="input mechanism" aria-label="機台判讀互動示意">
+<div class="wrap lead" id="idea" data-teach="method"><div class="geo-intro"><div class="eyebrow"><span>異常偵測</span><b>NVIDIA</b><em></em>2026.10.21<em></em><i data-icon="clock"></i>約 5 分鐘</div><h1>感測器都沒超標，<span>為什麼機台還會異常？</span></h1><p>第 12 秒，晶圓製程腔體的氣體流量正在升高，壓力卻降到 24。三項讀值都低於上限 90，怎麼還會響警報？Kumo Anomaly 根據多條感測曲線估回各項讀值，再看估計和實際差多遠。</p></div><!--geo-cover--><a class="geo-cover" href="#method"><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:609/649"><img src="principle.webp" srcset="principle.webp?v=8d47096a97ffcabf 1x" alt="" width="1671" height="941" style="width:274.384236%;top:-24.036980%;left:-0.985222%"></span><span>看技術原理圖 ↓</span></a><!--/geo-cover--></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-label="機台判讀互動示意">
 <div class="platehead row"><h2><i data-icon="pulse"></i>同一台機台，兩種判讀方式</h2>
 <div class="actions"><div class="switch" aria-label="機台狀態" role="group"><button data-mode="0" aria-pressed="false">正常運轉</button><button data-mode="1" aria-pressed="true">壓力偏離</button></div>
-<button id="expand" aria-label="放大教學圖" title="放大教學圖"><i data-icon="expand"></i></button></div></div>
+<button id="expand" aria-haspopup="dialog" aria-controls="zoom" aria-label="放大教學圖" title="放大教學圖"><i data-icon="expand"></i></button></div></div>
 <div class="flow">
 <div class="machine"><img src="chamber.png" alt="晶圓製程腔體剖面示意，頂部連接氣體管線和壓力計，內部有晶圓，右側接射頻電源。"><div><b>晶圓製程腔體</b><small>機台 A・同一製程步驟</small></div></div>
 <div class="arrow" aria-hidden="true"></div>
@@ -46,56 +69,186 @@
 <div class="arrow" aria-hidden="true"></div>
 <div class="verdicts" aria-live="polite">
 <div class="result"><b>單項上限檢查</b><strong><i data-icon="check"></i>未超標</strong><p>三項讀值都低於上限 90。</p></div>
-<div class="result" id="kumo"><b>Kumo 異常分數</b><strong id="state"></strong><p id="reason"></p></div>
+<div class="result" id="kumo"><b>第 12 秒的異常分數</b><strong id="state"></strong><p id="reason"></p></div>
 </div></div>
 <div class="note"><i data-icon="bulb"></i><span id="takeaway"></span></div>
-</section>
-<div class="caption">教學示意・讀值已換成 0 到 100 的相對刻度。曲線、估計值和門檻均為教學範例，未執行模型。</div>
-</div>
-<nav aria-label="文章章節"><div class="wrap row">
-<a href="#idea" class="active">看懂曲線</a><a href="#method">重建壓力</a><a href="#score">計算分數</a><!--x2-link--><a href="#evidence">效果與證據</a><!--/x2-link--><a href="#lab">警報門檻</a>
-</div></nav>
+</section><div class="caption">手算示意｜機台插圖、讀值、估計和門檻都用來解釋算法，未執行模型。切換運轉狀態會同步更新各圖。<a href="#graph">調整警報門檻 ↓</a></div></div>
+<nav aria-label="文章章節"><div class="wrap row"><a href="#idea" class="active">機台示例</a><a href="#input">看懂曲線</a><a href="#method">技術原理</a><a href="#score">運作過程</a><!--x2-link--><a href="#evidence">效果與證據</a><!--/x2-link--><a href="#lab">警報門檻</a></div></nav>
 <article class="wrap">
+<section id="input" data-teach="input">
+<h2>先分清楚，哪條線是感測器量到的？</h2>
+<p>同一台機台、同一個製程步驟，記錄氣體流量、腔體壓力與射頻功率。為了能在圖上比較，三種讀值各自換到 0 到 100 的相對刻度。實線是感測器的讀值，虛線是模型估計的走勢。</p>
+<p>看第 12 秒。流量讀到 72，功率讀到 60。壓力在第一段示例是 70，另一段是 24。只比較單項上限 90，兩種情況都能通過。要看出不尋常的組合，還得知道這些訊號平常怎麼一起變。</p>
+</section>
 <section id="method" data-teach="training">
 <h2>虛線從哪裡來？</h2>
-<p>看中間的壓力曲線。實線是感測器量到的壓力，虛線是模型根據這段訊號估出的壓力。把同一段訊號重新估出來，就叫做<strong>重建</strong>。</p><!--x2-training--><figure class="ex2 teaching-art" data-diagram="training"><a class="art-link" title="另開完整原理圖" href="principle.webp" target="_blank" rel="noopener"><img decoding="async" src="principle.webp" alt="壓力還沒超標，怎麼就響警報？。模型練習用剩下的訊號還原被遮住的讀值。讀取實際壓力、重建正常讀值、觀察偏離。單項讀值合格，仍可能偏離多條訊號的正常關係。"><span>放大看原圖 ↗</span></a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>模型練習用剩下的訊號還原被遮住的讀值，學到流量和壓力通常如何連動，再逐項取實際與重建讀值的絕對差，避免高低偏差互相抵消。</span></figcaption></figure><!--/x2-training-->
-<p>模型在訓練時會反覆做一種練習。先遮住部分讀值、加上雜訊，再根據剩下的線索，逐步去掉雜訊，把原來的訊號補回來。每次都有原始資料可以核對，久了就能學到流量和壓力通常怎麼一起變化。</p>
+<p>先看第 8 到 16 秒。暫時把一段壓力實測值藏起來，保留前後時刻與其他感測器的走勢。模型在訓練時反覆練習這樣的任務。主要訓練資料包含 17 組公開資料裡的 198 條多變量時間序列，其中也有異常片段。</p><!--x2-training--><figure class="ex2 teaching-art geo-lesson" data-diagram="training" data-asset="8d47096a97ffcabf87777de4c6507e1af7a82ecd5bdaa27e28f4b5edc1c1fc49"><a class="geo-full" target="_blank" rel="noopener" href="principle.webp?v=8d47096a97ffcabf"><img width="1671" height="941" src="principle.webp" srcset="principle.webp?v=8d47096a97ffcabf 1x" alt="把第 12 秒的壓力遮起來，還能用什麼估計？。同一台晶圓機台，同步讀取氣體流量、腔體壓力與射頻功率。暫時不給模型看這筆壓力。這一秒還看得到流量 72、功率 60。模型也參考前後時刻，逐步去噪，估回壓力 68。"></a><div class="geo-mobile"><h3>把第 12 秒的壓力遮起來，還能用什麼估計？</h3><ol><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:609/649"><img src="principle.webp" srcset="principle.webp?v=8d47096a97ffcabf 1x" alt="" width="1671" height="941" style="width:274.384236%;top:-24.036980%;left:-0.985222%"></span><div><b>01</b>同一台晶圓機台，同步讀取氣體流量、腔體壓力與射頻功率。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:404/649"><img src="principle.webp" srcset="principle.webp?v=8d47096a97ffcabf 1x" alt="" width="1671" height="941" style="width:413.613861%;top:-24.036980%;left:-157.673267%"></span><div><b>02</b>暫時不給模型看這筆壓力。這一秒還看得到流量 72、功率 60。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:603/649"><img src="principle.webp" srcset="principle.webp?v=8d47096a97ffcabf 1x" alt="" width="1671" height="941" style="width:277.114428%;top:-24.036980%;left:-176.451078%"></span><div><b>03</b>模型也參考前後時刻，逐步去噪，估回壓力 68。</div></li></ol></div><a class="geo-detail" href="principle.webp?v=8d47096a97ffcabf" target="_blank" rel="noopener">看完整技術原理圖 ↗</a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>圖中 68 是教學設定的重建值。只有拿回原本遮住的實測數字，才能算出偏差。</span></figcaption></figure><!--/x2-training-->
+<p>程式在要估回的位置加上已知的隨機雜訊。模型看到受干擾的數值、其他可用的觀測，以及這次加噪到了哪一步，先預測加進去的雜訊。程式拿它和真正加入的雜訊比較，依誤差調整模型。訓練分階段增加遮蔽和雜訊的難度。</p>
+<p>使用時，模型反過來逐步去掉估計的雜訊，重建一段讀值。即使感測器有讀數，也可以重新估一次，拿來和實測值比較。圖中的壓力估值 68 是教學設定，單靠流量 72 無法推算出 68。</p>
 <div class="panel">
 <div class="paneltop"><b>放大看第 8 到 16 秒</b><div class="switch" aria-label="機台狀態" role="group"><button data-mode="0" aria-pressed="false">正常運轉</button><button data-mode="1" aria-pressed="true">壓力偏離</button></div></div>
 <div id="rebuild" class="rebuild"></div>
-<div class="note"><i data-icon="bulb"></i><span id="insight"></span></div>
+<div class="note"><i data-icon="bulb"></i><span id="insight" aria-live="polite"></span></div>
 </div>
-<p class="fine">圖中用缺口示範補值。實際偵測時，Kumo 連有讀值的位置也會重新估計。為了方便比較，兩種情況共用同一條估計曲線。68 是教學示例，單靠流量 72 無法算出它。</p>
 </section>
 <section id="score" data-teach="inference">
-<h2>三條曲線，怎麼變成一個分數？</h2>
-<p>沿著第 12 秒往下看。每一項都用實際讀值和模型估計值相減，只看相差多少。這樣一項偏高、另一項偏低，差距也不會互相抵消。</p><!--x2-inference--><figure class="ex2 study" data-diagram="inference"><div class="xhead"><b>壓力還沒超標，怎麼就響警報？</b><small>教學示意</small></div><div class="where">固定第 12 秒壓力估值 68、另外兩項各差 2 和門檻 10，只改壓力讀值。</div><div class="xpick" role="group" aria-label="選擇圖中要追蹤的條件"><button type="button" data-x="0" aria-pressed="true">壓力 70</button><button type="button" data-x="1" aria-pressed="false">壓力 24</button></div><div aria-live="polite"><div class="study-state" data-xpanel="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" role="img" aria-label="第 12 秒三項平均絕對差為 2" font-family="system-ui, sans-serif"><text x="63" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">第 12 秒</text><circle cx="120" cy="15" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><text x="143" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">實際</text><path d="M183 7L183 23" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="206" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">估計</text><text x="299" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">絕對差</text><text x="46" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">氣體流量</text><text x="141" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|72 − 74|</text><text x="299" y="54" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 68L267 68" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M232.79999999999998 68L236.6 68" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="232.79999999999998" cy="68" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M236.6 61L236.6 75" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">腔體壓力</text><text x="141" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|70 − 68|</text><text x="299" y="102" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 116L267 116" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M229.0 116L225.2 116" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="229.0" cy="116" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M225.2 109L225.2 123" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">射頻功率</text><text x="141" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|60 − 62|</text><text x="299" y="150" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 164L267 164" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M210.0 164L213.8 164" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="210.0" cy="164" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M213.8 157L213.8 171" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="170" y="200" text-anchor="middle" fill="#102d54" font-size="17" font-weight="600">(2 ＋ 2 ＋ 2) ÷ 3 ＝ 2</text></svg><div><strong>壓力與平常相近</strong><div>第 12 秒的三個差距都是 2，平均絕對差也是 2。</div></div></div><div class="study-state" data-xpanel="1" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" role="img" aria-label="第 12 秒三項平均絕對差為 16" font-family="system-ui, sans-serif"><text x="63" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">第 12 秒</text><circle cx="120" cy="15" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><text x="143" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">實際</text><path d="M183 7L183 23" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="206" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">估計</text><text x="299" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">絕對差</text><text x="46" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">氣體流量</text><text x="141" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|72 − 74|</text><text x="299" y="54" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 68L267 68" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M232.79999999999998 68L236.6 68" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="232.79999999999998" cy="68" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M236.6 61L236.6 75" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">腔體壓力</text><text x="141" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|24 − 68|</text><text x="299" y="102" text-anchor="middle" fill="#b84b00" font-size="16" font-weight="600">44</text><path d="M96 116L267 116" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M141.6 116L225.2 116" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="141.6" cy="116" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M225.2 109L225.2 123" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">射頻功率</text><text x="141" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|60 − 62|</text><text x="299" y="150" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 164L267 164" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M210.0 164L213.8 164" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="210.0" cy="164" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M213.8 157L213.8 171" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="170" y="200" text-anchor="middle" fill="#102d54" font-size="17" font-weight="600">(2 ＋ 44 ＋ 2) ÷ 3 ＝ 16</text></svg><div><strong>同一秒壓力突然偏離</strong><div>氣體流量和射頻功率都只差 2，壓力差了 44。三項平均絕對差是 16。</div></div></div></div><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>壓力由 70 改為 24，與估值 68 的差距從 2 增至 44，三項平均差變為（44＋2＋2）÷3＝16，超過門檻 10，這並非 16% 的故障機率。</span></figcaption></figure><!--/x2-inference-->
-<div class="panel">
+<h2>三條曲線，怎麼變成第 12 秒的一個分數？</h2>
+<p>固定流量、壓力、功率的估值為 74、68、62。把每項實測與估值相減，取差距的絕對值，讓偏高和偏低不會互相抵消。三項差距加總再除以 3，就是這一秒的平均絕對誤差。</p><!--x2-inference--><figure class="ex2 teaching-art geo-lesson" data-diagram="inference" data-asset="b16ddd8dd5bfbe08bf28c64d565bd9c1cdd33cee6243ba358474e36bceb0cea4"><a class="geo-full" target="_blank" rel="noopener" href="operation.webp?v=b16ddd8dd5bfbe08"><img width="1672" height="941" src="operation.webp" srcset="operation.webp?v=b16ddd8dd5bfbe08 1x" alt="兩筆都在上限內，為什麼只有一筆響警報？。壓力 70 與估值 68 差 2，另外兩項也各差 2。平均為 2，低於門檻 10。壓力改成 24，差距擴大到 44。三項平均成為 16，超過門檻 10。"></a><div class="geo-mobile"><h3>兩筆都在上限內，為什麼只有一筆響警報？</h3><ol><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:826/683"><img src="operation.webp" srcset="operation.webp?v=b16ddd8dd5bfbe08 1x" alt="" width="1672" height="941" style="width:202.421308%;top:-22.108346%;left:-1.210654%"></span><div><b>01</b>壓力 70 與估值 68 差 2，另外兩項也各差 2。平均為 2，低於門檻 10。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:825/683"><img src="operation.webp" srcset="operation.webp?v=b16ddd8dd5bfbe08 1x" alt="" width="1672" height="941" style="width:202.666667%;top:-22.108346%;left:-101.454545%"></span><div><b>02</b>壓力改成 24，差距擴大到 44。三項平均成為 16，超過門檻 10。</div></li></ol></div><a class="geo-detail" href="operation.webp?v=b16ddd8dd5bfbe08" target="_blank" rel="noopener">看完整運作過程圖 ↗</a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>第 12 秒的手算。單一壓力上限 90 和三項平均偏差門檻 10，判斷的是兩件事。這裡固定估值，只換壓力讀值。</span></figcaption></figure><figure class="ex2 study" data-diagram="inference"><div class="xhead"><b>壓力還沒超過上限，為什麼會響警報？</b><small>教學示意</small></div><div class="where">只看第 12 秒，固定壓力估值 68，流量和功率各差 2，只改實測壓力。</div><div class="xpick" role="group" aria-label="選擇圖中要追蹤的條件"><button type="button" data-x="0" aria-pressed="true">壓力 70</button><button type="button" data-x="1" aria-pressed="false">壓力 24</button></div><div aria-live="polite"><div class="study-state" data-xpanel="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" role="img" aria-label="第 12 秒三項平均絕對差為 2" font-family="system-ui, sans-serif"><text x="63" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">第 12 秒</text><circle cx="120" cy="15" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><text x="143" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">實際</text><path d="M183 7L183 23" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="206" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">估計</text><text x="299" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">絕對差</text><text x="46" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">氣體流量</text><text x="141" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|72 − 74|</text><text x="299" y="54" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 68L267 68" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M232.79999999999998 68L236.6 68" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="232.79999999999998" cy="68" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M236.6 61L236.6 75" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">腔體壓力</text><text x="141" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|70 − 68|</text><text x="299" y="102" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 116L267 116" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M229.0 116L225.2 116" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="229.0" cy="116" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M225.2 109L225.2 123" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">射頻功率</text><text x="141" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|60 − 62|</text><text x="299" y="150" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 164L267 164" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M210.0 164L213.8 164" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="210.0" cy="164" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M213.8 157L213.8 171" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="170" y="200" text-anchor="middle" fill="#102d54" font-size="17" font-weight="600">(2 ＋ 2 ＋ 2) ÷ 3 ＝ 2</text></svg><div><strong>壓力與平常相近</strong><div>第 12 秒的三個差距都是 2，平均絕對差也是 2。</div></div></div><div class="study-state" data-xpanel="1" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 223" role="img" aria-label="第 12 秒三項平均絕對差為 16" font-family="system-ui, sans-serif"><text x="63" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">第 12 秒</text><circle cx="120" cy="15" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><text x="143" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">實際</text><path d="M183 7L183 23" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="206" y="20" text-anchor="middle" fill="#102d54" font-size="14" font-weight="600">估計</text><text x="299" y="20" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">絕對差</text><text x="46" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">氣體流量</text><text x="141" y="54" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|72 − 74|</text><text x="299" y="54" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 68L267 68" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M232.79999999999998 68L236.6 68" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="232.79999999999998" cy="68" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M236.6 61L236.6 75" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">腔體壓力</text><text x="141" y="102" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|24 − 68|</text><text x="299" y="102" text-anchor="middle" fill="#b84b00" font-size="16" font-weight="600">44</text><path d="M96 116L267 116" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M141.6 116L225.2 116" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="141.6" cy="116" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M225.2 109L225.2 123" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="46" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">射頻功率</text><text x="141" y="150" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">|60 − 62|</text><text x="299" y="150" text-anchor="middle" fill="#1264db" font-size="16" font-weight="600">2</text><path d="M96 164L267 164" fill="none" stroke="#aed0fa" stroke-width="3" stroke-dasharray="none"/><path d="M210.0 164L213.8 164" fill="none" stroke="#b84b00" stroke-width="5" stroke-dasharray="none"/><circle cx="210.0" cy="164" r="3" fill="#fff0d8" stroke="#b84b00" stroke-width="1.4"/><path d="M213.8 157L213.8 171" fill="none" stroke="#1264db" stroke-width="2" stroke-dasharray="none"/><text x="170" y="200" text-anchor="middle" fill="#102d54" font-size="17" font-weight="600">(2 ＋ 44 ＋ 2) ÷ 3 ＝ 16</text></svg><div><strong>同一秒壓力突然偏離</strong><div>氣體流量和射頻功率都只差 2，壓力差了 44。三項平均絕對差是 16。</div></div></div></div><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>壓力由 70 變 24，和估值 68 的差距從 2 變 44。三項平均差由 2 增至 16，超過預設門檻 10。</span></figcaption></figure><!--/x2-inference-->
+<p>流量 72 和估值 74 差 2，功率 60 和估值 62 也差 2。壓力若為 70，和 68 差 2，三項平均是（2 ＋ 2 ＋ 2）÷ 3 ＝ 2。</p>
+<p>只把這一秒的壓力改為 24，壓力差距就有 68 − 24 ＝ 44。平均變成（2 ＋ 44 ＋ 2）÷ 3 ＝ 16。以預設門檻 10 比較，2 不觸發警報，16 會觸發。16 表示平均相差 16 個刻度，無法換算成故障機率。</p>
+<details><summary>展開第 12 秒的逐項驗算</summary><div class="panel">
 <div class="paneltop"><b>第 12 秒的三項差距</b><div class="switch" aria-label="機台狀態" role="group"><button data-mode="0" aria-pressed="false">正常運轉</button><button data-mode="1" aria-pressed="true">壓力偏離</button></div></div>
 <div class="inner" id="diff" aria-live="polite"></div>
 <div class="note"><i data-icon="bulb"></i><span id="explain"></span></div>
-</div>
-<p>把三項差距加起來再除以 3，就是<strong>平均絕對誤差（MAE）</strong>。Kumo 用它表示這一秒有多反常。以壓力偏離為例，分數 16 表示三項平均相差 16 個刻度，不能解讀成機台有 16% 的故障機率。</p>
+</div></details>
+<p>為了看清算式，這兩次都沿用同一條估計曲線。真實的輸入改變也可能讓預測跟著變。若某項沒有實測值，就不能把它算成差距為零，再照樣除以 3。</p>
 </section>
-<!--x2-evidence--><section id="evidence" data-teach="evidence"><h2>效果與證據</h2><div class="ex2" data-result="作者報告"><div class="xhead"><b>異常檢測平均精確度</b><small>作者報告</small></div><div class="xread">NVIDIA 用五萬筆正常觀測微調，在單張 H100、三組配對隨機種子下，測試集平均精確度由 0.016 提高至 0.201。</div><div class="xkey">數值越高越好 · 長條從 0 起算</div><div class="xm"><div class="xmrow"><div>微調前</div><span><u style="width:7.960%"></u></span><b>0.016</b></div><div class="xmrow"><div>微調後</div><span><u style="width:100.000%"></u></span><b>0.201</b></div></div><div class="xread">這項指標概括不同門檻下的精確度與召回表現。頁面上的單秒重建差距不能直接換成這個分數或機台故障率。</div><div class="xsource"><span>huggingface.co</span><a href="https://huggingface.co/blog/nvidia/kumo-anomaly" target="_blank" rel="noopener">查核依據 ↗</a></div></div></section><!--/x2-evidence--><section id="lab" data-teach="limits">
-<h2>分數多高才會響警報？</h2>
-<p>上限 90 看的是<strong>單一感測器的讀值</strong>，預設門檻 10 看的是<strong>三項平均差距</strong>。以預設的「壓力偏離」為例，壓力 24 低於 90，但異常分數 16 高於 10，所以這一秒會被標記。</p>
-<p>把每一秒的分數連起來，就得到下圖的藍線。拖動門檻，移動的是橘色虛線，藍線上的分數保持不變。高過虛線的點會填滿，代表警報響起。</p>
+<!--x2-evidence--><section id="evidence" data-teach="evidence"><h2>效果與證據</h2><div class="ex2" data-result="作者報告"><div class="xhead"><b>用一批正常資料微調，能否讓異常更容易被找出來？</b><small>作者報告</small></div><div class="xread">NVIDIA 用 5 萬筆正常觀測微調，在一張 H100 上做三組配對實驗。測試集平均精確度 AP 由 0.016 升到 0.201，增加 0.185。AP 綜合不同門檻下能抓到多少異常，以及抓到的有多少確實異常，越高越好。</div><div class="xkey">數值越高越好 · 長條從 0 起算</div><div class="xm"><div class="xmrow"><div>微調前</div><span><u style="width:7.960%"></u></span><b>0.016</b></div><div class="xmrow"><div>微調後</div><span><u style="width:100.000%"></u></span><b>0.201</b></div></div><div class="xread">這是微調實驗。發布說明這一段未提供測試筆數與異常占比。頁面滑桿只改一個門檻，逐秒統計教學資料上的警報，無法推回晶圓機台故障率。</div><div class="xsource"><span>huggingface.co</span><a href="https://huggingface.co/blog/nvidia/kumo-anomaly" target="_blank" rel="noopener">查核依據 ↗</a></div></div></section><!--/x2-evidence--><section id="lab" data-teach="limits">
+<h2>拉高門檻，哪幾秒的警報會消失？</h2>
+<p id="rule">固定「壓力偏離」的曲線，只移動橘色虛線。藍線上的分數不變，這裡約定嚴格高於門檻才標記。第 11、12、13 秒的分數約為 11、16、12.67。門檻設 10，三秒都會標記。調到 12，只剩第 12、13 秒。調到 16，連等於 16 的點也不標記。</p>
 <div class="panel">
 <div class="paneltop"><b>逐秒異常分數</b><div class="switch" aria-label="機台狀態" role="group"><button data-mode="0" aria-pressed="false">正常運轉</button><button data-mode="1" aria-pressed="true">壓力偏離</button></div><button class="reset" id="reset">重設為 10</button></div>
 <div class="inner">
 <div class="legend labkey"><span class="solid">分數</span><span class="dash">門檻</span><span class="event" id="eventkey">已知異常時段</span></div>
 <div id="graph" role="img"></div>
-<div class="control"><label for="limit">警報門檻 <output id="value" for="limit">10</output></label><input id="limit" type="range" min="1" max="20" value="10" step="1" aria-describedby="rule"></div>
+<div class="control"><label for="limit">警報門檻 <output id="value" for="limit">10</output></label><input id="limit" type="range" min="1" max="20" value="10" step="1" aria-describedby="rule" aria-controls="graph counts response"></div>
 <div class="counts" id="counts"></div></div>
-<div class="note" aria-live="polite"><i data-icon="bulb"></i><span id="response"></span></div></div>
-<p class="fine" id="rule">這裡用固定門檻示範，分數等於門檻時不標記。假設事後查明「壓力偏離」時只有第 11 到 13 秒異常，「正常運轉」時全程正常。誤報和漏報都按秒計算。</p>
-<h3>機台本來就會波動，門檻也會跟著變</h3>
-<p>假設機台啟動時壓力起伏大，穩定後起伏小。同樣的差距，啟動時很常見，穩定後卻很少見。Kumo 可以把訊號分成較穩定的時段，各自設定基準（SCS），也可以同時看短、中、長時間的變化（MACS）。</p>
-<p><strong>回到第 12 秒。</strong><span id="closing"></span></p>
+<div class="note" aria-live="polite"><i data-icon="bulb"></i><span id="response"></span></div></div><p><strong id="closing"></strong></p>
+<p>假設事後查明只有第 11 至 13 秒異常，「正常運轉」則全程正常。逐秒對照才能數出誤報和漏報。這些事後標記沒有交給模型當輸入。論文的警報公式採大於或等於，和這支滑桿的等號規則不同。</p>
+<h3>同一個分數，為什麼還要看機台當時在做什麼？</h3>
+<p>機台啟動和穩定運轉時，正常波動幅度可能不同。Kumo 還能分段調整判斷基準（SCS），或綜合不同長度的時間窗（MACS）。即使分數很高，也得查製程配方和感測器紀錄，才能區分切換配方、量測失準與設備故障。</p>
+<p class="fine">方法與實驗依據見<a href="https://huggingface.co/blog/nvidia/kumo-anomaly" target="_blank" rel="noopener">NVIDIA 發布說明｜方法與微調結果</a>、<a href="https://github.com/NVIDIA/Kumo-TS" target="_blank" rel="noopener">Kumo-TS 官方程式庫｜模型與異常分數</a>、<a href="https://arxiv.org/html/2610.12754v1" target="_blank" rel="noopener">NV-Tesseract-AD 論文｜第 3 節與式 28–31</a>。</p>
 </section>
 <footer class="row"><a href="https://hctsaik.github.io/ai-geeks-radar/">AI Geeks 雷達總覽</a><a href="#top">回到頁首</a></footer>
-</article>
-</main>
+</article></main>
 <dialog aria-label="放大教學圖"><div id="zoom"></div></dialog>
+<script>
+(() => {
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const paths={
+ book:'<path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ external:'<path d="M13 4h7v7M20 4 10 14M10 5H4v15h15v-6"/>',
+ pulse:'<path d="M1 12h5l3-9 5 18 3-9h6"/>',
+ expand:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+ close:'<path d="m5 5 14 14M5 19 19 5"/>',
+ check:'<circle cx="12" cy="12" r="9.5"/><path d="m7.7 12 3 3 5.9-6"/>',
+ alert:'<path d="M10.4 4a1.85 1.85 0 0 1 3.2 0l8.3 14.3A1.8 1.8 0 0 1 20.3 21H3.7a1.8 1.8 0 0 1-1.6-2.7Z"/><path d="M12 9v5m0 3v.1"/>',
+ bulb:'<path fill="#ffdc58" d="M8.5 16c0-3-3.5-3.4-3.5-8a7 7 0 0 1 14 0c0 4.6-3.5 5-3.5 8Z"/><path d="M9 19h6m-5 3h4M12 16v-5m-2-2 2 2 2-2"/>'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>'}
+$$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+const names=['氣體流量','腔體壓力','射頻功率'];
+const reference=[
+[31,34,30,38,43,39,47,41,48,53,51,63,74,70,66,58,55,59,47,45,50],
+[29,30,27,34,39,36,44,39,43,50,46,59,68,65,60,55,52,56,44,42,45],
+[51,46,49,58,54,59,53,61,56,57,63,58,62,59,61,55,58,53,57,50,55]];
+const delta=[-2,3,-3,2,-2,3,-4,3,-2,2,-2,3,-2,2,-3,4,-2,3,-3,3,-2];
+let drift=true;
+const limit=$('#limit');
+let scores=[];
+function rebuild(measured) {
+ const x=t=>14+(t-8)*29, y=v=>133-v*1.26;
+ const point=(v,i)=>x(i)+','+y(v);
+ const curve=(arr,a,b,color,dash='')=>'<polyline points="'+arr.map(point).slice(a,b+1).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+ const marker=(v,color)=>'<circle cx="130" cy="'+y(v)+'" r="5" fill="'+color+'" stroke="white" stroke-width="1.5"/><text x="130" text-anchor="middle" stroke="white" stroke-width="3" paint-order="stroke" y="'+(y(v)+(v<40?20:-11))+'" fill="'+color+'" font-weight="700">'+v+'</text>';
+ const seen=measured[1],est=reference[1],blue='#1261ce',amber='#bd4b06',gray='#4e657f';
+ const descriptions=['遮住一段壓力，保留前後讀值和氣體流量。','參考前後讀值和其他訊號，逐步估回壓力走勢。','第 12 秒，實際讀值 '+seen[12]+'，模型估計 68，相差 '+Math.abs(68-seen[12])+'。'];
+ $('#rebuild').innerHTML=['保留線索','補出壓力','對照原始讀值'].map((title,i)=>{
+  const ends=curve(seen,8,9,blue)+'<circle cx="246" cy="'+y(seen[16])+'" r="3" fill="'+blue+'"/>';
+  const flow=curve(measured[0],8,16,'#007b65');
+  const shape=i===0?flow+ends+'<text x="130" y="112" fill="#52667a" text-anchor="middle">遮住的壓力</text>':(i===1?ends:curve(seen,8,16,blue))+curve(est,8,16,gray,'5 5')+(i===2&&drift?curve(seen,10,15,amber)+marker(seen[12],amber):'')+(i===2&&!drift?marker(seen[12],blue):marker(68,gray));
+  const key='<div class="key">'+(i===0?'<span style="--c:#007b65">氣體流量</span>':'<span class="estimated" style="--c:#4e657f">估計壓力</span>')+'<span style="--c:'+(i===2&&drift?amber:blue)+'">實際壓力</span></div>';
+  return '<div><b>'+title+'</b>'+key+'<svg viewBox="0 0 260 162" aria-hidden="true"><rect x="57.5" y="21" width="174" height="112" rx="4" fill="'+(i?'#f1f6fe':'#f2f5f8')+'"/><path d="M14 133H246M130 20V133" stroke="#abbfd6" stroke-dasharray="3 4"/>'+shape+'<g fill="#52667a" text-anchor="middle"><text x="22" y="153">8 秒</text><text x="130" y="153">12 秒</text><text x="238" y="153">16 秒</text></g></svg><p>'+descriptions[i]+'</p></div>'
+ }).join('');
+ $('#insight').textContent=drift?'流量上升時，模型估計壓力也會升高。實際壓力卻降到 24，兩條線在第 12 秒相差 44。':'實際壓力升到 70，和估計的 68 只差 2，兩條線幾乎重疊。';
+}
+function renderMachine(){
+  const measured=reference.map((r,j)=>r.map((v,t)=>v+delta[t]*(j===1?-1:1)));
+  if(drift) measured[1].splice(10,6,43,32,24,31,40,49);
+  const losses=reference.map((r,j)=>Math.abs(measured[j][12]-r[12]));
+  const score=losses.reduce((a,b)=>a+b)/3;
+  const threshold=Number(limit.value);
+  const flag=score>threshold;
+  scores=reference[0].map((_,t)=>reference.reduce((sum,r,j)=>sum+Math.abs(measured[j][t]-r[t]),0)/3);
+  const point=(v,i)=>i*20+','+(100-v);
+  const line=(arr,stroke,more='')=>'<polyline points="'+arr.map(point).join(' ')+'" stroke="'+stroke+'" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round" '+more+'/>';
+  $('#signals').innerHTML=reference.map((r,j)=>{
+    let band=j===1&&drift;
+    return '<div class="trace"><span>'+names[j]+'</span><svg role="img" aria-label="第 12 秒，'+names[j]+'觀測 '+measured[j][12]+'，重建 '+r[12]+'" viewBox="0 0 400 100" preserveAspectRatio="none"><rect width="400" height="100" rx="7" fill="#f6faff"/>'+
+      [20,50,80].map(y=>'<path d="M0 '+y+'h400" stroke="#d8e5f2" stroke-width="1"/>').join('')+
+      '<rect x="200" width="100" height="100" fill="'+(drift?'#ffecd6':'#e1efff')+'" opacity=".77"/><path d="M240 0v100" stroke="'+(drift?'#d98033':'#2474d4')+'" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+      (band?'<polygon points="'+r.map(point).slice(10,16).concat(measured[j].map(point).slice(10,16).reverse()).join(' ')+'" fill="#ffd39e"/>':'')+
+      line(r,'#687e98','stroke-dasharray="5 5"')+line(measured[j],'#1768d6')+
+      (band?'<polyline points="'+measured[j].map(point).slice(10,16).join(' ')+'" fill="none" stroke="#df6105" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>':'')+
+      '<ellipse cx="240" cy="'+(100-measured[j][12])+'" rx="5.6" ry="6.7" fill="'+(band?'#eb6404':'#1261ce')+'" stroke="white" stroke-width="2"/></svg></div>'
+  }).join('')+'<div class="times"><span>0 秒</span><b>12 秒</b><span>20 秒</span></div>';
+  $('#signals').classList.toggle('calm',!drift);
+  $('#kumo').classList.toggle('normal',!flag);
+  $('#state').innerHTML='<i>'+icon(flag?'alert':'check')+'</i>'+(flag?'建議覆核':'未觸發警報');
+  $('#reason').textContent='分數 '+score+'，'+(flag?'高於':score===threshold?'等於':'低於')+'門檻 '+threshold+'。';
+  $('#closing').textContent='目前第 12 秒的分數是 '+score+'，'
+    +(flag?'高於':score===threshold?'等於':'低於')+'門檻 '+threshold+'，'
+    +(flag?'標記這一秒。':'這一秒不標記。');
+  $('#takeaway').textContent=drift?'看第 12 秒的壓力曲線。實線降到 24，虛線升到 68，兩者相差 44。':'第 12 秒，壓力升到 70，和模型估計的 68 很接近。';
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===+drift));
+  rebuild(measured);
+  updateDetail(measured,losses,score);
+  runLab();
+}
+$$('[data-mode]').forEach(b=>b.onclick=()=>{drift=b.dataset.mode==='1';renderMachine()});
+const modal=$('dialog'),plate=$('#visual'),home=plate.parentNode,zoom=$('#expand');
+function zoomLabel(isOpen){zoom.title=isOpen?'關閉放大圖':'放大教學圖';zoom.setAttribute('aria-label',zoom.title);zoom.innerHTML='<i>'+icon(isOpen?'close':'expand')+'</i>'}
+zoom.onclick=()=>{
+ if(modal.open){modal.close();return}
+ home.style.minHeight=home.offsetHeight+'px';
+ $('#zoom').append(plate);zoomLabel(true);modal.showModal();modal.scrollTop=0;zoom.focus({preventScroll:true});
+};
+modal.onclose=()=>{home.prepend(plate);home.style.minHeight='';zoomLabel(false);zoom.focus({preventScroll:true})};
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+renderMachine();
+function updateDetail(measured,losses,score){
+ $('#diff').innerHTML='<div class="drow head"><span>感測器</span><span>實際</span><span>估計</span><span>絕對差距</span></div>'+names.map((n,j)=>'<div class="drow"><b>'+n+'</b><span>'+measured[j][12]+'</span><span>'+reference[j][12]+'</span><div class="bar"><div><div style="width:'+losses[j]+'%"></div></div><b>'+losses[j]+'</b></div></div>').join('')+
+ '<div class="math">平均絕對誤差 <b>（'+losses.join(' ＋ ')+'）÷ 3 ＝ '+score+'</b></div>';
+ $('#explain').textContent=drift?'流量和功率各差 2，壓力差了 44。三項加起來是 48，除以 3 就得到 16。':'三項各差 2，平均就是 2。這一秒的讀值和估計值很接近。';
+}
+function runLab(){
+ const val=Number(limit.value);$('#value').value=val;
+ limit.setAttribute('aria-valuetext',val+'，僅標記高於此分數的時間點');
+ const actual=drift?[11,12,13]:[],alerts=scores.flatMap((s,t)=>s>val?[t]:[]);
+ const hit=alerts.filter(t=>actual.includes(t)).length,fp=alerts.length-hit,miss=actual.length-hit;
+ const w=Math.max(235,$('#graph').clientWidth),h=180,left=30,step=(w-left-14)/20,x=t=>left+t*step,y=v=>h-8*v;
+ const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="#4c637f" font-size="13" text-anchor="'+anchor+'">'+t+'</text>';
+ $('#eventkey').style.display=drift?'':'none';
+ let svg='<svg viewBox="0 0 '+w+' 214" aria-hidden="true"><rect x="'+x(10.5)+'" y="20" width="'+step*3+'" height="160" fill="'+(drift?'#ffe6bf':'none')+'"/>';
+ [0,5,10,15,20].forEach(i=>{svg+='<path d="M'+left+' '+y(i)+'H'+x(20)+'" stroke="#cfdeeb"/>'+label(left-9,y(i)+4,i,'end')+label(x(i),201,i)});
+ svg+='<path d="M'+left+' '+y(val)+'H'+x(20)+'" stroke="#b24b0b" stroke-dasharray="6 4" stroke-width="2"/><polyline points="'+scores.map((v,i)=>x(i)+','+y(v)).join(' ')+'" stroke="#166ddd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>';
+ scores.forEach((v,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(v>val?5:3.3)+'" stroke="#1261ce" stroke-width="2" fill="'+(v>val?'#1261ce':'white')+'"><title>第 '+i+' 秒，分數 '+Number(v.toFixed(2))+'</title></circle>'});
+ $('#graph').innerHTML=svg+label(x(12),y(scores[12])-11,scores[12])+'</svg>';
+ $('#graph').setAttribute('aria-label','橫軸為第 0 至 20 秒，縱軸為分數。第 12 秒分數 '+scores[12]+'。門檻 '+val+'，標記 '+(alerts.length?alerts.join('、')+' 秒':'無'));
+ $('#counts').innerHTML=['正確標記','誤報','漏報'].map((s,i)=>'<div>'+s+'<b>'+[hit,fp,miss][i]+' <small>個時間點</small></b></div>').join('');
+ $('#response').textContent=!drift
+  ? (fp?'這段全程正常。門檻太低，連日常波動都觸發警報，共誤報 '+fp+' 秒。':'這段全程正常，分數都沒有超過門檻。')
+  : fp?'三秒異常都有標出，但另有 '+fp+' 秒正常波動也觸發了警報。'
+  : miss===3?'最高分只有 16，沒有任何一秒超過門檻。整段異常都漏掉了。'
+  : miss?'只有第 '+alerts.join('、')+' 秒超過門檻。漏掉 '+miss+' 秒，會低估這次異常持續的時間。'
+  :'第 11、12、13 秒的分數約為 11、16、12.67，都高過門檻。第 14 秒降到約 8.67，警報解除。';
+}
+limit.oninput=renderMachine;
+$('#reset').onclick=()=>{limit.value=10;renderMachine()};
+new ResizeObserver(runLab).observe($('#graph'));
+const links=$$('nav a');
+function follow(){
+ const a=links.filter(a=>$(a.hash).getBoundingClientRect().top<110).pop()||links[0];
+ const current=window.innerHeight+scrollY>=document.documentElement.scrollHeight-3?links.at(-1):a;
+ if(current.hasAttribute('aria-current'))return;
+ links.forEach(l=>{l.classList.toggle('active',l===current);l.removeAttribute('aria-current')});
+ current.setAttribute('aria-current','location');
+ const row=current.parentElement;
+ row.scrollLeft=current.offsetLeft-row.offsetLeft-(row.clientWidth-current.offsetWidth)/2;
+}
+addEventListener('scroll',follow,{passive:true});follow();
+
+})();
+</script>
 </body></html>
