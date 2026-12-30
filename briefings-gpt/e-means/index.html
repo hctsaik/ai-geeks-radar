@@ -4,10 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>e-means｜同一張照片，為什麼會換群？・AI Geeks 好讀版 GPT</title>
-<meta name="description" content="用照片亮度學會 e-means 的小批次分群。調整新資料的權重，觀察中心、分界與新照片的歸屬一起改變。">
+<meta name="description" content="如果相簿一直增加照片，怎麼更新「偏暗」和「偏亮」兩群的代表值？e-means 每讀一小批，就用新舊兩份亮度總和與張數重算群中心。中心一移動，下一張照片的歸屬就可能改變。">
 <link rel="stylesheet" href="style.css">
-<script defer src="lesson.js"></script>
-<!--x2-files--><link rel="stylesheet" href="../assets/explain-v2.css"><script defer src="../assets/explain-v2.js"></script><link rel="stylesheet" href="visual.css"><!--/x2-files--></head>
+
+<style>
+    .wrap.lead .geo-cover{max-width:215px}
+    .plate .switch button{min-height:44px}
+    article .ex2 figcaption{margin:0;text-align:left}
+    article .ex2 figcaption span{font-size:1rem}
+    #use caption{text-align:left;font-weight:650;padding:0 0 .5em}
+    #epochs .fine a{display:inline-block;padding:.35em 0}
+    @media(max-width:800px){
+      nav .row{justify-content:flex-start}
+      .wrap.lead .geo-cover{max-width:174px}
+    }
+    @media(max-width:620px){
+      header .rightlinks{gap:10px}
+      header .rightlinks a:last-child{display:flex}
+      header .rightlinks a:last-child i{display:none}
+    }
+    @media(max-width:355px){
+      .lead .eyebrow{gap:4px;white-space:nowrap}
+      .lead .eyebrow span{padding-inline:5px}
+      .lead .eyebrow i{display:none}
+    }
+    </style><!--x2-files--><link rel="stylesheet" href="../assets/explain-v2.css"><script defer src="../assets/explain-v2.js"></script><link rel="stylesheet" href="visual.css?v=699f0cc52bb1"><!--/x2-files--></head>
 <body id="top">
 <header><div class="wrap row">
 <a class="brand" href="https://hctsaik.github.io/ai-geeks-radar/" aria-label="AI Geeks 雷達總覽"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M35 14a16 16 0 1 1-8-9M29 19a9 9 0 1 1-9-8"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="33" cy="7" r="2" fill="currentColor"/></svg>AI Geeks</a>
@@ -34,16 +55,11 @@
 <use href="#pine" transform="translate(12 37) scale(2.3)"/><use href="#pine" transform="translate(29 55) scale(1.5)"/><use href="#pine" transform="translate(44 73)"/><use href="#pine" transform="translate(153 42) scale(2)"/><use href="#pine" transform="translate(136 57) scale(1.5)"/><use href="#pine" transform="translate(124 73)"/></g>
 </symbol>
 </defs></svg>
-<div class="wrap lead" data-teach="method">
-<div class="eyebrow"><span>非監督式學習</span><b>e-means</b><em></em>向量分群<em></em><i data-icon="clock"></i>約 4 分鐘</div>
-<h1>同一張照片，<span>為什麼會換群？</span></h1>
-<p>把相簿分成偏暗、偏亮兩群，電腦怎麼知道多亮才算亮？<strong>e-means 把相簿分成小批次，每看完一批就重新計算各群的代表值。</strong>這個代表值叫作「群中心」。中心一移動，下一張照片就可能分到另一邊。</p>
-</div>
-<div class="wrap">
-<section class="plate" id="visual" data-teach="mechanism" aria-labelledby="diagram-title">
+<div class="wrap lead" data-teach="method"><div class="geo-intro"><div class="eyebrow"><span>非監督式學習</span><b>e-means</b><em></em>向量分群<em></em><i data-icon="clock"></i>約 4 分鐘</div><h1>同一張照片，<span>為什麼會換群？</span></h1><p>如果相簿一直增加照片，怎麼更新「偏暗」和「偏亮」兩群的代表值？e-means 每讀一小批，就用新舊兩份亮度總和與張數重算群中心。中心一移動，下一張照片的歸屬就可能改變。</p></div><!--geo-cover--><a class="geo-cover" href="#learn"><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:519/653"><img src="principle.webp" srcset="principle.webp?v=41ca83f9ec27da19 1x" alt="" width="1672" height="941" style="width:322.157996%;top:-23.583461%;left:-1.734104%"></span><span>看技術原理圖 ↓</span></a><!--/geo-cover--></div>
+<div class="wrap"><section id="visual" class="plate" data-teach="mechanism" aria-labelledby="diagram-title">
 <div class="platehead row"><h2 id="diagram-title"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1664cd" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>亮度 9.4 的照片，離哪個中心近？</h2>
-<div class="actions"><b>這批 6、8 的權重</b><div class="switch" role="group" aria-label="調整亮度 6 和 8 這一批的權重"><button type="button" data-weight="25" aria-pressed="true">25%</button><button type="button" data-weight="50" aria-pressed="false">50%</button><button type="button" data-weight="75" aria-pressed="false">75%</button></div></div></div>
-<figure>
+<div class="actions"><b>這批 6、8 的權重</b><div class="switch" role="group" aria-describedby="weight-setup" aria-label="調整亮度 6 和 8 這一批的權重"><button type="button" aria-controls="weight-comparison reason" data-weight="25" aria-pressed="true">25%</button><button type="button" aria-controls="weight-comparison reason" data-weight="50" aria-pressed="false">50%</button><button type="button" aria-controls="weight-comparison reason" data-weight="75" aria-pressed="false">75%</button></div></div></div>
+<figure id="weight-comparison">
 <div class="scene" role="img" aria-label="左側偏暗群中心為 4，右側偏亮群中心為 14，固定的新照片亮度 9.4 在分界 9 的右側。">
 <div class="axis">
 <div class="zone dark"></div><div class="zone light"></div>
@@ -58,54 +74,109 @@
 </figure>
 <div class="note"><i data-icon="bulb"></i><span id="reason">9.4 在分界 9 的右邊，離偏亮群更近。把新資料權重調到 50%，看看分界移到哪裡。</span></div>
 </section>
-<p class="caption">手算示意｜照片用插圖表示，亮度分數由 0 到 16。每次都從中心 3 和 14 開始。這批 6、8 都歸偏暗群，所以只有偏暗中心移動，偏亮中心仍是 14。亮度 9.4 的照片只用來看結果。</p>
-</div>
-<nav aria-label="文章段落"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">分群依據</a><a href="#learn">更新中心</a><a href="#use">新照片歸哪群</a><!--x2-link--><a href="#evidence">效果與證據</a><!--/x2-link--><a href="#epochs">為何更快</a></div></nav>
+<p id="weight-setup" class="caption">手算示意｜照片用插圖表示，亮度分數由 0 到 16。每次都從中心 3 和 14 開始。這批 6、8 都歸偏暗群，所以只有偏暗中心移動，偏亮中心仍是 14。亮度 9.4 的照片只用來看結果。</p></div>
+<nav aria-label="文章段落"><div class="wrap row"><a href="#visual">互動圖解</a><a href="#input">分群依據</a><a href="#learn">技術原理</a><a href="#use">運作過程</a><!--x2-link--><a href="#evidence">效果與證據</a><!--/x2-link--><a href="#epochs">方法限制</a></div></nav>
 <article class="wrap">
 <section id="input" data-teach="input">
-<h2>電腦看見的是亮度，怎麼學出兩群？</h2>
-<p>假設你有一萬張照片。先用程式把每張照片的平均亮度換成 0 到 16 的分數，越亮分數越高。你指定分成兩群，但不用一張張標出「偏暗」或「偏亮」。這就是<strong>非監督式分群</strong>。</p>
-<p>演算法先選出兩個起始中心。假設現在這兩個中心在 3 和 14。分數 8.5 剛好離兩邊一樣遠，所以它是分界。接下來這批照片亮度是 6 和 8，都在 8.5 左邊，先分給中心在 3 的那一群。</p>
+<h2>先看兩個中心，新來的 6 和 8 該放哪邊？</h2>
+<p>把一張山景照簡化成一個自訂的亮度值，數字越大越亮。左邊偏暗群的亮度總和是 6，有效張數是 2，中心就是 6 ÷ 2 ＝ 3。右邊偏亮群的中心是 14。</p>
+<p>先用舊中心決定整批照片的歸屬。離兩邊一樣遠的位置在（3 ＋ 14）÷ 2 ＝ 8.5。這批照片亮度為 6 和 8，都落在左邊。另留一張亮度 9.4 的照片，等更新完再判斷，這次不拿它更新中心。</p>
 <div class="panel examples"><div class="paneltop"><b>先用舊中心，分好這一批</b><small>距離取兩個分數的差距</small></div>
 <div class="example"><span><svg viewBox="0 0 160 100" style="filter:brightness(.63)"><use href="#photo"/></svg>亮度 6</span><div><b style="--w:37.5%">離 3 差 3</b><b style="--w:100%">離 14 差 8</b></div><strong>歸偏暗群</strong></div>
 <div class="example"><span><svg viewBox="0 0 160 100" style="filter:brightness(.76)"><use href="#photo"/></svg>亮度 8</span><div><b style="--w:62.5%">離 3 差 5</b><b style="--w:75%">離 14 差 6</b></div><strong>歸偏暗群</strong></div>
-</div>
-<p>這兩張都比中心 3 亮，表示中心可能偏低。演算法用一個數字衡量分群的好壞，把每張照片到最近中心的距離平方，再取平均。<strong>訓練的目標，就是找到讓這個平均值盡量小的中心位置。</strong></p>
-<p>真實影像分群常用模型抽出的多個特徵，合起來叫作向量。這裡只用亮度一項，方便把距離畫在一條線上。</p>
+</div><p>一張照片在亮度軸上就是一個點。要比較兩組中心分得好不好，可以把每張照片到最近中心的距離平方，再取平均。分群的目標是讓這個平均值盡量小。</p>
 </section>
 <section id="learn" data-teach="training">
-<h2>每看一小批，中心就能移動一次</h2>
-<p>e-means 替每一群記下兩個數字，<strong>亮度總和</strong>與<strong>照片張數</strong>。每次更新都保留一部分舊紀錄，再加進這一批的資料。舊資料的影響會一批批減弱，這個做法叫「指數移動平均」。例如每批都保留舊紀錄的一半，兩批後就只剩原來的四分之一。</p><!--x2-training--><figure class="ex2 teaching-art" data-diagram="training"><a class="art-link" title="另開完整原理圖" href="principle.webp" target="_blank" rel="noopener"><img decoding="async" src="principle.webp" alt="同一張亮度 9.4 的照片，為什麼換群了？。一維手算　｜　偏暗群原有 2 張，亮度合計 6。新批兩張亮度為 6 和 8，合計 14。。兩批各兩張，加權後的張數仍是 2、新批占 25% 時，偏暗中心為 4，分界為 9、新批占 75% 時，偏暗中心為 6，分界為 10。亮度沒變，兩個中心的中點從 9 移到 10。"><span>放大看原圖 ↗</span></a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>總和與張數都要保留，因為一張和十張照片即使平均亮度相同，移動舊中心的力道也應有所差別。</span></figcaption></figure><!--/x2-training-->
-<p>假設偏暗群之前記下的加權總和是 6，加權張數是 2，所以舊中心是 6 ÷ 2 ＝ 3。這一批的亮度總和是 6 ＋ 8 ＝ 14，共兩張。先讓新舊資料各占一半。</p>
+<h2>新照片有多大影響，為什麼還要看張數？</h2>
+<p>e-means 不用人先標好每張照片屬於哪一群。它讓每張照片先加入最近的群，再更新各群的亮度總和與有效張數。兩項都讓舊資料占一部分、新批占其餘部分。有效張數經過加權，可以是小數。</p><!--x2-training--><figure class="ex2 teaching-art geo-lesson" data-diagram="training" data-asset="41ca83f9ec27da192ff20b0c58759f241b8f16ded861b595e807c244ef2e7058"><a class="geo-full" target="_blank" rel="noopener" href="principle.webp?v=41ca83f9ec27da19"><img width="1672" height="941" src="principle.webp" srcset="principle.webp?v=41ca83f9ec27da19 1x" alt="舊照片和新照片各占一半，該怎麼算？。左群舊紀錄的亮度總和是 6，有效張數為 2，中心是 3。新批兩張照片的亮度是 6 和 8。它們都靠近左中心，合計 14。分別平均兩份總和與兩份張數，得到 10 和 2，新中心是 5。"></a><div class="geo-mobile"><h3>舊照片和新照片各占一半，該怎麼算？</h3><ol><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:519/653"><img src="principle.webp" srcset="principle.webp?v=41ca83f9ec27da19 1x" alt="" width="1672" height="941" style="width:322.157996%;top:-23.583461%;left:-1.734104%"></span><div><b>01</b>左群舊紀錄的亮度總和是 6，有效張數為 2，中心是 3。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:498/653"><img src="principle.webp" srcset="principle.webp?v=41ca83f9ec27da19 1x" alt="" width="1672" height="941" style="width:335.742972%;top:-23.583461%;left:-118.473896%"></span><div><b>02</b>新批兩張照片的亮度是 6 和 8。它們都靠近左中心，合計 14。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:514/653"><img src="principle.webp" srcset="principle.webp?v=41ca83f9ec27da19 1x" alt="" width="1672" height="941" style="width:325.291829%;top:-23.583461%;left:-224.124514%"></span><div><b>03</b>分別平均兩份總和與兩份張數，得到 10 和 2，新中心是 5。</div></li></ol></div><a class="geo-detail" href="principle.webp?v=41ca83f9ec27da19" target="_blank" rel="noopener">看完整技術原理圖 ↗</a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>一張照片就是一個資料點。圖中的點數指有效張數，天平表示新舊各取一半。待分的 9.4 沒有參加更新。</span></figcaption></figure><!--/x2-training-->
+<p>新批權重 α 設為 50%，就各取一半。左群新批總和為 6 ＋ 8 ＝ 14。加權後總和是（6 ＋ 14）÷ 2 ＝ 10，有效張數是（2 ＋ 2）÷ 2 ＝ 2，中心移到 10 ÷ 2 ＝ 5。右群沒分到新照片，總和與張數都減半，相除仍是 14。</p>
 <div class="panel math">
 <div class="paneltop"><b>偏暗群怎麼從 3 移到 5？</b><small>以新資料權重 50% 為例</small></div>
 <div class="sum"><b>加權總和</b><span>6 × 0.5 ＋ 14 × 0.5</span><strong>＝ 10</strong></div>
-<div class="sum"><b>加權張數</b><span>2 × 0.5 ＋ 2 × 0.5</span><strong>＝ 2</strong></div>
+<div class="sum"><b>有效張數</b><span>2 × 0.5 ＋ 2 × 0.5</span><strong>＝ 2</strong></div>
 <div class="sum"><b>新中心</b><span>10 ÷ 2</span><strong>＝ 5</strong></div>
 <div class="note"><i data-icon="bulb"></i>先分別更新總和與張數，再相除。這樣每一批有幾張照片，也會影響新中心。</div>
 </div>
-<p>如果這一批只來一張亮度 6 的照片呢？同樣取一半，新總和是 6，加權張數是 1.5，中心會移到 <strong>6 ÷ 1.5 ＝ 4</strong>。直接把舊中心 3 和這一張的 6 平均，會得到 4.5，等於讓一張照片抵過舊的兩張。</p>
-<p>偏亮群這次沒有分到照片。它的總和和張數都減半，兩者相除後，中心仍是 14。</p>
+<p>假如新批只有亮度 6 這一張，加權後總和是（6 ＋ 6）÷ 2 ＝ 6，有效張數是（2 ＋ 1）÷ 2 ＝ 1.5，中心是 6 ÷ 1.5 ＝ 4。若直接平均新舊中心，會算成（3 ＋ 6）÷ 2 ＝ 4.5，高估了這一張的影響。</p>
 </section>
 <section id="use" data-teach="inference">
-<h2>分界一移動，9.4 就換群了</h2>
-<p>現在拿出一張亮度 9.4 的照片。它沒有參與剛才的更新。把同一批 6 和 8 再算一次，只改新資料的權重，就能看出剛才學到的中心如何影響下一次判斷。</p><!--x2-inference--><figure class="ex2 study" data-diagram="inference"><div class="xhead"><b>同一個 9.4，為什麼會換群？</b><small>教學示意</small></div><div class="where">左中心在 6 ÷ 2 = 3，右中心固定在 14，只改新批權重 α。</div><div class="xpick" role="group" aria-label="選擇圖中要追蹤的條件"><button type="button" data-x="0" aria-pressed="true">α = 0.25</button><button type="button" data-x="1" aria-pressed="false">α = 0.75</button></div><div aria-live="polite"><div class="study-state" data-xpanel="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 205" role="img" aria-label="分界在 9，9.4 歸右群" font-family="system-ui, sans-serif"><rect x="18" y="51" width="171.0" height="38" rx="0" fill="#e7f1ff" stroke="none" stroke-width="1.35"/><rect x="189.0" y="51" width="133.0" height="38" rx="0" fill="#fff0d8" stroke="none" stroke-width="1.35"/><circle cx="94" cy="70" r="7" fill="#ffffff" stroke="#1264db" stroke-width="2"/><text x="94" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 4</text><circle cx="284" cy="70" r="7" fill="#ffffff" stroke="#b84b00" stroke-width="2"/><text x="284" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 14</text><path d="M189.0 47L189.0 98" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><text x="189.0" y="117" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">分界 9</text><path d="M118 134H282L320 181H21Z" fill="#f2f6fa" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 165L314 165" fill="none" stroke="#537393" stroke-width="2" stroke-dasharray="none"/><path d="M98.0 138L98.0 176" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><circle cx="155.60000000000005" cy="165" r="5" fill="#fff0d8" stroke="#b84b00" stroke-width="2"/><text x="173.60000000000005" y="152" text-anchor="middle" fill="#b84b00" font-size="14" font-weight="600">照片 9.4</text><path d="M26.0 166L26.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="26.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">8.5</text><path d="M98.0 166L98.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="98.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9</text><path d="M170.0 166L170.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="170.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9.5</text><path d="M242.0 166L242.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="242.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10</text><path d="M314.0 166L314.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="314.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10.5</text></svg><div><strong>分界在 9，9.4 歸右群</strong><div>舊總和留下 6 × 0.75 = 4.5，新批計入 (6 + 8) × 0.25 = 3.5。權重仍是 2，左中心移到 8 ÷ 2 = 4。9.4 距左中心 5.4，距右中心 4.6。</div></div></div><div class="study-state" data-xpanel="1" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 205" role="img" aria-label="分界移到 10，9.4 仍歸左群" font-family="system-ui, sans-serif"><rect x="18" y="51" width="190.0" height="38" rx="0" fill="#e7f1ff" stroke="none" stroke-width="1.35"/><rect x="208.0" y="51" width="114.0" height="38" rx="0" fill="#fff0d8" stroke="none" stroke-width="1.35"/><circle cx="132" cy="70" r="7" fill="#ffffff" stroke="#1264db" stroke-width="2"/><text x="132" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 6</text><circle cx="284" cy="70" r="7" fill="#ffffff" stroke="#b84b00" stroke-width="2"/><text x="284" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 14</text><path d="M208.0 47L208.0 98" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><text x="208.0" y="117" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">分界 10</text><path d="M118 134H282L320 181H21Z" fill="#f2f6fa" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 165L314 165" fill="none" stroke="#537393" stroke-width="2" stroke-dasharray="none"/><path d="M242.0 138L242.0 176" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><circle cx="155.60000000000005" cy="165" r="5" fill="#e7f1ff" stroke="#1264db" stroke-width="2"/><text x="121.60000000000005" y="152" text-anchor="middle" fill="#1264db" font-size="14" font-weight="600">照片 9.4</text><path d="M26.0 166L26.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="26.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">8.5</text><path d="M98.0 166L98.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="98.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9</text><path d="M170.0 166L170.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="170.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9.5</text><path d="M242.0 166L242.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="242.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10</text><path d="M314.0 166L314.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="314.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10.5</text></svg><div><strong>分界移到 10，9.4 仍歸左群</strong><div>舊總和只留下 6 × 0.25 = 1.5，新批計入 14 × 0.75 = 10.5。左中心移到 12 ÷ 2 = 6，更靠近這批的平均值 7。9.4 距左中心縮短到 3.4，距右中心仍是 4.6。</div></div></div></div><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>新批權重由 25% 增至 75%，暗群中心從 4 移到 6，分界從 9 移到 10，亮度 9.4 因而從亮群改歸暗群，照片本身並未變暗。</span></figcaption></figure><!--/x2-inference-->
-<table><thead><tr><th>新資料權重</th><th>兩個中心</th><th>分界</th><th>9.4 的歸屬</th></tr></thead>
-<tbody><tr><td>25%</td><td>4 和 14</td><td>9</td><td>偏亮群</td></tr><tr><td>50%</td><td>5 和 14</td><td>9.5</td><td>偏暗群</td></tr><tr><td>75%</td><td>6 和 14</td><td>10</td><td>偏暗群</td></tr></tbody></table>
-<p>當權重從 25% 提高到 50%，分界就從 9 移到 9.5，跨過了 9.4。此時它離偏暗中心差 4.4，離偏亮中心差 4.6，於是改歸偏暗群。<a href="#visual">回到圖上看分界移動 ↑</a></p>
-<p>圖中比較的是訓練途中的同一步。等訓練完成，中心固定下來，每張新照片只要算出亮度，再找最近的中心，就能歸群。</p>
-</section>
-<!--x2-evidence--><section id="evidence" data-teach="evidence"><h2>效果與證據</h2><div class="ex2" data-result="作者報告"><div class="xhead"><b>達到基準損失所需輪數</b><small>作者報告</small></div><div class="xread">作者專案頁以傳統 Lloyd 分群跑 25 輪的測試損失為目標。15 組設定有 13 組在 1 至 2.6 輪內達到。</div><div class="xread">另兩組 DINO 設定在五輪內仍未達標。所需輪數反映資料重讀量，實際秒數還取決於硬體和每輪成本。</div><div class="xsource"><span>e-means.github.io</span><a href="https://e-means.github.io/" target="_blank" rel="noopener">查核依據 ↗</a></div></div></section><!--/x2-evidence--><section id="epochs" data-teach="limits">
-<h2>原文說的「快十倍」，快在哪裡？</h2>
-<p>把一萬張照片全看過一次，叫作一輪。傳統 k-means 常用的 Lloyd 演算法整輪都沿用同一組中心，最後才更新。假設 e-means 每批看 2,500 張，看完第一批就能修正中心，接下來的 7,500 張都能用上更新過的結果。</p>
-<div class="panel timeline"><div class="paneltop"><b>同樣看完一萬張照片</b><small>每格 2,500 張，圓點代表更新中心</small></div>
+<h2>同一張 9.4，在哪個設定開始換群？</h2>
+<p>每次都從原來的兩群和同一批 6、8 重新算。左群的新舊張數恰好都是 2，所以三次加權後的分母都為 2。9.4 離右中心 14 始終是 4.6。</p><!--x2-inference--><figure class="ex2 teaching-art geo-lesson" data-diagram="inference" data-asset="8f51e09bd339eca6b72261160f5568d8b82ba92a243ab5067e7b4768d6478a9a"><a class="geo-full" target="_blank" rel="noopener" href="operation.webp?v=8f51e09bd339eca6"><img width="1672" height="941" src="operation.webp" srcset="operation.webp?v=8f51e09bd339eca6 1x" alt="照片沒變，分界怎麼跑到它的另一側？。新批占 25%，左中心移到 4，右中心仍為 14。分界是 9，9.4 歸右群。新批占 75%，左中心移到 6，右中心仍為 14。分界是 10，9.4 改歸左群。"></a><div class="geo-mobile"><h3>照片沒變，分界怎麼跑到它的另一側？</h3><ol><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:809/667"><img src="operation.webp" srcset="operation.webp?v=8f51e09bd339eca6 1x" alt="" width="1672" height="941" style="width:206.674907%;top:-23.238381%;left:-2.843016%"></span><div><b>01</b>新批占 25%，左中心移到 4，右中心仍為 14。分界是 9，9.4 歸右群。</div></li><li><span class="geo-zoom" aria-hidden="true" style="aspect-ratio:809/667"><img src="operation.webp" srcset="operation.webp?v=8f51e09bd339eca6 1x" alt="" width="1672" height="941" style="width:206.674907%;top:-23.238381%;left:-103.584672%"></span><div><b>02</b>新批占 75%，左中心移到 6，右中心仍為 14。分界是 10，9.4 改歸左群。</div></li></ol></div><a class="geo-detail" href="operation.webp?v=8f51e09bd339eca6" target="_blank" rel="noopener">看完整運作過程圖 ↗</a><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>兩次都從中心 3 和 14 重新算。試試上方的 50%，這時分界已移到 9.5，剛好越過照片的 9.4。</span></figcaption></figure><figure class="ex2 study" data-diagram="inference"><div class="xhead"><b>新批占多少時，9.4 開始換群？</b><small>教學示意</small></div><div class="where">每次都從中心 3 和 14 出發，用同一批 6、8 更新，只改新批權重。</div><div class="xpick" role="group" aria-label="選擇圖中要追蹤的條件"><button type="button" data-x="0" aria-pressed="true">α = 0.25</button><button type="button" data-x="1" aria-pressed="false">α = 0.75</button></div><div aria-live="polite"><div class="study-state" data-xpanel="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 205" role="img" aria-label="25% 時分界在 9，9.4 歸偏亮群" font-family="system-ui, sans-serif"><rect x="18" y="51" width="171.0" height="38" rx="0" fill="#e7f1ff" stroke="none" stroke-width="1.35"/><rect x="189.0" y="51" width="133.0" height="38" rx="0" fill="#fff0d8" stroke="none" stroke-width="1.35"/><circle cx="94" cy="70" r="7" fill="#ffffff" stroke="#1264db" stroke-width="2"/><text x="94" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 4</text><circle cx="284" cy="70" r="7" fill="#ffffff" stroke="#b84b00" stroke-width="2"/><text x="284" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 14</text><path d="M189.0 47L189.0 98" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><text x="189.0" y="117" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">分界 9</text><path d="M118 134H282L320 181H21Z" fill="#f2f6fa" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 165L314 165" fill="none" stroke="#537393" stroke-width="2" stroke-dasharray="none"/><path d="M98.0 138L98.0 176" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><circle cx="155.60000000000005" cy="165" r="5" fill="#fff0d8" stroke="#b84b00" stroke-width="2"/><text x="173.60000000000005" y="152" text-anchor="middle" fill="#b84b00" font-size="14" font-weight="600">照片 9.4</text><path d="M26.0 166L26.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="26.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">8.5</text><path d="M98.0 166L98.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="98.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9</text><path d="M170.0 166L170.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="170.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9.5</text><path d="M242.0 166L242.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="242.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10</text><path d="M314.0 166L314.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="314.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10.5</text></svg><div><strong>25% 時分界在 9，9.4 歸偏亮群</strong><div>舊總和留下 6 × 0.75 ＝ 4.5，新批計入 14 × 0.25 ＝ 3.5。左中心是 8 ÷ 2 ＝ 4，左距 5.4 比右距 4.6 遠。</div></div></div><div class="study-state" data-xpanel="1" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 205" role="img" aria-label="75% 時分界在 10，相較 25% 改歸偏暗群" font-family="system-ui, sans-serif"><rect x="18" y="51" width="190.0" height="38" rx="0" fill="#e7f1ff" stroke="none" stroke-width="1.35"/><rect x="208.0" y="51" width="114.0" height="38" rx="0" fill="#fff0d8" stroke="none" stroke-width="1.35"/><circle cx="132" cy="70" r="7" fill="#ffffff" stroke="#1264db" stroke-width="2"/><text x="132" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 6</text><circle cx="284" cy="70" r="7" fill="#ffffff" stroke="#b84b00" stroke-width="2"/><text x="284" y="35" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">中心 14</text><path d="M208.0 47L208.0 98" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><text x="208.0" y="117" text-anchor="middle" fill="#102d54" font-size="15" font-weight="600">分界 10</text><path d="M118 134H282L320 181H21Z" fill="#f2f6fa" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 165L314 165" fill="none" stroke="#537393" stroke-width="2" stroke-dasharray="none"/><path d="M242.0 138L242.0 176" fill="none" stroke="#102d54" stroke-width="2" stroke-dasharray="none"/><circle cx="155.60000000000005" cy="165" r="5" fill="#e7f1ff" stroke="#1264db" stroke-width="2"/><text x="121.60000000000005" y="152" text-anchor="middle" fill="#1264db" font-size="14" font-weight="600">照片 9.4</text><path d="M26.0 166L26.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="26.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">8.5</text><path d="M98.0 166L98.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="98.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9</text><path d="M170.0 166L170.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="170.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">9.5</text><path d="M242.0 166L242.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="242.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10</text><path d="M314.0 166L314.0 174" fill="none" stroke="#537393" stroke-width="1" stroke-dasharray="none"/><text x="314.0" y="194" text-anchor="middle" fill="#537393" font-size="14" font-weight="600">10.5</text></svg><div><strong>75% 時分界在 10，相較 25% 改歸偏暗群</strong><div>舊總和留下 1.5，新批計入 10.5。左中心是 12 ÷ 2 ＝ 6，左距 3.4，比右距 4.6 更近。</div></div></div></div><figcaption><svg viewBox="0 0 36 40" width="29" height="34" aria-hidden="true"><g fill="none" stroke="#ad6a08" stroke-width="1.8" stroke-linecap="round"><path d="M18 1v3M5 6l3 3M31 6l-3 3M1 17h4M31 17h4"/><path fill="#ffdb54" d="M13 30c0-6-6-6-6-14a11 11 0 1 1 22 0c0 8-6 8-6 14Z"/><path d="M15 18l3 5 3-5m-3 5v7M13 32h10M14 35h8m-6 3h4" stroke="#685637"/></g></svg><span>新批占 25%、50%、75%，分界依次在 9、9.5、10。9.4 從偏亮群改歸偏暗群，在 50% 時就已經換群。</span></figcaption></figure><!--/x2-inference-->
+<p>新批占 25% 時，總和是 6 × 0.75 ＋ 14 × 0.25 ＝ 8，左中心是 4，分界在 9。9.4 離左中心 5.4，比 4.6 遠，歸偏亮群。占 50% 時，左中心是 5，分界在 9.5。左邊只差 4.4，已比右邊近，改歸偏暗群。</p>
+<p>占 75% 時，總和是 6 × 0.25 ＋ 14 × 0.75 ＝ 12，左中心是 6，分界在 10。左邊只差 3.4。拿 25% 和 75% 對照，同一張照片從偏亮群改歸偏暗群，改變的是兩群的分界。</p>
+<table><caption>同一張亮度 9.4 的照片，分別從原來的兩群重新算</caption><thead><tr><th scope="col">新資料權重</th><th scope="col">兩個中心</th><th scope="col">分界</th><th scope="col">9.4 的歸屬</th></tr></thead>
+<tbody><tr><th scope="row">25%</th><td>4 和 14</td><td>9</td><td>偏亮群</td></tr><tr><th scope="row">50%</th><td>5 和 14</td><td>9.5</td><td>偏暗群</td></tr><tr><th scope="row">75%</th><td>6 和 14</td><td>10</td><td>偏暗群</td></tr></tbody></table><p>中心固定後，每張新照片只需找到距離最近的中心。<a href="#visual">回到互動圖比較三種權重 ↑</a></p><h3>一輪裡可以更新幾次？</h3><p>把一萬張照片全讀一遍叫作一輪。假設每批讀 2,500 張，e-means 一輪就有四次機會更新中心，第二批開始就用得到前一批的結果。傳統 k-means 的 Lloyd 演算法則用同一組中心分完整輪，才更新一次。</p><div class="panel timeline"><div class="paneltop"><b>同樣看完一萬張照片</b><small>每格 2,500 張，圓點代表更新中心</small></div>
 <div class="track"><b>Lloyd</b><div><i></i><i></i><i></i><i></i></div><strong>更新 1 次</strong></div>
 <div class="track many"><b>e-means</b><div><i></i><i></i><i></i><i></i></div><strong>更新 4 次</strong></div>
-<div class="note"><i data-icon="bulb"></i>一輪裡有更多機會修正中心，就有可能用更少輪達到相同的分群誤差。</div></div>
-<p>但如果一批剛好全是偏亮的照片，新資料權重又很高，中心也可能暫時被拉得太遠。完整的 e-means 會依資料規模設定批次大小與起始權重，訓練後期再逐步降低權重，讓中心穩定下來。</p>
-<p><a href="https://e-means.github.io/">作者專案頁的實驗</a>以 Lloyd 跑 25 輪後的測試誤差為基準。15 組設定中，有 13 組用 1 到 2.6 輪就追上，另外兩組跑到第 5 輪仍未達標。實際省下多少時間，還取決於硬體與程式實作。</p>
-<p class="fine">這個相簿例子也有一個限制。夕陽和室內照只要平均亮度相同，就會落在同一點。想分辨場景，還得讓向量保留場景特徵。更新中心的計算方式見<a href="https://arxiv.org/abs/2611.09501">原始論文</a>。</p>
+<div class="note"><i data-icon="bulb"></i>一輪裡有更多機會修正中心，就有可能用更少輪達到相同的分群誤差。</div></div><p>這是更新次數的示意。每輪更新四次，不代表花費的時間就能縮短為四分之一。</p>
+</section>
+<!--x2-evidence--><section id="evidence" data-teach="evidence"><h2>效果與證據</h2><div class="ex2" data-result="論文實驗"><div class="xhead"><b>達到相同分群品質，要讀幾輪資料？</b><small>論文實驗</small></div><div class="xread">論文表 4 在單張 H100 上，把 DEEP* 的一百萬個向量分成 16,384 群。以保留資料到最近中心的平均平方距離衡量，越小越好。Flash-KMeans 跑 25 輪的誤差，e-means 在 2.0 輪就已低於它，少讀 23 輪。</div><div class="xkey">數值越低越好 · 長條從 0 起算</div><div class="xm"><div class="xmrow"><div>Flash-KMeans</div><span><u style="width:100.000%"></u></span><b>25 輪</b></div><div class="xmrow"><div>e-means</div><span><u style="width:8.000%"></u></span><b>2 輪</b></div></div><div class="xread">作者取十個隨機種子的中位數，輪數每次增加 0.2。兩者實際耗時比為 <span class="xdatum">12.8 倍</span>，不能用 25 ÷ 2 代替計時。這組結果也不能直接套在只看亮度的相簿上。</div><div class="xsource"><span>arxiv.org</span><a href="https://arxiv.org/html/2611.09501v1#S4" target="_blank" rel="noopener">查核依據 ↗</a></div></div></section><!--/x2-evidence--><section id="epochs" data-teach="limits">
+<h2>同群的兩張照片，就一定拍了同樣的東西嗎？</h2>
+<p>山景和室內照的平均亮度可以一樣。這個例子只留下一個數字，演算法無從分辨場景。實際分群可以用多個數值組成的特徵向量，能區分什麼就取決於向量保留了哪些資訊。</p>
+<p>這裡只演示一般更新中的一步，沒有重啟閒置的群。論文另有調整步長、重新設定失活群，以及最後依實際分配重算平均等步驟。</p>
+<p class="fine">方法與實驗依據見<a href="https://e-means.github.io/" target="_blank" rel="noopener">作者專案頁｜中心更新公式與 15 組實驗</a>、<a href="https://arxiv.org/abs/2611.09501" target="_blank" rel="noopener">e-means 論文｜方法與實驗</a>、<a href="https://arxiv.org/html/2611.09501v1" target="_blank" rel="noopener">論文 v1｜式 2、演算法 1 與表 4</a>。</p>
 </section>
 <footer class="row"><a href="../../">AI Geeks 雷達總覽</a><a href="#top">回到頁首 ↑</a></footer>
 </article></main>
+<script>
+(() => {
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const paths={
+ cube:'<path d="M12 2 2.5 7v10L12 22l9.5-5V7L12 2ZM2.5 7l9.5 5 9.5-5M12 12v10"/>',
+ orbit:'<path d="M8 7C4.4 7.6 2 9 2 11s4.5 4.5 10 4.5S22 13.5 22 11c0-2-2-3.5-6-4M7 12l4.5 3.5L7 19"/>',
+ book:'<path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ external:'<path d="M13 4h7v7M20 4 10 14M10 5H4v15h15v-6"/>',
+ expand:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+ close:'<path d="m5 5 14 14M5 19 19 5"/>',
+ bulb:'<path fill="#ffdc58" d="M8.5 16c0-3-3.5-3.4-3.5-8a7 7 0 0 1 14 0c0 4.6-3.5 5-3.5 8Z"/><path d="M9 19h6m-5 3h4M12 16v-5m-2-2 2 2 2-2"/>'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>'}
+$$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+const links=$$('nav a');
+function follow(){
+ const a=links.filter(a=>$(a.hash).getBoundingClientRect().top<110).pop()||links[0];
+ const current=window.innerHeight+scrollY>=document.documentElement.scrollHeight-3?links.at(-1):a;
+ if(current.hasAttribute('aria-current'))return;
+ links.forEach(l=>{l.classList.toggle('active',l===current);l.removeAttribute('aria-current')});
+ current.setAttribute('aria-current','location');
+ const row=current.parentElement;
+ row.scrollLeft=current.offsetLeft-row.offsetLeft-(row.clientWidth-current.offsetWidth)/2;
+}
+addEventListener('scroll',follow,{passive:true});follow();
+
+
+const scene = $('.scene');
+function update(weight) {
+  const p = weight / 100;
+  const sum = (1-p)*6 + p*(6+8);
+  const count = (1-p)*2 + p*2;
+  const left = sum / count, right = 14, query = 9.4;
+  const cut = (left + right) / 2;
+  const dark = query < cut;
+  const group = dark ? '偏暗群' : '偏亮群';
+  const side = dark ? '左' : '右';
+  scene.style.setProperty('--left', left / 16 * 100 + '%');
+  scene.style.setProperty('--cut', cut / 16 * 100 + '%');
+  scene.style.setProperty('--exposure', .24 + .065*left);
+  scene.setAttribute('aria-label', '偏暗群中心為 ' + left + '，偏亮群中心為 14，新照片亮度 9.4 在分界 ' + cut + ' 的' + side + '側。');
+  $('#middle').textContent = left;
+  $('#cut').textContent = cut;
+  $('#shift').textContent = '3 → ' + left;
+  $('#d1').textContent = (query-left).toFixed(1);
+  $('#d2').textContent = (right-query).toFixed(1);
+  $('#result').textContent = group;
+  $('#result').classList.toggle('blue', dark);
+  $('#reason').textContent = '9.4 在分界 ' + cut + ' 的' + side + '邊，離' + group + '更近。' + ({
+    25:'把新資料權重調到 50%，看看分界移到哪裡。',
+    50:'和 25% 相比，分界越過了照片，歸屬就跟著改變。',
+    75:'和 25% 相比，照片從偏亮群改歸偏暗群。50% 時就已經換群。'
+  })[weight];
+  $$('[data-weight]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.weight) === weight));
+}
+$$('[data-weight]').forEach(b => b.addEventListener('click',()=>update(Number(b.dataset.weight))));
+update(25);
+
+})();
+</script>
 </body></html>
