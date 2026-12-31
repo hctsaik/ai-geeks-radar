@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdaCLIP 零樣本異常偵測｜借別的產品先學會看異常，新晶圓第一天就能篩；但不是每個資料集都贏</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:visible}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:1 1 auto;text-align:center;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 4px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ECCV 2024 · arXiv:2407.15795 · 異常偵測</div>
+<h1>借別的產品先學會看異常，<br>新晶圓第一天就能篩</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的新產品晶圓剛上線、手邊完全沒有這個產品的訓練影像，但你願意先用其他產品或公開資料集的異常標註把模型調教好，AdaCLIP 是比直接套用 CLIP 更穩的冷啟動選擇。反過來，如果你期待它在每一個場景都贏過不用訓練的方法，就先不要這樣假設，因為它在 MVTec AD 上的影像級成績反而低於 WinCLIP。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">出處</a></nav>
+</header>
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片新產品晶圓右上 die 有刮傷且沒有本產品訓練資料；左邊直接用 CLIP 加手寫文字，工業資料平均影像級 AUROC 82.8；右邊 AdaCLIP 先用其他類別的異常標註學靜態加動態提示，平均升到 90.2，但 MVTec AD 單看是 89.2，低於 WinCLIP 的 91.8；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">先在別的產品上學看異常</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片新晶圓：右上 die 有刮傷</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="210" y1="166" x2="210" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="318" x2="234" y2="318" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，新產品剛上線</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">本產品沒有任何訓練影像</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝要找的刮傷位置</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：零資料能先做什麼？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">直接用 CLIP＋手寫文字</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">只靠「正常／有刮傷」文字</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">WinCLIP 工業平均 82.8</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">沒學過異常長什麼樣</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">換產品就容易不穩</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 不用訓練、立刻能跑</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">AdaCLIP：先借別類別學</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">用其他類別異常標註訓練</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">靜態＋動態提示一起學</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">工業平均升到 90.2</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">但 MVTec 89.2 輸 WinCLIP</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 平均更穩、非處處贏</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">新產品冷啟動篩選</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">跨產品共用一個模型</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">假設每個場景都最強</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">直接取代已訓練模型</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">借別類別的異常經驗，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">平均篩選明顯更穩；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">但它沒證明單一場景必勝。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓、同一處刮傷，左邊是完全不訓練、只靠手寫文字的 WinCLIP，右邊是先用其他類別的異常標註學過提示的 AdaCLIP。圖中 82.8、90.2、89.2 與 91.8 是論文表 1 的影像級 AUROC，晶圓圖本身是重畫示意，不是模型實際輸出。</figcaption>
+</figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">先讓模型在別的產品上學會「異常大概長什麼樣」，再用兩種提示把這份經驗帶到沒見過的新晶圓上。</p>
+<p>這裡借用的模型叫 CLIP，它看過大量圖片和對應文字，已經能把影像長相和文字描述對齊。AdaCLIP 不重新訓練整個 CLIP，而是只學一小組叫做「提示」的參數：靜態提示是所有影像共用的一組，負責先把 CLIP 調成適合看異常的狀態；動態提示則依每一張輸入影像即時產生，負責針對這一片晶圓的長相再微調一次。</p><p>所以這篇的精神是「經驗可以跨產品借用」：刮傷、污點、破損這類異常外觀在不同產品之間有共通之處，先在有標註的類別上學會，換到新產品時就不必從零開始。代價也藏在同一句話裡——借來的經驗如果和你的缺陷不像，幫助就會打折。</p>
+</section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信兩件事。第一，CLIP 原本是為一般圖文配對訓練的，不懂異常偵測的判準，所以需要用有標註的異常資料把它調教過來，而不是只靠手寫文字。第二，只用一組固定提示不夠，因為每一張影像的長相差很多，所以要再加一組依影像內容即時產生的動態提示，兩者合起來才穩。</p><p>相信對了，你的新產品在蒐集到自己的訓練資料之前，就能先用一個在別的產品上學過的模型篩一輪，而且換產品時不用重練。相信錯了，也就是你的刮傷和借來資料裡的異常外觀差很多，模型學到的判準就幫不上忙，甚至可能比單純用文字還差，論文裡 MVTec AD 的結果正是這個提醒。</p><p>功勞要分開看：平均成績的提升來自「用異常標註調教過」這件事本身，而靜態加動態的混合提示是讓這份調教更能跨類別、跨領域的關鍵設計。兩者缺一，跨到新產品時的穩定性就會下降。</p>
+</section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>在論文表 1 的七個工業資料集上，AdaCLIP 的影像級 AUROC 平均是 <b>90.2</b>，高於不用訓練的 WinCLIP 的 82.8，也高於同樣用輔助資料訓練的 APRIL-GAN 的 86.1。AUROC 可以先理解成「隨機抽一片異常和一片正常，模型把異常排在前面的機率」，100 是滿分。</p><p>在更難的 VisA 上，它是 85.8，WinCLIP 只有 78.1；但在 MVTec AD 上它只有 89.2，反而低於 WinCLIP 的 91.8。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價是你需要一份有異常標註的輔助資料來訓練提示，而且訓練時要確保輔助資料的類別和之後要測的產品不重疊，否則就不算零樣本，成績也會灌水。論文的預設做法是用 MVTec AD 加醫學資料訓練、拿 VisA 等資料測試，換到你的產線時，你要自己準備類似的借用資料。</p><p>另外，平均贏不代表每一站都贏，你的晶圓若剛好落在它不擅長的那一類，單站成績可能不如直接用文字的方法，上線前要在自己的已知缺陷樣本上先驗證。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>新產品或新站點還沒有訓練影像，但你手邊有其他產品的異常標註可以借用時，先篩出可疑晶圓。</li><li>你希望一個模型跨多個產品共用、不想每個產品各練一個模型時，可以考慮用它先做篩選。</li><li>缺陷外觀是刮傷、污點、破損這類跨產品共通的型態時，借來的經驗最容易派上用場。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul><li>你完全沒有任何異常標註資料可以借用時，這個方法就無從訓練提示，只能退回不用訓練的做法。</li><li>你的缺陷是只有這個製程才有的特殊變形時，別的產品的經驗可能幫不上忙。</li><li>你要的是精確缺陷邊界或直接放行判準時，零樣本的成績還不足以取代用正常樣本訓練的產線模型。</li></ul></div></div>
+<p class="decision-line">一句話判讀：<b>有異常標註可借、新產品要冷啟動</b>，就用它；<b>沒資料可借或要量邊界</b>，先不要只靠它。</p>
+</section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你把訓練提示用的輔助資料，從多種產品的異常標註換成只有單一產品的異常標註，其他都不變。先預測，換到新晶圓上篩選時，效果會變好、變差，還是差不多？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">變好，資料越專一越準</button><button type="button" class="choice" data-k="b" aria-pressed="false">變差，經驗太窄、跨不過來</button><button type="button" class="choice" data-k="c" aria-pressed="false">差不多，輔助資料只是裝飾</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證兩件事：一是「借別類別的經驗，平均能贏多少」，二是「這個贏法是不是每個場景都成立」。七個工業資料集的平均從 WinCLIP 的 82.8 升到 AdaCLIP 的 90.2，是第一個答案；MVTec AD 單看反而是 89.2 對 91.8 落後，是第二個答案。兩個答案放在一起，恰好告訴你它的定位：平均更穩、更能跨產品，但單一站點仍要自己驗證。</p>
+<div class="bar-row"><div class="bar-lab">AdaCLIP 工業平均</div><div class="bar-track"><div class="bar-fill good" style="width:90.2%"></div></div><div class="bar-val">90.2</div></div><div class="bar-row"><div class="bar-lab">APRIL-GAN 工業平均</div><div class="bar-track"><div class="bar-fill " style="width:86.1%"></div></div><div class="bar-val">86.1</div></div><div class="bar-row"><div class="bar-lab">WinCLIP 工業平均</div><div class="bar-track"><div class="bar-fill opp" style="width:82.8%"></div></div><div class="bar-val">82.8</div></div><div class="bar-row"><div class="bar-lab">AdaCLIP 在 MVTec</div><div class="bar-track"><div class="bar-fill " style="width:89.2%"></div></div><div class="bar-val">89.2</div></div><div class="bar-row"><div class="bar-lab">WinCLIP 在 MVTec</div><div class="bar-track"><div class="bar-fill opp" style="width:91.8%"></div></div><div class="bar-val">91.8</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸。出處：論文表 1，影像級 AUROC，工業領域七個資料集。</p>
+<p>還有一組對照值得一起看：作者在十四個工業與醫學資料集上都做了實驗，主張它能跨類別甚至跨領域。這代表它的價值在「通用性」，不在「某一個資料集的最高分」。你的用途若是多產品共用的冷啟動篩選，平均與跨域才是判準；若是單一站點的放行判準，MVTec 那種單點落後就是警告，必須在自己的樣本上量過才算數。</p>
+</section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：靜態提示和動態提示怎麼分工？</summary><p>靜態提示是一組所有影像共用的可學習參數，在負責把影像與文字轉成特徵的兩個編碼器裡都加入，負責先把 CLIP 調成適合異常偵測的狀態。動態提示則由一個小網路依每一張輸入影像的特徵即時產生，讓提示能配合這一片晶圓的長相。作者另外加了一個混合語意融合模組，負責把各小區域的異常線索彙整成整張影像的分數，藉此提升影像級判斷。</p></details><details><summary>和直接用文字的 WinCLIP 差在哪？</summary><p>WinCLIP 完全不訓練，只靠手寫的正常與異常文字描述逐格比對。AdaCLIP 則先用其他類別的異常標註訓練提示，等於先學過「異常長什麼樣」再上場。論文表 1 裡，工業平均影像級 AUROC 是 90.2 對 82.8，但在 MVTec AD 上是 89.2 對 91.8，說明訓練過不保證每個場景都贏。</p></details><details><summary>出處與查證方式</summary><p>原文：Adapting CLIP with Hybrid Learnable Prompts for Zero-Shot Anomaly Detection，ECCV 2024，arXiv:2407.15795。本頁數字查自論文摘要與表 1（工業領域影像級 AUROC）。論文沒有在晶圓影像上驗證，輔助資料與你的缺陷是否相似，需要自己先用少量已知缺陷晶圓確認分數有沒有意義。</p></details>
+</section>
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（新產品晶圓右上 die 有刮傷、本產品尚無訓練影像）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：會變差。", "作者的分析指出，輔助資料越多元，學到的異常判準越能跨類別和跨領域；只用單一產品的標註，提示容易記住那個產品的長相，換到新晶圓時就幫不上忙。"], "b": ["good", "預測正確：會變差。", "這套方法的精神是借用跨產品共通的異常經驗，輔助資料越多元，判準越通用；資料太窄，提示就會過度貼合那一個產品，跨到新晶圓時穩定性下降。"], "c": ["warn", "不對：輔助資料是核心，不是裝飾。", "AdaCLIP 和 WinCLIP 的差別正是它用異常標註訓練過提示，工業資料平均影像級 AUROC 從 82.8 升到 90.2；沒有這份借來的經驗，它就退回直接用文字的水準。"]};</script>
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnomalyDINO 少樣本異常偵測｜只給一張正常晶圓、不訓練，就能把篩選拉到接近全量訓練；但選哪一張很重要</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:visible}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:1 1 auto;text-align:center;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 4px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">WACV 2025 · arXiv:2405.14529 · 異常偵測</div>
+<h1>只給一張正常晶圓、不訓練，<br>篩選就接近全量訓練</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的新站點只能先拿到一張到幾張正常晶圓、還來不及蒐集大量訓練資料，AnomalyDINO 值得優先試，因為它不用訓練、只靠比對正常參考就能把篩選成績拉得很高。反過來，如果你連一張可靠的正常參考都拿不到，或你的正常長相變化很大、一張代表不了全部，就先不要只靠它，因為它的判斷完全建立在那幾張參考上。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">出處</a></nav>
+</header>
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓右上 die 有刮傷，手邊只有一張正常晶圓；左邊先前少樣本方法一張參考時 MVTec AD 影像級 AUROC 93.1；右邊 AnomalyDINO 用 DINOv2 特徵逐格找最像的正常小格，一張參考升到 96.6，十六張到 98.4，但換到 VisA 一張只有 87.4；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">一張正常參考，逐格比對</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：右上 die 有刮傷</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="210" y1="166" x2="210" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="318" x2="234" y2="318" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，刮傷剛被發現</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">手邊只有一張正常晶圓</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝要找的刮傷位置</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：一張參考夠不夠篩？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">先前少樣本方法</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">同樣只給一張正常參考</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">MVTec 影像級 93.1</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">特徵不夠好、比對不準</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">和全量訓練差距明顯</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 能用、但還差一截</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">AnomalyDINO</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">DINOv2 特徵逐格比對</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">MVTec 影像級升到 96.6</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">十六張參考到 98.4</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">但 VisA 一張只有 87.4</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 很強、仍看場景難度</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">只有幾張正常晶圓</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">新站點快速冷啟動</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">拿不到可靠正常參考</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">正常長相變化很大</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">不用訓練、一張參考，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">篩選已接近全量訓練；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">但場景越難、落差越大。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓、同一處刮傷，左右都只給一張正常參考，差別在特徵品質與比對方式。圖中 93.1、96.6、98.4 與 87.4 是論文與官方程式碼的影像級 AUROC，晶圓圖本身是重畫示意，不是模型實際輸出。</figcaption>
+</figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">不用訓練、不用文字，只要一張正常晶圓當參考，逐格問「這一小格在正常參考裡找得到像的嗎」，找不到的就是異常。</p>
+<p>這裡借用的模型叫 DINOv2，它用大量影像自我學習，已經學會把每一小格的長相編成很有分辨力的特徵。AnomalyDINO 的做法很直接：把正常參考晶圓切成許多小格、存下它們的特徵，推論時把待測晶圓的每一格拿去找最像的正常小格，距離越遠、異常分數越高，拼起來就是異常位置圖。</p><p>所以這篇的精神是「特徵夠好，方法就可以很簡單」。它不需要訓練、不需要文字描述，也不需要異常樣本，全部的判斷都來自和正常參考的距離。代價也藏在同一句話裡——參考選得不好，或正常長相變化太大，距離就失去意義。</p>
+</section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信，少樣本異常偵測的瓶頸不在方法複雜度，而在特徵品質：只要 DINOv2 的小格特徵夠好，最簡單的最近鄰比對就能贏過先前結合文字與影像的複雜方法。</p><p>相信對了，你在新站點只要拍一張正常晶圓存起來，就能立刻開始篩選，之後再慢慢補參考數量把成績往上推。相信錯了，也就是你的晶圓圖形在 DINOv2 的特徵裡分不開正常與異常，或一張參考涵蓋不了正常變化，成績就會像 VisA 那樣明顯掉下來，而且表面上看不出來。</p><p>功勞要分開看：提升主要來自 DINOv2 的特徵品質，作者的貢獻是把比對流程、遮罩與前處理調到適合工業影像。換句話說，這篇證明的是「好特徵加簡單比對」這條路線，而不是一個新的訓練方法。</p>
+</section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>只給一張正常參考時，AnomalyDINO 在 MVTec AD 上的影像級 AUROC 是 <b>96.6</b>，高於先前最佳少樣本方法的 93.1，作者說這把少樣本和全量訓練之間的差距縮小了一半。AUROC 可以先理解成「隨機抽一片異常和一片正常，模型把異常排在前面的機率」，100 是滿分。</p><p>參考增加到十六張時，它升到 98.4；在更難的 VisA 上，一張參考是 87.4，十六張是 94.8。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價是結果會隨參考選哪一張而波動，論文報告的一張參考成績帶有正負零點五到一點五左右的標準差，選到不具代表性的正常晶圓，成績就會打折。另外，提高影像解析度能換到更好的成績，但計算量也跟著上升，論文沒有給出可直接對照你產線節拍的速度數字，上線前要自己量。</p><p>它還需要保存正常參考的小格特徵來逐格比對，參考越多、比對越慢，這是部署時要一起算的成本。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>新站點或新產品只有一張到幾張正常晶圓、要快速冷啟動篩選時，先用它把可疑晶圓挑出來。</li><li>你不想訓練模型、希望換產品時只要換參考影像就能上線時，這種做法正好符合需求。</li><li>正常長相相對穩定、一張參考能代表大多數正常變化時，它的成績最接近論文數字。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul><li>你拿不到可靠的正常參考，或正常長相變化大到一張代表不了時，距離判準會失去意義。</li><li>場景複雜度像 VisA 那樣高時，一張參考只有 87.4，要預期落差並補更多參考。</li><li>你要精確缺陷邊界量測時，逐格距離拼出的位置圖仍是定位用途，不能直接當量測結果。</li></ul></div></div>
+<p class="decision-line">一句話判讀：<b>有一張可靠正常參考、要快速冷啟動</b>，就用它；<b>參考不可靠或正常變化太大</b>，先補資料再說。</p>
+</section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你把唯一的一張正常參考，換成一張光線明顯不同、但同樣正常的晶圓，其他都不變。先預測，篩選效果會變好、變差，還是差不多？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">變好，參考越多樣越好</button><button type="button" class="choice" data-k="b" aria-pressed="false">變差，距離會被光線差異污染</button><button type="button" class="choice" data-k="c" aria-pressed="false">差不多，光線不影響特徵</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證兩件事：一是「一張參考到底能做到什麼程度」，二是「多給參考值多少」。MVTec AD 一張參考 96.6、十六張 98.4，是兩個答案；VisA 一張 87.4、十六張 94.8，則告訴你場景越難，參考數量越重要。兩個資料集放在一起，恰好告訴你冷啟動的定位：能篩、能定位，但要變穩，還是得補參考。</p>
+<div class="bar-row"><div class="bar-lab">MVTec 一張參考</div><div class="bar-track"><div class="bar-fill good" style="width:96.6%"></div></div><div class="bar-val">96.6</div></div><div class="bar-row"><div class="bar-lab">先前最佳一張參考</div><div class="bar-track"><div class="bar-fill opp" style="width:93.1%"></div></div><div class="bar-val">93.1</div></div><div class="bar-row"><div class="bar-lab">MVTec 十六張參考</div><div class="bar-track"><div class="bar-fill good" style="width:98.4%"></div></div><div class="bar-val">98.4</div></div><div class="bar-row"><div class="bar-lab">VisA 一張參考</div><div class="bar-track"><div class="bar-fill " style="width:87.4%"></div></div><div class="bar-val">87.4</div></div><div class="bar-row"><div class="bar-lab">VisA 十六張參考</div><div class="bar-track"><div class="bar-fill " style="width:94.8%"></div></div><div class="bar-val">94.8</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸。出處：論文摘要與主表、官方程式碼結果，影像級 AUROC。</p>
+<p>還有一組數字值得一起看：作者另外報告了整批影像一起推論、不用參考的設定，MVTec AD 是 94.2、VisA 是 90.7。這說明即使沒有參考，好特徵也能做不少事；但你的產線通常是一片一片來，整批設定未必符合節拍，讀的時候要分清設定再比較。</p>
+</section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：逐格比對和遮罩怎麼運作？</summary><p>作者把 DINOv2 輸出的小格特徵存成正常參考庫，推論時計算每一格到最近正常小格的距離，距離圖放大後就是異常位置圖，整張影像的分數取自距離圖的高分區域。作者還用遮罩，也就是標出產品本體範圍的圖層，去掉背景等不相關區域，並比較了作者稱為「知情」與「不知情」的兩種前處理方式，差別在於前處理時是否先利用產品本體的位置資訊，目的是讓比對只發生在產品本體上。</p></details><details><summary>和結合文字的方法差在哪？</summary><p>先前少樣本方法多半結合 CLIP 的文字與影像特徵，流程較複雜。AnomalyDINO 只用視覺特徵和最近鄰比對，一張參考在 MVTec AD 上是 96.6，高於先前最佳的 93.1。作者的主張是特徵品質夠好時，簡單比對就足夠，文字不是必需品。</p></details><details><summary>出處與查證方式</summary><p>原文：AnomalyDINO: Boosting Patch-based Few-shot Anomaly Detection with DINOv2，WACV 2025，arXiv:2405.14529，官方程式碼在 GitHub 的 dammsi/AnomalyDINO。本頁數字查自論文摘要、主表與官方程式碼結果。論文沒有在晶圓影像上驗證，參考晶圓的代表性需要自己先用少量已知缺陷晶圓確認。</p></details>
+</section>
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（晶圓右上 die 有刮傷、手邊只有一張正常參考）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：會變差。", "AnomalyDINO 的判準是待測小格和正常參考小格的距離，光線不同會讓正常小格的特徵整體偏移，距離變大，正常區域也可能被判成異常。論文報告的成績波動，正是來自參考選擇的差異。"], "b": ["good", "預測正確：會變差。", "這套方法的精神是拿正常參考當尺，尺本身和待測影像的拍攝條件差太多，量出來的距離就混入了光線差異，而不是缺陷差異，所以參考的拍攝條件要和產線一致。"], "c": ["warn", "不對：光線會影響距離。", "DINOv2 的特徵雖然穩健，但逐格最近鄰比對對系統性差異很敏感；論文需要前處理與遮罩來穩定比對，正是因為拍攝條件的差異會污染距離。"]};</script>
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>
+</body></html>

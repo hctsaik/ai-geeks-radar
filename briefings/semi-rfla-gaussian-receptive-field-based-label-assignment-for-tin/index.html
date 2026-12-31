@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFLA 微小物件標籤指派｜微小缺陷漏檢，先別換模型；可能它從訓練時就沒被教到</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ECCV 2022 · arXiv:2208.08738 · 偵測</div>
+<h1>微小缺陷漏檢，先別換模型；<br>可能它從訓練時就沒被教到</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的缺陷只有幾像素、偵測器一直漏檢，RFLA 值得先試，因為它指出問題常常不在模型太弱，而在訓練時根本沒有任何候選位置被指派去學那個微小缺陷，改指派方式就能大幅改善，而且推論成本不增加。反過來，如果你的缺陷本來就夠大、或影像解析度低到缺陷只剩一兩個像素的雜訊，就先不要指望它，因為它救不了影像裡根本不存在的資訊。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav>
+</header>
+
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓的刮傷縮到只有幾像素；左邊舊的標籤指派用重疊率門檻，候選框稍微偏一點就不及格，微小缺陷沒有正樣本可學；右邊 RFLA 改看每個特徵點的感受野和缺陷像不像，最像的幾個負責學它，推論成本不增加；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">缺陷太小，先檢查有沒有被教到</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" font-weight="400" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：右上 die 有未知刮傷</text>
+<defs><clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="209" y1="166" x2="209" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="317" x2="234" y2="317" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/><circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，刮傷縮到幾像素</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">放大看才看得到的那種</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝微小缺陷</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：漏檢是模型太弱嗎？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#c2412f" stroke-width="2.5"/><text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#c2412f">舊指派：重疊率門檻</text><text x="196" y="586" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">缺陷只有幾像素</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">候選框稍微偏一點</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">重疊率就掉到不及格</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">→ 沒有正樣本可學</text><text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#c2412f">✕ 模型根本沒被教過</text><rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/><text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">RFLA：感受野距離</text><text x="524" y="586" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">改看感受野像不像</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">每個特徵點是一團高斯</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">和缺陷比「形狀距離」</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">最像的幾個負責學它</text><text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 推論成本不增加</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">微小缺陷漏檢時</text>
+<text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">先改指派再換架構</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">缺陷本來就很大</text>
+<text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">解析度本身不足</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">它證明漏檢常是「沒被教到」，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">不是模型太弱；但它救不了</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">影像裡根本沒有的資訊。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓的刮傷縮到只有幾像素，左邊舊的指派方式用重疊率當門檻，微小缺陷幾乎拿不到正樣本；右邊 RFLA 改用感受野的形狀距離來指派。晶圓圖是重畫示意，不是論文原圖。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">不要問「候選框和缺陷重疊多少」，要問「這個特徵點實際看到的範圍，和缺陷的大小位置像不像」。</p>
+<p>先講一個常被忽略的訓練細節：偵測器訓練時，要先決定影像上每個位置「負責」學哪個缺陷，這叫標籤指派。傳統做法看候選框和缺陷框的重疊率（IoU），重疊夠多才算正樣本。問題是缺陷只有幾像素時，候選框只要偏一點點，重疊率就掉到不及格，結果沒有任何位置被指派去學它，模型從頭到尾沒被教過這種缺陷，漏檢是必然的。</p>
+<p>RFLA 的精神是換一個更合理的問題：每個特徵點實際「看到」的範圍（感受野）不是一個硬框，而是一團中心強、邊緣弱的高斯分布；缺陷也可以看成一團高斯。兩團形狀越像，那個特徵點就越適合負責學這個缺陷。這樣一來，就算缺陷很小，也總能找到相對最像的幾個位置來學它。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信，微小物件偵測的瓶頸有一大半在指派、不在架構。理由很直接：重疊率對大小非常敏感，框越大越容易及格、框越小越容易被判出局，這個門檻天生偏袒大物件。作者把指派改成感受野距離之後，再加一個分層指派，確保微小缺陷不會被大缺陷搶走學習位置。</p>
+<p>相信對了，你不用換更大的模型、不用提高推論成本，光改訓練時的指派規則，微小缺陷的偵測就能大幅進步。相信錯了，也就是你的漏檢其實來自影像解析度不足、標註不準、或缺陷和背景根本分不開，那改指派也幫不上忙，因為問題不在「誰負責學」，而在「學的素材本身不清楚」。</p>
+<p>功勞分配上，論文的消融實驗（逐一換掉設計看分數變化）顯示，光是把重疊率換成感受野距離就帶來絕大部分的進步，分層指派再補上一小段。這代表核心貢獻是那個「換問題」的想法，而不是複雜的附加模組，這對你移植到既有偵測器是好消息。</p>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>在專門考微小物件的 AI-TOD 資料集上，加上 RFLA 的 DetectoRS 達到 <b>24.8</b> AP，比當時最強的競爭方法高 <b>4.0</b> 個 AP 點（論文摘要）。AP 是偵測常用的綜合分數，100 是滿分；微小物件的 AP 本來就低，24.8 要放在「缺陷小於 16×16 像素」這個前提下看。</p>
+<p>更能說明問題的是消融：同一個 Faster R-CNN，只把指派從重疊率換成感受野距離，AP 就從 11.1 跳到 20.7，加上分層指派到 <b>21.1</b>。模型沒變、資料沒變，只改「誰負責學」，分數就接近翻倍。</p></div>
+<div class="card"><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價主要在訓練端：你要改偵測器的標籤指派邏輯，並重新訓練；推論時完全不增加成本，這是作者明說的優點。但它不是萬用藥——作者的程式碼說明也提醒，這套方法專為微小物件設計，對中大型物件沒有明顯好處。你的產線若同時有大小缺陷，要確認改指派不會傷到大缺陷的成績，最好分尺寸看指標。</p>
+<p>另外，標註精度在這裡變得更關鍵：缺陷只有幾像素時，標註框偏兩三像素，相對誤差就很大，指派再好也學不準。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul>
+<li>缺陷只有數像素到十幾像素、偵測器明顯漏檢，且你還沒檢查過標籤指派時。</li>
+<li>你想先用最低成本改善漏檢（只改訓練、不動推論）時。</li>
+<li>你的偵測器是既有架構（Faster R-CNN、FCOS 等），想把指派模組套進去時，論文在多種偵測器上都驗證過。</li>
+</ul></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul>
+<li>缺陷本來就夠大、指派不是瓶頸時，改它不會有明顯幫助。</li>
+<li>影像解析度不足、缺陷只剩一兩個像素雜訊時，問題在成像，不在指派。</li>
+<li>標註框本身不準時，先修標註，否則指派學到的是錯誤位置。</li>
+</ul></div>
+</div>
+<p class="decision-line">一句話判讀：<b>微小缺陷漏檢</b>，先檢查指派再談換架構；<b>缺陷夠大或解析度不足</b>，先不要指望它。</p>
+</section>
+
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你把偵測器換成一個大得多的架構，但標籤指派維持舊的重疊率門檻不變。先預測，那個幾像素的刮傷漏檢會大幅改善、改善有限，還是完全沒變？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">大幅改善，模型變強就抓得到</button><button type="button" class="choice" data-k="b" aria-pressed="false">改善有限，沒被教到的還是學不到</button><button type="button" class="choice" data-k="c" aria-pressed="false">完全沒變，架構一點用都沒有</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證「瓶頸在指派、不在架構」這句話。最關鍵的對照是同一個 Faster R-CNN 在 AI-TOD 上：舊指派 11.1 AP、換成感受野距離 20.7、再加分層指派 21.1。資料、模型、訓練長度都一樣，只改指派規則，分數接近翻倍，這就是作者主張的直接證據。</p>
+<div class="bar-row"><div class="bar-lab">舊指派（IoU）</div><div class="bar-track"><div class="bar-fill opp" style="width:11.1%"></div></div><div class="bar-val">11.1</div></div>
+<div class="bar-row"><div class="bar-lab">換感受野距離</div><div class="bar-track"><div class="bar-fill" style="width:20.7%"></div></div><div class="bar-val">20.7</div></div>
+<div class="bar-row"><div class="bar-lab">完整 RFLA</div><div class="bar-track"><div class="bar-fill good" style="width:21.1%"></div></div><div class="bar-val">21.1</div></div>
+<div class="bar-row"><div class="bar-lab">DetectoRS + RFLA</div><div class="bar-track"><div class="bar-fill good" style="width:24.8%"></div></div><div class="bar-val">24.8</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸；單位是 AP，微小物件的 AP 本來就低。出處：論文摘要與消融表（AI-TOD）。</p>
+<p>要同框看的是，這些數字來自航拍等微小物件資料集，不是晶圓缺陷；作者在四個資料集上驗證了效果，但你的缺陷形狀、背景規律都不同。正確的讀法是「指派是微小缺陷漏檢時第一個該檢查的地方」，而不是「套上去 AP 就會翻倍」。檢查的方法也很便宜：先統計你的微小缺陷在訓練時平均拿到幾個正樣本，如果接近零，問題就找到了。</p>
+</section>
+
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：感受野距離與分層指派怎麼運作？</summary>
+<p>每個特徵點的有效感受野被建成二維高斯分布，缺陷框也建成高斯分布，兩者用 Wasserstein 距離或 KL 散度量測相似度，這兩者都是量測兩團分布像不像的數學距離，轉成一個介於 0 與 1 的指派分數。分層指派分兩階段進行，先依分數排名挑選，再確保不同大小的缺陷都有學習位置，避免微小缺陷被大缺陷排擠。整個改動只在訓練時發生，推論流程與成本不變。</p></details>
+<details><summary>在其他資料集上也有效嗎？</summary>
+<p>作者在四個資料集上驗證。除了 AI-TOD 的 24.8 AP（比當時最強方法高 4.0），在 TinyPerson 上 Faster R-CNN 加 RFLA 的微小物件 AP50（重疊率門檻設在 50% 時的 AP）從 48.7 升到 50.1。效果幅度隨資料集而異，缺陷越小、舊指派越吃虧的地方，進步通常越大。</p></details>
+<details><summary>出處與查證方式</summary>
+<p>原文：RFLA: Gaussian Receptive Field based Label Assignment for Tiny Object Detection，ECCV 2022，arXiv:2208.08738，程式碼在 GitHub 的 Chasel-Tsui/mmdet-rfla。本頁數字查自論文摘要與消融表。論文沒有在晶圓缺陷上驗證，本頁的晶圓案例是把機制對應到你的情境，屬於我的判斷。</p></details>
+</section>
+
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（刮傷縮到幾像素的同一片晶圓）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：改善會很有限。", "如果訓練時沒有任何位置被指派去學那個微小刮傷，模型再大也沒被教過它。論文的對照顯示，換大架構的進步遠小於改指派的進步，因為瓶頸在指派，不在容量。"], "b": ["good", "預測正確：改善有限。", "漏檢的根源是微小缺陷拿不到正樣本，模型根本沒學過。論文消融裡同一個模型只改指派，AP 就從 11.1 到 21.1；先修指派，再談架構，順序不要反過來。"], "c": ["warn", "不完全對：架構還是有用，只是順序錯了。", "更大的架構通常還是能帶來一些進步，但如果指派不修，微小缺陷依然沒被教到，進步會被卡住。正確順序是先改指派、再評估要不要換架構。"]};</script>
+
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>

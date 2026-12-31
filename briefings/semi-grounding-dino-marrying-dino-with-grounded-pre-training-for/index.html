@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">GROUNDING DINO · ECCV 2024 · arXiv:2303.05499</div><h1>新缺陷還沒標註時，先用文字把它找出來；<br>但提示詞對不對要逐一驗證</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你遇到一種還沒標註過的新缺陷，例如兩條線路之間多了一段不該有的橋接，就值得先用文字提示試 Grounding DINO，因為它能把「bridging」這類描述對應到影像區域，不必先訓練。反過來，如果你要的是穩定量產的偵測結果，就不要直接用它取代專門訓練的偵測器，因為提示詞寫法會影響結果，半導體術語是否對得準，論文沒有驗證。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊晶圓線路之間有一段橋接缺陷，下方表示輸入文字提示；右邊同一段橋接被綠色框框住，表示模型依文字找到區域。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">你輸入的描述</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">線路之間多一段橋接</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><rect x="128" y="197" width="80" height="56" rx="14" fill="#5b6b7a"/></g><rect x="38" y="392" width="260" height="46" rx="23" fill="#173A5E"/><text x="62" y="424" font-size="25" font-weight="700" fill="#fff">輸入文字提示</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">模型框出的區域</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">同一段橋接被框住</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><rect x="490" y="197" width="80" height="56" rx="14" fill="#5b6b7a"/></g><rect x="424" y="133" width="215" height="185" fill="none" stroke="#0e7c6b" stroke-width="6"/><text x="434" y="117" font-size="25" font-weight="700" fill="#0e7c6b">✓ 一個框</text>
+</svg>
+<div class="yellow">這張圖證明的是「文字可以先找到新缺陷」，它沒有證明你的半導體術語每次都對得準。</div>
+<figcaption>左邊是線路之間的橋接缺陷與文字提示，右邊是模型框出的同一段橋接。綠色框表示模型認為符合描述的區域，是否真的框對仍要人工確認。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">把文字當作偵測的指令，讓模型先理解你要找什麼，再去影像裡找。</p><p>傳統偵測器只能找訓練時定義好的類別，新缺陷出現時它根本不知道要找什麼。Grounding DINO 把偵測器和圖文對齊預訓練結合起來，也就是先用大量圖片與文字配對，教模型把文字和影像區域對起來，讓文字描述和影像特徵在模型內部互相對照。於是你輸入一段描述，它就試著框出符合描述的區域，這就是開放集偵測的意思：要找的類別不必事先固定。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，語言是通往未知類別的橋。只要模型在預訓練時學會把詞語和影像區域對齊，到了新場景，你用文字描述新缺陷，它就能把過去學到的對齊能力遷移過來。</p>
+<p><b>相信錯了會怎樣。</b>如果預訓練看過的圖文對裡沒有半導體缺陷的描述，那麼「bridging」對模型來說可能只是一般英文單字，它框出的區域就可能看似有關、其實不是橋接。這正是你必須逐一驗證提示詞的原因。</p>
+<p><b>功勞應該怎麼分配。</b>功勞一半在圖文融合設計，一半在預訓練資料。作者設計了三個讓文字參與偵測的部件：先用文字特徵強化影像特徵、再由語言引導模型挑選候選區域、最後在解碼時同時參考文字與影像（原文分別稱為特徵增強、語言引導的查詢選擇與跨模態解碼器），讓文字在偵測的每個階段都參與決策（摘要）。同時它也用了大規模圖文資料預訓練，兩者缺一不可。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">平均精度（AP）52.5 <small>COCO 零樣本</small></p><p>作者報告，Grounding DINO 在完全沒用 COCO 訓練資料的情況下，在 COCO 上達到五十二點五 AP（摘要）。對你的橋接案例，這代表文字找新缺陷這條路是走得通的。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>代價是反覆試寫與驗證提示詞的工作（提示詞工程），以及人工確認。論文未提供半導體術語的成功率，所以每個提示詞都要用你的影像驗證，而且結果可能隨寫法改變。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合新異常調查、快速圈出可疑區域、以及在標註資料還沒蒐集前先做篩選。只要後面有人確認框得對不對，它的價值就是縮短調查時間。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>論文在限制中明寫，它不能做分割任務，訓練資料也少於最大的同類模型（第 5 節）。因此它適合找位置，不適合直接量測缺陷輪廓或面積。</p></div>
+</div><p class="decision-note">一句話決定：把 Grounding DINO 放在異常調查的第一步，先用文字圈出候選區域；確認提示詞穩定之後，再決定要不要訓練專門偵測器。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一段橋接，你把提示詞從「bridging」換成公司內部代號「B-07」。先預測，結果最可能怎麼變？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">一樣準，因為模型理解代號</button><button class="choice" aria-pressed="false" data-i="1">可能框不到或框錯，因為代號不在預訓練詞彙裡</button><button class="choice" aria-pressed="false" data-i="2">會更準，因為代號更精確</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字在驗證文字找未知類別這件事是否成立。下面三個數字都來自作者在公開基準上的零樣本實驗，也就是沒有用該基準的訓練資料。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>COCO 零樣本偵測</td><td><b>52.5 AP</b></td><td>摘要。未用任何 COCO 訓練資料。</td></tr><tr><td>ODinW 開放集偵測基準上的零樣本結果</td><td><b>平均精度（AP）26.1</b></td><td>摘要。作者稱這是當時的新紀錄。</td></tr><tr><td>融合設計</td><td><b>文字與影像在三個階段都互相參考</b></td><td>摘要。特徵增強、語言引導查詢、跨模態解碼。</td></tr></tbody></table>
+<p>對你的案例，五十二點五 AP 的意義是：文字找未知物件不是噱頭，它在一般照片上已經有實質能力。但你的橋接缺陷和一般照片物件差很多，論文未提供半導體術語的對應數字。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些是作者團隊在公開基準上辦的測試，論文沒有報告換成半導體缺陷與內部術語後結果會差多少。把數字當作值得試用的證據，不要當作調查流程的保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>三階段融合是什麼？</summary><p>作者把偵測拆成特徵提取、查詢選擇與解碼三個階段，每個階段都讓文字特徵參與（第 3 節）。這樣文字不是最後才拿來比對，而是從一開始就影響模型去看哪裡。</p></details><details><summary>零樣本和開放集差在哪？</summary><p>零樣本強調沒用目標類別的訓練資料，開放集強調要找的類別不必事先固定。在這篇論文裡兩者指向同一件事：你用文字描述新缺陷，模型直接試著找。</p></details><details><summary>出處與未提供的項目</summary><p>精度數字來自摘要，限制來自第 5 節。論文未提供半導體術語提示的成功率與失敗模式，這兩項要自己實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2303.05499">Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection（arXiv:2303.05499）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' 模型的圖文對齊來自預訓練看過的描述，內部代號不在其中，它無從知道 B-07 指的是橋接。提示詞要用模型可能看過的自然描述，並且逐一在你的影像上驗證。';
+});
+</script></body></html>

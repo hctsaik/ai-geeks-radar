@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segment Anything｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">SEGMENT ANYTHING（SAM）· ICCV 2023 · arXiv:2304.02643</div><h1>在 SEM（掃描式電子顯微鏡）圖上點一下缺陷，就能先切出輪廓；<br>但細微邊界仍要人工確認</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你現在最痛的是像素級標註太慢，例如工程師要逐張描一顆落在線路圖案上的粒子缺陷，就值得先把 SAM 當作標註助手試用，因為它不用先訓練你的缺陷類別，給一個點或一個框就能產生遮罩，也就是標出哪些像素屬於缺陷的圖。反過來，如果你要的是免人工複核、可以直接量測缺陷面積的結果，就先不要只靠它，因為論文自己承認它可能漏掉細微結構，邊界也不如會放大細看的專用方法銳利。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊晶圓線路圖案上有一顆粒子缺陷，綠點表示工程師點一下；右邊同一顆粒子被綠色輪廓遮罩包住，表示模型切出了缺陷範圍。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">你給的提示</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">SEM 圖案上的一顆粒子</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M110 250 Q105 180 165 170 Q230 185 220 255 Q185 287 140 275 Z" fill="#5b6b7a" opacity=".9"/></g><circle cx="165" cy="225" r="17" fill="#0e7c6b" stroke="#fff" stroke-width="5"/><text x="191" y="203" font-size="25" font-weight="700" fill="#0e7c6b">點一下</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">模型回的結果</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">同一顆粒子的輪廓</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M472 250 Q467 180 527 170 Q592 185 582 255 Q547 287 502 275 Z" fill="#5b6b7a" opacity=".9"/></g><path d="M465 257 Q459 173 527 161 Q601 177 591 261 Q549 297 497 283 Z" fill="#0e7c6b" opacity=".45" stroke="#0e7c6b" stroke-width="5"/><text x="460" y="420" font-size="25" font-weight="700" fill="#0e7c6b">✓ 輪廓遮罩</text>
+</svg>
+<div class="yellow">這張圖證明的是「點一下就能先得到可用輪廓」，它沒有證明這條邊界已經準到可以免人工確認。</div>
+<figcaption>左邊是工程師在線路圖案上點一下粒子，右邊是模型回傳的同一顆粒子的遮罩。綠色表示模型切出的範圍，是否貼合真實邊界仍要對照原圖判斷。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">先把「切出任何東西」練成通用能力，之後每換一種缺陷，都不用從零教模型認識它。</p><p>過去要切一顆粒子，通常要先蒐集很多同類粒子的像素標註，再訓練一個專門模型。SAM 換了順序：作者先用超過十億個遮罩教模型理解「提示指的是哪一塊區域」，所以到了你的 SEM 影像上，你點在粒子上，它就試著把那一塊切出來。這裡說的零樣本，意思就是它沒有受過你這種缺陷的專門訓練，卻仍能直接試著完成分割。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，分割能力可以像語言模型理解指令一樣，先學會回應提示，再遷移到沒見過的影像。為了讓這個相信有機會成立，他們不只設計模型，還建立了資料蒐集迴圈：先用模型協助標註人員切圖，再用新標註回頭訓練更好的模型，反覆放大資料規模。</p>
+<p><b>相信錯了會怎樣。</b>如果通用提示學到的只是一般照片裡的物體邊界，那麼到了 SEM 影像，粒子和線路圖案的灰階很接近時，模型就可能把線路一起切進來，或是漏掉粒子伸出的細小部分。這正是你實測時最該盯著看的地方，因為論文的證據主要來自一般影像，不是晶圓缺陷。</p>
+<p><b>功勞應該怎麼分配。</b>功勞不能只算在模型架構上，資料規模同樣關鍵。作者用一千一百萬張影像和超過十億個遮罩訓練（摘要），這種規模讓模型看過非常多種形狀與邊界。換句話說，你借用的是別人已經付過的標註成本，而不是一個憑空變聰明的小技巧。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">14 秒 <small>／每個遮罩</small></p><p>作者報告，在資料蒐集後期，標註人員平均用十四秒完成一個遮罩，比 COCO 一般影像資料集的遮罩標註快六點五倍（第 4 節）。對你的粒子案例，這代表人工描邊可以改成點一下再修邊。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>你省下的是描邊時間，付出的是複核時間與運算資源。論文未提供在 SEM 影像上的速度與精度，所以上線前要用自己的影像量測需要人工修正的遮罩比例（修正率），不能直接把一般影像的表現搬過來。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合拿來加速標註新缺陷、快速產生訓練用的初步遮罩，也適合工程師調查異常時先圈出可疑區域。只要後面有人複核邊界，它的價值就很直接。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>論文在討論中明寫，它可能漏掉細微結構，偶爾會產生不相連的小碎片，邊界也不如會放大細看的方法銳利（第 8 節）。因此它不適合直接當作免複核的量測工具。</p></div>
+</div><p class="decision-note">一句話決定：把 SAM 放在標註流程裡當助手，先量測工程師每張圖省下多少修正時間；不要一開始就讓它在量測流程裡做最終判定。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一顆粒子落在線路圖案上，粒子的灰階和線路幾乎一樣，你仍然只點一下。先預測，模型最可能發生什麼事？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">照樣切得精準，因為它看過十億個遮罩</button><button class="choice" aria-pressed="false" data-i="1">可能把相鄰線路一起切進來，需要人工修邊</button><button class="choice" aria-pressed="false" data-i="2">會直接拒絕輸出，因為它沒學過這種缺陷</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字主要在驗證兩件事：第一，資料規模是否大到足以支撐通用提示；第二，零樣本表現是否接近專門訓練的結果。下面三個數字都來自作者自己的實驗與資料蒐集紀錄，不是晶圓場景的實測。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>資料規模足以學通用提示</td><td><b>1,100 萬張影像、超過 10 億個遮罩</b></td><td>摘要。作者稱這是當時最大的分割資料集。</td></tr><tr><td>標註效率真的提升</td><td><b>34 秒 → 14 秒／遮罩</b></td><td>第 4 節。這是第一階段輔助標註的變化；後期剩下較難的物件時，平均時間又回到約三十四秒，所以十四秒不是所有物件的保證。</td></tr><tr><td>零樣本能接近專門訓練</td><td><b>零樣本表現常具競爭力，有時甚至比專門訓練更好</b></td><td>摘要的定性結論；逐任務數字在第 7 節。</td></tr></tbody></table>
+<p>對你的粒子案例，最有參考價值的是標註時間從三十四秒降到十四秒，因為它直接對應「人工描邊變成點一下再修邊」的工作改變。至於零樣本表現，論文驗證的是一般影像任務，你的 SEM 粒子是否同樣受惠，論文未提供，必須自己驗證。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些結果是作者團隊在自建資料與公開任務上辦的測試，論文沒有報告換一批標註人員或換一種影像後結果會差多少。把它當作值得試用的證據，不要當作你的產線保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>模型怎麼運作？</summary><p>SAM 分成三部分：影像編碼器先把整張圖轉成模型能計算的特徵表示，提示編碼器把你的點或框轉成提示特徵，遮罩解碼器再合併兩者輸出遮罩（第 3 節）。因為影像特徵可以重複使用，同一張 SEM 圖上點很多顆粒子時，不必每點一次就重算整張圖。</p></details><details><summary>為什麼它能回傳多個候選遮罩？</summary><p>一個點可能同時指到粒子、粒子所在的線路，或整塊圖案，作者因此讓模型同時輸出多個合理遮罩，並預測每個遮罩大概有多可靠的品質分數（第 3 節）。你在介面上選的那一個，應該是和你想要的範圍最接近的候選。</p></details><details><summary>出處與未提供的項目</summary><p>資料規模來自摘要，標註時間來自第 4 節，限制來自第 8 節。論文未提供半導體缺陷影像的精度、速度或修正率，這三項都要在你的影像上實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2304.02643">Segment Anything（arXiv:2304.02643）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' 論文承認它可能漏掉細微結構，邊界也不夠銳利（第 8 節）。當粒子和線路的對比消失時，提示能指出位置，卻不能保證邊界正確，所以正確用法是點一下產生初稿，再由工程師修邊。';
+});
+</script></body></html>

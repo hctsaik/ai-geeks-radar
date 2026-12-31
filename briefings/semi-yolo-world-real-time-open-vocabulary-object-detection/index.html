@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLO-World 好讀版｜把要找的缺陷寫成文字，YOLO-World 就能在即時速度下換目標；但半導體詞彙對不對得準，要你自己驗證</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+.big{font-size:30px;font-weight:800;color:var(--teal)}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}.tealbg{background:#e6f4f0;border:1px solid #bfe0d7}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">YOLO-World · CVPR 2024 · arXiv:2401.17270 · 半導體視覺選讀 rank 8</div>
+<h1>把要找的缺陷寫成文字，YOLO-World 就能在即時速度下換目標；但半導體詞彙對不對得準，要你自己驗證</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你的產線需要快速換線巡檢，而且你想用文字指定這次要找哪一種缺陷，YOLO-World 值得先做小規模驗證。反過來，如果你需要的是固定類別、要求最高的框準度，或是你的缺陷詞彙在一般影像裡根本沒出現過，就不要期待它直接取代你現在訓練好的偵測器。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意：左邊晶圓金屬線之間的 bridging 缺陷，右邊是YOLO-World的處理方式對照">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="31" font-weight="800" fill="#173A5E">同一處 bridging：換一句話，換一個目標</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><circle cx="42" cy="208" r="9" fill="#2f6fb2"/><circle cx="94" cy="208" r="9" fill="#2f6fb2"/><circle cx="146" cy="208" r="9" fill="#2f6fb2"/><circle cx="198" cy="208" r="9" fill="#2f6fb2"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">方法步驟：教學示意</text><text x="545" y="192" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">輸入文字：「金屬線連接」</text><text x="545" y="242" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">文字被編進模型權重</text><text x="545" y="292" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">即時輸出對應的框</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是可以用文字切換目標，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它聽得懂你的半導體術語。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色框是方法步驟的教學示意、不是證據，紅色標示 bridging 缺陷所在的位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">YOLO-World 的精神一句話是：不要把要找的類別寫死在模型裡，而是讓文字描述參與決定模型要找什麼，這樣換目標時就不必重新訓練。</p>
+<p>換句話說，這篇的價值不在於某個單一數字，而在於它改變了你處理同一處 bridging 時可以先採取的做法。先理解這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，YOLO 這類即時偵測器最大的限制，是它只能找訓練時定好的類別，產線上一出現新缺陷，它就看不見。YOLO-World 把文字和影像一起訓練，讓模型學會把「一段描述」和「影像裡的一個區域」對起來，這種不限於固定類別的找法叫做開放詞彙偵測。</p><p>放到我們的晶圓案例來看，工程師輸入「兩條金屬線之間多出一小塊連接」，模型就要在影像裡找出那一處 bridging，而不是只能從預先定好的類別清單裡選。作者還設計了可以把文字提示編進模型權重的做法，意思是換目標時先把文字算好放進模型，推論時就不用每張圖都重算文字，速度才守得住。</p><p>作者相信這樣做能同時保住速度和彈性。相信對了，換線巡檢時你改一句話就能換目標；相信錯了，也就是你的缺陷描述在預訓練資料裡沒有對應的視覺概念，模型可能會框到看起來相似的正常圖案，這時文字越寫越長也不一定救得回來。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards">
+<div class="card"><h3>① 贏多少</h3><p>在 LVIS 這個類別很多的偵測資料集上，大型版 YOLO-World-L 達到平均精度（AP）35.4，同時在 V100 顯示卡上跑到每秒 52.0 張影像，作者在摘要中說它在精度和速度上都勝過許多當時的方法。這組數字是在一般影像上量到的，不是晶圓影像。</p></div>
+<div class="card"><h3>② 代價是什麼</h3><p>代價是你必須逐一驗證你的缺陷詞彙到底對不對得準，而且提示詞的寫法會影響結果。論文摘要沒有提供半導體缺陷的結果，也沒有提供在邊緣裝置上的速度，所以產線能不能用，要用你的影像和硬體重新量測。</p></div>
+<div class="card fit"><h3>③ 適合的情況</h3><p>適合快速換線、異常巡檢，或是新缺陷還沒累積到足夠標註、想先用文字試著找找看的情境。對同一處 bridging 來說，你可以先用幾種描述試它框不框得到，再決定要不要投入標註和訓練。</p></div>
+<div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合要求零誤報的正式判定，或是缺陷外觀和正常圖案非常接近、必須靠精細特徵才能分辨的情況。如果你的詞彙在一般影像裡完全沒有對應概念，它的零樣本能力，也就是沒訓練過該類別就直接找的能力，很可能會失效。</p></div></div>
+<p>在晶圓廠裡試 YOLO-World 時，建議先固定同一批影像做對照，其中要包含正常圖案、同一處 bridging，以及外觀接近但其實正常的圖案。你要同時記錄它漏掉多少、誤報多少，以及每一張影像要花多少時間，這樣才能判斷它適不適合你的產線節奏。如果只挑幾張成功案例來看，你很容易高估它在正式產線上的表現。</p>
+<p>還要先決定停損條件，也就是試到什麼程度就停下來換方法。例如誤報多到工程師無法逐一確認，或是微小缺陷幾乎都抓不到，就應該先停下來檢查資料和前提，而不是繼續調參數。先把停損條件寫下來，試驗結果才不會被事後解釋牽著走。</p>
+<p>這四張卡要一起看，因為贏多少是在論文的資料上量到的，代價和適不適合卻取決於你的影像、標註和硬體。只看第一張卡就決定導入，通常會在代價與適不適合這幾張卡上遇到問題。</p></section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你把提示詞從「金屬線連接」換成一個你們廠內才用的代號，你預測 YOLO-World 的框會變得怎樣？</legend><div class="choices"><button class="choice" aria-pressed="false">框會更準，因為代號比較精確</button><button class="choice" aria-pressed="false">框很可能會變差或消失，因為模型沒學過這個代號</button><button class="choice" aria-pressed="false">完全不變，因為文字只是裝飾</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。模型學的是一般影像和文字之間的對應關係，廠內代號不在它的訓練資料裡，它就沒有依據把這個詞對到 bridging 的外觀上。這是本頁依方法原理做的教學推論，不是論文實測的結果；論文摘要沒有提供自創詞彙時的數字。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字全部來自 arXiv 摘要，目的是驗證作者相信的方法方向是否成立。它們是在一般影像或公開基準上量到的，所以只能當作「這個方向值得試」的證據，不能當作「在你的晶圓上也會一樣好」的保證。摘要沒有提供的數字，本頁直接寫未提供，不另外編造。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>LVIS 資料集精度</td><td>35.4 AP（YOLO-World-L）</td><td>arXiv 摘要</td></tr><tr><td>V100 顯示卡速度</td><td>每秒 52.0 張影像</td><td>arXiv 摘要</td></tr><tr><td>半導體缺陷影像的結果</td><td>論文摘要未提供這項數字</td><td>arXiv 摘要</td></tr><tr><td>邊緣裝置上的速度</td><td>論文摘要未提供這項數字</td><td>arXiv 摘要</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認 YOLO-World 在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這些結果是作者自己報告的實驗，摘要沒有報告重跑一次結果會差多少，所以不要把單一數字當成定論。你在自己的資料上重跑時，應該同時看漏檢和誤報，而不是只看一個綜合分數。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括把文字提示預先編進模型、推論時不必每張圖都重算文字的視覺語言路徑聚合設計（原文稱為可重參數化的視覺語言路徑聚合網路），以及讓影像區域和文字互相對齊的對比損失。這些細節的共同目的，是讓文字在訓練時影響模型、推論時又不拖慢速度。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://arxiv.org/abs/2401.17270">arXiv:2401.17270</a>，本頁數字查證自該頁摘要。官方程式碼：<a href="https://github.com/AILab-CVC/YOLO-World">https://github.com/AILab-CVC/YOLO-World</a>。發表場域與年份依本選讀清單的記錄標示為 CVPR 2024。本頁沒有查證論文全文的每一張表，所以摘要以外的數字一律標示為未提供。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像上驗證過，所以下一步應該是用你自己的正常與缺陷樣本做小規模對照，同時量測漏檢、誤報和推論時間。對同一處 bridging 來說，先確認它抓不抓得到、框不框得準，再決定要不要擴大導入。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，摘要未提供的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

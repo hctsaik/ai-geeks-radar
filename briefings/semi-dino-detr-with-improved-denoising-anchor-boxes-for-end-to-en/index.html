@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DINO 好讀版｜訓練時先給模型看「框錯一點」的例子，DINO 就能更快學會把缺陷框準；但它仍需要你自己的標註資料</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+.big{font-size:30px;font-weight:800;color:var(--teal)}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}.tealbg{background:#e6f4f0;border:1px solid #bfe0d7}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">DINO · ICLR 2023 · arXiv:2203.03605 · 半導體視覺選讀 rank 7</div>
+<h1>訓練時先給模型看「框錯一點」的例子，DINO 就能更快學會把缺陷框準；但它仍需要你自己的標註資料</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你的團隊已經有標註好的缺陷框，而且想自建一個不用再刪重複框的偵測器，DINO 值得當作強基線來試。反過來，如果你手上幾乎沒有標註，或是想直接用一句話找沒見過的缺陷，這篇幫不上忙，因為它學的還是你給它的固定類別。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意：左邊晶圓金屬線之間的 bridging 缺陷，右邊是DINO的處理方式對照">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="31" font-weight="800" fill="#173A5E">同一處 bridging：先看錯框，再學修正</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><circle cx="42" cy="208" r="9" fill="#2f6fb2"/><circle cx="94" cy="208" r="9" fill="#2f6fb2"/><circle cx="146" cy="208" r="9" fill="#2f6fb2"/><circle cx="198" cy="208" r="9" fill="#2f6fb2"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">方法步驟：教學示意</text><text x="545" y="192" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">訓練：故意把框弄偏</text><text x="545" y="242" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">模型學著把框拉回來</text><text x="545" y="292" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">推論：直接輸出一個框</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是訓練方式的想法，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它在你的晶圓上已經框得準。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色框是方法步驟的教學示意、不是證據，紅色標示 bridging 缺陷所在的位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">DINO 的精神一句話是：與其讓模型自己慢慢猜框在哪裡，不如在訓練時反覆給它看框錯的例子，讓它學會把框修正回正確位置。</p>
+<p>換句話說，這篇的價值不在於某個單一數字，而在於它改變了你處理同一處 bridging 時可以先採取的做法。先理解這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，過去這類偵測器學得慢，很大一部分原因是模型一開始不知道該把注意力放在哪個位置，所以它要花很多時間摸索。DINO 的做法是在訓練時額外給模型一些被加了噪聲的框，也就是位置或大小被故意弄偏的框，再要求模型把它們修回來，這個過程叫做去噪訓練。</p><p>放到我們的晶圓案例來看，工程師標出的 bridging 框就是正確答案，訓練時系統會故意把這個框往旁邊移一點，或是把框放大一點，模型必須學著判斷真正的缺陷邊界在哪裡。作者還加上對比式的做法，讓模型同時學會分辨哪些框應該對應到缺陷、哪些框只是附近的正常金屬線，這樣它就不容易把旁邊的線也一起框進來。</p><p>作者也相信，起始框選得好不好會影響學習速度，所以他們讓模型先從影像特徵裡挑出比較有希望的位置當作起始框，再逐層修正。相信對了，模型用更少的訓練輪次就能達到更好的精度；相信錯了，也就是你的缺陷小到起始位置根本沒涵蓋到，後面的修正也救不回來，這正是微小缺陷要另外實測的原因。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards">
+<div class="card"><h3>① 贏多少</h3><p>在 COCO 這個一般影像偵測資料集上，DINO 用 ResNet-50 特徵抽取骨幹訓練，也就是先由這個骨幹從影像抽出特徵 12 輪就達到 49.4 AP，訓練 24 輪達到 51.3 AP；作者在摘要中說，這比先前最好的同類模型 DN-DETR 分別高了 6.0 AP 和 2.7 AP。AP 是同時衡量框得準不準、漏掉多少和誤報多少的綜合分數，數字越高越好。</p></div>
+<div class="card"><h3>② 代價是什麼</h3><p>代價是你仍然要準備標註好的框，而且要自己訓練和調參數。論文摘要沒有提供它在半導體缺陷影像上的結果，也沒有提供你的機台硬體上跑一張圖要多久，所以這些都要在你的資料上重新量測，不能直接把 COCO 的數字搬過來。</p></div>
+<div class="card fit"><h3>③ 適合的情況</h3><p>適合已經有缺陷框標註、想自建偵測器並且願意做訓練實驗的團隊。對同一處 bridging 來說，只要你的標註框品質一致，DINO 的修正式訓練就有機會讓模型更快收斂，也就是更快學到穩定的框法。</p></div>
+<div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合完全沒有標註、想用文字描述找新缺陷，或是需要現成模型直接上線的情況。如果你的缺陷只有幾個像素，起始框很容易錯過它，這種情況要先在你的影像上驗證它到底框不框得到。</p></div></div>
+<p>在晶圓廠裡試 DINO 時，建議先固定同一批影像做對照，其中要包含正常圖案、同一處 bridging，以及外觀接近但其實正常的圖案。你要同時記錄它漏掉多少、誤報多少，以及每一張影像要花多少時間，這樣才能判斷它適不適合你的產線節奏。如果只挑幾張成功案例來看，你很容易高估它在正式產線上的表現。</p>
+<p>還要先決定停損條件，也就是試到什麼程度就停下來換方法。例如誤報多到工程師無法逐一確認，或是微小缺陷幾乎都抓不到，就應該先停下來檢查資料和前提，而不是繼續調參數。先把停損條件寫下來，試驗結果才不會被事後解釋牽著走。</p>
+<p>這四張卡要一起看，因為贏多少是在論文的資料上量到的，代價和適不適合卻取決於你的影像、標註和硬體。只看第一張卡就決定導入，通常會在代價與適不適合這幾張卡上遇到問題。</p></section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設同一處 bridging 在訓練資料裡只出現很少次，而且每次的框都畫得忽大忽小，你預測 DINO 學出來的框會變得怎樣？</legend><div class="choices"><button class="choice" aria-pressed="false">框會更穩定，因為去噪訓練會自動修好標註不一致</button><button class="choice" aria-pressed="false">框會跟著標註的混亂一起不穩定</button><button class="choice" aria-pressed="false">完全不受影響，因為模型不看標註框</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。去噪訓練學的是「把偏掉的框修回標註的位置」，所以如果標註本身忽大忽小，模型學到的修正目標就不一致，框自然會不穩定。這是本頁依方法原理做的教學推論，不是論文實測的結果；論文摘要沒有提供標註品質不一致時的數字。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字全部來自 arXiv 摘要，目的是驗證作者相信的方法方向是否成立。它們是在一般影像或公開基準上量到的，所以只能當作「這個方向值得試」的證據，不能當作「在你的晶圓上也會一樣好」的保證。摘要沒有提供的數字，本頁直接寫未提供，不另外編造。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>COCO，ResNet-50，訓練 12 輪</td><td>49.4 AP</td><td>arXiv 摘要</td></tr><tr><td>COCO，ResNet-50，訓練 24 輪</td><td>51.3 AP</td><td>arXiv 摘要</td></tr><tr><td>比 DN-DETR 高多少</td><td>12 輪時高 6.0 AP，24 輪時高 2.7 AP</td><td>arXiv 摘要</td></tr><tr><td>Objects365 一般影像資料集預訓練，加 SwinL 特徵抽取骨幹</td><td>COCO val2017 驗證集達 63.2 AP，test-dev 測試集達 63.3 AP</td><td>arXiv 摘要</td></tr><tr><td>半導體缺陷影像的結果</td><td>論文摘要未提供這項數字</td><td>arXiv 摘要</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認 DINO 在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這些結果是作者自己報告的實驗，摘要沒有報告重跑一次結果會差多少，所以不要把單一數字當成定論。你在自己的資料上重跑時，應該同時看漏檢和誤報，而不是只看一個綜合分數。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括對比式去噪訓練、混合式查詢選擇（先挑比較有希望的位置當作起始框），以及讓每一層都參考前一層的修正結果、再預測框位置的方式。這些細節改變的是訓練效率和精度，不改變你需要標註資料這個前提。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://arxiv.org/abs/2203.03605">arXiv:2203.03605</a>，本頁數字查證自該頁摘要。官方程式碼：<a href="https://github.com/IDEA-Research/DINO">https://github.com/IDEA-Research/DINO</a>。發表場域與年份依本選讀清單的記錄標示為 ICLR 2023。本頁沒有查證論文全文的每一張表，所以摘要以外的數字一律標示為未提供。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像上驗證過，所以下一步應該是用你自己的正常與缺陷樣本做小規模對照，同時量測漏檢、誤報和推論時間。對同一處 bridging 來說，先確認它抓不抓得到、框不框得準，再決定要不要擴大導入。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，摘要未提供的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EfficientAD 好讀版｜產線節拍快到毫秒等級時，EfficientAD 是少數速度和精度一起顧的選擇；但它的速度是在高階顯示卡上量的</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}th:nth-child(1){width:36%}th:nth-child(2){width:42%}th:nth-child(3){width:22%}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">EfficientAD · WACV 2024 · arXiv:2303.14535 · 半導體視覺選讀 rank 26</div>
+<h1>產線節拍快到毫秒等級時，EfficientAD 是少數速度和精度一起顧的選擇；但它的速度是在高階顯示卡上量的</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你的檢測節拍很緊，每張影像只能花幾毫秒，EfficientAD 值得優先評估，因為它就是為這個情境設計的。反過來，如果你的節拍很寬鬆，速度不是瓶頸，那它最大的賣點對你就沒有價值，你應該先比精度和誤報，而不是先比速度。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">同一處 bridging：幾毫秒內就要判完</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">確認：方法補上的證據</text><text x="551" y="192" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">輕量特徵抽取先跑完</text><text x="551" y="242" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">學生模仿不了缺陷特徵</text><text x="551" y="292" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">差異大的位置就是異常</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是它把速度當設計目標，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它在你的機台上也一樣快。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色標示方法補上的證據，紅色標示 bridging 這個風險位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">EfficientAD 的精神一句話是：異常偵測不該先追求最準再想辦法加速，而是從架構開始就把每張影像的延遲壓到毫秒等級，同時守住精度。</p>
+<p>先抓住這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，很多異常偵測方法精度很高，卻慢到無法用在即時產線上，原因是它們用了很大的骨幹網路（負責抽特徵的主網路）、把多個模型集成在一起跑，或把輸入解析度拉得很高。所以作者設計了一個很輕量的特徵抽取網路，讓它在一毫秒以內處理完一張影像，再用師生架構來判斷異常：老師負責抽特徵，學生學著模仿老師在正常影像上的特徵。</p><p>放到我們的晶圓案例來看，bridging 那一小塊的特徵是學生在正常圖案上從沒學過的，所以學生模仿不出來，老師和學生的差異就會在那個位置變大，缺陷就被標出來。作者還特別加了一個訓練損失，阻止學生把老師的特徵學得太全面，免得連異常特徵也一起學會；另外再加一個自動編碼器，處理「零件放錯位置」這類邏輯型異常。</p><p>相信對了，你可以在很緊的節拍下逐張判斷，不必為了速度犧牲太多精度。相信錯了，也就是你的缺陷非常細微、需要高解析度才看得見，輕量架構抽到的特徵可能不夠細，這時候再快也沒有用，因為缺陷根本沒被看見。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards"><div class="card"><h3>① 贏多少</h3><p>作者在三個工業資料集上平均，較小版本 EfficientAD-S 的影像 AUROC（把正常和異常分開的能力，100% 是完全分開）是 95.4%、定位 AU-PRO（看每個缺陷區域有沒有被完整框出來）是 92.5%，延遲 2.2 毫秒、吞吐每秒約 614 張（吞吐是批次 16 量到的，和單張延遲不是同一種量法）；較大的 M 版本是 96.0% 和 93.3%，延遲 4.5 毫秒。這些是論文表 1 的數字，而且作者報告了五次重跑的平均和標準差，這一點比只報單次結果更可信。</p></div><div class="card"><h3>② 代價是什麼</h3><p>代價是這些速度是在 NVIDIA RTX A6000 這種高階顯示卡上量到的，你的機台旁邊如果只有較低階的顯示卡或邊緣電腦，延遲會完全不同，必須自己量。另外它原則上還是每個類別各訓一個模型，產品別很多時維護成本要另外算。</p></div><div class="card fit"><h3>③ 適合的情況</h3><p>適合節拍很緊、需要逐張即時判斷的產線，例如高速掃描或即時複檢。對同一處 bridging 來說，你可以先量它在你的硬體上跑一張要多久，再確認缺陷位置標得準不準。</p></div><div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合節拍寬鬆、精度才是唯一瓶頸的情況，也不適合缺陷細微到需要很高解析度才能分辨的影像。如果你的問題是誤報太多而不是速度太慢，換成 EfficientAD 不一定能解決你的問題。</p></div></div>
+</section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你把 EfficientAD 從作者的 RTX A6000 搬到機台旁的小型邊緣電腦，你預測延遲還會是 2.2 毫秒嗎？</legend><div class="choices"><button class="choice" aria-pressed="false">會，延遲是模型本身的性質</button><button class="choice" aria-pressed="false">不會，延遲跟硬體強相關，必須在目標硬體上重測</button><button class="choice" aria-pressed="false">會更快，因為邊緣電腦離機台比較近</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。2.2 毫秒是作者在 RTX A6000 上量到的結果，換了硬體、解析度或批次設定，數字就會變。這是本頁依論文量測條件做的教學提醒，不是作者在邊緣電腦上的實測，論文沒有提供那個數字。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字來自論文表 1，目的是驗證作者相信的「速度和精度可以一起顧」是否成立。表 1 的 AUROC 和 AU-PRO 是三個工業資料集平均後的結果，所以數字比只看單一資料集低，這是正常的。延遲是在 NVIDIA RTX A6000 上量到的，換硬體就要重測。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>EfficientAD-S：平均 AUROC／AU-PRO</td><td>95.4%／92.5%（五次重跑平均）</td><td>論文表 1</td></tr><tr><td>EfficientAD-S：延遲與吞吐</td><td>2.2 毫秒；吞吐每秒約 614 張（批次 16，RTX A6000）</td><td>論文表 1</td></tr><tr><td>EfficientAD-M：平均 AUROC／延遲</td><td>96.0%／4.5 毫秒（RTX A6000）</td><td>論文表 1</td></tr><tr><td>對照組 PatchCore：平均 AUROC／延遲</td><td>91.1%／32 毫秒</td><td>論文表 1</td></tr><tr><td>半導體晶圓影像與邊緣電腦的結果</td><td>論文未提供</td><td>論文全文查證範圍</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認這個方法在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這篇少見地報告了五次重跑的平均和標準差，AUROC 的標準差約 0.06 到 0.09 個百分點，表示結果相當穩定。不過這仍然是作者自己報告的實驗，你在自己的資料和硬體上重跑時，應該同時看漏檢、誤報和實際延遲。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括作者設計的輕量特徵抽取架構 PDN、師生模仿加上一個專門阻止學生把異常也學會的損失（硬特徵損失），以及處理邏輯型異常的自動編碼器。這些名字你不需要先記住，重點是每一塊都在為速度或為某一種異常型態服務，沒有多餘的堆疊。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://doi.org/10.1109/wacv57701.2024.00020">WACV 2024 論文（DOI 連結）</a>，arXiv 編號 2303.14535。程式碼：<a href="https://github.com/nelson1425/EfficientAD">https://github.com/nelson1425/EfficientAD</a>。本頁數字查證自論文摘要與表 1。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像和你的硬體上驗證過，所以下一步應該是先在目標硬體上量延遲，再用你自己的正常與缺陷樣本量漏檢和誤報。對同一處 bridging 來說，速度夠快但標不準，或標得準但跟不上節拍，兩種情況都不算成功。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，查不到的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

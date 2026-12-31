@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPot-the-Difference 與 VisA 資料集｜先把模型眼力練細，再談抓缺陷；但分數好看，不代表真的抓得到</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">ECCV 2022 · arXiv:2207.14315 · 異常偵測</div>
+<h1>先把模型眼力練細，再談抓缺陷；<br>但分數好看，不代表真的抓得到</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的模型在簡單場景分數很高、到了複雜圖形的晶圓上卻不穩，這篇值得看，因為它同時給了兩樣東西：一套把模型眼力練細的預訓練方法，和一個更接近真實工廠複雜度的公開基準 VisA。反過來，如果你想直接拿它的模型上產線、或只看 AUROC 就選型，就先不要，因為作者自己示範了 AUROC 超過 95 時，真正抓缺陷的能力可以差到什麼程度。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav>
+</header>
+
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓只有一小處刮傷、整片幾乎和正常一樣；左邊 SPD 預訓練教模型對整體光線位置微變不敏感、對局部小刮傷敏感，像找不同遊戲；右邊 VisA 基準有一萬多張影像，且 AUROC 超過 95 仍可能 AU-PR 不到 10，只看 AUROC 會被騙；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">先練眼力，再談抓缺陷</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" font-weight="400" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：右上 die 有未知刮傷</text>
+<defs><clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="209" y1="166" x2="209" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="317" x2="234" y2="317" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/><circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，刮傷只有一小處</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">整片看起來幾乎和正常一樣</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝唯一的不同點</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：模型眼力夠細嗎？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/><text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">SPD 預訓練：找不同</text><text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">整體光線、位置微變</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">→ 視為同一片（不敏感）</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">局部多一處小刮傷</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">→ 視為不同（要敏感）</text><text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 練「找不同」的眼力</text><rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#c2412f" stroke-width="2.5"/><text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#c2412f">VisA 基準：別被分數騙</text><text x="524" y="586" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">VisA：10,821 張影像</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">12 種物件、含複雜結構</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">AUROC 超過 95 仍可能</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">AU-PR 不到 10（補充資料）</text><text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 只看 AUROC 會被騙</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">檢查模型在複雜場景</text>
+<text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">是否還站得住</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">直接當產線模型用</text>
+<text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">只看 AUROC 就選型</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">它證明預訓練眼力能遷移、</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">也證明 AUROC 會灌水；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">但沒證明你的晶圓一樣好抓。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓只有一小處不同，左邊是這篇的預訓練想法——對整體微變不敏感、對局部差異敏感；右邊是它發布的 VisA 基準與一個重要警告。晶圓圖是重畫示意，不是論文原圖。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">異常偵測的本質是「找不同」：整片幾乎一樣、只有一小處不一樣，所以預訓練就該專門練這種眼力。</p>
+<p>作者的出發點很實際：一般的預訓練教模型認出「這是什麼物體」，學會的是忽略小差異、抓大特徵；但你的刮傷恰恰是小差異，整片晶圓和正常幾乎一模一樣。於是作者設計了像「大家來找碴」一樣的訓練：拿一張影像，偷偷在局部做一點小改動，要求模型把改過的版本判為「不同」；同時對整體的光線、位置微變，要求模型判為「相同」。</p>
+<p>所以這篇的精神是「先練眼力，再學任務」：它不直接教你怎麼抓某種缺陷，而是先把底層特徵練到對局部異常敏感，之後不管你接哪種偵測方法，起點都比較好。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信，過去預訓練最大的問題是方向相反：對比學習把「同一張圖的各種變形」都當成相同，模型因此學會忽略局部變化，而局部變化正是缺陷所在。作者把其中一種變形反過來用：局部被動過手腳的版本要判為不同，只有整體微變的版本才判為相同。這樣練出來的特徵，對刮傷這類小差異會反應比較強。</p>
+<p>相信對了，你之後在少量樣本（論文測了 5 張、10 張與大量樣本的設定）下微調時，模型比較容易學會你的缺陷。相信錯了，也就是你的缺陷不是「局部小差異」而是整片的系統性偏移（例如整片膜厚不均造成的顏色漸變），這種練法幫的忙就有限，因為它練的是局部敏感，不是整體判讀。</p>
+<p>這篇的另一半功勞在資料集：作者發布 VisA，包含 10,821 張高解析影像（9,621 張正常、1,200 張異常）、12 種物件，其中有電路板這類結構複雜的物件，比舊基準更接近工廠現場。方法與基準一起發布，意思是作者同時在說「眼力要這樣練」和「考試要這樣出」，兩件事要分開評估。</p>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>在「有異常樣本可學、樣本充足」的設定下，這篇的 SPD（SPot-the-Difference）預訓練讓分割的 AU-PR 比 SimSiam 這種對比式預訓練高 <b>5.9</b> 個百分點、比監督式預訓練高 <b>6.8</b> 個百分點（論文摘要）。AU-PR 可以先理解成「模型挑出的異常像素裡，有多少是真的異常、又漏了多少」的綜合分數，缺陷像素很少時，它比 AUROC 更誠實。</p>
+<p>作者也報告，這種改進在 VisA 與 MVTec AD、以及不同的少樣本設定下都一致出現，不是只在單一設定有效。</p></div>
+<div class="card"><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價是你要先做預訓練，或至少換掉你現在用的預訓練權重，並在自己的影像上驗證遷移效果；它不是一個裝上去就能用的偵測器，而是讓後續偵測變好的底層。論文的實驗是在 ImageNet 規模上預訓練再遷移，成本不低；實務上多半是拿作者釋出的權重來用，那就更要先驗證它對你的晶圓圖形是否真的有幫助。</p>
+<p>另一個代價是判讀成本：VisA 的成績普遍比舊基準低、也更分散，用它選型時不能再用「95 分以上就是好」這種舊尺。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul>
+<li>你的缺陷是局部小差異（刮傷、微粒、局部變色），且手邊樣本不多、需要好的預訓練起點時。</li>
+<li>你想檢查現有模型在複雜結構（例如電路圖形密集的 die）上是否還站得住時，用 VisA 當壓力測試。</li>
+<li>你在選型時想用更誠實的指標比較方法，而不是只看 AUROC 時。</li>
+</ul></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul>
+<li>你的異常是整片系統性偏移而不是局部差異時，這種局部敏感的練法幫助有限。</li>
+<li>你期待直接拿到可上線的模型時：這篇給的是預訓練與基準，偵測器仍要你自己接、自己驗證。</li>
+<li>只看 AUROC 就下結論時：作者在補充資料示範，分割 AUROC 超過 95 的模型，AU-PR 可以不到 10，代表它挑出的異常像素絕大多數是誤報。</li>
+</ul></div>
+</div>
+<p class="decision-line">一句話判讀：<b>缺陷是局部小差異、想練眼力加壓力測試</b>，就看它；<b>要現成模型或只看 AUROC</b>，先不要。</p>
+</section>
+
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你的模型在這片晶圓上的分割 AUROC 是 96，看起來很高。先預測，這是否代表它畫出的刮傷位置大多是正確的？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">是，96 分代表畫得很準</button><button type="button" class="choice" data-k="b" aria-pressed="false">不一定，要看 AU-PR 才知道</button><button type="button" class="choice" data-k="c" aria-pressed="false">是，AUROC 高就不用看別的</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證兩件事。第一，眼力練法有沒有用：分割 AU-PR 比 SimSiam 高 5.9 個百分點、比監督式預訓練高 6.8 個百分點，而且是在樣本充足的設定下量的，說明改進不是靠「樣本少時的運氣」。第二，舊基準是不是太簡單：VisA 有 10,821 張影像、12 種物件，包含電路板這類複雜結構，模型在這裡的成績明顯比在舊基準上低且分散，代表舊基準已經快被考滿分、區分不出好壞。</p>
+<div class="bar-row"><div class="bar-lab">VisA 正常影像</div><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><div class="bar-val">9,621</div></div>
+<div class="bar-row"><div class="bar-lab">VisA 異常影像</div><div class="bar-track"><div class="bar-fill opp" style="width:11.1%"></div></div><div class="bar-val">1,200</div></div>
+<p class="small">長條是兩類影像佔總數 10,821 張的比例，從 0 畫起。出處：論文摘要與資料集說明。</p>
+<p>最值得你帶走的數字其實是那個警告：分割 AUROC 超過 95、AU-PR 不到 10（補充資料）。它驗證的不是某個方法，而是「指標選錯，結論就錯」。你之後比較任何異常偵測方法時，都應該要求同時看 AU-PR 或 F1，否則就是在用灌水的尺選型。論文沒有在晶圓影像上驗證，VisA 裡最接近你場景的是電路板類別，遷移效果仍要自己量。</p>
+</section>
+
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：局部改動是怎麼做、怎麼練的？</summary>
+<p>作者提出一種叫 SmoothBlend 的局部擾動方式，在影像的局部區域做平滑的改動，製造「幾乎一樣、只有一處不同」的配對。訓練時，局部改過的版本當負例（要判不同），整體輕微變化的版本當正例（要判相同），這個目標加在 SimSiam、MoCo、SimCLR 這類對比式預訓練上，作為額外的訓練目標。之後再用少量或大量樣本微調做偵測與分割。</p></details>
+<details><summary>VisA 和舊基準差在哪？</summary>
+<p>VisA 有 12 種物件、10,821 張高解析影像，包含複雜結構（電路板）、多個實例（例如一盤膠囊）和單一實例三種情境，並提供影像級與像素級標註。作者指出舊基準 MVTec AD 的 AUROC 已接近飽和、且只有單類別設定，VisA 另外提供了雙類別（同時處理兩種物件）與少樣本設定，比較接近工廠裡「有少量異常樣本可用」的真實情況。</p></details>
+<details><summary>出處與查證方式</summary>
+<p>原文：SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation，ECCV 2022，arXiv:2207.14315，程式碼與資料集在 GitHub 的 amazon-science/spot-diff。本頁數字查自論文摘要、資料集說明與補充資料的指標討論；AU-PR 改進幅度是作者在雙類別、樣本充足設定下的報告值，其他設定請查原文表格。</p></details>
+</section>
+
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（只有一小處刮傷的晶圓）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：不一定。", "缺陷像素只佔整片極小比例時，就算模型把大片正常區域都判對、只在刮傷附近亂畫，AUROC 仍然可以很高。作者在補充資料示範過 AUROC 超過 95、AU-PR 卻不到 10 的例子，代表挑出的異常像素大多是誤報。"], "b": ["good", "預測正確：要看 AU-PR。", "AUROC 在缺陷像素極少的情況下會灌水，因為正常像素太多、太好判。AU-PR 直接看挑出的異常裡有多少是真的、漏了多少，對你的刮傷定位用途誠實得多，這也是作者強調這個指標的原因。"], "c": ["bad", "預測錯了：AUROC 高不夠。", "這正是這篇想糾正的選型習慣。只看 AUROC，你可能選到一個排序好看、實際畫出來全是誤報的模型；要同時看 AU-PR 或 F1 這類對少數類別誠實的指標。"]};</script>
+
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>

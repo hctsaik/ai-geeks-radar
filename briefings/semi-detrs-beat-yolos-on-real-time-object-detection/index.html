@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DETRs Beat YOLOs on Real-time Object Detection｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">RT-DETR · CVPR 2024 · arXiv:2304.08069</div><h1>即時偵測刮傷時，DETR 也能跟上產線節拍；<br>但勝負要在你的硬體上重測</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你想用 DETR 架構做即時刮傷偵測，這是一種本身不需要刪重複框的 Transformer 偵測架構，又擔心它太慢，就值得先評估 RT-DETR，因為作者證明它能在即時速度下勝過同級 YOLO。反過來，如果你的邊緣硬體和作者的 T4 GPU 差很多，就不要直接引用它的速度數字，因為延遲高度依賴硬體，論文沒有測你的裝置。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊同一道刮傷被多個紅色虛線框重複框住，表示舊做法需要後處理；右邊同一道刮傷只有一個綠色框，表示 RT-DETR 即時直接輸出。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">舊印象：DETR 很慢</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">同一道刮傷、計算太重</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M55 295 L270 150" stroke="#5b6b7a" stroke-width="17" stroke-linecap="round"/><path d="M55 295 L270 150" stroke="#e8eef5" stroke-width="5" stroke-linecap="round"/></g><rect x="52" y="133" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><rect x="70" y="147" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><rect x="88" y="161" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><text x="68" y="420" font-size="25" font-weight="700" fill="#c2412f">⚠ 跑不進即時區間</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">RT-DETR</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">即時輸出一個框</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M417 295 L632 150" stroke="#5b6b7a" stroke-width="17" stroke-linecap="round"/><path d="M417 295 L632 150" stroke="#e8eef5" stroke-width="5" stroke-linecap="round"/></g><rect x="424" y="133" width="215" height="185" fill="none" stroke="#0e7c6b" stroke-width="6"/><text x="434" y="117" font-size="25" font-weight="700" fill="#0e7c6b">✓ 一個框</text>
+</svg>
+<div class="yellow">這張圖證明的是「DETR 也能即時」，它沒有證明在你的邊緣硬體上同樣即時。</div>
+<figcaption>左邊是舊印象裡計算太重、跑不即時的 DETR，右邊是 RT-DETR 對同一道刮傷直接輸出一個框。DETR 本來就不需要刪重複框，它慢的原因是特徵處理的計算量。綠色框表示最終結果，速度是否跟得上產線仍要在你的硬體上量測。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">把 DETR 最耗時的特徵處理拆開加速，讓端到端偵測第一次跑進即時區間。</p><p>DETR 這類 Transformer 偵測器天生不需要刪重複框，但過去計算量太大，跑不進產線節拍。RT-DETR 的關鍵是混合編碼器：它把不同大小範圍的特徵（多尺度特徵）的處理拆成兩部分：一部分在同一個尺度內整理特徵，另一部分再把不同尺度的特徵融合起來，分開計算以降低成本。說穿了，就是先想清楚哪部分計算真的需要做，省下不必要的部分。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，DETR 慢的原因不是架構本身，而是多尺度特徵處理的方式太浪費。只要把編碼器改高效，再用更好的查詢選擇（先挑出比較有希望的候選位置）給負責輸出最終框的解碼器一個好的起點，精度與速度可以同時拿到。</p>
+<p><b>相信錯了會怎樣。</b>如果你的刮傷非常細小，需要高解析特徵才能看見，那麼省計算的設計可能恰好省掉你最需要的部分。這時候它在一般照片上的速度優勢，可能換來微小缺陷的漏檢。</p>
+<p><b>功勞應該怎麼分配。</b>功勞一半在混合編碼器的速度，一半在查詢選擇的精度。作者另外還讓它能靠調整解碼器層數改變速度，不必重新訓練（摘要）。這對產線部署很實用，因為同一組模型參數（權重）可以對應不同節拍。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">平均精度（AP）53.1 · 每秒 108 幀（108 FPS）</p><p>作者報告，RT-DETR-R50 在 COCO 一般影像資料集上達到五十三點一的平均精度（AP），在 T4 GPU 上每秒處理一百零八幀，速度與精度都勝過先前先進的 YOLO（摘要）。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>代價是 Transformer 架構的部署經驗與硬體適配。論文的速度是在 T4 GPU 上量的，未提供你的邊緣裝置數字，部署前必須自己量測。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合想要端到端輸出、又需要即時速度的產線偵測，也適合需要靠調整層數切換速度的場景。只要硬體接近 GPU 等級，它就值得和 YOLO 正面比較。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>如果你的裝置是低功耗邊緣晶片，或缺陷極端微小，它的優勢可能消失。論文未提供這兩種條件下的結果，這是選型前要自己驗證的項目。</p></div>
+</div><p class="decision-note">一句話決定：拿同一批刮傷資料、同一台目標硬體，讓 RT-DETR 和你現在的 YOLO 正面比召回率與延遲，再決定換不換。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一道刮傷偵測，你把部署硬體從 T4 GPU 換成低功耗邊緣晶片。先預測，最先失效的會是哪個宣稱？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">精度，因為晶片算得不準</button><button class="choice" aria-pressed="false" data-i="1">每秒一百零八幀的速度，因為那是在 T4 上量的</button><button class="choice" aria-pressed="false" data-i="2">不需要刪重複框，因為邊緣晶片不支援</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字在驗證 DETR 是否真的能同時贏速度與精度。下面三個數字都來自作者在 COCO 與 T4 GPU 上的實驗。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>R50 精度與速度</td><td><b>53.1% AP、108 FPS</b></td><td>摘要。在 T4 GPU 上量測。</td></tr><tr><td>與 DINO 比較</td><td><b>精度高 2.2%、速度約為對方的 21 倍</b></td><td>摘要。RT-DETR-R50 對 DINO-R50。</td></tr><tr><td>預訓練後精度</td><td><b>55.3%／56.2% AP</b></td><td>摘要。用 Objects365 一般影像資料集預訓練後的 R50／R101。</td></tr></tbody></table>
+<p>對你的案例，最重要的是速度與精度同時勝過同級 YOLO 這件事，因為它打破了「DETR 一定慢」的舊印象。但你的刮傷尺寸與硬體都和論文不同，論文未提供對應數字。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些是作者團隊在 COCO 與 T4 GPU 上辦的測試，論文沒有報告換成半導體缺陷或邊緣硬體後結果會差多少。把數字當作選型的起點，不要當作產線保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>混合編碼器在省什麼？</summary><p>它把尺度內互動與跨尺度融合拆開：先在每個尺度內部整理特徵，再做跨尺度融合，避免對所有尺度做昂貴的全面互動（第 4.2 節）。省下的是重複計算，不是必要的資訊。</p></details><details><summary>查詢選擇是什麼？</summary><p>解碼器需要一組初始查詢來代表候選物件，查詢選得好，解碼器就更容易收斂到正確位置。作者用考慮重疊程度的查詢選擇來提高初始查詢品質（第 4.3 節）。</p></details><details><summary>出處與未提供的項目</summary><p>精度與速度來自摘要，架構細節來自第 4 節。論文未提供邊緣晶片延遲與微小缺陷召回率，這兩項要自己實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2304.08069">DETRs Beat YOLOs on Real-time Object Detection（arXiv:2304.08069）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' 不需要刪重複框是架構性質，不隨硬體改變；精度主要由模型與資料決定。真正綁在硬體上的是速度數字，論文的一百零八幀是在 T4 GPU 上量的，換裝置就要重測。';
+});
+</script></body></html>

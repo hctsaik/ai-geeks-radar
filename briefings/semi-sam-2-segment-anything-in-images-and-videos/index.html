@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAM 2: Segment Anything in Images and Videos｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">SAM 2 · ICLR 2025 · arXiv:2408.00714</div><h1>連續掃描時點一次缺陷，就能跨幀追著切；<br>但跟丟時仍要有人發現</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你有一段連續掃描影像，同一顆粒子在每一幀都出現、只是位置和形貌慢慢改變，就值得先試 SAM 2，因為它會記住前幾幀的特徵，把第一幀的標註延續到後面。反過來，如果缺陷在幀與幀之間突然消失又出現，或是被圖案完全遮住，就不要期待它自動找回來，因為論文的證據來自一般影片，不是你的掃描條件。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊第一幀掃描影像中工程師點一下粒子，右邊後續幀同一顆粒子被綠色遮罩包住，表示標註跨幀延續。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">第一幀你點一下</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">掃描影像中的粒子</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M115 253 Q110 183 165 173 Q225 187 215 253 Q180 283 140 273 Z" fill="#5b6b7a"/></g><circle cx="165" cy="225" r="17" fill="#0e7c6b" stroke="#fff" stroke-width="5"/><text x="191" y="203" font-size="25" font-weight="700" fill="#0e7c6b">點一下</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">後續幀自動延續</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">同一顆粒子繼續被切出</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M477 253 Q472 183 527 173 Q587 187 577 253 Q542 283 502 273 Z" fill="#5b6b7a"/></g><path d="M465 257 Q459 173 527 161 Q601 177 591 261 Q549 297 497 283 Z" fill="#0e7c6b" opacity=".45" stroke="#0e7c6b" stroke-width="5"/><text x="434" y="420" font-size="25" font-weight="700" fill="#0e7c6b">✓ 同一顆、延續標註</text>
+</svg>
+<div class="yellow">這張圖證明的是「點一次可以延續很多幀」，它沒有證明跟丟的時候系統會自己發現。</div>
+<figcaption>左邊是第一幀點一下粒子，右邊是後續幀同一顆粒子被自動切出。綠色遮罩表示延續的標註，形貌改變時邊界是否仍正確，仍要抽幀複核。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">把分割從一張圖擴展到一段時間，讓模型記住它正在追的是哪一顆缺陷。</p><p>SAM 只能處理單張影像，所以連續掃描時每一幀都要重新點。SAM 2 在模型裡加入串流記憶，也就是把前幾幀看過的特徵存起來，處理新的一幀時先回想這顆粒子長什麼樣子，再決定遮罩應該落在哪裡。這樣一來，標註從逐幀重做，變成點一次、之後只在跟偏時修正。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，影片分割的關鍵不是每一幀都重新猜，而是讓模型帶著記憶往前走。只要記憶能保存目標的外觀與位置，同一顆粒子在後續幀裡即使慢慢移動，模型也能認出它。</p>
+<p><b>相信錯了會怎樣。</b>如果記憶記住的是背景圖案而不是粒子本身，那麼掃描一移動，遮罩就可能黏在圖案上，跟著圖案走而不是跟著粒子走。這種錯誤很危險，因為遮罩看起來仍然合理，不抽幀檢查就發現不了。</p>
+<p><b>功勞應該怎麼分配。</b>功勞一半在記憶架構，一半在影片資料。作者建立了名為 SA-V 的影片分割資料集，包含五萬零九百段影片與三千五百五十萬個遮罩（第 5.2 節），讓模型有機會學會遮擋與重現的情況。沒有這種規模的影片標註，記憶設計再好也學不到跨幀一致性。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">少 3 倍 <small>互動次數</small></p><p>作者報告，在影片分割上，SAM 2 只用先前方法約三分之一的互動次數，得到更好的精度（摘要）。對你的掃描影像，這代表點一次之後，修正次數有機會大幅減少。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>代價是你需要連續影像與抽幀複核的流程。論文未提供在 SEM（掃描式電子顯微鏡）連續掃描上遮罩跟丟目標的比例（跟丟率），所以你必須先定義跟丟的判定方式，否則省下的標註時間會被事後檢查吃回去。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合連續掃描、製程監控影片與需要跨幀一致標註的缺陷追蹤。只要目標在幀間是連續變化的，它的記憶就派得上用場。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>當缺陷被完全遮住、突然跳到別的位置，或外觀在短時間內劇烈改變時，記憶可能反而把遮罩帶偏。論文未提供這類晶圓場景的失敗率，這是上線前要自己測的項目。</p></div>
+</div><p class="decision-note">一句話決定：先拿一段真實掃描影像試，數一數點一次之後要修正幾次；修正次數真的降下來，才值得把流程改成跨幀標註。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一顆粒子在掃描中途被線路圖案完全遮住三幀，之後又重新出現。先預測，遮罩最可能怎麼反應？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">一定能找回同一顆，因為它有記憶</button><button class="choice" aria-pressed="false" data-i="1">可能跟丟或黏到圖案上，需要人工重新點一次</button><button class="choice" aria-pressed="false" data-i="2">會自動停下來並通知工程師</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字在驗證三件事：影片標註是否真的省互動、單張影像是否比上一代更快、資料規模是否足以支撐跨幀學習。三者都是作者在自建資料與公開基準上的實驗結果。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>影片標註省互動</td><td><b>互動少 3 倍、精度更好</b></td><td>摘要。與先前影片分割方法比較。</td></tr><tr><td>單張影像比 SAM 更快</td><td><b>速度約為 SAM 的 6 倍，而且更準</b></td><td>摘要；第 6.2 節有逐項比較。</td></tr><tr><td>影片資料規模</td><td><b>5.09 萬段影片、3,550 萬個遮罩</b></td><td>第 5.2 節。作者稱遮罩數是既有影片資料集的五十三倍。</td></tr></tbody></table>
+<p>對你的案例，最重要的是互動次數少三倍，因為它直接對應工程師要修正幾次。快六倍則是和上一代 SAM 的比較，代表單張影像標註也順便變快了。至於你的掃描影像跟丟率是多少，論文未提供。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些是作者團隊在自建 SA-V 資料與公開基準上辦的測試，論文沒有報告換成半導體掃描影像後結果會差多少。把數字當作值得試用的理由，不要當作產線保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>串流記憶怎麼運作？</summary><p>每一幀先由影像編碼器轉成特徵，再和記憶庫裡前幾幀的特徵一起送進負責輸出遮罩的解碼器，輸出這一幀的遮罩，同時把新特徵存回記憶（第 4 節）。因為是逐幀串流處理，它不需要等整段影片錄完才能開始。</p></details><details><summary>它和 SAM 的關係是什麼？</summary><p>SAM 2 是 SAM 的後繼者，把提示式分割從影像擴展到影片，同時在單張影像上也更快更準（摘要）。如果你已經在用 SAM 標註單張圖，SAM 2 是同一條路線的升級，而不是換一套方法。</p></details><details><summary>出處與未提供的項目</summary><p>互動次數與速度來自摘要，資料規模來自第 5.2 節。論文未提供半導體連續掃描的跟丟率與修正次數，這兩項要自己實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2408.00714">SAM 2: Segment Anything in Images and Videos（arXiv:2408.00714）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' SAM 2 的資料集特別包含被遮擋又重現的物件（第 5.2 節），表示作者知道這是難題，但論文沒有保證每次都能找回。實務上應該把重新點一次設計成正常修正步驟，而不是例外處理。';
+});
+</script></body></html>

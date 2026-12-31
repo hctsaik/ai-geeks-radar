@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWaCo｜未標註資料混有未知缺陷時，先安全地預訓練</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;flex-wrap:wrap;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">IEEE Transactions on Semiconductor Manufacturing 2023 · DOI 10.1109/TSM.2023.3280891 · 分類（付費牆）</div>
+<h1>未標註晶圓裡混著未知缺陷，<br>直接拿來預訓練會學壞</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的未標註晶圓圖很多、標註很少，而且未標註池裡很可能混著沒見過的缺陷型，這篇處理的正是這個污染問題，值得先讀懂它的設定。反過來，如果你需要可引用的成績數字來選型，先不要只靠這頁，因為原文在付費牆後，本頁只能驗證摘要層級的說法。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片未標註晶圓帶有未知圖案；一般自監督預訓練會把未知圖案也學進特徵、干擾已知類別分類；SWaCo在預訓練引入標籤資訊安全利用含未知圖案的未標註資料，摘要稱少標籤時優於既有法，但付費牆後數字未揭露於本頁。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">未標註池有污染，先安全預訓練</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：未標註池裡的未知圖案</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="58" y1="166" x2="58" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="90" y1="166" x2="90" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="122" y1="166" x2="122" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="154" y1="166" x2="154" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="186" y1="166" x2="186" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="218" y1="166" x2="218" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="223" x2="234" y2="223" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="255" x2="234" y2="255" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="287" x2="234" y2="287" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="319" x2="234" y2="319" stroke="#9db8d2" stroke-width="2"/><circle cx="146" cy="254" r="30" fill="#c2412f" opacity=".75"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">這片晶圓在未標註池裡</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">圖案是沒標過的新型態</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">直接預訓練會學到它</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">之後分類就被干擾</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">一般自監督預訓練</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">未標註資料全拿來學</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">未知圖案也被學進去</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="800" fill="#173A5E">特徵空間被污染</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">已知類別反而分不好</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#c2412f">✕ 學越多、干擾越大</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">SWaCo 安全預訓練</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">預訓練就引入標籤資訊</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">避開未知圖案的干擾</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="800" fill="#173A5E">摘要稱少標籤時較好</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">但成績表在付費牆後</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 問題對、數字待查原文</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">未標註多、標註少</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">池裡混有未知缺陷</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">需要可引用數字選型</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">未標註池已清理乾淨</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">未標註資料不是免費午餐，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">混有未知圖案時要先防污染；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">本頁沒有可核對的成績數字。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片帶未知圖案的未標註晶圓，左邊是把未標註資料全拿來預訓練，右邊是 SWaCo 在預訓練階段就引入標籤資訊。原文在 IEEE 付費牆後，本頁只驗證摘要層級說法，圖中不放未查證的數字。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">未標註資料能幫忙的前提，是先處理裡面混著的未知缺陷，否則預訓練學到的不只是有用特徵，還有之後會干擾分類的污染。</p><p>晶圓圖分類的常見困境是標註貴、未標註多，所以很多人先用自監督對比學習在未標註資料上預訓練，也就是讓模型學會把相似的晶圓圖拉近、不相似的推遠，再用少量標註微調分類器。</p><p>作者指出一個常被忽略的前提，未標註池裡其實混著標註集沒有的未知缺陷型，也就是超出已知類別分布的資料。一般預訓練照單全收，模型內部用來區分圖案的特徵空間就被這些未知圖案污染，之後分已知類別反而受干擾。SWaCo 的做法是在預訓練階段就引入標籤資訊，讓模型在學特徵時就知道已知類別的邊界，安全地利用含未知圖案的未標註資料。</p></section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2><p>作者相信，未標註資料的價值取決於你有沒有處理污染，而不是數量越多越好。未知圖案如果和已知類別在特徵空間裡糾纏，微調時少量標註很難把它們再分開，所以要在預訓練當下就用標籤資訊守住邊界。</p><p>相信對了，標註越少、未標註池污染越嚴重，這種安全預訓練的優勢越明顯。相信錯了，情況會是你的未標註池其實很乾淨、幾乎沒有未知圖案，這時一般自監督預訓練就夠了，額外機制只是增加複雜度。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 贏多少？ <span class="tag paper">摘要說法</span></h3><p>摘要與本頁選讀時整理的資料都說，在 WM-811K 少標籤設定下，SWaCo 優於既有方法。原文全文在 IEEE 付費牆後，本頁查不到成績表，所以贏多少、用多少標籤、跟誰比，這裡不編數字，要引用請先取得原文。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag judge">我的判斷</span></h3><p>代價是流程比一般預訓練多一層設計，預訓練要同時用標籤資訊，實作和調參都要自己來，公開程式碼本頁沒有查到。另一個代價是證據等級，摘要不足以支撐選型，你需要全文或自己重現。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>如果你的未標註晶圓圖很多、標註很少，而且製程持續出現沒標過的新圖案，這篇處理的正是你的問題。</li><li>如果你發現加入未標註資料預訓練後，分類反而變差或不穩定，就應該先處理未標註池的污染。</li><li>如果你能接受先重現、再用自己的資料驗證，就可以把這篇列入候選。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag judge">我的判斷</span></h3><ul><li>你要的是可直接引用的選型數字時，這頁給不了。</li><li>你的未標註池已清理乾淨、沒有未知圖案時，一般自監督預訓練更簡單。</li><li>你的主要問題是辨認並分類新圖案本身時，那是開放世界問題，要看 CowSSL 那類做法。</li></ul></div></div>
+<p class="decision-line">一句話判讀：如果<b>未標註池混有未知圖案</b>，就先處理污染再預訓練；如果<b>池子乾淨，或你需要數字選型</b>，就先用簡單方法或取得原文。</p></section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片帶未知圖案的未標註晶圓：假設你把未標註池的數量加倍，但未知圖案的比例也跟著變高，其他都不變。先預測，一般自監督預訓練會更好、更差、還是沒差？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button class="choice" aria-pressed="false" data-r="0">資料越多越好</button><button class="choice" aria-pressed="false" data-r="1">污染變多，反而更差</button><button class="choice" aria-pressed="false" data-r="2">沒差，預訓練不看類別</button></div></fieldset>
+<button class="reveal-btn" disabled>揭曉答案</button>
+<div class="result warn" data-r="0"><p><b>揭曉：</b>這正是作者警告的情況。未知圖案比例變高時，特徵空間污染更嚴重，之後分已知類別的干擾更大，資料量增加不一定換來更好成績。</p></div><div class="result good" data-r="1"><p><b>比較接近。</b>作者的核心主張就是未標註資料有污染時，數量不是免費的，先用標籤資訊守住邊界，預訓練才安全。</p></div><div class="result warn" data-r="2"><p><b>揭曉：</b>預訓練雖然不用標籤，但學到的特徵空間會影響之後的分類。未知圖案混進來，邊界被攪亂，微調時少量標註很難救回來。</p></div>
+<p class="small">就算不點互動，關鍵數字與限制也都寫在決策卡和下一節裡，這個互動只是幫你把機制想清楚。</p></section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">證據邊界</span></h2><p>這一節先講證據邊界。原文在 IEEE 付費牆後，本頁能查證的是書目與摘要層級資訊，也就是方法用自監督對比學習、在預訓練引入標籤資訊處理含未知圖案的未標註資料、在 WM-811K 少標籤設定評估、作者宣稱優於既有法。準確率、標籤量設定和對照名單都沒有查到，本頁不放推測數字。</p><p>所以這篇的價值在本頁是問題設定，也就是提醒你未標註池的污染會讓預訓練學壞。如果你要評估它，下一步是取得原文，或在自己的資料上做一個簡單對照，同樣的預訓練加不加標籤資訊，看少標籤時的分類差距。</p></section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>細節與出處</h2><details><summary>和 CowSSL 的差別在哪</summary><p>SWaCo 處理的是已知類別分類不要被未知圖案污染，未知圖案在它眼中是干擾。CowSSL 處理的是把新圖案本身辨認出來並分開分類，未知圖案是它要的答案。你的問題是哪一個，先分清楚再選方法。</p></details><details><summary>出處與付費牆說明</summary><p>原文在 IEEE Transactions on Semiconductor Manufacturing 2023 年第 36 卷 416 到 424 頁，DOI 是 10.1109/TSM.2023.3280891，全文需訂閱或購買。本頁方法描述來自摘要與本頁選讀時整理的資料，成績數字未查證、未引用。</p></details>
+<footer>原文：SWaCo: Safe Wafer Bin Map Classification With Self-Supervised Contrastive Learning，IEEE Transactions on Semiconductor Manufacturing 2023，DOI 10.1109/TSM.2023.3280891。付費牆：本頁僅驗證摘要層級說法，無可核對成績表。</footer></section>
+</div>
+<script>
+let sel=null;const btn=document.querySelector('.reveal-btn');
+document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');sel=c.dataset.r;btn.disabled=false;});
+btn.onclick=()=>{document.querySelectorAll('.result').forEach(r=>r.classList.toggle('show',r.dataset.r===sel));};
+</script></body></html>

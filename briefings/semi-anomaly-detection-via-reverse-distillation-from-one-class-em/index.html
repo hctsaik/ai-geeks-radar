@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RD4AD 反向蒸餾異常偵測｜只有正常晶圓也能抓未知刮傷；但它抓的是「不像正常」，不是「確定是缺陷」</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">CVPR 2022 · arXiv:2201.10703 · 異常偵測</div>
+<h1>只有正常晶圓也能抓未知刮傷；<br>但它抓的是「不像正常」，不是「確定是缺陷」</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的新製程剛上線、手邊只有正常晶圓、缺陷長什麼樣還不知道，這篇的反向蒸餾（RD4AD）值得先當基線試，因為它不需要任何缺陷樣本就能對未知缺陷敏感。反過來，如果你要的是多個產品共用一個模型，或要拿它的分數直接當放行依據，就先不要只靠它，因為論文的成績是「一個產品訓一個模型」量出來的。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav>
+</header>
+
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓右上 die 有未知刮傷且只有正常樣本；左邊舊做法師生同架構都看原圖，學生連刮傷一起學會、差異消失；右邊反向蒸餾用窄瓶頸只留正常樣式，刮傷還原不出來，差異形成異常圖；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">只學正常，刮傷自己露餡</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" font-weight="400" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：右上 die 有未知刮傷</text>
+<defs><clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="209" y1="166" x2="209" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="317" x2="234" y2="317" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/><circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">新製程剛上線，手邊只有</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">正常晶圓，沒有刮傷樣本</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝從未見過的未知缺陷</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：沒看過的缺陷怎麼抓？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/><text x="360.0" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#c2412f" stroke-width="2.5"/><text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#c2412f">舊做法：師生太像</text><text x="196" y="600" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">師生同架構、都看原圖</text><text x="196" y="646" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">學生連刮傷一起學會</text><text x="196" y="692" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">兩邊太像 → 差異消失</text><text x="196" y="748" text-anchor="middle" font-size="27" font-weight="800" fill="#c2412f">✕ 異常被「學會」了</text><rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/><text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">反向蒸餾：瓶頸過濾</text><text x="524" y="578" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">教師編碼 → 窄瓶頸</text><text x="524" y="624" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">→ 學生解碼還原</text><text x="524" y="670" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">瓶頸只留正常樣式</text><text x="524" y="716" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">刮傷還原不出來</text><text x="524" y="762" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 差異就是異常圖</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">未知缺陷先篩一輪</text>
+<text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">只有正常樣本也能上線</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">當最終放行依據</text>
+<text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">多產品共用一模型</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">瓶頸把刮傷濾掉、學生還原不出來，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">差異就是證據；但它沒證明</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">你的刮傷和公開資料一樣好抓。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓、同一處未知刮傷，左邊舊的師生做法會把刮傷也學會，右邊反向蒸餾靠窄瓶頸把刮傷濾掉，兩邊的差異就成了異常證據。圖裡的晶圓與刮傷是重畫的示意，不是論文原圖，也不是模型實際跑出來的異常圖。</figcaption>
+</figure>
+
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">讓學生只能從「正常長什麼樣」的壓縮摘要裡還原影像，還原不出來的地方，就是異常。</p>
+<p>這句話的意思是：作者不教模型認缺陷，而是教模型把正常晶圓記得很牢。訓練時只餵正常晶圓，模型學會把正常樣式壓進一個很窄的瓶頸、再還原出來。等到那片帶刮傷的晶圓進來，刮傷因為從沒被學過，會在瓶頸被濾掉，學生還原出的版本就沒有刮傷；拿還原版和原圖一比，差最多的地方正是刮傷所在。</p>
+<p>所以這篇的精神不是「認得更多缺陷」，而是「把正常記得夠緊，異常自己會露餡」。你之後遇到任何沒見過的新缺陷型態，都可以先用這個精神判斷：只要它和正常樣式夠不像，這套方法就有機會抓到；如果它和正常紋理很像，就要小心。</p>
+</section>
+
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信的關鍵有兩件事。第一，舊的師生做法讓教師和學生用很像的架構、看同一張原圖，結果學生連缺陷都一起學會，兩邊輸出太像，異常的證據就被自己抹掉了。作者因此把方向反過來：教師是編碼器、負責把影像壓成特徵，學生是解碼器、負責從壓縮後的摘要還原教師的多層特徵，兩邊架構故意不對稱，學生根本看不到原圖。</p>
+<p>第二，作者相信中間那個窄瓶頸（論文叫 one-class bottleneck embedding，只用正常樣本訓練的瓶頸）是成敗所在：瓶頸夠窄，就只留得下正常樣式的精華，刮傷這種沒學過的擾動會被丟掉；學生還原時自然還原不出刮傷，差異就集中在刮傷處。相信對了，你就得到一張能定位的異常圖；相信錯了，也就是缺陷和正常樣式太像、順利通過瓶頸時，學生會把它一起還原出來，這處缺陷就會被漏掉。</p>
+<p>功勞分配上，作者的消融實驗（逐一拿掉或換掉一個設計，看分數掉多少）顯示多層特徵一起用比只用單層好，教師換成較小的網路也會掉分，所以贏的不只是「反向」這個想法，瓶頸的設計和教師的品質都在出力。換句話說，這不是一個可以隨便換零件還保證同效的配方。</p>
+</section>
+
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>在公開的工業異常資料集 MVTec AD 上，這篇的影像級 AUROC 是 <b>98.5</b>、像素級 AUROC 是 <b>97.8</b>、定位指標 PRO（看每個缺陷區域有沒有被完整框出來）是 <b>93.9</b>（論文主結果表，數字經後續論文的引用表交叉核對一致）。AUROC 可以先理解成「隨機抽一片異常和一片正常，模型把異常排在前面的機率」，100 是滿分。</p>
+<p>拆開看，紋理類（例如地毯、皮革這類表面紋路）平均 99.5，物件類平均 98.0。你的晶圓 die 陣列比較接近規則紋理，但刮傷若落在電路圖形上，難度會更接近物件類，這個落差要先有心理準備。</p></div>
+<div class="card"><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價主要有三個。第一，它是「一個產品、一個模型」：換產品或換製程就要重訓，產品型號一多，維護成本就跟著長。第二，訓練雖然不需要缺陷樣本，但需要一批乾淨的正常晶圓；如果正常樣本裡混進了未被發現的缺陷，瓶頸會把缺陷當正常學起來。第三，教師網路的品質會影響成績，論文消融把教師從 WideResNet50 換成較小的 ResNet18，影像級 AUROC 從 98.5 掉到 97.9，省算力不是免費的。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul>
+<li>新製程或新產品上線，缺陷型態還不明、手邊只有正常晶圓時，先用它做第一輪篩選與定位。</li>
+<li>你需要知道缺陷「在哪裡」而不只是「有沒有」時，它的異常圖能直接給出位置。</li>
+<li>你想先建立一個不用標註缺陷的基線，再決定要不要投入蒐集缺陷樣本時。</li>
+</ul></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul>
+<li>多個產品想共用同一個模型時：論文的設定是逐類別訓練，後續研究指出改成多類別共用時這類方法成績會明顯下滑，不要直接把 98.5 搬過去。</li>
+<li>缺陷和正常紋理非常像、或缺陷是「少了一顆元件」這類邏輯型異常時，瓶頸可能順利放行，差異不會出現。</li>
+<li>你需要可解釋的放行門檻時：AUROC 只證明排序能力，門檻要另外用你的正常與異常樣本校準。</li>
+</ul></div>
+</div>
+<p class="decision-line">一句話判讀：<b>缺陷還沒見過、正常樣本夠乾淨</b>，就先試它；<b>要多產品共用或直接放行</b>，先不要只靠它。</p>
+</section>
+
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你為了省算力，把中間的窄瓶頸拿掉，讓學生直接拿到教師的完整特徵來還原。先預測，那處刮傷的異常分數會變高、變低，還是差不多？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">變高，抓得更準</button><button type="button" class="choice" data-k="b" aria-pressed="false">變低，刮傷被學會了</button><button type="button" class="choice" data-k="c" aria-pressed="false">差不多，瓶頸不重要</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字主要在驗證一件事：只用正常樣本訓練，模型能不能同時「判斷有沒有異常」又「指出異常在哪裡」。MVTec AD 上的影像級 AUROC 98.5 回答前者，像素級 AUROC 97.8 與 PRO 93.9 回答後者；PRO 特別看的是每個缺陷區域有沒有被完整框出來，對你之後要拿異常圖去對位置、算缺陷面積的用途比較接近。</p>
+<div class="bar-row"><div class="bar-lab">影像級 AUROC</div><div class="bar-track"><div class="bar-fill good" style="width:98.5%"></div></div><div class="bar-val">98.5</div></div>
+<div class="bar-row"><div class="bar-lab">像素級 AUROC</div><div class="bar-track"><div class="bar-fill" style="width:97.8%"></div></div><div class="bar-val">97.8</div></div>
+<div class="bar-row"><div class="bar-lab">定位 PRO</div><div class="bar-track"><div class="bar-fill opp" style="width:93.9%"></div></div><div class="bar-val">93.9</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸。出處：論文 MVTec AD 主結果表；同一組數字也出現在後續論文的引用比較表中，兩處一致。</p>
+<p>要提醒的是，這些數字是作者在公開資料集上、逐類別訓練量出來的，論文沒有報告在晶圓影像上的結果，也沒有報告換一批正常樣本重跑時分數會差多少。所以 98.5 應該讀成「這套機制在公開工業影像上成立」，而不是「你的產線也能到 98.5」。你的第一步驗證，應該是拿自己的正常晶圓訓練，再用少量已知缺陷晶圓檢查那處刮傷有沒有被框出來。</p>
+</section>
+
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：教師、瓶頸、學生各做什麼？</summary>
+<p>教師是預先訓練好、訓練時凍結（不再更新參數）的編碼器（論文主要用 WideResNet50），負責抽出多層特徵。瓶頸模組先把多層特徵融合，再壓成緊湊的摘要；它和學生解碼器一起、只用正常樣本訓練。學生從摘要還原教師的多層特徵，推論時用教師與學生在各層的相似度差異組成異常圖，分數最高處就是最不像正常的地方。</p></details>
+<details><summary>消融告訴我們什麼？</summary>
+<p>只用教師第二層特徵時影像級 AUROC 是 97.5，用多層融合才到 98.5，說明淺層的紋理細節和深層的結構資訊都要。教師換成 ResNet50 是 98.4、換成 ResNet18 是 97.9，說明教師品質有影響但不是唯一因素。這些數字來自論文的消融表，經公開整理交叉核對。</p></details>
+<details><summary>出處與查證方式</summary>
+<p>原文：Anomaly Detection via Reverse Distillation from One-Class Embedding，CVPR 2022，arXiv:2201.10703，官方程式碼在 GitHub 的 hq-deng/RD4AD。本頁數字查自論文摘要與主結果，並與後續論文引用表（RD4AD 一列：98.5／97.8／93.9）交叉核對；多類別共用會下滑的提醒來自後續統一模型研究的描述，不是原論文的宣稱，已在決策卡標明。</p></details>
+</section>
+
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（右上 die 未知刮傷的晶圓）貫穿全頁，方便你把每個判斷對回同一個情境。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：分數會變低。", "沒有瓶頸過濾，學生的輸入裡就帶著刮傷的完整資訊，它能把刮傷一起還原出來，兩邊差異變小，異常證據就消失了。這正是作者批評舊師生做法的核心問題。"], "b": ["good", "預測正確：分數會變低。", "瓶頸的作用就是只留正常樣式、丟掉沒學過的擾動。拿掉瓶頸，學生能把刮傷一起還原，差異變小，這處缺陷就容易被漏掉。論文消融也顯示瓶頸相關模組拿掉後分數明顯下滑。"], "c": ["warn", "不完全對：瓶頸其實很關鍵。", "作者的消融顯示，瓶頸與多層融合模組逐一加上去，分數才從約 96 一路升到 98.5。瓶頸不是裝飾，它是讓刮傷露餡的那道過濾器。"]};</script>
+
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>

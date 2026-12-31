@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLOv10: Real-Time End-to-End Object Detection｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">YOLOV10 · NEURIPS 2024 · arXiv:2405.14458</div><h1>產線要即時框出刮傷時，少掉刪重複框那一步；<br>但小缺陷精度仍要自己驗</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你要在產線上即時框出一道刮傷，而且現在的延遲有一部分花在後處理，就值得先評估 YOLOv10，因為它把刪重複框的步驟拿掉了，模型直接輸出最終結果。反過來，如果你的刮傷只有幾像素寬、對比又低，就不要只看它在一般照片上的速度與精度，因為論文沒有驗證這種微小缺陷。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊同一道刮傷被多個紅色虛線框重複框住，表示需要後處理刪重複框；右邊同一道刮傷只有一個綠色框，表示模型直接輸出最終結果。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">傳統做法</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">同一道刮傷被框很多次</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M55 295 L270 150" stroke="#5b6b7a" stroke-width="17" stroke-linecap="round"/><path d="M55 295 L270 150" stroke="#e8eef5" stroke-width="5" stroke-linecap="round"/></g><rect x="52" y="133" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><rect x="70" y="147" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><rect x="88" y="161" width="215" height="185" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="10 7"/><text x="68" y="420" font-size="25" font-weight="700" fill="#c2412f">⚠ 重複框要刪</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">YOLOv10</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">直接輸出一個框</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M417 295 L632 150" stroke="#5b6b7a" stroke-width="17" stroke-linecap="round"/><path d="M417 295 L632 150" stroke="#e8eef5" stroke-width="5" stroke-linecap="round"/></g><rect x="424" y="133" width="215" height="185" fill="none" stroke="#0e7c6b" stroke-width="6"/><text x="434" y="117" font-size="25" font-weight="700" fill="#0e7c6b">✓ 一個框</text>
+</svg>
+<div class="yellow">這張圖證明的是「少掉刪重複框那一步」，它沒有證明幾像素寬的刮傷也框得準。</div>
+<figcaption>左邊是傳統偵測器對同一道刮傷輸出多個重複框，右邊是 YOLOv10 直接輸出一個框。紅色虛線表示需要後處理刪除的重複結果，綠色表示最終保留的框。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">訓練時就教模型只留下一個答案，推論時就不必再請後處理來刪重複框。</p><p>傳統 YOLO 在訓練時會讓多個位置同時負責同一道刮傷，推論時自然吐出多個重複框，再用 NMS 刪掉重複的。NMS 的全名是非極大值抑制，說穿了就是保留分數最高的框、刪掉和它重疊太多的框。YOLOv10 用一致性雙重指派（訓練時同時使用一對多與一對一兩種指派方式）同時訓練這兩種指派方式，讓模型學會直接輸出單一結果，推論時就不需要 NMS 了。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，NMS 不只是多花時間，它還讓部署變複雜，而且結果對參數設定敏感。如果訓練方式改對了，模型自己就能學會只輸出一個框，速度與簡潔可以同時拿到。</p>
+<p><b>相信錯了會怎樣。</b>如果你的刮傷和圖案邊緣很像，模型直接輸出的那一個框可能框錯位置，而且因為沒有 NMS 階段，你少了一個可以調整的後處理設定。這時候問題不會消失，只是從後處理搬進了模型內部。</p>
+<p><b>功勞應該怎麼分配。</b>功勞一半在去除 NMS 的訓練指派，一半在整體效率設計。作者同時檢視了模型各部件的冗餘計算，把參數與運算量一起壓下來（摘要）。所以它的快不只是少一步後處理，模型本身也變輕了。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">快 1.8 倍 <small>vs RT-DETR-R18</small></p><p>作者報告，YOLOv10-S 在 COCO 一般影像資料集上精度相近時，速度是 RT-DETR-R18 的一點八倍，參數與運算量約只有對方的二點八分之一（摘要）。對你的刮傷偵測，這代表直接在產線端運算的邊緣裝置上更有餘裕。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>代價是你需要重新訓練與驗證一整套模型，而且論文的速度是在作者的硬體與設定下量的。論文未提供你的邊緣裝置上的延遲，部署前必須自己量測端到端時間。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合產線即時偵測、邊緣部署與需要穩定延遲的場景。只要缺陷尺寸不是極端微小，它的工具鏈與社群支援都很成熟。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>論文驗證的是 COCO 這類一般照片，微小低對比刮傷不在驗證範圍內。如果你的缺陷只有幾像素寬，先用自己的資料驗證召回率（真正的刮傷被找出來的比例），再決定要不要換。</p></div>
+</div><p class="decision-note">一句話決定：先用你的刮傷資料訓練一個小模型，量測召回率與端到端延遲；兩者都過關，才把產線偵測器換成它。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一道刮傷變得只有三像素寬，對比也降到幾乎和圖案一樣。先預測，最先出問題的會是什麼？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">延遲，因為模型要算更久</button><button class="choice" aria-pressed="false" data-i="1">召回率，因為模型可能直接漏掉它</button><button class="choice" aria-pressed="false" data-i="2">NMS，因為重複框會變多</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字在驗證速度與精度的取捨是否真的往前推進。下面三個數字都來自作者在 COCO 上的實驗，延遲包含完整推論流程。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>小模型速度與體積</td><td><b>速度為對方的 1.8 倍、參數約為對方的 1/2.8</b></td><td>摘要。YOLOv10-S 對 RT-DETR-R18，精度相近。</td></tr><tr><td>中模型延遲</td><td><b>延遲 5.74 毫秒、平均精度（AP）52.5</b></td><td>表 1。YOLOv10-B 在 COCO 上的結果。</td></tr><tr><td>與上一代比較</td><td><b>延遲少 46%、參數少 25%</b></td><td>摘要。YOLOv10-B 對 YOLOv9-C，精度相同。</td></tr></tbody></table>
+<p>對你的案例，最值得注意的是延遲少四成六這個量級，因為產線節拍通常卡在毫秒級預算上。但這些數字是在一般照片與作者硬體上量的，你的刮傷尺寸與邊緣裝置都不同，論文未提供對應數字。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些是作者團隊在 COCO 上辦的測試，論文沒有報告換成半導體缺陷影像或你的邊緣硬體後結果會差多少。把數字當作選型的起點，不要當作產線保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>一致性雙重指派是什麼？</summary><p>訓練時同時用一對多指派讓模型學得充分，再用一對一指派教它只輸出一個框，兩者共用同一個匹配標準，所以推論時不需要 NMS（第 3.1 節）。簡單說，刪重複框的工作在訓練時就做完了。</p></details><details><summary>AP 是什麼意思？</summary><p>AP 是平均精度的縮寫，用來綜合衡量偵測器找得準不準、漏得多不多，數字越高越好。它是在 COCO 資料集上算的，和你的刮傷召回率不是同一件事，只能當作模型能力的參考。</p></details><details><summary>出處與未提供的項目</summary><p>速度與參數比較來自摘要，逐模型數字來自表 1。論文未提供半導體微小缺陷的召回率與你的硬體延遲，這兩項要自己實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2405.14458">YOLOv10: Real-Time End-to-End Object Detection（arXiv:2405.14458）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' YOLOv10 已經拿掉 NMS，所以重複框不是主要風險。真正的風險是微小低對比缺陷在特徵圖上幾乎消失，模型直接漏檢。論文在 COCO 上驗證的物件尺寸，遠大於幾像素寬的刮傷。';
+});
+</script></body></html>

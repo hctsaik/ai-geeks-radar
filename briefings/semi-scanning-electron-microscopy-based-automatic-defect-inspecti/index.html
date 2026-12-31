@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEM 缺陷檢測系統回顧｜選型前先看成熟度與吞吐量取捨</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;flex-wrap:wrap;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Journal of Micro/Nanopatterning, Materials, and Metrology 2025 · arXiv:2409.06833 · 系統回顧</div>
+<h1>SEM 檢測選型前，<br>先問製程成熟度與時間預算</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你正在為 SEM 缺陷檢測選方法，這篇回顧一百零三篇論文的地圖值得先看，它會幫你分清參考比對和深度學習各自適合什麼情境。反過來，如果你期待它給你一個最佳模型或可直接比較的排行榜，就先不要這樣用，因為它是系統回顧，不是基準測試，而且文獻只收錄到二零二三年底。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav>
+</header>
+<figure class="core"><svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片新製程晶圓缺陷多資料少；只追深度學習會卡在資料與標註、只用參考比對會卡在參考取得與門檻調整；回顧103篇後結論是依製程成熟度、可用資料與總時間選方法，2020年後深度學習成為主流但參考法仍有互補優勢。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">先看地圖，再選方法</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：新製程要上 SEM 檢測</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="58" y1="166" x2="58" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="90" y1="166" x2="90" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="122" y1="166" x2="122" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="154" y1="166" x2="154" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="186" y1="166" x2="186" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="218" y1="166" x2="218" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="223" x2="234" y2="223" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="255" x2="234" y2="255" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="287" x2="234" y2="287" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="319" x2="234" y2="319" stroke="#9db8d2" stroke-width="2"/><circle cx="183" cy="217" r="14" fill="#c2412f"/><circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">這片晶圓是新製程</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">缺陷多、資料少</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">SEM 拍攝又慢又貴</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">方法選錯就重來</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">只追最熱門的深度學習</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">新製程資料還很少</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">標註跟不上缺陷變化</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="800" fill="#173A5E">訓練與重訓成本高</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">總時間反而拉長</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#c2412f">✕ 熱門不等於適合</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">依成熟度與總時間選</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">資料少先考慮參考比對</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">資料夠再用深度學習</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="800" fill="#173A5E">一百零三篇的共同結論</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">看總時間不只看準確率</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 地圖不是排行榜</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">SEM 檢測選型前</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">要分清方法家族取捨</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">要最佳模型排行榜</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">要二零二四年後新方法</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">選方法的關鍵是總時間，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">不是單看準確率；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="400" fill="#24313d">製程成熟度決定哪條路划算。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片新製程晶圓，左邊是只追熱門深度學習的風險，右邊是回顧一百零三篇論文後的選型原則。圖中沒有單一模型的成績，因為這篇是系統回顧，結論是方法家族的取捨，不是排行榜。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">SEM 檢測沒有哪一種方法在所有情境都最好，選型的關鍵是你的製程成熟度、可用資料，以及從拍攝到結論的總時間。</p><p>作者系統性搜尋四個文獻資料庫，篩選出一百零三篇 SEM 自動缺陷檢測論文，依任務、指標和演演算法類型分類。這是系統回顧，價值在地圖和共同結論，不在提出新模型。</p><p>最醒目的趨勢是，二零二零年以前參考比對法最受歡迎，也就是拿待測圖和無缺陷參考圖對齊相減找差異；二零二零年之後深度學習成為主流，尤其在缺陷分類。但作者強調參考法沒有被淘汰，它和深度學習的優勢互補，選哪條要看情境。</p></section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2><p>作者相信，檢測系統的真正成本是總時間，也就是從 SEM 拍攝、演演算法設定到產出結論的完整時間，而不是單一準確率數字。拍攝慢、設定要人工調、處理慢，任何一環拖長，準確率再高也救不回產線節奏。</p><p>製程成熟度是另一個關鍵。製程早期缺陷多、變化快、資料少，深度學習訓練和重訓都吃力，參考圖也難取得；製程成熟後資料變多、變化變小，兩條路都變好走。相信這套看法，你選型時會先問自己在哪個階段，而不是先問哪個模型最熱門。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 這篇給了什麼？ <span class="tag paper">回顧結論</span></h3><p>它給的是地圖和原則。一百零三篇論文的分類顯示，二零二零年後深度學習成為最受歡迎的演演算法類型，尤其用於分類；參考比對法仍有互補優勢。作者的總結是，方法應依可用資料，選能在可接受表現下讓總時間最短的那一個。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag paper">回顧結論</span></h3><p>代價是它不給你現成答案，你仍要依自己的製程階段、資料量和拍攝預算做判斷。另一個限制是文獻搜尋在二零二四年一月、只收二零二三年底以前的論文，多模態大模型這類新路線不在地圖裡。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>如果你正在為 SEM 檢測選型，需要先分清參考比對、傳統機器學習和深度學習的取捨，這篇回顧就值得先看。</li><li>如果你的瓶頸是拍攝吞吐量、設定人工或處理速度，而不是模型準確率，這篇談的總時間取捨正好對症。</li><li>如果你要在新製程早期決定先上哪種檢測、之後怎麼演進，就可以把這篇當作選型地圖。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag judge">我的判斷</span></h3><ul><li>你要的是最佳模型排行榜或可直接比較的數字時，這篇沒有。</li><li>你要評估二零二四年後的新方法時，地圖已過時，要自己補文獻。</li><li>你的問題是光學檢測或晶圓圖分類時，這篇只談 SEM 影像。</li></ul></div></div>
+<p class="decision-line">一句話判讀：<b>選型前應該先看製程成熟度與總時間</b>，這篇適合當地圖用；如果你要的是<b>排行榜或最新方法</b>，就另外找基準測試與新文獻。</p></section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片新製程晶圓：假設製程逐漸成熟、缺陷變少、標註資料累積了很多，其他都不變。先預測，選型天平會往深度學習移動、往參考比對移動、還是完全不變？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button class="choice" aria-pressed="false" data-r="0">往深度學習移動</button><button class="choice" aria-pressed="false" data-r="1">往參考比對移動</button><button class="choice" aria-pressed="false" data-r="2">完全不變</button></div></fieldset>
+<button class="reveal-btn" disabled>揭曉答案</button>
+<div class="result good" data-r="0"><p><b>答對了。</b>作者指出製程成熟後資料變多、變化變小，深度學習的訓練前提被滿足，關注也從嚴重缺陷轉向細微缺陷，選型自然往深度學習移動。</p></div><div class="result warn" data-r="1"><p><b>揭曉：</b>參考比對在資料少時相對有優勢，但製程成熟、標註累積後，深度學習的資料前提被滿足，天平通常往深度學習移動，參考法保留互補角色。</p></div><div class="result warn" data-r="2"><p><b>揭曉：</b>成熟度正是作者說會改變選型的因素。資料可用性和需要的靈敏度都隨製程階段改變，方法選擇不該一成不變。</p></div>
+<p class="small">就算不點互動，關鍵數字與限制也都寫在決策卡和下一節裡，這個互動只是幫你把機制想清楚。</p></section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2><p>這篇的證據是文獻計數與分類，不是模型成績。一百零三篇論文來自四個資料庫的系統搜尋，搜尋在二零二四年一月進行、只收二零二三年底以前的論文，作者也承認搜尋詞選擇可能讓光罩檢測論文比例偏低，這些邊界要一起讀。</p><p>共同結論有三條。第一，檢測演演算法都由設定、前處理、特徵擷取和最終預測四個部分組成，設定階段的人工成本常被低估。第二，製程成熟度影響資料可用性和需要的靈敏度。第三，主要挑戰是縮短總時間，包含拍攝吞吐量、設定人工和處理吞吐量。未來方向作者建議可泛化演演算法、即時回饋的自動顯微鏡和多模態深度學習。</p></section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>細節與出處</h2><details><summary>配方細節：四個組成部分各是什麼</summary><p>設定是預測前的工作，包含訓練模型、選參考圖和調門檻；前處理包含去噪、對比增強和畸變校正；特徵擷取在傳統方法是人工設計、在深度學習是自動學但較難解釋；最終預測把特徵變成缺陷判斷，門檻調整常是最後要微調的一步。</p></details><details><summary>出處說明</summary><p>原文發表於 Journal of Micro/Nanopatterning, Materials, and Metrology 2025 年，DOI 是 10.1117/1.JMM.24.2.020901，公開版在 arXiv:2409.06833，本頁依公開版全文。作者來自 KU Leuven 與 imec。</p></details>
+<footer>原文：Scanning electron microscopy-based automatic defect inspection for semiconductor manufacturing: a systematic review，Journal of Micro/Nanopatterning, Materials, and Metrology 2025，DOI 10.1117/1.JMM.24.2.020901，arXiv:2409.06833。文獻收錄至 2023 年底。</footer></section>
+</div>
+<script>
+let sel=null;const btn=document.querySelector('.reveal-btn');
+document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');sel=c.dataset.r;btn.disabled=false;});
+btn.onclick=()=>{document.querySelectorAll('.result').forEach(r=>r.classList.toggle('show',r.dataset.r===sel));};
+</script></body></html>

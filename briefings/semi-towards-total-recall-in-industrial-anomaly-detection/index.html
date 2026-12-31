@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatchCore 好讀版｜只用良品影像建一本正常特徵記憶庫，PatchCore 就能抓出沒見過的缺陷；但正常變異太大時它會誤報</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+.big{font-size:30px;font-weight:800;color:var(--teal)}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}.tealbg{background:#e6f4f0;border:1px solid #bfe0d7}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">PatchCore · CVPR 2022 · arXiv:2106.08265 · 半導體視覺選讀 rank 12</div>
+<h1>只用良品影像建一本正常特徵記憶庫，PatchCore 就能抓出沒見過的缺陷；但正常變異太大時它會誤報</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你的新產線只有良品影像、還沒有缺陷樣本，想先建立一個能抓異常的基線，PatchCore 是工業界廣泛採用的起點，值得直接在你的晶圓影像上試。反過來，如果你的正常圖案變異本來就很大，或是你需要分辨缺陷種類而不只是抓異常，就不要只靠它做最終判定。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意：左邊晶圓金屬線之間的 bridging 缺陷，右邊是PatchCore的處理方式對照">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="31" font-weight="800" fill="#173A5E">同一處 bridging：跟正常記憶庫比一比</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><circle cx="42" cy="208" r="9" fill="#2f6fb2"/><circle cx="94" cy="208" r="9" fill="#2f6fb2"/><circle cx="146" cy="208" r="9" fill="#2f6fb2"/><circle cx="198" cy="208" r="9" fill="#2f6fb2"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">方法步驟：教學示意</text><text x="545" y="192" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">良品局部特徵存成記憶庫</text><text x="545" y="242" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">新影像逐塊比對最近鄰</text><text x="545" y="292" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">偏離越遠，越像異常</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是只用良品也能建模，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明你的正常變異不會造成誤報。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色框是方法步驟的教學示意、不是證據，紅色標示 bridging 缺陷所在的位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">PatchCore 的精神一句話是：先把正常長什麼樣子記下來，檢測時只要看新影像的每一小塊離記憶裡的正常有多遠，離得越遠就越可能是缺陷。</p>
+<p>換句話說，這篇的價值不在於某個單一數字，而在於它改變了你處理同一處 bridging 時可以先採取的做法。先理解這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，工業檢測最難的是冷啟動，也就是新產線只有正常樣本、沒有缺陷樣本可以訓練。PatchCore 不去學缺陷長什麼樣，而是把正常影像切成許多局部小塊，抽出每一小塊的特徵，存成一本盡量能代表所有正常變化的記憶庫。</p><p>放到我們的晶圓案例來看，正常金屬線的局部特徵會被存進記憶庫，檢測時 bridging 那一小塊的特徵在記憶庫裡找不到相似的正常樣子，距離就很大，系統因此把它標成異常並指出位置。作者還特別挑選最有代表性的正常特徵來存，讓記憶庫不要無限變大，推論速度才守得住。</p><p>作者相信這樣做能同時兼顧抓得準和跑得快。相信對了，你用良品就能上線抓沒見過的缺陷；相信錯了，也就是你的正常變異沒有被記憶庫涵蓋到，正常的圖案也會離記憶庫很遠，誤報就會變多，這時要先補齊正常樣本的多樣性。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards">
+<div class="card"><h3>① 贏多少</h3><p>作者在摘要中說，在廣泛使用的 MVTec AD 工業異常偵測基準上，PatchCore 的影像層級異常偵測 AUROC 最高達到 99.6%，而且錯誤率不到次佳競爭者的一半。AUROC 可以理解成把異常排在正常前面的能力，數字越接近 100% 越好。作者還說它在另外兩個資料集和少量樣本的情況下也有競爭力的結果。</p></div>
+<div class="card"><h3>② 代價是什麼</h3><p>代價是記憶庫大小和推論速度要一起調，而且正常變異的範圍必須被你的良品樣本涵蓋。論文摘要沒有提供晶圓影像的結果，也沒有提供在你的硬體上的推論時間，所以上線前要用你的資料量測誤報率和速度。</p></div>
+<div class="card fit"><h3>③ 適合的情況</h3><p>適合只有良品、缺陷種類還不確定，或是想先建立異常偵測基線再慢慢累積缺陷標註的產線。對同一處 bridging 來說，只要正常金屬線的樣子被記憶庫記好，這種沒見過的連接就會因為偏離正常而被抓出來。</p></div>
+<div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合需要分辨缺陷種類、或是正常圖案變異極大且良品樣本不足的情況。如果缺陷和正常圖案的局部特徵非常接近，它也可能抓不到，這時需要其他方法補強。</p></div></div>
+<p>在晶圓廠裡試 PatchCore 時，建議先固定同一批影像做對照，其中要包含正常圖案、同一處 bridging，以及外觀接近但其實正常的圖案。你要同時記錄它漏掉多少、誤報多少，以及每一張影像要花多少時間，這樣才能判斷它適不適合你的產線節奏。如果只挑幾張成功案例來看，你很容易高估它在正式產線上的表現。</p>
+<p>還要先決定停損條件，也就是試到什麼程度就停下來換方法。例如誤報多到工程師無法逐一確認，或是微小缺陷幾乎都抓不到，就應該先停下來檢查資料和前提，而不是繼續調參數。先把停損條件寫下來，試驗結果才不會被事後解釋牽著走。</p>
+<p>這四張卡要一起看，因為贏多少是在論文的資料上量到的，代價和適不適合卻取決於你的影像、標註和硬體。只看第一張卡就決定導入，通常會在代價與適不適合這幾張卡上遇到問題。</p></section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你的良品樣本只來自同一台機台，換到另一台機台後正常圖案的亮度明顯不同，你預測 PatchCore 會變得怎樣？</legend><div class="choices"><button class="choice" aria-pressed="false">完全不受影響，因為它只看形狀</button><button class="choice" aria-pressed="false">誤報很可能變多，因為正常特徵離記憶庫變遠了</button><button class="choice" aria-pressed="false">它會自動把新機台的圖案學進記憶庫</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。記憶庫記的是你給它的正常樣子，亮度或紋理一變，正常圖案的特徵就可能離記憶庫變遠，被誤判成異常。這是本頁依方法原理做的教學推論，不是論文實測的結果；實務上要把不同機台的正常變異都放進記憶庫。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字全部來自 arXiv 摘要，目的是驗證作者相信的方法方向是否成立。它們是在一般影像或公開基準上量到的，所以只能當作「這個方向值得試」的證據，不能當作「在你的晶圓上也會一樣好」的保證。摘要沒有提供的數字，本頁直接寫未提供，不另外編造。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>MVTec AD 影像層級 AUROC</td><td>最高 99.6%</td><td>arXiv 摘要</td></tr><tr><td>與次佳競爭者的錯誤率比較</td><td>作者說它的錯誤率不到次佳競爭者的一半</td><td>arXiv 摘要</td></tr><tr><td>另外兩個資料集與少量樣本</td><td>作者說結果有競爭力，摘要未提供具體數字</td><td>arXiv 摘要</td></tr><tr><td>晶圓影像的結果與推論時間</td><td>論文摘要未提供這項數字</td><td>arXiv 摘要</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認 PatchCore 在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這些結果是作者自己報告的實驗，摘要沒有報告重跑一次結果會差多少，所以不要把單一數字當成定論。你在自己的資料上重跑時，應該同時看漏檢和誤報，而不是只看一個綜合分數。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括用在 ImageNet 一般影像資料集上預訓練過的模型抽局部特徵、挑選最有代表性的正常特徵組成記憶庫，以及用新影像離記憶庫裡最相似的正常特徵有多遠（最近鄰距離）當作異常分數。這些細節影響的是記憶庫大小、速度和誤報率的取捨。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://arxiv.org/abs/2106.08265">arXiv:2106.08265</a>，本頁數字查證自該頁摘要。官方程式碼：<a href="https://github.com/amazon-science/patchcore-inspection">https://github.com/amazon-science/patchcore-inspection</a>。發表場域與年份依本選讀清單的記錄標示為 CVPR 2022。本頁沒有查證論文全文的每一張表，所以摘要以外的數字一律標示為未提供。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像上驗證過，所以下一步應該是用你自己的正常與缺陷樣本做小規模對照，同時量測漏檢、誤報和推論時間。對同一處 bridging 來說，先確認它抓不抓得到、框不框得準，再決定要不要擴大導入。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，摘要未提供的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

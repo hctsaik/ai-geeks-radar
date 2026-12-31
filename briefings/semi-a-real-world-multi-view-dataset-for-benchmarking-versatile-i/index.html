@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-IAD 多視角資料集｜公開資料集分數太飽和，這套十五萬張多視角資料把差距重新拉開</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:visible}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:1 1 auto;text-align:center;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 4px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">CVPR 2024 · arXiv:2403.12580 · 資料集</div>
+<h1>公開分數太飽和，<br>這套資料把差距重新拉開</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的模型在 MVTec AD 上已經拿到九十九分、卻在產線上還是不穩，這篇資料集論文值得讀，因為它用十五萬張多視角影像證明，舊資料集太簡單、太小，分不出方法好壞。反過來，如果你只想要一套晶圓影像直接訓練，這篇幫不上忙，因為它的三十類產品裡沒有晶圓，它的價值在評量方式，不在訓練資料本身。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">出處</a></nav>
+</header>
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓右上 die 有刮傷、側面角度才看得清；左邊舊資料集單一視角，方法平均影像級 AUROC 97.9 分不出好壞；右邊 Real-IAD 三十類產品、五個視角、約十五萬張，平均掉到單視角 87.6、多視角影像級 85.0，差距重新拉開；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">同一個產品，五個角度一起看</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：刮傷在側面才看清</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="210" y1="166" x2="210" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="318" x2="234" y2="318" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，右上 die 有刮傷</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">正面角度看不太出來</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝刮傷的位置</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：單一角度夠不夠判？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">舊資料集：單一視角</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">每類產品只有一個角度</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">方法平均影像級 97.9</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">分數擠在一起分不出好壞</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">和產線多相機差很遠</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 方便、但太簡單</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">Real-IAD：五個視角</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">三十類產品、約十五萬張</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">單視角平均掉到 87.6</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">多視角影像級 85.0</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">方法差距重新拉開</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 更難、也更接近產線</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">檢查模型是否過度樂觀</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">設計多視角評量方式</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">想要晶圓訓練影像</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">只看單一公開分數</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">舊資料集分不出好壞，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">不是模型太強，</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">是考題太簡單、太小。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓、同一處刮傷，左邊是單一視角的舊資料集，右邊是五個視角的 Real-IAD。圖中 97.9、87.6 與 85.0 是論文表 2 七種方法的平均影像級 AUROC，晶圓圖本身是重畫示意，不是資料集影像。</figcaption>
+</figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">當所有方法在舊考題上都拿九十九分，問題不在模型，而在考題；把資料做大、做多視角、做得更像產線，差距才會重新出現。</p>
+<p>Real-IAD 包含三十類工業產品、約十五萬張高解析度影像，每個產品從五個角度拍攝，缺陷面積占影像的比例從百分之零點零一到百分之六點七五，範圍比舊資料集大得多。作者還提出樣本級評量，也就是把五個角度的判斷合起來，回答「這一個產品到底有沒有問題」，這正是產線真正要的答案。</p><p>作者另外提出完全無監督的設定：訓練資料不再保證全是正常品，而是混入一定比例的異常品，理由是產線良率通常高於百分之六十，也就是異常比例不會超過四成。所以這篇的精神是把評量條件拉回產線現實，而不是在乾淨的小資料集上比小數點。</p>
+</section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信，舊資料集有三個問題：分數飽和到分不出方法好壞、資料量小到隨機誤差不可忽略、而且單一視角和乾淨訓練集都和產線現實差很遠。用這種考題選出的模型，上線後不穩並不意外。</p><p>相信對了，你在評估自己的模型時，就會主動用更大、更多視角、帶雜訊的條件來考它，提早發現過度樂觀。相信錯了，也就是你的產線真的就是單一角度、訓練資料也真的全乾淨，那這套更難的評量只是讓分數難看，不會幫你選到更好的模型。</p><p>功勞要分開看：這篇的貢獻是資料與評量設定，不是新模型。論文裡跑的七種方法都是既有方法，價值在於同一批方法換到更難的考題上，排名和差距變得可分辨。</p>
+</section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>這篇是資料集論文，贏的是把差距量出來：七種既有方法在 MVTec AD 上的平均影像級 AUROC 是 <b>97.9</b>，換到 Real-IAD 單視角掉到 <b>87.6</b>，多視角影像級更只有 85.0。AUROC 可以先理解成「隨機抽一個異常和一個正常，模型把異常排在前面的機率」，100 是滿分。</p><p>資料規模上，它有約十五萬張影像、三十類產品、每類五個視角，比 MVTec AD 的五千多張多出約十倍。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價是它沒有晶圓類別，三十類是金屬、塑膠、木頭、陶瓷等工業產品，缺陷也是人為製造的，所以它不能直接當你的訓練資料，只能借用評量方式。另外，論文實驗把影像縮到 256 乘 256 再跑，你的微小缺陷在這種解析度下可能消失，借用結論時要注意這個設定。</p><p>在完全無監督設定下，訓練混入四成異常時，多數方法成績明顯下滑，只有把正常特徵存起來逐一比對的記憶庫類方法較穩，這也提醒你產線資料不乾淨時要先想好對策。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你的模型在公開資料集分數很高、上線卻不穩時，用這篇的條件檢查自己是不是被簡單考題騙了。</li><li>你的檢測站是多相機、多角度時，借用樣本級評量，把多個角度合起來判一個產品。</li><li>你的訓練資料無法保證全是正常品時，參考完全無監督設定，預先量測混入異常的影響。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul><li>你想要現成的晶圓影像直接訓練時，這套資料沒有晶圓類別。</li><li>你只想用單一公開分數選模型時，這篇正是在警告這種讀法。</li><li>你的缺陷小到需要高解析度才看得見時，論文縮圖後的實驗結論不能直接搬用。</li></ul></div></div>
+<p class="decision-line">一句話判讀：<b>要檢查模型是否過度樂觀、設計多視角評量</b>，就讀它；<b>要晶圓訓練資料</b>，它給不了。</p>
+</section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設你的訓練資料裡混入了四成有刮傷的晶圓、你卻不知道，其他都不變。先預測，哪一類方法受影響最小：記憶庫比對、重建影像、還是合成異常訓練？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">記憶庫比對受影響最小</button><button type="button" class="choice" data-k="b" aria-pressed="false">重建影像受影響最小</button><button type="button" class="choice" data-k="c" aria-pressed="false">合成異常訓練受影響最小</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證一件事：舊考題是不是太簡單。同一批七種方法，MVTec AD 平均影像級 AUROC 97.9，Real-IAD 單視角 87.6、多視角影像級 85.0，落差超過十分；同時方法之間的標準差也變大，代表差距重新變得可分辨。這組對照證明，分數飽和是考題的問題，不是模型已經解決了產線問題。</p>
+<div class="bar-row"><div class="bar-lab">MVTec AD 平均</div><div class="bar-track"><div class="bar-fill opp" style="width:97.9%"></div></div><div class="bar-val">97.9</div></div><div class="bar-row"><div class="bar-lab">VisA 平均</div><div class="bar-track"><div class="bar-fill " style="width:91.8%"></div></div><div class="bar-val">91.8</div></div><div class="bar-row"><div class="bar-lab">Real-IAD 單視角</div><div class="bar-track"><div class="bar-fill " style="width:87.6%"></div></div><div class="bar-val">87.6</div></div><div class="bar-row"><div class="bar-lab">Real-IAD 多視角影像級</div><div class="bar-track"><div class="bar-fill good" style="width:85.0%"></div></div><div class="bar-val">85.0</div></div><div class="bar-row"><div class="bar-lab">Real-IAD 多視角樣本級</div><div class="bar-track"><div class="bar-fill good" style="width:90.3%"></div></div><div class="bar-val">90.3</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸。出處：論文表 2，七種方法的平均 AUROC。</p>
+<p>還有一組數字值得一起看：多視角樣本級平均是 90.3，高於多視角影像級的 85.0，說明把五個角度合起來判一個產品，確實比逐張影像判斷更可靠。你的檢測站若是多相機，評量時應該以產品為單位，而不是以影像為單位，否則會低估或高估真實表現。</p>
+</section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：資料和完全無監督設定怎麼設計？</summary><p>Real-IAD 有三十類產品、約十五萬張影像，其中正常約九萬九千張、異常約五萬一千張，每個產品從上方加四個四十五度角共五個視角拍攝，異常影像有像素級標註和缺陷類型。完全無監督設定把異常比例設為一成、兩成和四成混入訓練，模擬良率高於六成的產線，藉此量測各方法對不乾淨訓練資料的承受度。</p></details><details><summary>和 MVTec AD、VisA 差在哪？</summary><p>MVTec AD 有十五類、五千多張影像，VisA 有十二類、一萬多張，兩者都是單一視角。Real-IAD 有三十類、約十五萬張、五個視角，缺陷面積比例範圍也更大。論文表 2 裡，同一批方法在 MVTec AD 平均 97.9，換到 Real-IAD 多視角影像級只有 85.0，差距主要來自考題難度，而不是方法退步。</p></details><details><summary>出處與查證方式</summary><p>原文：Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection，CVPR 2024，arXiv:2403.12580。本頁數字查自論文摘要、資料集說明與表 2、表 4。資料集沒有晶圓類別，缺陷為人為製造，借用的是評量方式與設定，不是訓練影像本身。</p></details>
+</section>
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（晶圓右上 die 有刮傷、側面角度才看得清）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["good", "預測正確：記憶庫比對最穩。", "論文在完全無監督設定下發現，PatchCore 這類記憶庫方法較能承受訓練混入異常，因為正常小格的特徵仍占多數；混入四成異常時，它的樣本級 AUROC 仍有 88.9。"], "b": ["bad", "預測錯了：重建類掉得明顯。", "重建方法會把混入的異常也學成正常的一部分，推論時就不再覺得它異常。論文裡重建類方法在混入異常時成績下滑明顯，正是這個原因。"], "c": ["warn", "不對：合成異常訓練掉得更兇。", "合成異常的方法靠「正常對合成異常」的對比學習，訓練裡混入真異常會污染正常那一邊的定義；論文裡 SimpleNet 在混入四成異常時樣本級 AUROC 掉到 77.7。"]};</script>
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>
+</body></html>

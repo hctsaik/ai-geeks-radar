@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DINOv2 好讀版｜不用標籤先把影像特徵學好，DINOv2 就能讓你用少量缺陷標籤快速起步；但半導體紋理夠不夠像，要先測</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+.big{font-size:30px;font-weight:800;color:var(--teal)}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}.tealbg{background:#e6f4f0;border:1px solid #bfe0d7}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">DINOv2 · TMLR 2024 · arXiv:2304.07193 · 半導體視覺選讀 rank 10</div>
+<h1>不用標籤先把影像特徵學好，DINOv2 就能讓你用少量缺陷標籤快速起步；但半導體紋理夠不夠像，要先測</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你有新產品別要上線、手邊標籤又很少，想先用現成特徵加一個簡單分類層試試看，DINOv2 是很好的起點。反過來，如果你的缺陷判定需要像素級的精確邊界，或是你的影像紋理和一般照片差很多，就不要只靠不再訓練、直接使用的現成特徵（凍結特徵）做決定，先在你的資料上量測它到底分不分得開。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意：左邊晶圓金屬線之間的 bridging 缺陷，右邊是DINOv2的處理方式對照">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="31" font-weight="800" fill="#173A5E">同一處 bridging：先抽特徵，再做判斷</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><circle cx="42" cy="208" r="9" fill="#2f6fb2"/><circle cx="94" cy="208" r="9" fill="#2f6fb2"/><circle cx="146" cy="208" r="9" fill="#2f6fb2"/><circle cx="198" cy="208" r="9" fill="#2f6fb2"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">方法步驟：教學示意</text><text x="545" y="192" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">影像先變成通用特徵</text><text x="545" y="242" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">只訓練一個簡單分類層</text><text x="545" y="292" text-anchor="middle" font-size="27" font-weight="700" fill="#173A5E">判斷這是不是 bridging</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是特徵可以先學好再用，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它分得開你的缺陷紋理。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色框是方法步驟的教學示意、不是證據，紅色標示 bridging 缺陷所在的位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">DINOv2 的精神一句話是：只要資料夠多、夠乾淨，不用人工標籤也能學出到處都能用的影像特徵，之後每個新任務只要接一個簡單的判斷層就好。</p>
+<p>換句話說，這篇的價值不在於某個單一數字，而在於它改變了你處理同一處 bridging 時可以先採取的做法。先理解這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，過去自監督學習，也就是不用人工標籤、讓模型從影像本身學特徵的方法，效果不夠好，主要是資料和規模還不夠。DINOv2 用自動化流程整理出一套多樣且經過篩選的影像資料，再把模型和資料一起放大，訓練出一個很大的視覺模型。</p><p>放到我們的晶圓案例來看，你不需要先標很多 bridging 的例子，而是先把晶圓影像丟進 DINOv2 抽出特徵，再用少量標好的正常與缺陷樣本訓練一個簡單分類層，讓它學會分辨這兩種特徵。作者還把大模型蒸餾成一系列小模型，蒸餾就是讓小模型模仿大模型的輸出，這樣部署時可以依資源選大小。</p><p>作者相信這樣學到的特徵不用微調就能跨任務使用。相信對了，新產品別上線時你只要補少量標籤就能快速建立分類或檢索；相信錯了，也就是半導體紋理在模型把影像轉成的特徵表示裡，和正常圖案混在一起，簡單分類層再怎麼調也分不開，這時就必須微調模型或換方法。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards">
+<div class="card"><h3>① 贏多少</h3><p>作者在摘要中說，他們訓練了一個 10 億參數的 ViT 模型，ViT 是把影像切成小塊再處理的視覺模型，並把它蒸餾成一系列較小的模型。作者說這些特徵在影像層級和像素層級的多數基準測試上，勝過當時最好的通用特徵模型 OpenCLIP。摘要沒有提供各個基準測試的具體數字，所以本頁不列出單一精度數字。</p></div>
+<div class="card"><h3>② 代價是什麼</h3><p>代價是你仍然要驗證凍結特徵在你的紋理上夠不夠用，而且大模型的推論成本要另外評估。論文摘要沒有提供半導體影像的結果，也沒有提供在你的硬體上的速度，這些都要自己量測。</p></div>
+<div class="card fit"><h3>③ 適合的情況</h3><p>適合新產品別上線、標籤很少，想快速建立缺陷分類或以圖找圖的檢索功能。對同一處 bridging 來說，你可以先用少量正常和缺陷樣本測它分不分得開，分得開再投入更多工程。</p></div>
+<div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合需要精確缺陷邊界、或是正常與缺陷外觀極為接近的判定。如果你的影像是 SEM（掃描式電子顯微鏡）這類和一般照片差異很大的型態，凍結特徵很可能不夠，要先實測再決定。</p></div></div>
+<p>在晶圓廠裡試 DINOv2 時，建議先固定同一批影像做對照，其中要包含正常圖案、同一處 bridging，以及外觀接近但其實正常的圖案。你要同時記錄它漏掉多少、誤報多少，以及每一張影像要花多少時間，這樣才能判斷它適不適合你的產線節奏。如果只挑幾張成功案例來看，你很容易高估它在正式產線上的表現。</p>
+<p>還要先決定停損條件，也就是試到什麼程度就停下來換方法。例如誤報多到工程師無法逐一確認，或是微小缺陷幾乎都抓不到，就應該先停下來檢查資料和前提，而不是繼續調參數。先把停損條件寫下來，試驗結果才不會被事後解釋牽著走。</p>
+<p>這四張卡要一起看，因為贏多少是在論文的資料上量到的，代價和適不適合卻取決於你的影像、標註和硬體。只看第一張卡就決定導入，通常會在代價與適不適合這幾張卡上遇到問題。</p></section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你把分類層的訓練樣本從少量缺陷換成完全沒有缺陷、只有正常晶圓，你預測這個分類器會變得怎樣？</legend><div class="choices"><button class="choice" aria-pressed="false">照樣能分辨 bridging，因為特徵夠強</button><button class="choice" aria-pressed="false">它學不到缺陷長什麼樣，只能靠偏離正常來猜</button><button class="choice" aria-pressed="false">它會自動產生缺陷標籤</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。簡單分類層需要看過缺陷的例子才知道要分辨什麼；只有正常樣本時，你得改用異常偵測的思路，也就是量測新影像偏離正常有多遠。這是本頁依方法原理做的教學推論，不是論文實測的結果。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字全部來自 arXiv 摘要，目的是驗證作者相信的方法方向是否成立。它們是在一般影像或公開基準上量到的，所以只能當作「這個方向值得試」的證據，不能當作「在你的晶圓上也會一樣好」的保證。摘要沒有提供的數字，本頁直接寫未提供，不另外編造。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>大模型規模</td><td>10 億參數的 ViT，再蒸餾成一系列小模型</td><td>arXiv 摘要</td></tr><tr><td>與 OpenCLIP 的比較</td><td>作者說在影像與像素層級的多數基準上勝過 OpenCLIP，摘要未提供具體數字</td><td>arXiv 摘要</td></tr><tr><td>半導體影像的結果</td><td>論文摘要未提供這項數字</td><td>arXiv 摘要</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認 DINOv2 在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這些結果是作者自己報告的實驗，摘要沒有報告重跑一次結果會差多少，所以不要把單一數字當成定論。你在自己的資料上重跑時，應該同時看漏檢和誤報，而不是只看一個綜合分數。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括自動化資料整理流程，以及讓大規模訓練更快、更穩定的多項技術改進。這些細節影響的是特徵品質，不改變你需要用自己的資料驗證這個前提。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://arxiv.org/abs/2304.07193">arXiv:2304.07193</a>，本頁數字查證自該頁摘要。官方程式碼：<a href="https://github.com/facebookresearch/dinov2">https://github.com/facebookresearch/dinov2</a>。發表場域與年份依本選讀清單的記錄標示為 TMLR 2024。本頁沒有查證論文全文的每一張表，所以摘要以外的數字一律標示為未提供。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像上驗證過，所以下一步應該是用你自己的正常與缺陷樣本做小規模對照，同時量測漏檢、誤報和推論時間。對同一處 bridging 來說，先確認它抓不抓得到、框不框得準，再決定要不要擴大導入。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，摘要未提供的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

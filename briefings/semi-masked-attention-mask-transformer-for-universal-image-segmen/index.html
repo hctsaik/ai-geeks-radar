@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masked-attention Mask Transformer for Universal Image Segmentation｜好讀版</title><style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 10px}
+p{margin:0 0 11px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.yellow{background:var(--yellow);border:1px solid #ecd9a0;border-radius:10px;padding:11px 15px;margin-top:10px;font-weight:700;color:#5c4a00}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.25}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}.callout.teal{background:#e6f4f0;border:1px solid #bfe0d7}.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#eef4fb}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.result.show{display:block}.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px}.wrap{padding:16px 12px 36px}section{padding:16px 15px}figure.core{padding:6px}.cards{grid-template-columns:1fr}table{font-size:14.5px}th,td{padding:7px 6px}nav.toc{margin:14px -12px 0;padding:9px 12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">MASK2FORMER · CVPR 2022 · arXiv:2112.01527</div><h1>一個模型同時切缺陷與圖案區域；<br>但換任務仍要重新訓練</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你需要同時切出每一顆粒子缺陷、又要標出背景線路圖案屬於哪一區，就值得先把 Mask2Former 當作分割基線，因為同一個架構能處理三種分割任務。反過來，如果你期待一個訓練好的模型直接套用到所有新任務，就先調整期待，因為論文明寫換任務仍要重新訓練，它統一的是架構，不是同一組已經訓練好的模型參數（權重）。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">細節／出處</a></nav></header>
+
+<figure class="core"><svg viewBox="0 0 700 470" role="img" aria-label="核心圖：左邊晶圓線路圖案上有一顆粒子缺陷，右邊同一顆粒子被綠色遮罩包住，背景圖案分成藍色與黃色區域，表示缺陷與圖案區域一起切出。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<text x="18" y="36" font-size="27" font-weight="800" fill="#173A5E">原始影像</text>
+<text x="18" y="66" font-size="23" fill="#5b6b7a">粒子落在線路圖案上</text>
+<rect x="20" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c10"><rect x="20" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c10)"><line x1="30" y1="80" x2="30" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="95" x2="310" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="82" y1="80" x2="82" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="147" x2="310" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="134" y1="80" x2="134" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="199" x2="310" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="186" y1="80" x2="186" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="251" x2="310" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="238" y1="80" x2="238" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="303" x2="310" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="290" y1="80" x2="290" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="20" y1="355" x2="310" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M110 250 Q105 180 165 170 Q230 185 220 255 Q185 287 140 275 Z" fill="#5b6b7a" opacity=".9"/></g><text x="68" y="420" font-size="25" font-weight="700" fill="#5b6b7a">原始影像</text>
+<line x1="328" y1="225" x2="362" y2="225" stroke="#2f6fb2" stroke-width="6" marker-end="url(#arr)"/>
+<text x="380" y="36" font-size="27" font-weight="800" fill="#173A5E">統一分割結果</text>
+<text x="380" y="66" font-size="23" fill="#5b6b7a">缺陷與圖案區域一起切</text>
+<rect x="382" y="80" width="300" height="290" rx="12" fill="#eef4fb" stroke="#c9d9ea" stroke-width="3"/>
+<clipPath id="c372"><rect x="382" y="80" width="300" height="290" rx="12"/></clipPath>
+<g clip-path="url(#c372)"><line x1="392" y1="80" x2="392" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="95" x2="672" y2="95" stroke="#d4e2ef" stroke-width="7"/><line x1="444" y1="80" x2="444" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="147" x2="672" y2="147" stroke="#d4e2ef" stroke-width="7"/><line x1="496" y1="80" x2="496" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="199" x2="672" y2="199" stroke="#d4e2ef" stroke-width="7"/><line x1="548" y1="80" x2="548" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="251" x2="672" y2="251" stroke="#d4e2ef" stroke-width="7"/><line x1="600" y1="80" x2="600" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="303" x2="672" y2="303" stroke="#d4e2ef" stroke-width="7"/><line x1="652" y1="80" x2="652" y2="370" stroke="#b9cfe2" stroke-width="10"/><line x1="382" y1="355" x2="672" y2="355" stroke="#d4e2ef" stroke-width="7"/><path d="M472 250 Q467 180 527 170 Q592 185 582 255 Q547 287 502 275 Z" fill="#5b6b7a" opacity=".9"/></g><rect x="392" y="80" width="140" height="290" fill="#2f6fb2" opacity=".16"/><rect x="532" y="80" width="150" height="290" fill="#d9a92c" opacity=".18"/><path d="M472 253 Q467 180 527 170 Q592 185 582 255 Q547 285 502 275 Z" fill="#0e7c6b" opacity=".55" stroke="#0e7c6b" stroke-width="5"/><text x="406" y="420" font-size="24" font-weight="700" fill="#173A5E">缺陷＋圖案區域一起切</text>
+</svg>
+<div class="yellow">這張圖證明的是「一個架構能切多種東西」，它沒有證明同一個模型不用重訓就能換任務。</div>
+<figcaption>左邊是粒子落在線路圖案上的原始影像，右邊是同一顆粒子的遮罩加上背景圖案分區。綠色表示缺陷實例，藍色與黃色表示不同的圖案區域。（教學示意，不是論文原圖，也不是在晶圓影像上實際跑出來的結果。）</figcaption></figure>
+
+<section id="spirit"><div class="sec-no">01</div><h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">讓模型只在自己預測的區域裡細看特徵，用同一套架構解決所有分割任務。</p><p>分割有三種常見問法：語意分割問每個像素屬於哪一類，實例分割問每一顆粒子各自的範圍，全景分割則是兩者一起問。過去三種問法各用一套模型。Mask2Former 的核心是遮罩注意力，也就是讓模型只在自己目前預測的遮罩範圍內看特徵，而不是整張圖到處看。這樣它能專注在候選區域上，逐步把邊界修準。</p></section>
+
+<section id="why"><div class="sec-no">02</div><h2>為什麼這樣做會贏 <span class="tag judge">我的判斷</span></h2>
+<p><b>作者相信什麼。</b>作者相信，三種分割任務的差別只在標籤的定義，底層需要的計算其實相同。只要架構設計對了，一套方法就能同時勝過三套專門方法，維護成本也跟著降下來。</p>
+<p><b>相信錯了會怎樣。</b>如果你的粒子只有幾像素，預測遮罩一開始就沒罩住它，那麼遮罩注意力只在錯誤區域裡細看，後面再怎麼修也救不回來。這正是微小缺陷使用這類架構時最該驗證的失敗模式。</p>
+<p><b>功勞應該怎麼分配。</b>功勞一半在遮罩注意力，一半在高解析特徵的運用。作者讓解碼器輪流使用不同解析度的特徵圖，幫助處理小物件（第 3.2 節）。對你的粒子案例，後者可能比前者更關鍵。</p></section>
+
+<section id="decision"><h2>決策卡：用同一個晶圓案例判斷</h2><div class="cards">
+<div class="card"><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p class="big">全景品質（PQ）57.8 · 平均精度（AP）50.1</p><p>作者報告，Mask2Former 在 COCO 一般影像資料集的全景分割達到五十七點八 PQ，實例分割達到五十點一 AP，在 ADE20K 語意分割資料集達到五十七點七的平均交疊比例（mIoU），都是當時的最佳結果（摘要）。</p></div>
+<div class="card"><h3>② 代價是什麼？ <span class="tag paper">論文數據</span></h3><p>代價是訓練成本與重新訓練的需求。論文未提供你的影像尺寸下的訓練時間與推論速度，導入前要自己量測。</p></div>
+<div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><p>適合需要同時處理缺陷實例與背景圖案區域的場景，也適合想用一套架構當分割基線、減少維護三套模型的團隊。</p></div>
+<div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><p>論文在限制中明寫，換任務仍要重新訓練，而且用全景標註訓練的模型，在實例與語意任務上略遜於專門訓練的同款模型（第 4.6 節）。它統一的是架構，不是免重訓的萬用權重。</p></div>
+</div><p class="decision-note">一句話決定：如果你的需求真的是缺陷加圖案一起切，就用它當基線，並驗證微小粒子被找出來的比例（召回率）；如果只需要切缺陷，先比較更簡單的專門方法。</p></section>
+
+<section id="interact"><h2>改一個條件，先預測再揭曉</h2>
+<p>把條件改掉：同一顆粒子縮小到只剩四像素寬。先預測，遮罩注意力最可能在哪一步出問題？</p><div class="choices"><button class="choice" aria-pressed="false" data-i="0">一開始的預測遮罩沒罩住粒子，後面只在錯誤區域細看</button><button class="choice" aria-pressed="false" data-i="1">訓練時間變短，所以精度下降</button><button class="choice" aria-pressed="false" data-i="2">圖案區域會被切得更準，缺陷反而被忽略是正常的</button></div>
+<button class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" role="status"></div>
+<p class="small">這是教學示意，幫助你檢查自己是否理解作者相信的事；關鍵數字與限制在決策卡和下一節都寫了，不點互動也讀得到。</p></section>
+
+<section id="evidence"><div class="sec-no">03</div><h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>論文的數字在驗證同一套架構是否能同時贏三種任務。下面三個數字都來自作者在公開資料集上的實驗。</p>
+<table><thead><tr><th>驗證的事</th><th>結果</th><th>出處與判讀</th></tr></thead><tbody><tr><td>COCO 全景分割</td><td><b>57.8 PQ</b></td><td>摘要。這是作者報告的當時最佳結果。</td></tr><tr><td>COCO 實例分割</td><td><b>50.1 AP</b></td><td>摘要。這是作者報告的當時最佳結果。</td></tr><tr><td>ADE20K 語意分割</td><td><b>57.7 mIoU</b></td><td>摘要。這是作者報告的當時最佳結果。</td></tr></tbody></table>
+<p>對你的案例，這三個數字共同證明的是架構的通用性，而不是粒子切得準不準。作者說它讓研究投入至少減少到原來的三分之一（摘要），這對維護成本的意義，可能比單一精度數字更重要。你的微小粒子表現如何，論文未提供。</p>
+<div class="callout amber"><p style="margin:0"><b>但書：</b>這些是作者團隊在公開資料集上辦的測試，論文沒有報告換成半導體影像後結果會差多少。把數字當作架構選型的證據，不要當作缺陷分割的保證。</p></div></section>
+
+<section id="details"><h2>摺疊細節與出處</h2><details><summary>PQ、AP、mIoU 分別是什麼？</summary><p>PQ 是全景品質，綜合衡量區域切得對不對與邊界準不準；AP 是實例分割的平均精度；mIoU 是語意分割的平均交疊比例。三者都是越高越好，但衡量的是不同任務，不能直接互相比較。</p></details><details><summary>為什麼換任務還要重訓？</summary><p>因為三種任務的標籤定義不同，模型學到的是特定定義下的輸出。論文的限制章節明寫，目前仍需針對不同任務分別訓練，單一模型通吃所有任務是未來目標（第 4.6 節）。</p></details><details><summary>出處與未提供的項目</summary><p>精度數字來自摘要，限制來自第 4.6 節，架構細節來自第 3.2 節。論文未提供半導體微小缺陷的分割精度與推論速度，這兩項要自己實測。</p></details>
+<p class="small" style="margin-top:12px">原文：<a href="https://arxiv.org/abs/2112.01527">Masked-attention Mask Transformer for Universal Image Segmentation（arXiv:2112.01527）</a>。本頁數字查證自 arXiv 原文與摘要，查不到的項目會明寫「論文未提供」，不以推測補齊。</p></section>
+<footer>本頁是消化後的好讀版，晶圓廠場景是為了幫助判斷而設的同一案例；是否適用於你的機台與缺陷型態，仍要用自己的影像實測。</footer>
+</div>
+<script>
+let picked=-1;const correct=0;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');picked=+b.dataset.i;
+ document.getElementById('reveal').disabled=false;
+}));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const r=document.getElementById('result');
+ r.className='result show '+(picked===correct?'good':'warn');
+ r.innerHTML=(picked===correct?'<b>預測對了。</b>':'<b>和論文的證據不完全一致。</b>')+' 遮罩注意力的前提是預測遮罩大致罩住目標，它才知道要在哪裡細看。粒子太小時初始遮罩容易錯過它，後續修邊就失去對象。作者用高解析特徵緩解小物件問題（第 3.2 節），但你的粒子尺寸仍要實測。';
+});
+</script></body></html>

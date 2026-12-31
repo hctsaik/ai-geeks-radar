@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeSAM 好讀版｜要在機台旁的邊緣電腦上即時圈出缺陷，EdgeSAM 快得夠用；但它需要人先給提示，不會自己找缺陷</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}th:nth-child(1){width:36%}th:nth-child(2){width:42%}th:nth-child(3){width:22%}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">EdgeSAM · CVPR 2024 · arXiv:2312.06660 · 半導體視覺選讀 rank 29</div>
+<h1>要在機台旁的邊緣電腦上即時圈出缺陷，EdgeSAM 快得夠用；但它需要人先給提示，不會自己找缺陷</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你想讓工程師在機台旁點一下缺陷、模型立刻把缺陷範圍圈出來，輔助複檢和標註，EdgeSAM 值得評估。反過來，如果你需要的是無人看守、自動找出所有缺陷的檢測，EdgeSAM 不是那個工具，因為它需要人先告訴它要圈哪裡。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">同一處 bridging：點一下，立刻圈出來</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">確認：方法補上的證據</text><text x="551" y="192" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">工程師先點缺陷位置</text><text x="551" y="242" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">小模型即時算出範圍</text><text x="551" y="292" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">圈出的範圍拿來複檢標註</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是提示式分割可以即時跑，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它會自己找出所有缺陷。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色標示方法補上的證據，紅色標示 bridging 這個風險位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">EdgeSAM 的精神一句話是：把大模型壓小不能只模仿它的特徵，必須連「人給提示、模型回應」這個互動過程一起學，小模型才學得會真正的用法。</p>
+<p>先抓住這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，過去把 SAM 這種提示式分割大模型壓小的方法，只讓小模型模仿大模型的影像特徵，卻沒有學到提示和結果之間的互動關係，所以圈出來的範圍品質明顯下降。SAM 的用法是人給一個點或一個框，模型就把那個物體的範圍圈出來，這個互動本身就是它能力的核心。</p><p>作者的做法是把提示放進蒸餾過程裡一起訓練：蒸餾就是讓小模型學大模型的行為。訓練時先給一個提示，看小模型圈錯了哪裡，再針對圈錯的區域補上新的提示，反覆修正。放到晶圓案例來看，工程師在 bridging 上點一下，EdgeSAM 就要立刻把那一小塊連接的範圍圈出來，讓工程師確認大小、記錄位置，或把這次的圈選存下來當標註資料。</p><p>相信對了，你可以在機台旁的邊緣電腦上即時互動，不必把影像送回伺服器等大模型算完。相信錯了，也就是你的缺陷型態和它訓練時看過的物體差太多，它圈出來的範圍就可能不完整或圈過頭，工程師還是要逐一修正，省下的時間就有限。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards"><div class="card"><h3>① 贏多少</h3><p>作者報告 EdgeSAM 比原始 SAM 快 37 倍，是第一個能在 iPhone 14 上跑超過每秒 30 張的 SAM 變體；在邊緣裝置上比 MobileSAM 和 EfficientSAM 快 7 倍以上，同時在 COCO 和 LVIS 這類一般物體分割資料集上的分割品質還更高。這些是論文摘要的數字，不過這是作者自己報告的量測，本頁查到的內容沒有報告重複執行時結果會波動多少。</p></div><div class="card"><h3>② 代價是什麼</h3><p>代價是它仍然需要人給提示，所以它省的是圈選的時間，不是找缺陷的時間。另外它的品質是在一般物體分割資料上量到的，晶圓缺陷這種細小又規則的圖案不在它的訓練分佈裡，圈選品質要自己驗證。</p></div><div class="card fit"><h3>③ 適合的情況</h3><p>適合工程師複檢、快速標註、或需要即時互動圈選的情境。對同一處 bridging 來說，工程師點一下就得到範圍，可以直接量測缺陷大小，不必手動描邊。</p></div><div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合無人自動檢測，也不適合期待它自己掃描整片晶圓找出所有缺陷的情境。如果你的瓶頸是找缺陷而不是圈範圍，你需要的是異常偵測方法，不是提示式分割。</p></div></div>
+</section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你把 EdgeSAM 裝上產線，期待它在沒有人給提示的情況下自動圈出所有 bridging，你預測會發生什麼事？</legend><div class="choices"><button class="choice" aria-pressed="false">它會自動找出並圈出所有缺陷</button><button class="choice" aria-pressed="false">它不知道要圈哪裡，因為它的設計需要人先給提示</button><button class="choice" aria-pressed="false">它會圈出整片晶圓</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。EdgeSAM 學的是「給提示、圈範圍」這個互動，沒有提示它就沒有目標。這是本頁依方法設計做的教學推論，正確的搭配是先用異常偵測方法找出可疑位置，再用 EdgeSAM 快速圈出範圍給工程師確認。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字來自論文摘要和引言，目的是驗證作者相信的「把互動過程一起蒸餾，小模型才學得會」是否成立。分割品質是在 COCO 和 LVIS 這類一般物體資料上量到的，不是晶圓缺陷，所以只能當作方向證據。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>速度（相對原始 SAM）</td><td>快 37 倍</td><td>論文摘要</td></tr><tr><td>邊緣裝置速度（iPhone 14）</td><td>超過每秒 30 張，比 MobileSAM／EfficientSAM 快 7 倍以上</td><td>論文摘要</td></tr><tr><td>分割品質（COCO／LVIS 上的 mIoU，也就是圈出範圍和正確範圍重疊程度的平均分數）</td><td>比 MobileSAM／EfficientSAM 更高，COCO 對 MobileSAM／EfficientSAM 高 2.3／1.5，LVIS 高 3.1／1.6</td><td>論文摘要</td></tr><tr><td>對照背景：SAM 與 MobileSAM 的 COCO mIoU</td><td>77.3 與 74.4（給定正確框提示時）</td><td>論文引言</td></tr><tr><td>半導體晶圓缺陷的圈選品質</td><td>論文未提供</td><td>論文全文查證範圍</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認這個方法在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：速度和品質都是作者自己報告的量測，本頁查到的內容沒有報告重複執行時結果會波動多少，所以不要把 37 倍當成在你的硬體上也會成立的保證。你在自己的邊緣電腦上要重測速度，也要用自己的缺陷影像驗證圈選品質。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括把 SAM 的 ViT（視覺 Transformer）影像編碼器蒸餾成純 CNN（卷積神經網路）架構、在蒸餾迴圈裡反覆用點和框提示修正圈錯的區域，以及一個減輕資料偏差的輕量模組。這些名字你不需要先記住，重點是訓練過程模擬了真實使用時的互動方式。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://arxiv.org/abs/2312.06660">arXiv:2312.06660</a>，CVPR 2024。官方程式碼：<a href="https://github.com/chongzhou96/EdgeSAM">https://github.com/chongzhou96/EdgeSAM</a>。本頁數字查證自論文摘要與引言。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在晶圓缺陷影像上驗證過，所以下一步應該是拿你已經標好的缺陷影像，讓工程師實際點選測試圈選品質和修正次數。對同一處 bridging 來說，先確認它圈得準不準、要不要反覆補點，再決定要不要把它放進複檢流程。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，查不到的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>

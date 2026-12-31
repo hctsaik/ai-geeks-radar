@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>邏輯異常 MVTec LOCO AD｜紋理都正常、數量位置錯了也算缺陷；只看局部紋理的模型會漏掉</title>
+<style>
+:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 44px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,37px);line-height:1.32;margin:6px 0 10px}
+h2{color:var(--navy);font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 8px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;vertical-align:2px}
+.tag.judge{background:#fdf3d7;color:var(--amber)}.tag.paper{background:#e8f0f9;color:var(--navy)}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure.core svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:14px -20px 0;padding:9px 20px;display:flex;gap:5px;overflow-x:visible}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:1 1 auto;text-align:center;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 4px;border-radius:999px}
+.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal);margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}
+.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:var(--navy)}
+.card ul{margin:4px 0;padding-left:1.2em}.card li{margin:5px 0}
+.big{font-size:30px;font-weight:800;color:var(--teal);line-height:1.3}
+.decision-line{background:var(--navy);color:#eef4fb;border-radius:10px;padding:13px 17px;margin:6px 0 0}
+.decision-line b{color:#9fd8cf}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}
+.callout.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+.callout.coral{background:#fdeeea;border:1px solid #f3c4ba}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:8px 0}
+.bar-track{background:#e8eef5;border-radius:6px;height:24px}.bar-fill{height:100%;border-radius:6px;background:var(--blue)}.bar-fill.opp{background:#9db8d2}.bar-fill.good{background:var(--teal)}
+.bar-lab{font-size:15px}.bar-val{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.reveal-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 18px;margin-top:12px;display:none}.result.show{display:block}
+.result.good{background:#e6f4f0;border:1px solid #bfe0d7}.result.warn{background:#fdf3d7;border:1px solid #ecd9a0}.result.bad{background:#fdeeea;border:1px solid #f3c4ba}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px;line-height:1.6}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px 14px;margin:12px 0}
+figure.core{padding:6px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:118px 1fr 58px;gap:8px}
+nav.toc{margin:10px -12px 0;padding:8px 12px}.spirit{font-size:19px}.card{padding:11px 13px 5px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">IJCV 2022（原清單標為 ICCV 2021，本頁以原文為準）· 異常偵測</div>
+<h1>紋理都正常、數量位置錯了，<br>也算缺陷</h1>
+<p><b>先講結論</b> <span class="tag judge">我的判斷</span>：如果你的晶圓缺陷不只是刮傷和污點，還包括缺了一個圖形、對位標記跑到不該在的位置、或同一個圖形多印了一次，這篇論文值得先讀，因為它把這類「邏輯異常」正式做成資料集和評量方式。反過來，如果你只在乎局部紋理瑕疵，這篇的重點對你幫助有限，因為它證明的是舊資料集和舊模型在邏輯異常上有多弱。</p>
+<nav class="toc" aria-label="本頁目錄"><a href="#spirit">01 精神</a><a href="#why">02 為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">03 數字</a><a href="#details">出處</a></nav>
+</header>
+<figure class="core">
+<svg viewBox="0 0 720 1240" role="img" aria-label="核心圖：同一片晶圓右上 die 少了一個對位標記、其餘紋理正常；左邊只看局部紋理的學生教師模型，結構異常 sPRO 75.6 但邏輯異常只有 49.7；右邊作者的 GCAD 同時看全域組合，結構 69.2、邏輯 71.1，平均 70.1；下方分可用與別用。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker>
+<clipPath id="wa"><circle cx="146" cy="254" r="88"/></clipPath></defs>
+<rect width="720" height="1240" fill="#f7fafd"/>
+<text x="360" y="48" text-anchor="middle" font-size="33" font-weight="800" fill="#173A5E">每個圖形都正常，組合卻錯了</text>
+<text x="360" y="86" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖、不是模型實測輸出</text>
+<rect x="16" y="104" width="688" height="262" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">① 同一片晶圓：右上 die 少一個標記</text>
+<circle cx="146" cy="254" r="88" fill="#eef4fb" stroke="#2f6fb2" stroke-width="4"/>
+<g clip-path="url(#wa)"><line x1="51" y1="166" x2="51" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="159" x2="234" y2="159" stroke="#9db8d2" stroke-width="2"/><line x1="83" y1="166" x2="83" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="191" x2="234" y2="191" stroke="#9db8d2" stroke-width="2"/><line x1="114" y1="166" x2="114" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="222" x2="234" y2="222" stroke="#9db8d2" stroke-width="2"/><line x1="146" y1="166" x2="146" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="254" x2="234" y2="254" stroke="#9db8d2" stroke-width="2"/><line x1="178" y1="166" x2="178" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="286" x2="234" y2="286" stroke="#9db8d2" stroke-width="2"/><line x1="210" y1="166" x2="210" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="318" x2="234" y2="318" stroke="#9db8d2" stroke-width="2"/><line x1="241" y1="166" x2="241" y2="342" stroke="#9db8d2" stroke-width="2"/><line x1="58" y1="349" x2="234" y2="349" stroke="#9db8d2" stroke-width="2"/></g>
+<path d="M132 340 L146 322 L160 340" fill="none" stroke="#2f6fb2" stroke-width="4"/>
+<circle cx="183" cy="217" r="26" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M167 229 L187 209 L201 223" fill="none" stroke="#c2412f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="197" cy="201" r="7" fill="#c2412f"/>
+<text x="268" y="202" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">同一片晶圓，紋理看起來正常</text><text x="268" y="248" text-anchor="start" font-size="27" font-weight="400" fill="#24313d">右上 die 少了一個對位標記</text><text x="268" y="294" text-anchor="start" font-size="27" font-weight="700" fill="#c2412f">紅圈＝缺件的位置</text><text x="268" y="340" text-anchor="start" font-size="27" font-weight="800" fill="#173A5E">問題：局部都正常算不算缺陷？</text>
+<line x1="360" y1="372" x2="360" y2="406" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="414" width="688" height="400" rx="16" fill="#ffffff" stroke="#c9d9ea" stroke-width="2"/>
+<text x="360" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">② 關鍵差異：證據對照</text>
+<rect x="32" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#2f6fb2" stroke-width="2.5"/>
+<text x="196" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#2f6fb2">只看局部紋理的模型</text>
+<text x="196" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">逐格比對紋理像不像正常</text><text x="196" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">結構異常 sPRO 75.6</text><text x="196" y="678" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">邏輯異常只剩 49.7</text><text x="196" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">缺件、錯位幾乎看不見</text>
+<text x="196" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#0e7c6b">✓ 刮傷污點抓得好</text>
+<rect x="360" y="478" width="328" height="312" rx="12" fill="#fbfdff" stroke="#0e7c6b" stroke-width="2.5"/>
+<text x="524" y="522" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7c6b">GCAD：再看全域組合</text>
+<text x="524" y="586" text-anchor="middle" font-size="26" font-weight="400" fill="#24313d">同時檢查數量與位置關係</text><text x="524" y="632" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">結構異常 sPRO 69.2</text><text x="524" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#0e7c6b">邏輯異常升到 71.1</text><text x="524" y="724" text-anchor="middle" font-size="26" font-weight="700" fill="#c2412f">平均 70.1、兩邊較平衡</text>
+<text x="524" y="768" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">⚠ 平衡了、但仍不算高</text>
+<line x1="360" y1="820" x2="360" y2="854" stroke="#2f6fb2" stroke-width="7" marker-end="url(#arr)"/>
+<rect x="16" y="862" width="336" height="150" rx="14" fill="#e6f4f0" stroke="#0e7c6b" stroke-width="2"/>
+<text x="184" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c6b">✓ 可用</text>
+<text x="184" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">缺件錯位數量錯誤</text><text x="184" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">先檢查你的評量盲區</text>
+<rect x="368" y="862" width="336" height="150" rx="14" fill="#fdeeea" stroke="#c2412f" stroke-width="2"/>
+<text x="536" y="912" text-anchor="middle" font-size="30" font-weight="800" fill="#c2412f">✕ 別用</text>
+<text x="536" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">只在乎局部紋理瑕疵</text><text x="536" y="996" text-anchor="middle" font-size="27" font-weight="400" fill="#24313d">把 sPRO 當放行判準</text>
+<rect x="16" y="1032" width="688" height="188" rx="14" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="800" fill="#9a6a00">💡 這張圖證明了什麼</text>
+<text x="360" y="1132" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">舊模型不是不努力，</text><text x="360" y="1174" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">是舊資料集沒考這一題；</text><text x="360" y="1216" text-anchor="middle" font-size="29" font-weight="800" fill="#173A5E">邏輯異常要另外設計評量。</text>
+</svg>
+<figcaption>核心圖是教學示意：同一片晶圓、同一處缺件，左邊是只看局部紋理的學生教師模型，右邊是作者同時看全域組合的 GCAD。圖中 75.6、49.7、69.2、71.1 與 70.1 是論文在 MVTec LOCO AD 上的 sPRO 分數乘以 100，晶圓圖本身是重畫示意，不是模型實際輸出。</figcaption>
+</figure>
+<section id="spirit"><div class="sec-no">01</div>
+<h2>這篇的精神，一句話 <span class="tag judge">我的判斷</span></h2>
+<p class="spirit">缺陷不只有「長相不對」，還有「每個零件都對、但數量和位置的組合不對」，而後者要用不同的資料和評量來考。</p>
+<p>作者把異常分成兩類。結構異常是局部的長相問題，例如刮傷、凹痕和污點，這正是過去資料集主要在考的題目。邏輯異常則是組合問題，例如該有的零件不見了、不該出現的零件多了一個、或零件出現在不該在的位置；每一個局部看起來都正常，錯的是整體關係。</p><p>為了考這一題，作者做了新資料集 MVTec LOCO AD，包含五類工業產品、共 3,644 張影像，測試集裡同時有結構異常和邏輯異常，並提出 sPRO 這個定位指標來處理邏輯異常「到底該把哪一塊圈起來」的模糊性。所以這篇的精神是先把考題出對，模型才知道要學什麼。</p>
+</section>
+<section id="why"><div class="sec-no">02</div>
+<h2>為什麼這樣做會贏，跟以前差在哪 <span class="tag judge">我的判斷</span></h2>
+<p>作者相信，過去的方法在公開資料集上分數很高，有一部分是因為考題太偏：資料集幾乎只考局部紋理，模型只要學會逐格比對紋理就能拿高分，但真實產線上的缺件、錯位和數量錯誤根本沒被考到。</p><p>相信對了，你在選模型或設計自己的驗證集時，就會主動把邏輯異常放進去考，避免上線後才發現模型對缺件完全無感。相信錯了，也就是你的產線真的只有紋理瑕疵，那這篇的提醒對你只是多慮，不會造成損失。</p><p>作者還示範了一個叫 GCAD 的方法，它會同時用整張影像的全域特徵檢查零件的組合關係，結果在邏輯異常上明顯比只看局部的方法平衡。這說明功勞不在更大的模型，而在「有沒有看全域關係」這個設計選擇。</p>
+</section>
+<section id="decision"><div class="sec-no">決策卡</div>
+<h2>決策卡：同一片晶圓，你的用途落在哪邊</h2>
+<div class="cards"><div class="card "><h3>① 贏多少？ <span class="tag paper">論文數據</span></h3><p>這篇是資料集與評量論文，贏的不是單一模型分數，而是把盲區量出來：在 MVTec LOCO AD 上，只看局部的學生教師模型，結構異常 sPRO 是 <b>75.6</b>，邏輯異常卻只有 <b>49.7</b>。sPRO 可以先理解成「圈出的異常區域和正確區域重疊得好不好」，100 是滿分。</p><p>作者的 GCAD 平均 sPRO 是 70.1，高於學生教師的 62.6，而且結構 69.2、邏輯 71.1 兩邊較平衡。</p></div><div class="card "><h3>② 用起來要付出什麼 <span class="tag paper">論文數據</span></h3><p>代價是分數普遍不高，而且評量本身有但書。即使最好的 GCAD，平均 sPRO 也只有 70.1，作者明說這個資料集仍有很大的進步空間；GCAD 在很小的異常、以及「零件數量固定但位置幾乎可以在任何地方」這類難題上仍會失敗。</p><p>另外，sPRO 不計算誤報，也就是把正常區域圈成異常不會被這個指標扣分，所以作者要求它必須和誤報率一起看，不能單獨拿來當放行判準。</p></div><div class="card fit"><h3>③ 適合 <span class="tag judge">我的判斷</span></h3><ul><li>你的缺陷包含缺件、錯位、數量錯誤或組合錯誤時，先用這篇的分類檢查自己的驗證集有沒有考到這一題。</li><li>你在選模型時，想分辨它是只會看紋理、還是也會看全域關係時，用邏輯異常子集來考它。</li><li>你要設計自己的缺陷分類與評量方式時，借用結構與邏輯分開報告的做法。</li></ul></div><div class="card nofit"><h3>④ 不適合 <span class="tag paper">論文有寫的限制</span></h3><ul><li>你只需要一個現成的高分模型直接上線時，這篇給的是考題和基準，不是產線解方。</li><li>你的缺陷全是局部紋理瑕疵、沒有組合問題時，這篇的重點幫不上忙。</li><li>你想用單一指標決定放行時，sPRO 不算誤報，必須搭配誤報率一起看。</li></ul></div></div>
+<p class="decision-line">一句話判讀：<b>缺陷有缺件錯位、先查評量盲區</b>，就讀它；<b>只要現成模型或單一放行分數</b>，它給不了。</p>
+</section>
+<section id="interact"><div class="sec-no">互動</div>
+<h2>改一個條件，先預測再揭曉</h2>
+<p>回到同一片晶圓：假設右上 die 不是少一個標記，而是多了一個一模一樣的標記、紋理完全正常，其他都不變。先預測，只看局部紋理的模型會抓到、抓不到，還是更容易抓到？</p>
+<fieldset><legend>先選你的預測（教學示意，答案依據論文機制與數字）</legend>
+<div class="choices"><button type="button" class="choice" data-k="a" aria-pressed="false">抓得到，多出來的很明顯</button><button type="button" class="choice" data-k="b" aria-pressed="false">抓不到，局部看起來都正常</button><button type="button" class="choice" data-k="c" aria-pressed="false">更容易抓到，因為面積變大</button></div></fieldset>
+<button type="button" class="reveal-btn" id="reveal" disabled>揭曉結果</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">就算不點互動，本頁的關鍵數字與限制也都寫在決策卡與 03 裡，截圖轉傳也讀得到。</p>
+</section>
+<section id="evidence"><div class="sec-no">03</div>
+<h2>數字在驗證什麼 <span class="tag paper">論文數據</span></h2>
+<p>這篇的數字在驗證一件事：舊模型的高分有多少是考題太偏造成的。學生教師模型在結構異常上 sPRO 75.6、邏輯異常卻只有 49.7，落差將近二十六分；GCAD 把邏輯異常拉到 71.1、平均 70.1，證明加上全域關係檢查確實能補上盲區，但也同時證明這一題還遠未解決。</p>
+<div class="bar-row"><div class="bar-lab">GCAD 平均 sPRO</div><div class="bar-track"><div class="bar-fill good" style="width:70.1%"></div></div><div class="bar-val">70.1</div></div><div class="bar-row"><div class="bar-lab">GCAD 邏輯異常</div><div class="bar-track"><div class="bar-fill good" style="width:71.1%"></div></div><div class="bar-val">71.1</div></div><div class="bar-row"><div class="bar-lab">學生教師結構異常</div><div class="bar-track"><div class="bar-fill " style="width:75.6%"></div></div><div class="bar-val">75.6</div></div><div class="bar-row"><div class="bar-lab">學生教師邏輯異常</div><div class="bar-track"><div class="bar-fill opp" style="width:49.7%"></div></div><div class="bar-val">49.7</div></div><div class="bar-row"><div class="bar-lab">SPADE 平均 sPRO</div><div class="bar-track"><div class="bar-fill opp" style="width:45.1%"></div></div><div class="bar-val">45.1</div></div>
+<p class="small">長條從 0 畫到 100，沒有截軸。出處：論文在 MVTec LOCO AD 上的 sPRO 結果，原分數乘以 100。</p>
+<p>還有一點值得一起看：作者要求 sPRO 必須和誤報率同框報告，因為 sPRO 不扣誤報的分。你的用途若是比較模型，結構與邏輯分開看、再加上誤報率，才是完整的判讀；只看平均分數，會把邏輯異常的盲區藏起來，這正是這篇論文要糾正的讀法。</p>
+</section>
+<section id="details"><div class="sec-no">摺疊</div>
+<h2>配方、消融與出處</h2>
+<details><summary>配方細節：資料集和 sPRO 是怎麼設計的？</summary><p>MVTec LOCO AD 包含早餐盒、螺絲袋、圖釘、拼接連接器和果汁瓶五類產品，共 3,644 張影像，訓練與驗證只有正常影像，測試集同時包含結構異常與邏輯異常，並有像素級標註。sPRO 是把區域重疊指標改成能處理邏輯異常定位模糊性的版本，但它不計算誤報，所以要和誤報率一起報告。</p></details><details><summary>GCAD 和只看局部的方法差在哪？</summary><p>GCAD 同時用全域特徵檢查零件的數量與位置關係，再和局部特徵的判斷合併。論文結果裡，它的平均 sPRO 是 70.1，高於學生教師的 62.6 和 SPADE 的 45.1，而且結構與邏輯兩邊較平衡；但作者也明說，它在很小的異常和位置幾乎任意的數量約束上仍會失敗。</p></details><details><summary>出處與查證方式</summary><p>原文：Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization，International Journal of Computer Vision 2022，DOI 10.1007/s11263-022-01578-9。原清單把場域標為 ICCV 2021，本頁以原文期刊為準。數字查自論文的資料集說明與 sPRO 結果表；論文沒有晶圓類別，遷移到你的產線時要自己準備缺件、錯位等邏輯異常樣本來驗證。</p></details>
+</section>
+<footer>本頁是教學整理，不是論文翻譯；核心圖與互動是教學示意。數字出處見摺疊區。同一案例（晶圓右上 die 少一個對位標記、紋理正常）貫穿全頁。</footer>
+</div>
+<script>var ANSWERS={"a": ["bad", "預測錯了：多半抓不到。", "只看局部紋理的模型逐格檢查每一小塊像不像正常，多出來的標記本身長相完全正常，所以每一格都通過檢查；論文裡這類模型在邏輯異常上的 sPRO 只有 49.7，遠低於結構異常的 75.6。"], "b": ["good", "預測正確：抓不到。", "邏輯異常的錯不在局部長相，而在數量與位置的組合關係；只看紋理的模型沒有檢查組合，所以缺件和多件都容易漏掉，這正是作者做新資料集要暴露的盲區。"], "c": ["warn", "不對：面積變大幫不上忙。", "問題不在異常大小，而在判準：局部紋理模型檢查的是每一格的長相，多出來的標記長相正常，面積再大也只是一塊更大的正常紋理。"]};</script>
+<script>
+(function(){
+ var picked=null;
+ var btns=document.querySelectorAll('.choice'), reveal=document.getElementById('reveal'), res=document.getElementById('result');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true'); picked=b.dataset.k; reveal.disabled=false;
+ });});
+ reveal.addEventListener('click',function(){
+   if(!picked)return;
+   var d=ANSWERS[picked];
+   res.className='result show '+d[0];
+   res.innerHTML='<p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
+</body></html>
+</body></html>

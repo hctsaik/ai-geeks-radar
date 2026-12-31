@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinomaly 好讀版｜一個模型同時顧多種產品時，Dinomaly 是目前最值得先試的基線；但它在更難的資料上離完美還很遠</title><style>:root{--navy:#173A5E;--ink:#24313d;--muted:#5b6b7a;--line:#c9d9ea;--bg:#f4f7fb;--teal:#0e7c6b;--amber:#9a6a00;--coral:#c2412f;--blue:#2f6fb2;--yellow:#FFF4CC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 20px 44px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.1em;font-size:13px}
+h1{color:var(--navy);font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin:6px 0 10px}h2{color:var(--navy);font-size:clamp(20px,2.6vw,25px);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;background:#fdf3d7;color:var(--amber)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -20px 0;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap}
+nav.toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+figure.core{margin:16px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}figure.core svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.sec-no{color:var(--blue);font-weight:800;letter-spacing:.1em;font-size:13px}.spirit{font-size:21px;line-height:1.55;font-weight:800;color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;background:#fbfdff}
+.card.fit{background:#e6f4f0;border-top:3px solid var(--teal)}.card.nofit{background:#fdeeea;border-top:3px solid var(--coral)}.card h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--navy);background:#eef4fb}th:nth-child(1){width:36%}th:nth-child(2){width:42%}th:nth-child(3){width:22%}
+.callout{border-radius:12px;padding:12px 16px;margin:10px 0}.amber{background:#fdf3d7;border:1px solid #ecd9a0}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}legend{font-weight:700;color:var(--navy);padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--navy);color:#fff}.reveal-btn{font:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-weight:700;margin-top:10px}
+.reveal-btn:disabled{background:#9db8d2;cursor:not-allowed}.result{display:none;border-radius:12px;padding:14px 18px;margin-top:12px;background:#e6f4f0;border:1px solid #bfe0d7}.result.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fbfdff;margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){body{font-size:16px;line-height:1.58}.wrap{padding:16px 12px 36px}section{padding:14px;margin:12px 0}figure.core{padding:6px}.cards{grid-template-columns:1fr}nav.toc{margin:10px -12px 0;padding:8px 12px}table{font-size:14.5px}}</style></head><body><div class="wrap">
+<header><div class="eyebrow">Dinomaly · CVPR 2025 · arXiv:2405.14325 · 半導體視覺選讀 rank 25</div>
+<h1>一個模型同時顧多種產品時，Dinomaly 是目前最值得先試的基線；但它在更難的資料上離完美還很遠</h1>
+<p><b>先講結論</b> <span class="tag">我的判斷</span>：如果你有多種晶圓圖案或多個產品別要檢測，又不想每種都維護一個模型，Dinomaly 值得列為第一個對照基線。反過來，如果你只有單一產品，而且現有方法已經穩定，就不要只因為它在公開基準上分數高就急著換，先用你的影像證明它真的比較好。</p>
+<p class="small">全頁用同一個案例說明：一片晶圓上，兩條金屬線之間多出一小塊連接，也就是 bridging 缺陷。這個案例是教學情境，不是論文裡的實驗影像。</p>
+<nav class="toc"><a href="#spirit">精神</a><a href="#why">為什麼贏</a><a href="#decision">決策卡</a><a href="#interact">互動</a><a href="#evidence">數字</a><a href="#details">出處</a></nav></header>
+<figure class="core"><svg viewBox="0 0 720 520" role="img" aria-label="核心圖教學示意">
+<rect width="720" height="520" fill="#f7fafd"/>
+<text x="360" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#173A5E">同一處 bridging：一個模型顧全部圖案</text>
+<text x="360" y="76" text-anchor="middle" font-size="24" fill="#5b6b7a">教學示意重畫，不是論文原圖，也不是模型實測輸出</text>
+<g transform="translate(28,105)"><rect width="240" height="240" rx="14" fill="#eef4fb" stroke="#2f6fb2" stroke-width="3"/><line x1="18" y1="28" x2="222" y2="28" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="64" x2="222" y2="64" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="100" x2="222" y2="100" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="136" x2="222" y2="136" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="172" x2="222" y2="172" stroke="#7aa7cc" stroke-width="12"/><line x1="18" y1="208" x2="222" y2="208" stroke="#7aa7cc" stroke-width="12"/><rect x="108" y="92" width="26" height="44" fill="#c2412f"/><circle cx="121" cy="114" r="34" fill="none" stroke="#c2412f" stroke-width="4" stroke-dasharray="8 6"/></g>
+<text x="148" y="382" text-anchor="middle" font-size="25" font-weight="700" fill="#c2412f">風險：兩條金屬線被連起來</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb2"/></marker></defs>
+<path d="M285 225 H395" stroke="#2f6fb2" stroke-width="6" marker-end="url(#a)"/>
+<rect x="410" y="105" width="282" height="240" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="3"/>
+<text x="551" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#0e7c6b">確認：方法補上的證據</text><text x="551" y="192" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">多種正常圖案一起學</text><text x="551" y="242" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">重建不出缺陷那一塊</text><text x="551" y="292" text-anchor="middle" font-size="26" font-weight="700" fill="#173A5E">差異大的位置就是異常</text>
+<rect x="28" y="405" width="664" height="92" rx="12" fill="#FFF4CC" stroke="#e8c56a" stroke-width="2"/>
+<text x="360" y="443" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">這張圖證明的是簡化設計也能顧多類別，</text>
+<text x="360" y="479" text-anchor="middle" font-size="26" font-weight="700" fill="#24313d">不是證明它在你的晶圓上已經更準。</text></svg><figcaption>核心圖是教學示意重畫，不是論文原圖，也不是模型在晶圓影像上的實測輸出。圖裡綠色標示方法補上的證據，紅色標示 bridging 這個風險位置，顏色之外也都有文字標籤說明。</figcaption></figure>
+<section id="spirit"><div class="sec-no">01 這篇的精神，一句話</div><p class="spirit">Dinomaly 的精神一句話是：多類別異常偵測不需要堆複雜模組，把重建模型做得夠簡單、又不讓它偷抄輸入，一個模型就能同時學會很多種正常圖案。</p>
+<p>先抓住這個精神，你就能自己判斷它適不適合你的產線，而不是只記住論文裡的分數。</p></section>
+<section id="why"><div class="sec-no">02 為什麼這樣做會贏</div><h2>作者相信什麼，相信對了會怎樣</h2><p>作者相信，過去多類別模型追不上單類別模型，問題不在模型不夠複雜，而在重建時太容易把輸入原封不動抄回來。只要模型能偷抄，連 bridging 這種缺陷也會被一起抄回去，正常和異常就分不開了。所以作者反過來做減法，用純 Transformer 的簡化架構，加上幾個刻意讓它不能偷抄的設計。</p><p>放到我們的晶圓案例來看，不同產品的金屬線間距和圖案密度都不一樣，過去常見做法是每種產品各訓一個模型，維護成本很高。Dinomaly 把多種正常圖案放進同一個模型裡學，看到 bridging 時，它重建出的應該是「本來應該長的樣子」，也就是兩條分開的金屬線，重建結果和原圖差最多的地方，就是缺陷所在的位置。</p><p>相信對了，你只需要維護一個模型，新增產品別時也不必從零開始。相信錯了，也就是你的圖案種類差異太大，或正常圖案本身變化很多，一個模型要同時記住的東西太多，誤報就會上升，這時候分開訓練反而可能比較穩。</p></section>
+<section id="decision"><div class="sec-no">決策卡</div><h2>用同一處 bridging 來判斷要不要用</h2><div class="cards"><div class="card"><h3>① 贏多少</h3><p>作者讓同一個模型同時處理每個資料集的全部類別，影像層級 AUROC（把正常和異常分開的能力，100% 是完全分開）在 MVTec-AD 是 99.6%、VisA 是 98.7%、Real-IAD 是 89.3%，這是論文摘要和表 1 報告的數字，勝過當時的多類別方法。不過這是作者自己報告的實驗，本頁查到的表格沒有報告重複執行時結果會波動多少，所以不要把小數點後的差距當成定論。</p></div><div class="card"><h3>② 代價是什麼</h3><p>代價是模型不算小，論文表 4 的預設的 ViT-Base（視覺 Transformer 的基礎型號）版本約 1.48 億個參數，在 RTX 3090 上以批次 16 量到每秒約 58 張影像。這個速度是在作者的硬體和批次設定下量到的，你的產線如果要求逐張即時判斷，延遲要另外自己量，不能直接換算。</p></div><div class="card fit"><h3>③ 適合的情況</h3><p>適合有多種產品別或多種圖案要檢測、想把維護的模型數量壓下來的團隊。對同一處 bridging 來說，你可以把不同間距的圖案混在一起訓練，再看它是不是還能把那一小塊連接挑出來。</p></div><div class="card nofit"><h3>④ 不適合的情況</h3><p>不適合只有單一產品、而且現有流程已經驗證穩定的情況，也不適合把公開基準的分數直接當成產線保證。特別是 Real-IAD 只有 89.3%，說明資料越接近真實工廠的複雜度，離完美就越遠，你的晶圓影像複雜度落在哪一邊，要自己量了才知道。</p></div></div>
+</section>
+<section id="interact"><div class="sec-no">互動</div><h2>改一個條件，先預測再揭曉</h2>
+<p class="small">這是教學示意互動，目的是檢查你有沒有理解方法的原理，不是論文的實測結果。關鍵結論和限制在前面的決策卡已經寫清楚，不點互動也讀得到。</p>
+<fieldset><legend>假設你把十種間距差很多的晶圓圖案全部丟給同一個 Dinomaly 模型訓練，你預測同一處 bridging 還抓得到嗎？</legend><div class="choices"><button class="choice" aria-pressed="false">一定抓得到，因為公開基準分數很高</button><button class="choice" aria-pressed="false">有機會，但圖案差異越大，誤報越可能上升</button><button class="choice" aria-pressed="false">完全抓不到，一個模型只能學一種圖案</button></div>
+<button class="reveal-btn" disabled>先選一個預測，再看揭曉</button>
+<div class="result" aria-live="polite"><p>比較合理的預測是第二個。Dinomaly 證明了一個模型可以同時學多種類別，但它在最難的 Real-IAD 上也只有 89.3%，表示類別越複雜、正常變化越多，表現就越吃力。這是本頁依論文數字做的教學推論，不是作者在晶圓影像上的實測。</p></div></fieldset></section>
+<section id="evidence"><div class="sec-no">03 數字在驗證什麼</div><h2>數字驗證的是作者相信的事，不是你的產線結果</h2>
+<p>下面的數字來自論文摘要、表 1 和表 4，目的是驗證作者相信的「簡化設計也能顧多類別」是否成立。AUROC 可以先粗略理解成分數越高、越能把正常和異常分開，100% 是完全分開。它們是在公開工業影像基準上量到的，只能當作方向證據，不能當作在你的晶圓上也會一樣好的保證。</p>
+<table><tr><th>量測項目</th><th>結果</th><th>出處</th></tr><tr><td>多類別影像 AUROC（MVTec-AD／VisA／Real-IAD）</td><td>99.6%／98.7%／89.3%</td><td>論文摘要、表 1</td></tr><tr><td>MVTec-AD 像素層級 AUROC 與 AUPRO（看每個缺陷區域有沒有被完整框出來的定位指標，ViT-Base 版本）</td><td>98.35% 與 94.79%</td><td>論文表 4</td></tr><tr><td>模型大小與吞吐（ViT-Base，RTX 3090，批次 16）</td><td>約 1.48 億參數，每秒約 58.1 張</td><td>論文表 4</td></tr><tr><td>半導體晶圓影像的結果</td><td>論文未提供</td><td>論文全文查證範圍</td></tr></table>
+<p>還要注意，論文的數字通常是在作者選定的資料和設定下量到的，你的影像在解析度、對比和圖案密度上都可能不同。正確的用法是把這些數字當作方向證據，再用你的影像做同條件對照，確認這個方法在你的情境裡仍然成立。如果對照結果和論文差距很大，先檢查資料和前提是否相同，不要直接判定方法無效。</p>
+<div class="callout amber"><p>判讀提醒：這些結果是作者自己報告的實驗，本頁查到的表格沒有報告重複執行時結果會波動多少，所以不要把 99.6% 這種數字當成定論。你在自己的資料上重跑時，應該同時看漏檢和誤報，而不是只看一個綜合分數。</p></div></section>
+<section id="details"><div class="sec-no">摺疊細節</div><h2>配方細節與出處</h2>
+<details><summary>方法配方細節（不改變決定的部分收在這裡）</summary><p>方法細節包括用預訓練的視覺 Transformer 抽特徵、簡化的 Transformer 解碼器做重建，以及吵雜瓶頸（故意在瓶頸加入擾動）、線性注意力、寬鬆限制和寬鬆損失（不強迫重建得太精確的限制與損失）這幾個防止偷抄的設計。這些名字你不需要先記住，重點是它們都在做同一件事：不讓模型把缺陷也原封不動抄回去。</p></details>
+<details><summary>出處與查證範圍</summary><p>原文：<a href="https://doi.org/10.1109/cvpr52734.2025.01900">CVPR 2025 論文（DOI 連結）</a>，arXiv 編號 2405.14325。官方程式碼：<a href="https://github.com/guojiajeremy/Dinomaly">https://github.com/guojiajeremy/Dinomaly</a>。本頁數字查證自論文摘要、表 1 與表 4，沒有查證每一張附錄表格。</p></details>
+<details><summary>限制與下一步驗證</summary><p>這篇沒有在你的晶圓影像上驗證過，所以下一步應該是用你自己的正常與缺陷樣本做小規模對照，同時量測漏檢、誤報和推論時間。對同一處 bridging 來說，先確認它在多圖案混訓時抓不抓得到、框不框得準，再決定要不要擴大導入。</p></details></section>
+<footer>本頁是消化後的教學說明，不是論文翻譯。核心圖與互動都是教學示意，數字出處已在 03 標明，查不到的數字已明寫未提供。</footer>
+</div><script>
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');var r=document.querySelector('.reveal-btn');r.disabled=false;r.textContent='揭曉結果';})});
+document.querySelector('.reveal-btn').addEventListener('click',function(){document.querySelector('.result').classList.add('show');});
+</script></body></html>
