@@ -917,14 +917,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.22529",
   "briefing": "briefings/skill-self-play/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/052.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81f0893fec7601cb7204",
   "venue_label": "arXiv 2026-07",
   "importance": 30.5,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "Skill Self-Play用不斷長大的技能庫當課程引擎，讓模型自產訓練任務時不至於只出簡單或不可靠的題目。",
-  "briefing_gpt": "briefings-gpt/skill-self-play/"
+  "briefing_gpt": "briefings-gpt/skill-self-play/",
+  "slides_notebook": "https://notebook.google.com/notebook/e55d9012-5609-4da9-9523-0897b7e0ba5a"
  },
  {
   "n": 53,
@@ -935,13 +936,14 @@
   "url": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/",
   "briefing": "briefings/openai-harness-arc-agi/",
   "briefing_gpt": "briefings-gpt/openai-harness-arc-agi/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/053.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81968c5efd33ebc5cc29",
   "venue_label": "OpenAI 2026-07",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "OpenAI分享只改兩個harness設定就讓ARC-AGI-3分數變三倍，證明外殼設計能左右Agent表現。"
+  "one_liner": "OpenAI分享只改兩個harness設定就讓ARC-AGI-3分數變三倍，證明外殼設計能左右Agent表現。",
+  "slides_notebook": "https://notebook.google.com/notebook/dc90886f-3378-4235-9d15-eb74d06950b5"
  },
  {
   "n": 54,
@@ -952,13 +954,14 @@
   "url": "https://huggingface.co/moonshotai/Kimi-K3",
   "briefing": "briefings/kimi-k3/",
   "briefing_gpt": "briefings-gpt/kimi-k3/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/054.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe814a951fc32fd58e4162",
   "venue_label": "Hugging Face 2026",
   "importance": 29.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Moonshot AI在Hugging Face發布Kimi K3模型，是追蹤這款新模型權重與規格的官方入口。"
+  "one_liner": "Moonshot AI在Hugging Face發布Kimi K3模型，是追蹤這款新模型權重與規格的官方入口。",
+  "slides_notebook": "https://notebook.google.com/notebook/c77d2cc5-a662-4cfe-8720-f6e20a097c4e"
  },
  {
   "n": 55,
@@ -969,13 +972,14 @@
   "url": "https://x.com/jerryjliu0/status/2058953208782074127?s=46",
   "briefing": "briefings/rag-keynote-x/",
   "briefing_gpt": "briefings-gpt/rag-keynote-x/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/055.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81a3bd15c82d469b5140",
   "venue_label": "X 2026-05",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "分享者稱這是他聽過最好的RAG演講，適合想補齊檢索增強生成全貌的人點開看原帖。"
+  "one_liner": "分享者稱這是他聽過最好的RAG演講，適合想補齊檢索增強生成全貌的人點開看原帖。",
+  "slides_notebook": "https://notebook.google.com/notebook/1d45a47c-1823-473e-a862-9eb6f0e694db"
  },
  {
   "n": 56,
@@ -986,13 +990,14 @@
   "url": "https://drive.google.com/file/d/1IQ7G0aEyQQNBaxTBFkJ6YD-xvPZ5QM67/view",
   "briefing": "briefings/drive-file-1iq7/",
   "briefing_gpt": "briefings-gpt/drive-file-1iq7/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/056.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81eaa996d3a926ca66d2",
   "venue_label": "AI Engineer Singapore 2026 工作坊投影片（Drive PDF，116 頁）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。"
+  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/00317d42-3a1b-4ffe-9056-6c2ef6a285b7"
  },
  {
   "n": 57,
@@ -1020,13 +1025,14 @@
   "url": "https://drive.google.com/file/d/1zoBfq19IwYQdZamVEUmsBNfo44nws34Y/view?usp=drivesdk",
   "briefing": "briefings/drive-file-1zob/",
   "briefing_gpt": "briefings-gpt/drive-file-1zob/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/058.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81aeb3ceebfa5df5cf67",
   "venue_label": "獨立編纂研究筆記（Drive PDF，12 頁，非 Anthropic 官方）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。"
+  "one_liner": "這是群組分享的Google Drive檔案，標題未留下主題資訊，內容價值需開啟檔案才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/e25fb671-6c38-4119-8bd1-2df4bb9132a3"
  },
  {
   "n": 59,
@@ -1036,14 +1042,15 @@
   "type": "作品",
   "url": "https://arxiv.org/abs/2607.05391",
   "briefing": "briefings/llm-as-a-verifier-paper/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/059.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe810b86baf02756ba8e93",
   "venue_label": "arXiv:2607.05391v2 預印本，未經同儕審查",
   "importance": 39.7,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "LLM-as-a-Verifier用評分token機率算連續分把關Agent，Terminal-Bench達86.5%。",
-  "briefing_gpt": "briefings-gpt/llm-as-a-verifier-paper/"
+  "briefing_gpt": "briefings-gpt/llm-as-a-verifier-paper/",
+  "slides_notebook": "https://notebook.google.com/notebook/73c8a565-9a0a-4aa4-a5cb-718fda640326"
  },
  {
   "n": 60,
@@ -1053,14 +1060,15 @@
   "type": "作品",
   "url": "https://huggingface.co/papers/2606.29538",
   "briefing": "briefings/resource2skill-hf/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/060.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817486e6f40f1e196461",
   "venue_label": "arXiv:2606.29538 預印本（Hugging Face 論文頁）",
   "importance": 33.1,
   "importance_estimated": false,
   "importance_note": null,
   "one_liner": "RESOURCE2SKILL把教學影片與文章蒸餾成可執行技能，七個領域平均比無技能高11.9個百分點。",
-  "briefing_gpt": "briefings-gpt/resource2skill-hf/"
+  "briefing_gpt": "briefings-gpt/resource2skill-hf/",
+  "slides_notebook": "https://notebook.google.com/notebook/17b48c38-90dc-47be-b45f-48d4bf6aaaf1"
  },
  {
   "n": 61,
@@ -1070,14 +1078,15 @@
   "type": "作品",
   "url": "https://microsoft.github.io/Resource2Skill/",
   "briefing": "briefings/resource2skill-site/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/061.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81c08418e0d7b26bb97f",
   "venue_label": "Microsoft 官方專案頁（Resource2Skill）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
   "one_liner": "微軟的Resource2Skill專案頁彙整論文成果與展示，是快速看懂技能蒸餾做法的入口。",
-  "briefing_gpt": "briefings-gpt/resource2skill-site/"
+  "briefing_gpt": "briefings-gpt/resource2skill-site/",
+  "slides_notebook": "https://notebook.google.com/notebook/994c077f-2cec-4d1f-a93c-3ec42f735e95"
  },
  {
   "n": 62,
@@ -1088,13 +1097,14 @@
   "url": "https://status.openai.com/",
   "briefing": "briefings/openai-status/",
   "briefing_gpt": "briefings-gpt/openai-status/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/062.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe818b8b7ecbfb696db8c6",
   "venue_label": "OpenAI 官方狀態頁",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "OpenAI官方服務狀態頁，API或產品異常時先來這裡確認是官方故障還是自己的問題。"
+  "one_liner": "OpenAI官方服務狀態頁，API或產品異常時先來這裡確認是官方故障還是自己的問題。",
+  "slides_notebook": "https://notebook.google.com/notebook/a72b5d59-b842-469e-83ce-d85070e5cae5"
  },
  {
   "n": 63,
@@ -1105,13 +1115,14 @@
   "url": "https://arxiv.org/abs/2607.13104",
   "briefing": "briefings/self-improvement-survey/",
   "briefing_gpt": "briefings-gpt/self-improvement-survey/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/063.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8163883cf50851db947a",
   "venue_label": "arXiv:2607.13104v2 綜述預印本，未經同儕審查",
   "importance": 34.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇綜述把自我改進Agent拆成模型、提示、記憶、工具與控制邏輯，適合當落地治理的檢查地圖。"
+  "one_liner": "這篇綜述把自我改進Agent拆成模型、提示、記憶、工具與控制邏輯，適合當落地治理的檢查地圖。",
+  "slides_notebook": "https://notebook.google.com/notebook/17e88015-e198-451a-badf-b28475eba170"
  },
  {
   "n": 64,
@@ -1122,13 +1133,14 @@
   "url": "https://github.com/antins-labs/SearchOS",
   "briefing": "briefings/searchos/",
   "briefing_gpt": "briefings-gpt/searchos/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/064.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81739cf6fbc4766633a5",
   "venue_label": "GitHub 開源專案（MIT）＋ arXiv:2607.15257",
   "importance": 15.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "antins-labs公開SearchOS原始碼，屬於Agent工程專案，實作細節需從倉庫文件確認。"
+  "one_liner": "antins-labs公開SearchOS原始碼，屬於Agent工程專案，實作細節需從倉庫文件確認。",
+  "slides_notebook": "https://notebook.google.com/notebook/e29d37b0-1249-467e-9485-4e215dcd781d"
  },
  {
   "n": 65,
@@ -1156,13 +1168,14 @@
   "url": "https://www.cerebras.ai/blog/how-we-built-our-knowledge-base",
   "briefing": "briefings/cerebras-knowledge-base/",
   "briefing_gpt": "briefings-gpt/cerebras-knowledge-base/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/066.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81ecbed6eabeaeaee701",
   "venue_label": "Cerebras 官方工程部落格",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Cerebras分享自家知識庫的建置經驗，分享者覺得深受啟發，對企業RAG落地有實作參考。"
+  "one_liner": "Cerebras分享自家知識庫的建置經驗，分享者覺得深受啟發，對企業RAG落地有實作參考。",
+  "slides_notebook": "https://notebook.google.com/notebook/802d3887-2986-4745-95b7-9787cf4982a1"
  },
  {
   "n": 67,
