@@ -1186,13 +1186,14 @@
   "url": "https://github.com/google-gemma/gemma-skills",
   "briefing": "briefings/gemma-skills/",
   "briefing_gpt": "briefings-gpt/gemma-skills/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/067.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8119afdbdd68b01b2da4",
   "venue_label": "GitHub 開源專案（Apache-2.0，非 Google 官方支援產品）",
   "importance": 17.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Google Gemma團隊公開gemma-skills，可看官方如何為Gemma包裝可重用的Agent技能。"
+  "one_liner": "Google Gemma團隊公開gemma-skills，可看官方如何為Gemma包裝可重用的Agent技能。",
+  "slides_notebook": "https://notebook.google.com/notebook/ea0f9e8e-b72d-4ed6-ae41-aa0c87cb8168"
  },
  {
   "n": 68,
@@ -1203,13 +1204,14 @@
   "url": "https://www.kimi.com/blog/kimi-k3",
   "briefing": "briefings/kimi-k3-blog/",
   "briefing_gpt": "briefings-gpt/kimi-k3-blog/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/068.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81189903c8e970cfd75b",
   "venue_label": "Moonshot AI 官方部落格",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Kimi官方部落格介紹Kimi K3發布重點，是了解這款模型能力主張與定位的一手來源。"
+  "one_liner": "Kimi官方部落格介紹Kimi K3發布重點，是了解這款模型能力主張與定位的一手來源。",
+  "slides_notebook": "https://notebook.google.com/notebook/0f84b057-a7b4-4e4d-96fa-a72087fae01e"
  },
  {
   "n": 69,
@@ -1237,13 +1239,14 @@
   "url": "https://www.marktechpost.com/2026/07/16/moonshot-ai-releases-kimi-k3-a-2-8-trillion-parameter-open-moe-model-with-kimi-delta-attention-and-1m-context/?utm_source=www.aidevsignals.com&utm_medium=newsletter&utm_campaign=kimi-k3-drops-at-2-8t-gpt-red-crushes-human-red-teamers",
   "briefing": "briefings/kimi-k3-marktechpost/",
   "briefing_gpt": "briefings-gpt/kimi-k3-marktechpost/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/070.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81ce8cc6e9fb08fc8e71",
   "venue_label": "MarkTechPost 報導",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "報導介紹Kimi K3是2.8兆參數開放MoE模型，採用Kimi Delta Attention與百萬上下文。"
+  "one_liner": "報導介紹Kimi K3是2.8兆參數開放MoE模型，採用Kimi Delta Attention與百萬上下文。",
+  "slides_notebook": "https://notebook.google.com/notebook/22638525-8591-4a79-a9b3-69ba085ce0f8"
  },
  {
   "n": 71,
@@ -1254,13 +1257,14 @@
   "url": "https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb",
   "briefing": "briefings/nemotron-3-embed-rteb/",
   "briefing_gpt": "briefings-gpt/nemotron-3-embed-rteb/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/071.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8164aa7ce27e16c6d2d2",
   "venue_label": "NVIDIA Hugging Face 官方部落格",
   "importance": 25.8,
   "importance_estimated": false,
   "importance_note": "實查指標：HF upvotes 59；以同主分類中位數 27.8 為基準，社群熱度分量 8.0/20 調整",
-  "one_liner": "NVIDIA部落格宣布Nemotron-3-Embed在RTEB檢索評測勝出，可看其嵌入模型的主張與證據。"
+  "one_liner": "NVIDIA部落格宣布Nemotron-3-Embed在RTEB檢索評測勝出，可看其嵌入模型的主張與證據。",
+  "slides_notebook": "https://notebook.google.com/notebook/f7294ce8-27fa-4dcc-a883-5b3bda3d9bf8"
  },
  {
   "n": 72,
@@ -1271,13 +1275,14 @@
   "url": "https://github.com/Sahir619/fable-method",
   "briefing": "briefings/fable-method/",
   "briefing_gpt": "briefings-gpt/fable-method/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/072.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8134b2d5e4a2ab4b188b",
   "venue_label": "GitHub 開源專案",
   "importance": 20.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Sahir619的fable-method是Agent工程開源專案，具體方法需從倉庫說明確認是否適用。"
+  "one_liner": "Sahir619的fable-method是Agent工程開源專案，具體方法需從倉庫說明確認是否適用。",
+  "slides_notebook": "https://notebook.google.com/notebook/06ba35ee-1a81-4e80-b71d-6f83ae379f77"
  },
  {
   "n": 73,
@@ -1288,13 +1293,14 @@
   "url": "https://github.com/JustVugg/colibri",
   "briefing": "briefings/colibri/",
   "briefing_gpt": "briefings-gpt/colibri/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/073.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe810fb2a4dfa5457d33bb",
   "venue_label": "GitHub 開源專案",
   "importance": 28.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "JustVugg的colibri是推論部署方向的開源專案，可查看它如何處理模型執行效率問題。"
+  "one_liner": "JustVugg的colibri是推論部署方向的開源專案，可查看它如何處理模型執行效率問題。",
+  "slides_notebook": "https://notebook.google.com/notebook/301780f0-78cb-43a9-b3f2-231703f9f142"
  },
  {
   "n": 74,
@@ -1305,13 +1311,14 @@
   "url": "https://www.openinterpreter.com/blog/open-interpreter",
   "briefing": "briefings/open-interpreter-blog/",
   "briefing_gpt": "briefings-gpt/open-interpreter-blog/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/074.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe814ebb39edd3b5d6e92c",
   "venue_label": "Open Interpreter 官方部落格",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Open Interpreter官方部落格文章，介紹這款Agent工具的最新進展與使用方式。"
+  "one_liner": "Open Interpreter官方部落格文章，介紹這款Agent工具的最新進展與使用方式。",
+  "slides_notebook": "https://notebook.google.com/notebook/b5966a4f-4f20-466a-9cd2-d9688424d49d"
  },
  {
   "n": 75,
@@ -1322,13 +1329,14 @@
   "url": "https://github.com/openinterpreter/openinterpreter",
   "briefing": "briefings/open-interpreter-github/",
   "briefing_gpt": "briefings-gpt/open-interpreter-github/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/075.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8155bc40fce538f66e1e",
   "venue_label": "GitHub 開源專案",
   "importance": 26.9,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Open Interpreter的開源倉庫，可直接查看這款Agent工具的實作、安裝方式與社群更新。"
+  "one_liner": "Open Interpreter的開源倉庫，可直接查看這款Agent工具的實作、安裝方式與社群更新。",
+  "slides_notebook": "https://notebook.google.com/notebook/c356a6d9-c42a-4277-96ca-f608e9c8e2d8"
  },
  {
   "n": 76,
@@ -1356,13 +1364,14 @@
   "url": "https://arxiv.org/abs/2607.02134",
   "briefing": "briefings/coding-agents-replicate-papers/",
   "briefing_gpt": "briefings-gpt/coding-agents-replicate-papers/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/077.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81198286e4dbd09d9d1a",
   "venue_label": "arXiv:2607.02134v2 預印本",
   "importance": 19.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇研究編碼Agent能否複現科學機器學習論文，直接檢驗AI做研究複現的可信程度。"
+  "one_liner": "這篇研究編碼Agent能否複現科學機器學習論文，直接檢驗AI做研究複現的可信程度。",
+  "slides_notebook": "https://notebook.google.com/notebook/210b1c26-559d-4778-8da5-a5a5a90ab04f"
  },
  {
   "n": 78,
@@ -1373,13 +1382,14 @@
   "url": "https://arxiv.org/abs/2607.06906",
   "briefing": "briefings/harness-effect/",
   "briefing_gpt": "briefings-gpt/harness-effect/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/078.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81bf86a3d9555755228a",
   "venue_label": "arXiv:2607.06906v2 預印本",
   "importance": 19.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "只換harness就讓成本降41%、token降38%，顯示編排設計決定了企業Agent的token經濟學。"
+  "one_liner": "只換harness就讓成本降41%、token降38%，顯示編排設計決定了企業Agent的token經濟學。",
+  "slides_notebook": "https://notebook.google.com/notebook/c7dfcebc-1cbd-4e12-8dc2-83da38385e78"
  },
  {
   "n": 79,
