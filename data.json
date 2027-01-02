@@ -1417,13 +1417,14 @@
   "url": "https://arxiv.org/abs/2607.07403",
   "briefing": "briefings/multi-agent-robotic-control/",
   "briefing_gpt": "briefings-gpt/multi-agent-robotic-control/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/080.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81d6afdae89bcb0cf8ce",
   "venue_label": "arXiv:2607.07403v1 預印本",
   "importance": 14.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇研究用機載視覺語言模型做多Agent機器人控制，探討不靠雲端時機器人如何協調行動。"
+  "one_liner": "這篇研究用機載視覺語言模型做多Agent機器人控制，探討不靠雲端時機器人如何協調行動。",
+  "slides_notebook": "https://notebook.google.com/notebook/18bf8bea-f9e9-4563-8750-0ed2e408469a"
  },
  {
   "n": 81,
@@ -1468,13 +1469,14 @@
   "url": "https://llm-as-a-verifier.com/",
   "briefing": "briefings/llm-as-a-verifier-site/",
   "briefing_gpt": "briefings-gpt/llm-as-a-verifier-site/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/083.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8154a32ee2cd577111f4",
   "venue_label": "arXiv 預印本（專案頁）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "這是LLM-as-a-Verifier的專案網站，分享者推薦給群組成員當Agent驗證做法的參考資料。"
+  "one_liner": "這是LLM-as-a-Verifier的專案網站，分享者推薦給群組成員當Agent驗證做法的參考資料。",
+  "slides_notebook": "https://notebook.google.com/notebook/363ec2ef-7fdc-4b18-857b-8443dc49e173"
  },
  {
   "n": 84,
@@ -1485,13 +1487,14 @@
   "url": "https://github.com/Egonex-AI/Understand-Anything",
   "briefing": "briefings/understand-anything/",
   "briefing_gpt": "briefings-gpt/understand-anything/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/084.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81d886f3c322a9b9d042",
   "venue_label": "GitHub 開源專案（MIT）",
   "importance": 28.8,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Understand-Anything被推薦用來建知識圖譜，是把程式或文件轉成可理解結構的Coding Agent工具。"
+  "one_liner": "Understand-Anything被推薦用來建知識圖譜，是把程式或文件轉成可理解結構的Coding Agent工具。",
+  "slides_notebook": "https://notebook.google.com/notebook/d2b8cb0b-95c1-49df-9ecb-755cfd809e66"
  },
  {
   "n": 85,
@@ -1502,13 +1505,14 @@
   "url": "https://x.com/omarsar0/status/2074556579580711050",
   "briefing": "briefings/x-omarsar0/",
   "briefing_gpt": "briefings-gpt/x-omarsar0/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/085.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe813cb758c41c1eec30dd",
   "venue_label": "X 貼文（對應 arXiv 論文）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "這是omarsar0在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。"
+  "one_liner": "這是omarsar0在X上的產業貼文，標題未保留內容摘要，重要性需點開原文才能判斷。",
+  "slides_notebook": "https://notebook.google.com/notebook/3b035923-2715-406f-a8cc-a8582881a47b"
  },
  {
   "n": 86,
@@ -1536,13 +1540,14 @@
   "url": "https://arxiv.org/abs/2607.02770",
   "briefing": "briefings/gemma-4-report/",
   "briefing_gpt": "briefings-gpt/gemma-4-report/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/087.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81aea867d15f6f02ec28",
   "venue_label": "arXiv 技術報告（預印本）",
   "importance": 53.6,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Gemma 4 技術報告介紹 2.3B 到 31B 的開放多模態模型，小尺寸版本可先拿來評估邊緣與 Agent 部署。"
+  "one_liner": "Gemma 4 技術報告介紹 2.3B 到 31B 的開放多模態模型，小尺寸版本可先拿來評估邊緣與 Agent 部署。",
+  "slides_notebook": "https://notebook.google.com/notebook/53fc79f3-2d57-45bc-87b7-30402602c3c8"
  },
  {
   "n": 88,
@@ -1553,13 +1558,14 @@
   "url": "https://github.com/NVIDIA-TAO/tao-skill-bank?ncid=em-anno-622838&mkt_tok=MTU2LU9GTi03NDIAAAGi6LqkqLhfXinWopdQUGWuph6JPtV6XQxApWWDiu28KfhwBSV3Uw62M3zb8eLNGZk154lE817e5eakggXdP-cgmH8KpuFJtOz-QIbDo1XwuC_8N7BUq3f1",
   "briefing": "briefings/tao-skill-bank/",
   "briefing_gpt": "briefings-gpt/tao-skill-bank/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/088.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81679144e03dfaaa3e7b",
   "venue_label": "GitHub 官方開源（Apache-2.0）",
   "importance": 12.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "NVIDIA TAO 的 skill bank 倉庫收錄給 coding agent 用的視覺模型微調技能，想自動化 TAO 流程可從這裡找範本。"
+  "one_liner": "NVIDIA TAO 的 skill bank 倉庫收錄給 coding agent 用的視覺模型微調技能，想自動化 TAO 流程可從這裡找範本。",
+  "slides_notebook": "https://notebook.google.com/notebook/14851749-8b7e-4dbd-aec4-189c834468ef"
  },
  {
   "n": 89,
@@ -1570,13 +1576,14 @@
   "url": "https://openai.com/zh-Hant/index/chatgpt-for-your-most-ambitious-work/",
   "briefing": "briefings/chatgpt-ambitious-work/",
   "briefing_gpt": "briefings-gpt/chatgpt-ambitious-work/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/089.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8104a00dfdc1659cdac9",
   "venue_label": "OpenAI 官方產品公告",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "OpenAI 介紹 ChatGPT 面向高難度工作的定位，適合想了解它如何切入專業工作流的人快速看官方說法。"
+  "one_liner": "OpenAI 介紹 ChatGPT 面向高難度工作的定位，適合想了解它如何切入專業工作流的人快速看官方說法。",
+  "slides_notebook": "https://notebook.google.com/notebook/22a68014-1648-4e15-a697-e3f8f63e1ff4"
  },
  {
   "n": 90,
@@ -1604,13 +1611,14 @@
   "url": "https://arxiv.org/abs/2607.05794",
   "briefing": "briefings/active-memory-navigation/",
   "briefing_gpt": "briefings-gpt/active-memory-navigation/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/091.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81cb8a5bd9a4f51b6e50",
   "venue_label": "arXiv 預印本",
   "importance": 24.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "這篇把 Agent 記憶從被動檢索改成可主動導航的結構化行動空間，適合做長任務記憶設計的人參考。"
+  "one_liner": "這篇把 Agent 記憶從被動檢索改成可主動導航的結構化行動空間，適合做長任務記憶設計的人參考。",
+  "slides_notebook": "https://notebook.google.com/notebook/f577f8ec-6f78-495f-be0b-4519f4925396"
  },
  {
   "n": 92,
@@ -1621,13 +1629,14 @@
   "url": "https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing",
   "briefing": "briefings/open-knowledge-format/",
   "briefing_gpt": "briefings-gpt/open-knowledge-format/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/092.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8196ab08e7e39358ad36",
   "venue_label": "Google Cloud 官方部落格",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Google 說明開放知識格式如何改善資料分享，重點在讓不同系統與 Agent 能共用同一份知識表示。"
+  "one_liner": "Google 說明開放知識格式如何改善資料分享，重點在讓不同系統與 Agent 能共用同一份知識表示。",
+  "slides_notebook": "https://notebook.google.com/notebook/ae1b5369-4cf6-47d2-ae86-180d3107a95e"
  },
  {
   "n": 93,
@@ -1672,13 +1681,14 @@
   "url": "https://www.anthropic.com/research/global-workspace",
   "briefing": "briefings/anthropic-global-workspace/",
   "briefing_gpt": "briefings-gpt/anthropic-global-workspace/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/095.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8120bf69df26e18419d5",
   "venue_label": "Anthropic 研究部落格",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "Anthropic 談模型內部的 global workspace 想法，適合想理解模型如何整合資訊與形成表徵的人。"
+  "one_liner": "Anthropic 談模型內部的 global workspace 想法，適合想理解模型如何整合資訊與形成表徵的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/bff08759-1159-4e9d-b849-113bcc9ec12c"
  },
  {
   "n": 96,
@@ -1689,13 +1699,14 @@
   "url": "https://arxiv.org/abs/2605.10913",
   "briefing": "briefings/shepherd-meta-agents/",
   "briefing_gpt": "briefings-gpt/shepherd-meta-agents/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/096.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81c1a109f07cacb49e00",
   "venue_label": "arXiv:2605.10913v4 預印本（2026-12-21 修訂）",
   "importance": 27.3,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Shepherd 讓 meta-agent 可透過程式控制、可逆的執行軌跡來管理其他 Agent，適合做 Agent 編排與除錯。"
+  "one_liner": "Shepherd 讓 meta-agent 可透過程式控制、可逆的執行軌跡來管理其他 Agent，適合做 Agent 編排與除錯。",
+  "slides_notebook": "https://notebook.google.com/notebook/450dcd71-340b-46ab-848e-044cb8279e5b"
  },
  {
   "n": 97,
@@ -1706,13 +1717,14 @@
   "url": "https://si-hive.com/paper-to-chip",
   "briefing": "briefings/paper-to-chip/",
   "briefing_gpt": "briefings-gpt/paper-to-chip/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/097.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8162979bc0eab38f1227",
   "venue_label": "Si-Hive 公司實驗報告（自述，未經獨立驗證）",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "paper-to-chip 網站把論文往晶片實現的方向整理，適合關注模型部署與硬體落地的人看它如何串接。"
+  "one_liner": "paper-to-chip 網站把論文往晶片實現的方向整理，適合關注模型部署與硬體落地的人看它如何串接。",
+  "slides_notebook": "https://notebook.google.com/notebook/483eba85-70d7-4ff5-b951-7abc18396a27"
  },
  {
   "n": 98,
@@ -1723,13 +1735,14 @@
   "url": "https://www.dailydoseofds.com/p/the-anatomy-of-an-agent-harness/",
   "briefing": "briefings/anatomy-agent-harness/",
   "briefing_gpt": "briefings-gpt/anatomy-agent-harness/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/098.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81abb2a8cb79adefb61c",
   "venue_label": "Daily Dose of DS 電子報綜述（2026-04-06）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "這篇拆解 Agent harness 的組成，適合想搞懂工具呼叫、迴圈與上下文管理如何組裝成完整系統的人。"
+  "one_liner": "這篇拆解 Agent harness 的組成，適合想搞懂工具呼叫、迴圈與上下文管理如何組裝成完整系統的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/5d13f439-5fbc-4dd2-a10e-592b2935f31e"
  },
  {
   "n": 99,
@@ -1740,13 +1753,14 @@
   "url": "https://www.dailydoseofds.com/p/loop-engineering-clearly-explained/",
   "briefing": "briefings/loop-engineering/",
   "briefing_gpt": "briefings-gpt/loop-engineering/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/099.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe819b9135c7bc4f1d5efc",
   "venue_label": "Daily Dose of DS 電子報（2026-06-26）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "這篇用白話講 loop engineering，適合想把 Agent 從單次提示升級成持續迭代迴圈的人入門。"
+  "one_liner": "這篇用白話講 loop engineering，適合想把 Agent 從單次提示升級成持續迭代迴圈的人入門。",
+  "slides_notebook": "https://notebook.google.com/notebook/92571aa3-2770-46fd-a56d-48d3b11bede0"
  },
  {
   "n": 100,
@@ -1757,13 +1771,14 @@
   "url": "https://agenticlearning.ai/adajepa/",
   "briefing": "briefings/adajepa/",
   "briefing_gpt": "briefings-gpt/adajepa/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/100.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81079180e0bc0b751389",
   "venue_label": "arXiv:2606.32026v1 預印本＋專案頁（2026-06-30）",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "AdaJEPA 是世界模型相關專案頁，適合關注模型如何學習環境動態、預測下一步狀態的人追蹤。"
+  "one_liner": "AdaJEPA 是世界模型相關專案頁，適合關注模型如何學習環境動態、預測下一步狀態的人追蹤。",
+  "slides_notebook": "https://notebook.google.com/notebook/84693ee0-b221-4c82-ba6e-2bf0d0317c6c"
  },
  {
   "n": 101,
@@ -1774,13 +1789,14 @@
   "url": "https://arxiv.org/abs/2607.01224",
   "briefing": "briefings/automem/",
   "briefing_gpt": "briefings-gpt/automem/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/101.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817cb9d2ffa0f79e9a15",
   "venue_label": "arXiv:2607.01224v1 預印本（2026-07-01）",
   "importance": 27.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "AutoMem 把記憶當成可自動學習的認知技能，適合做 Agent 記憶寫入與檢索策略的人參考。"
+  "one_liner": "AutoMem 把記憶當成可自動學習的認知技能，適合做 Agent 記憶寫入與檢索策略的人參考。",
+  "slides_notebook": "https://notebook.google.com/notebook/3541e84a-9053-4110-93ff-3caf3ac7f2b9"
  },
  {
   "n": 102,
@@ -1791,13 +1807,14 @@
   "url": "https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/",
   "briefing": "briefings/brain2qwerty/",
   "briefing_gpt": "briefings-gpt/brain2qwerty/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/102.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe813389f7fd186505a634",
   "venue_label": "Meta AI 官方部落格（自述研究）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Meta 介紹 Brain2Qwerty 腦機溝通研究，目標是把腦訊號轉成文字輸入，適合關注人機介面新方向的人。"
+  "one_liner": "Meta 介紹 Brain2Qwerty 腦機溝通研究，目標是把腦訊號轉成文字輸入，適合關注人機介面新方向的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/b0583868-4d0d-4507-860b-23be37c741c2"
  },
  {
   "n": 103,
@@ -1825,13 +1842,14 @@
   "url": "https://scalingintelligence.stanford.edu/pubs/ipw/",
   "briefing": "briefings/stanford-ipw/",
   "briefing_gpt": "briefings-gpt/stanford-ipw/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/104.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81e38257e1157777921d",
   "venue_label": "Stanford Scaling Intelligence Lab 研究頁（2025-11-11）",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "Stanford Scaling Intelligence 的 IPW 專案頁屬於訓練方法主題，適合想追蹤該團隊最新做法的人。"
+  "one_liner": "Stanford Scaling Intelligence 的 IPW 專案頁屬於訓練方法主題，適合想追蹤該團隊最新做法的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/b1863267-4da6-466e-902f-5fbfcdec89a1"
  },
  {
   "n": 105,
@@ -1842,13 +1860,14 @@
   "url": "https://www.anthropic.com/news/claude-science-ai-workbench",
   "briefing": "briefings/claude-science-news/",
   "briefing_gpt": "briefings-gpt/claude-science-news/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/105.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8102bd0ecdb06fa6d409",
   "venue_label": "Anthropic 官方公告（2026-06-30，12-03 更新）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Anthropic 發表 Claude Science 工作台，把 Claude 帶進科學研究流程，適合看 AI 如何切入實驗與分析工作。"
+  "one_liner": "Anthropic 發表 Claude Science 工作台，把 Claude 帶進科學研究流程，適合看 AI 如何切入實驗與分析工作。",
+  "slides_notebook": "https://notebook.google.com/notebook/abe28dea-1198-4a77-b5b9-f848382d207f"
  },
  {
   "n": 106,
