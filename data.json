@@ -1878,13 +1878,14 @@
   "url": "https://claude.com/product/claude-science",
   "briefing": "briefings/claude-science-product/",
   "briefing_gpt": "briefings-gpt/claude-science-product/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/106.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81d3953bcfd3f17b2786",
   "venue_label": "Claude 產品頁（beta，2026-12-26 查閱）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Claude Science 產品頁介紹其科學工作台定位，想評估它能否支援研究團隊日常分析可先看功能範圍。"
+  "one_liner": "Claude Science 產品頁介紹其科學工作台定位，想評估它能否支援研究團隊日常分析可先看功能範圍。",
+  "slides_notebook": "https://notebook.google.com/notebook/4366e376-bff0-439c-a3eb-522ca40ed003"
  },
  {
   "n": 107,
@@ -1895,13 +1896,14 @@
   "url": "https://hazyresearch.stanford.edu/blog/2025-11-11-ipw",
   "briefing": "briefings/hazy-ipw-blog/",
   "briefing_gpt": "briefings-gpt/hazy-ipw-blog/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/107.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81edba3bd5eea873e99b",
   "venue_label": "Stanford Hazy Research 部落格（研究部落格，未經同儕審查）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Stanford Hazy Research 用部落格說明 IPW，適合想用較好懂的方式理解這項訓練方法研究的人。"
+  "one_liner": "Stanford Hazy Research 用部落格說明 IPW，適合想用較好懂的方式理解這項訓練方法研究的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/34e17879-c078-44ce-9ce7-71d1b5d52615"
  },
  {
   "n": 108,
@@ -1912,13 +1914,14 @@
   "url": "https://yuzhenmao.github.io/DeLM/",
   "briefing": "briefings/delm/",
   "briefing_gpt": "briefings-gpt/delm/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/108.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe812ca102d95b400d2c1d",
   "venue_label": "專案網站／arXiv:2606.10662 預印本（未經同儕審查）",
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "DeLM 專案頁屬於模型相關發布，適合關注新語言模型設計與其應用定位的人點開確認細節。"
+  "one_liner": "DeLM 專案頁屬於模型相關發布，適合關注新語言模型設計與其應用定位的人點開確認細節。",
+  "slides_notebook": "https://notebook.google.com/notebook/3bbd0708-abbd-4226-9070-39307bd2d680"
  },
  {
   "n": 109,
@@ -1929,13 +1932,14 @@
   "url": "https://deep-reinforce.com/ornith_1_0.html",
   "briefing": "briefings/ornith-1-0/",
   "briefing_gpt": "briefings-gpt/ornith-1-0/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/109.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe816aa5d4d43d7ede2dd2",
   "venue_label": "Ornith 官方部落格（廠商自辦評測，未經同儕審查）",
   "importance": 31.7,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（模型與訓練）已算列中位數 31.7 估算",
-  "one_liner": "Ornith 1.0 是 Deep Reinforce 的模型發布頁，適合關注強化學習訓練模型進展的人看官方說明。"
+  "one_liner": "Ornith 1.0 是 Deep Reinforce 的模型發布頁，適合關注強化學習訓練模型進展的人看官方說明。",
+  "slides_notebook": "https://notebook.google.com/notebook/86c8a72c-500e-4875-9152-902b648d113b"
  },
  {
   "n": 110,
@@ -1946,13 +1950,14 @@
   "url": "https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B",
   "briefing": "briefings/qwen-agentworld-hf/",
   "briefing_gpt": "briefings-gpt/qwen-agentworld-hf/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/110.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8126bd89f5118ef41391",
   "venue_label": "Hugging Face 模型卡（Qwen 官方，廠商自辦評測）",
   "importance": 23.4,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Qwen-AgentWorld-35B-A3B 是可在 Hugging Face 取得的 Agent 世界模型，適合想實測環境模擬的人下載評估。"
+  "one_liner": "Qwen-AgentWorld-35B-A3B 是可在 Hugging Face 取得的 Agent 世界模型，適合想實測環境模擬的人下載評估。",
+  "slides_notebook": "https://notebook.google.com/notebook/286c0009-2524-412b-96ee-ba08f319138f"
  },
  {
   "n": 111,
@@ -1980,13 +1985,14 @@
   "url": "https://www.anthropic.com/research/claude-code-expertise",
   "briefing": "briefings/claude-code-expertise/",
   "briefing_gpt": "briefings-gpt/claude-code-expertise/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/112.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81afa9e0c182894087b0",
   "venue_label": "Anthropic 官方研究報告（廠商自有使用數據）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Anthropic 研究 Claude Code 使用者的專業程度如何影響成效，適合團隊導入 coding agent 時參考分工方式。"
+  "one_liner": "Anthropic 研究 Claude Code 使用者的專業程度如何影響成效，適合團隊導入 coding agent 時參考分工方式。",
+  "slides_notebook": "https://notebook.google.com/notebook/ea77812a-aa8e-4ba9-8a19-6c537c6b2b04"
  },
  {
   "n": 113,
@@ -1997,13 +2003,14 @@
   "url": "https://arxiv.org/abs/2606.10209",
   "briefing": "briefings/less-context-better-agents/",
   "briefing_gpt": "briefings-gpt/less-context-better-agents/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/113.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8120a832df28d9afcff4",
   "venue_label": "arXiv:2606.10209 預印本（未經同儕審查）",
   "importance": 24.4,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "企業 agent 剪枝並摘要 context 後完成率達 91.6% 且 token 大減，少 context 反而更好"
+  "one_liner": "企業 agent 剪枝並摘要 context 後完成率達 91.6% 且 token 大減，少 context 反而更好",
+  "slides_notebook": "https://notebook.google.com/notebook/b6df977a-ad7f-4cee-a277-5205290d1588"
  },
  {
   "n": 114,
@@ -2014,13 +2021,14 @@
   "url": "https://github.com/baidu/Unlimited-OCR",
   "briefing": "briefings/unlimited-ocr/",
   "briefing_gpt": "briefings-gpt/unlimited-ocr/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/114.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe811e8ee6fcc468b204dd",
   "venue_label": "GitHub 官方倉庫（百度，MIT 授權；含 2026-10 發布的第 2 代）",
   "importance": 26.7,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "百度開源 Unlimited-OCR，適合需要處理長文件辨識的人實測它在版面與文字擷取上的表現。"
+  "one_liner": "百度開源 Unlimited-OCR，適合需要處理長文件辨識的人實測它在版面與文字擷取上的表現。",
+  "slides_notebook": "https://notebook.google.com/notebook/f71d4e3a-52ba-4663-b293-07c92387b255"
  },
  {
   "n": 115,
@@ -2031,13 +2039,14 @@
   "url": "https://arxiv.org/abs/2606.24597",
   "briefing": "briefings/qwen-agentworld-paper/",
   "briefing_gpt": "briefings-gpt/qwen-agentworld-paper/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/115.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81988fbed8d66b704bcf",
   "venue_label": "arXiv:2606.24597 預印本（未經同儕審查）",
   "importance": 35.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "Qwen-AgentWorld 用上千萬條軌跡訓練世界模型，讓 Agent 先在模擬環境練，摘要稱收益甚至超過真實環境。"
+  "one_liner": "Qwen-AgentWorld 用上千萬條軌跡訓練世界模型，讓 Agent 先在模擬環境練，摘要稱收益甚至超過真實環境。",
+  "slides_notebook": "https://notebook.google.com/notebook/c4c2303b-cfd2-4643-8514-859685f46687"
  },
  {
   "n": 116,
@@ -2048,13 +2057,14 @@
   "url": "https://agents-last-exam.org/",
   "briefing": "briefings/agents-last-exam/",
   "briefing_gpt": "briefings-gpt/agents-last-exam/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/116.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81f888b9fa9b07f2c805",
   "venue_label": "Berkeley RDI 官方網站（評測專案，非論文）",
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Agents' Last Exam 是給 Agent 的評測網站，適合想比較不同模型與 harness 在真實任務表現的人。"
+  "one_liner": "Agents' Last Exam 是給 Agent 的評測網站，適合想比較不同模型與 harness 在真實任務表現的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/be88b191-f5c6-44d7-a2b4-518c64a7f9f1"
  },
  {
   "n": 117,
@@ -2082,13 +2092,14 @@
   "url": "https://sakana.ai/fugu-release/",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-118/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/118.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81718282eac43ac2237c",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Sakana AI 發表 Fugu 模型，適合關注其獨特模型設計路線的人看官方如何定位這次發布。"
+  "one_liner": "Sakana AI 發表 Fugu 模型，適合關注其獨特模型設計路線的人看官方如何定位這次發布。",
+  "slides_notebook": "https://notebook.google.com/notebook/23277c45-c41a-4f21-824a-81bc78176933"
  },
  {
   "n": 119,
@@ -2099,13 +2110,14 @@
   "url": "https://github.com/7HHHHH/VisualAD",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-119/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/119.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8143b737f7650f05eb25",
   "venue_label": null,
   "importance": 12.7,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "VisualAD 是視覺異常偵測的開源專案，適合做工業缺陷檢測的人拿來比較方法與實作。"
+  "one_liner": "VisualAD 是視覺異常偵測的開源專案，適合做工業缺陷檢測的人拿來比較方法與實作。",
+  "slides_notebook": "https://notebook.google.com/notebook/ccd73df4-0257-4358-a4cf-04c1d0e2d136"
  },
  {
   "n": 120,
@@ -2116,13 +2128,14 @@
   "url": "https://www.copaper.ai/landing",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-120/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/120.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81e38f3cda104159a358",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Copaper 是論文相關工具的登陸頁，適合常讀論文、想找 AI 輔助閱讀流程的人確認它解決哪一段。"
+  "one_liner": "Copaper 是論文相關工具的登陸頁，適合常讀論文、想找 AI 輔助閱讀流程的人確認它解決哪一段。",
+  "slides_notebook": "https://notebook.google.com/notebook/0cc57393-a198-45ca-8400-10cf0e671979"
  },
  {
   "n": 121,
@@ -2133,13 +2146,14 @@
   "url": "https://github.com/mstar-project/mstar",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-121/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/121.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81088413e653b2ca2459",
   "venue_label": null,
   "importance": 12.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "mstar 開源專案與世界模型主題相關，適合想看 Stanford 相關研究如何落成可跑程式碼的人。"
+  "one_liner": "mstar 開源專案與世界模型主題相關，適合想看 Stanford 相關研究如何落成可跑程式碼的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/dd86569a-9d15-4b90-adcb-2b40862e8600"
  },
  {
   "n": 122,
@@ -2150,13 +2164,14 @@
   "url": "http://mstar.stanford.edu/",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-122/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/122.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81a8b517eff3b32de38a",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Stanford 的 mstar 專案網站，適合關注世界模型研究方向與其應用場景的人追蹤更新。"
+  "one_liner": "Stanford 的 mstar 專案網站，適合關注世界模型研究方向與其應用場景的人追蹤更新。",
+  "slides_notebook": "https://notebook.google.com/notebook/faa9edff-0045-4805-b1ec-ee97bd791181"
  },
  {
   "n": 123,
@@ -2167,13 +2182,14 @@
   "url": "https://www.anthropic.com/research/project-fetch-phase-two",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-123/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/123.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81cdaf11f41edcf79c1c",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Anthropic 的 Project Fetch 第二階段研究，適合關注模型在真實任務中自主工作的能力邊界。"
+  "one_liner": "Anthropic 的 Project Fetch 第二階段研究，適合關注模型在真實任務中自主工作的能力邊界。",
+  "slides_notebook": "https://notebook.google.com/notebook/454ee126-1d97-42b7-94ab-55c9edc290cd"
  },
  {
   "n": 124,
@@ -2184,13 +2200,14 @@
   "url": "https://arxiv.org/abs/2606.15971",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-124/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/124.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe817e97cef272168b9afa",
   "venue_label": "arXiv 2026-06",
   "importance": 24.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "SAG 把 SQL 檢索與查詢時動態超邊結合進 RAG，適合知識庫需要結構化查詢與關聯推理的場景。"
+  "one_liner": "SAG 把 SQL 檢索與查詢時動態超邊結合進 RAG，適合知識庫需要結構化查詢與關聯推理的場景。",
+  "slides_notebook": "https://notebook.google.com/notebook/0936b7d4-a8ff-4665-aa84-4be9415881fe"
  },
  {
   "n": 125,
@@ -2201,13 +2218,14 @@
   "url": "https://github.com/lamm-mit/GraphAgents",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-125/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/125.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe812bad42ef9c501b3c46",
   "venue_label": null,
   "importance": 6.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "GraphAgents 是 MIT 相關的多 Agent 開源專案，適合想看圖結構如何組織 Agent 協作的人參考實作。"
+  "one_liner": "GraphAgents 是 MIT 相關的多 Agent 開源專案，適合想看圖結構如何組織 Agent 協作的人參考實作。",
+  "slides_notebook": "https://notebook.google.com/notebook/22e79dac-63d6-4743-b51b-93c43b182195"
  },
  {
   "n": 126,
@@ -2218,13 +2236,14 @@
   "url": "https://spatialclaw.github.io/?linkId=100000426730901",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-126/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/126.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81648aecdb2824b4d352",
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "SpatialClaw 專案頁屬於 Agent 工程主題，適合關注 Agent 如何處理空間相關任務的人進一步確認。"
+  "one_liner": "SpatialClaw 專案頁屬於 Agent 工程主題，適合關注 Agent 如何處理空間相關任務的人進一步確認。",
+  "slides_notebook": "https://notebook.google.com/notebook/2416cb4c-44b4-4c7e-bdab-a31846aa6239"
  },
  {
   "n": 127,
@@ -2235,13 +2254,14 @@
   "url": "https://github.com/DietrichGebert/ponytail",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-127/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/127.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81e396cef125521058c5",
   "venue_label": null,
   "importance": 30.0,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "ponytail 分享一組號稱能砍掉九成以上程式碼的設定，適合想簡化 Agent 工作流與程式產出的人試。"
+  "one_liner": "ponytail 分享一組號稱能砍掉九成以上程式碼的設定，適合想簡化 Agent 工作流與程式產出的人試。",
+  "slides_notebook": "https://notebook.google.com/notebook/2e070497-8199-4d6b-b3af-878dc5d3f26f"
  },
  {
   "n": 128,
@@ -2252,13 +2272,14 @@
   "url": "https://research.nvidia.com/labs/gear/enpire/",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-128/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/128.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8188894dd48b0798c0d9",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "NVIDIA 研究頁被分享者戲稱「多買卡、多燒 token」，適合看大廠如何用算力硬推 Agent 能力。"
+  "one_liner": "NVIDIA 研究頁被分享者戲稱「多買卡、多燒 token」，適合看大廠如何用算力硬推 Agent 能力。",
+  "slides_notebook": "https://notebook.google.com/notebook/60dd8096-4647-48d7-befa-eced57914389"
  },
  {
   "n": 129,
@@ -2269,13 +2290,14 @@
   "url": "https://z.ai/blog/glm-5.2",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-129/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/129.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81a4a2adfa453c9f3da7",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（產業與工具）已算列中位數 27.8 估算",
-  "one_liner": "Z.ai 發表 GLM-5.2，適合關注開放模型進展的人看官方公布的能力定位與使用方式。"
+  "one_liner": "Z.ai 發表 GLM-5.2，適合關注開放模型進展的人看官方公布的能力定位與使用方式。",
+  "slides_notebook": "https://notebook.google.com/notebook/271c7f3f-7ffe-404f-88a0-ea8a27dfc338"
  },
  {
   "n": 130,
@@ -2286,13 +2308,14 @@
   "url": "https://huggingface.co/zai-org/GLM-5.2",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-130/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/130.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8153b2a0f41f2fe56188",
   "venue_label": null,
   "importance": 27.8,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "GLM-5.2 的 Hugging Face 模型頁，適合想直接下載權重、確認授權與部署需求的人。"
+  "one_liner": "GLM-5.2 的 Hugging Face 模型頁，適合想直接下載權重、確認授權與部署需求的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/090fa8a8-08b8-4ff1-9c72-780ac758c4b0"
  },
  {
   "n": 131,
@@ -2303,13 +2326,14 @@
   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-gemma-4-12b",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-131/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/131.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8140bdc9eaad55fa2edd",
   "venue_label": null,
   "importance": 34.9,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Vision AI）已算列中位數 34.9 估算",
-  "one_liner": "這篇用圖解方式講 Gemma 4 12B 的架構，適合想快速理解它免編碼器設計的人看視覺化說明。"
+  "one_liner": "這篇用圖解方式講 Gemma 4 12B 的架構，適合想快速理解它免編碼器設計的人看視覺化說明。",
+  "slides_notebook": "https://notebook.google.com/notebook/fca367ed-7f3b-43b4-955c-1b59e3eff556"
  },
  {
   "n": 132,
@@ -2337,13 +2361,14 @@
   "url": "https://addyosmani.com/blog/loop-engineering/",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-133/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/133.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81db921ef19f0dea0310",
   "venue_label": null,
   "importance": 26.6,
   "importance_estimated": true,
   "importance_note": "估：無可查指標，以同主分類（Agent）已算列中位數 26.6 估算",
-  "one_liner": "Addy Osmani 談 loop engineering，適合工程師從實務角度理解如何設計 Agent 的持續迭代迴圈。"
+  "one_liner": "Addy Osmani 談 loop engineering，適合工程師從實務角度理解如何設計 Agent 的持續迭代迴圈。",
+  "slides_notebook": "https://notebook.google.com/notebook/8f783d1d-e9da-4df3-9718-95cb0e2d0ad5"
  },
  {
   "n": 134,
@@ -2371,13 +2396,14 @@
   "url": "https://github.com/sherifkozman/the-llm-council",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-135/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/135.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe81ca95f7dc1b1d2ce261",
   "venue_label": null,
   "importance": 11.5,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "the-llm-council 是多 Agent 開源專案，讓多個模型像議會般討論，適合探索集體決策式推理的人。"
+  "one_liner": "the-llm-council 是多 Agent 開源專案，讓多個模型像議會般討論，適合探索集體決策式推理的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/633d9e5c-d53e-4605-8a97-94f984065a5f"
  },
  {
   "n": 136,
@@ -2388,13 +2414,14 @@
   "url": "https://github.com/NVIDIA-TAO/tao-pytorch#license",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-136/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/136.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8132b0dac1149267ea78",
   "venue_label": null,
   "importance": 11.2,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "NVIDIA TAO 的 PyTorch 版開源倉庫，適合要微調視覺模型又想掌握訓練程式碼的人使用。"
+  "one_liner": "NVIDIA TAO 的 PyTorch 版開源倉庫，適合要微調視覺模型又想掌握訓練程式碼的人使用。",
+  "slides_notebook": "https://notebook.google.com/notebook/c2680956-faba-4d07-ab92-0c266679534f"
  },
  {
   "n": 137,
@@ -2405,13 +2432,14 @@
   "url": "https://github.com/NVIDIA-TAO/tao-skills-bank",
   "briefing": null,
   "briefing_gpt": "briefings-gpt/radar-137/",
-  "slides": null,
+  "slides": "https://hctsaik.github.io/ai-geeks-radar/slides/137.pdf",
   "notion_url": "https://app.notion.com/p/43d42435cebe8142b195ff85ca76668f",
   "venue_label": null,
   "importance": 12.1,
   "importance_estimated": false,
   "importance_note": null,
-  "one_liner": "NVIDIA TAO skills bank 收錄給 Agent 用的技能，適合想用自然語言驅動 TAO 微調流程的人。"
+  "one_liner": "NVIDIA TAO skills bank 收錄給 Agent 用的技能，適合想用自然語言驅動 TAO 微調流程的人。",
+  "slides_notebook": "https://notebook.google.com/notebook/464b3fe7-e657-4ca9-8a49-600c7106e8bd"
  },
  {
   "n": 138,
